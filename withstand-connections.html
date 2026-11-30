@@ -1,0 +1,253 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>耐圧試験のつなぎ方・機器別｜うきわメモ</title><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script><link rel="stylesheet" href="relay-test-reference.css?v=1">
+<meta name="description" content="高圧の交流耐圧試験（6.6kV系・10,350V・10分）で、PAS・高圧ケーブル・DS・VCB・LBS・VT・CT・EVT・LA・VCT・変圧器・進相コンデンサをどうつなぐか。どこに印加し、何を短絡し、どこを接地し、何を外すかを機器別に整理。">
+<style>
+.reading{max-width:920px}
+.reading p,.reading li{font-size:17px;line-height:1.95}
+.reading h2{line-height:1.5}
+.reading summary{font-size:18px;cursor:pointer}
+.diagram{background:#edf6fa;color:#173b50;border-radius:12px;padding:14px;overflow:auto;margin:14px 0}
+.diagram svg{display:block;width:100%;height:auto;min-width:320px}
+.diagram svg text{font-family:"Hiragino Sans","Noto Sans JP",sans-serif}
+.caption{font-size:14px!important;opacity:.85}
+nav.toc a{display:inline-block;margin:6px 12px 6px 0}
+.reading table{width:100%;border-collapse:collapse;min-width:720px}
+.reading th,.reading td{border:1px solid #94afbb;padding:10px;text-align:left;vertical-align:top;font-size:15px;line-height:1.7}
+.reading th{background:rgba(148,175,187,.18)}
+.tablewrap{overflow:auto}
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.principle{border:1px solid #94afbb;border-radius:12px;padding:12px}
+.principle b{display:block;font-size:18px;margin-bottom:4px}
+.principle p{font-size:15.5px!important;line-height:1.8!important;margin:0}
+.eq{border:1px solid #94afbb;border-radius:14px;padding:4px 16px 12px;margin:18px 0}
+.eq h3{font-size:21px;margin:12px 0 4px}
+.eq .sub{font-size:14px!important;opacity:.85;margin:0 0 8px}
+.eq dl{display:grid;grid-template-columns:7.5em 1fr;gap:6px 12px;margin:10px 0}
+.eq dt{font-weight:700;font-size:15px}
+.eq dd{margin:0;font-size:15.5px;line-height:1.8}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid #94afbb;margin:2px 4px 2px 0}
+.point{border-left:5px solid #2b8bb0;padding:8px 12px;margin:12px 0;background:rgba(43,139,176,.08);border-radius:0 8px 8px 0}
+.warn{border-left-color:#c0602a;background:rgba(192,96,42,.08)}
+.daysteps{counter-reset:s;list-style:none;padding:0}
+.daysteps li{counter-increment:s;position:relative;padding:6px 0 6px 44px;border-bottom:1px dashed rgba(148,175,187,.6)}
+.daysteps li::before{content:counter(s);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:#2b8bb0;color:#fff;text-align:center;line-height:30px;font-weight:700;font-size:15px}
+.diagram.wide svg{min-width:600px}
+.legend span{margin-right:12px;font-size:15px}
+.related a{display:inline-block;margin:6px 12px 6px 0}
+</style></head><body>
+<header><a href="index.html">◎ うきわメモ</a><a href="zukan.html">図鑑へ</a></header>
+<main class="reading">
+<p class="eyebrow">整理 · 高圧の交流耐圧試験（6.6kV系）</p>
+<h1>耐圧試験、<br>機器ごとにどうつなぐ？</h1>
+<p>耐圧試験の結線は、機器ごとに覚えようとするとバラバラに見えます。でも、やっていることは<strong>どの機器でも同じ4つ</strong>です。「どこまで試すか決める」「試す導体を全部同じ電位にする」「戻り道を接地でつくる」「試験電圧に耐えられないものを外す」。この4つを先に押さえてから、PAS・ケーブル・VT・CT・変圧器…と機器ごとに当てはめます。</p>
+
+<div class="point warn"><b>作業の前に</b><br>このページは、うきわメモの日誌・シミュレーター・3D図鑑で調べたことと、メーカー取扱説明書の記述を、機器別に並べ直した学習用の整理です。<strong>実設備の試験結線図・操作手順書ではありません。</strong>実際の試験範囲・開閉状態・各機器の処置・試験電圧は、単線結線図、機器の銘板と取扱説明書、試験器の取扱説明書、社内手順・操作票、作業責任者の指示で決めます。停電・検電・放電・作業用短絡接地・誤送電防止・試験区画の措置が前提です。</div>
+
+<p class="legend"><span>🟢 メーカー資料・法令で確認</span><span>🔵 現場の記録（日誌）</span><span>🟡 自分の整理・一般的な形（対象の取説で要確認）</span></p>
+
+<nav class="toc" aria-label="目次"><a href="#rule">①共通の4原則</a><a href="#pas">②PASの場合</a><a href="#each">③機器別のつなぎ方</a><a href="#table">④早見表</a><a href="#flow">⑤当日の流れ</a><a href="#ng">⑥よくある間違い</a><a href="#src">根拠資料</a></nav>
+
+<section class="panel" id="rule"><h2>① どの機器でも同じ、4つの原則</h2>
+<div class="principles">
+<div class="principle"><b>1. 範囲を区切る</b><p>どこからどこまでに10,350Vをかけるかを、結線の前に決める。範囲の外（電源側・対象外の機器）へ電圧が行かないよう、切り離す・まだつながない。</p></div>
+<div class="principle"><b>2. 全部を同じ電位に</b><p>範囲内の導体（U・V・W）を三線短絡して、全部いっしょに持ち上げる（3相一括）。相と相の間には電圧をかけない。</p></div>
+<div class="principle"><b>3. 戻り道をつくる</b><p>外箱・ケーブルの遮へい層・試験器のE（接地）端子を、同じ接地へ。試される絶縁は「導体と大地の間」。</p></div>
+<div class="principle"><b>4. 耐えられないものを逃がす</b><p>相と大地の間につながる機器（EVT・LA・ZPDなど）や、制御線・二次回路は、取説どおり外す・短絡接地する。</p></div>
+</div>
+<p>なぜ「3相一括」なのか。耐圧試験が試しているのは<strong>導体と大地の間の絶縁</strong>です。導体を全部つないで同じ10,350Vに持ち上げれば、相どうしの電圧差は0Vなので、相と相の間につながっているVTの巻線などには電圧がかかりません。1相でもつなぎ忘れると、そこで相どうしに電圧差ができて、本来の試験とちがう状態になります。🟡</p>
+<div class="diagram"><svg viewBox="0 0 680 250" role="img" aria-label="3相一括の原理図。U・V・Wを短絡して試験器のHVにつなぎ、遮へい層と外箱と試験器のEを接地する。導体どうしは0V、導体と大地の間が10,350V">
+<rect x="20" y="70" width="110" height="100" rx="10" fill="#fff" stroke="#173b50" stroke-width="2"/><text x="40" y="100" font-size="16" fill="#173b50">耐圧試験器</text><text x="38" y="124" font-size="14" fill="#173b50">AC 10,350V</text><text x="52" y="146" font-size="14" fill="#173b50">10分間</text>
+<text x="136" y="90" font-size="14" fill="#c0392b">HV</text><text x="136" y="166" font-size="14" fill="#173b50">E</text>
+<path d="M130 96H190V40H600M190 96V140" stroke="#c0392b" stroke-width="3" fill="none"/>
+<g stroke="#c0392b" stroke-width="3"><path d="M240 40V60M380 40V60M520 40V60"/></g>
+<g font-size="15" fill="#c0392b"><text x="232" y="34">U</text><text x="372" y="34">V</text><text x="510" y="34">W</text><text x="548" y="34">三線短絡</text></g>
+<g fill="none" stroke="#c0392b" stroke-width="3"><path d="M240 60V120M380 60V120M520 60V120"/></g>
+<g fill="none" stroke="#6b8794" stroke-width="2" stroke-dasharray="6 4"><rect x="222" y="66" width="36" height="60" rx="14"/><rect x="362" y="66" width="36" height="60" rx="14"/><rect x="502" y="66" width="36" height="60" rx="14"/></g>
+<text x="262" y="100" font-size="13" fill="#173b50">遮へい層</text>
+<path d="M240 126V200M380 126V200M520 126V200M130 160H160V200" stroke="#6b8794" stroke-width="2" fill="none"/>
+<path d="M60 200H620" stroke="#173b50" stroke-width="3"/><g stroke="#173b50" stroke-width="2"><path d="M330 200v12M318 212h24M323 218h14M327 224h6"/></g>
+<text x="350" y="226" font-size="14" fill="#173b50">大地（外箱・遮へい・試験器Eを同じ接地へ）</text>
+<g font-size="14"><text x="270" y="56" fill="#2b8bb0">U–V間 0V</text><text x="410" y="56" fill="#2b8bb0">V–W間 0V</text><text x="548" y="150" fill="#c0392b">導体–大地</text><text x="548" y="168" fill="#c0392b">10,350V</text></g>
+</svg></div>
+<p class="caption">自分で描いた原理図。赤が試験電圧のかかる導体、点線が接地された遮へい層。</p>
+<details><summary>試験電圧10,350Vと「どこに加えるか」の法令の書き方</summary>
+<p>6,600V系の最大使用電圧は 6,600×1.15÷1.1＝6,900V。高圧の交流耐圧試験はその1.5倍の<strong>10,350Vを10分間</strong>です。電気設備技術基準の解釈は、加える場所を対象ごとに書き分けています。🟢</p>
+<ul><li><b>電路（ケーブルなど）</b>：電路と大地との間（多心ケーブルは心線相互間と心線と大地との間）。ケーブルは交流の代わりに直流（交流試験電圧の2倍）で試験する方法も定められています。</li>
+<li><b>変圧器</b>：試験される巻線と、他の巻線・鉄心・外箱との間。</li>
+<li><b>開閉器・遮断器・計器用変成器などの器具</b>：充電部分と大地との間。</li></ul>
+<p class="caption">文言は平成20年版の解釈（当時の第14・17・18条）で確認し、現行版では第15条・第16条に移っています。条番号と最新の文言は、現行の解釈で確かめてください。各心に遮へいがあるCVTケーブルで、3心一括・対地の試験が心線相互間の確認をどう満たすかの説明は、一次資料で確認できていません。🟡</p></details>
+</section>
+
+<section class="panel" id="pas"><h2>② PASの場合：「負荷側に印加、短絡3本、筐体アース」をちゃんと書くと</h2>
+<p>「印加ケーブルを負荷側に、短絡線で3相を渡して、PASの筐体をアースして、そこに試験器のアース」。この覚え方は大筋で合っています。抜けやすいところを足すと、次の6点です。</p>
+<div class="diagram wide"><svg viewBox="0 0 700 430" role="img" aria-label="PASと立上りケーブルの一括耐圧試験の結線。電源側は未接続かAS切。PAS負荷側U・V・Wとケーブル上端を短絡クリップでつなぎ、キュービクル側でケーブル下端を三線短絡して試験器HVへ。PAS外箱はA種接地、ケーブル遮へい層と試験器Eも接地。制御線はSOGから外して一括接地">
+<text x="20" y="26" font-size="15" fill="#173b50">柱の上</text>
+<path d="M90 40V70" stroke="#999" stroke-width="3" stroke-dasharray="5 5"/><text x="102" y="50" font-size="13" fill="#c0602a">電源側：まだつながない／ASを切って範囲外に</text>
+<rect x="40" y="70" width="240" height="90" rx="10" fill="#fff" stroke="#173b50" stroke-width="2"/>
+<text x="56" y="94" font-size="16" fill="#173b50">PAS（VT・LA内蔵の例）</text>
+<text x="56" y="118" font-size="13" fill="#173b50">内蔵VT：負荷側U–V間</text><text x="56" y="138" font-size="13" fill="#173b50">内蔵LA：各相–大地間</text>
+<path d="M280 116H330" stroke="#6b8794" stroke-width="2"/><text x="286" y="108" font-size="12" fill="#6b8794">外箱</text>
+<path d="M330 116V400" stroke="#6b8794" stroke-width="2"/><text x="338" y="250" font-size="13" fill="#6b8794">A種接地線</text>
+<g stroke="#c0392b" stroke-width="3"><path d="M100 160V200M160 160V200M220 160V200"/></g>
+<g font-size="14" fill="#c0392b"><text x="94" y="178">U</text><text x="166" y="178">V</text><text x="226" y="178">W</text></g>
+<path d="M100 200H220" stroke="#c0392b" stroke-width="4"/><circle cx="160" cy="214" r="8" fill="#c0392b"/>
+<text x="232" y="206" font-size="13" fill="#c0392b">短絡クリップ（4口）</text><text x="232" y="222" font-size="13" fill="#c0392b">PASのU・V・Wを必ず全部</text>
+<path d="M160 214V240" stroke="#c0392b" stroke-width="3"/>
+<g stroke="#c0392b" stroke-width="3"><path d="M120 240H200"/><path d="M130 240V330M160 240V330M190 240V330"/></g>
+<g fill="none" stroke="#6b8794" stroke-width="2" stroke-dasharray="5 4"><rect x="118" y="252" width="84" height="74" rx="14"/></g>
+<text x="20" y="290" font-size="13" fill="#173b50">立上り</text><text x="20" y="306" font-size="13" fill="#173b50">ケーブル</text>
+<text x="20" y="352" font-size="15" fill="#173b50">キュービクル側</text>
+<path d="M130 330V346H190V330" stroke="#c0392b" stroke-width="4" fill="none"/><text x="200" y="344" font-size="13" fill="#c0392b">ケーブル下端を三線短絡</text>
+<path d="M160 346V370H420" stroke="#c0392b" stroke-width="3" fill="none"/>
+<rect x="420" y="330" width="130" height="64" rx="10" fill="#fff" stroke="#173b50" stroke-width="2"/><text x="438" y="356" font-size="15" fill="#173b50">耐圧試験器</text><text x="438" y="378" font-size="13" fill="#173b50">HV ← 赤 / E ↓</text>
+<path d="M485 394V412" stroke="#6b8794" stroke-width="2"/>
+<path d="M210 290H250V412" stroke="#6b8794" stroke-width="2" fill="none"/><text x="214" y="284" font-size="12" fill="#6b8794">遮へい接地</text>
+<path d="M60 412H620" stroke="#173b50" stroke-width="3"/><text x="520" y="428" font-size="13" fill="#173b50">同じ接地へ</text>
+<rect x="430" y="70" width="230" height="110" rx="10" fill="#fff" stroke="#c0602a" stroke-width="2"/>
+<text x="444" y="94" font-size="15" fill="#c0602a">制御線・SOG制御装置</text>
+<text x="444" y="118" font-size="13" fill="#173b50">制御線を制御装置から外し、</text><text x="444" y="136" font-size="13" fill="#173b50">端末を一括接地（日本高圧電気）</text><text x="444" y="160" font-size="13" fill="#173b50">SOG端子間の耐圧はしない（戸上）</text>
+<path d="M280 90H430" stroke="#c0602a" stroke-width="2" stroke-dasharray="4 4"/>
+</svg></div>
+<p class="caption">日誌（2026/8/21・10/21）と、戸上電機・日本高圧電気の資料をもとに描いた原理図。実機の端子配置ではありません。</p>
+<div class="eq"><h3>PASで押さえる6点</h3>
+<p><b>① 電源側は範囲の外にする</b>：交換直後なら電源側ケーブルをまだつながない。つながっているなら上位のASを「切」にする。PASより上流（AS二次側など）は試験対象として準備していないので、電圧を回さない。🔵（8/22日誌）</p>
+<p><b>② PASの「入」「切」は取説と操作票で決める</b>：日本高圧電気の取扱説明書は、ケーブルを接続した耐電圧試験で開閉器「切」を指定しています。🟢 日誌（10/7）の現場は「入」で、負荷側ケーブルを含めて試験しました。🔵 「入」なら電源側端子まで試験電圧がかかり、「切」なら開いた接点の間（極間）に試験電圧がかかります。どちらにするかは、機種の取説と責任者の指示で決めます。</p>
+<p><b>③ 短絡クリップで「9つの点」を同じ電位にする</b>：PAS負荷側のU・V・Wの3点、ケーブル上端の3点、ケーブル下端の3点。ケーブルの芯線は上から下まで1本なので、ケーブル側はどちらかの端でつなげば足ります。でも<strong>PASのU・V・Wは柱の上でつかむしかない</strong>ので、必ず3相全部つかみます。クリップは、昇る前にテスターで導通を確認しておきます。🔵（8/21・10/21日誌）</p>
+<p><b>④ 1相ずつ・2相ずつは禁止</b>：内蔵VTは負荷側のU相–V相の間に1台つながっている（日本高圧電気の取説）。1相だけに試験電圧をかけると、VTやSOG制御装置の焼損の原因になる、とメーカーが示しています。🟢 → <a href="pas-vt-withstand-simulator.html">シミュレーターで確かめる</a></p>
+<p><b>⑤ 接地は「PAS外箱」「ケーブル遮へい」「試験器E」を同じ接地へ</b>：PAS外箱はA種接地。地上からは見えないので、PAS本体に接地線が実際に入っていることを目で確認します（8/21日誌）。🔵 試験器のEは、試験器の取説どおり接地へつなぎます（R-1220Kの場合はEARTHコードを接地へ。電流計を通って戻る道になる）。🟢 「筐体に試験器のアースを直接つなぐ」のではなく、<strong>全部が同じ大地につながって戻り道ができている</strong>ことが大事です。🟡</p>
+<p><b>⑥ 内蔵LAと制御線</b>：LA内蔵形でも交流10,350Vの3相一括はかけられます。ただし戸上電機はAC12kV以上・DC17kV以上をかけないよう示し、日本高圧電気はLA内蔵形の直流耐電圧試験を行わないとしています。制御線は制御装置から外して端末を一括接地（日本高圧電気）。戸上電機は、SOG制御装置の各端子間の絶縁抵抗測定・耐電圧試験を行わないとしています。🟢</p>
+</div>
+<p>→ 3Dで見る：<a href="pas-vtla-3d.html">VT・LA内蔵PAS（4口クリップ・つかみ忘れの再生つき）</a></p>
+</section>
+
+<section class="panel" id="each"><h2>③ 機器別のつなぎ方</h2>
+<p>各機器を「どこに印加」「何を短絡（同電位）」「どこを接地」「外す・注意」の4つの欄で並べます。構内を一括で試験するときは、範囲内の機器が全部つながった状態で、この4つが同時に満たされているかを見ます。</p>
+
+<div class="eq" id="cable"><h3>高圧ケーブル（CVT・CV）</h3><p class="sub">試されるのは、芯線と遮へい層の間の絶縁体（架橋ポリエチレン）</p>
+<dl><dt>印加</dt><dd>片端（多くはキュービクル側）の三線短絡に試験器のHV。</dd>
+<dt>短絡</dt><dd>3心を一括。反対の端は、端末処理が済んだ状態で、つながる機器の処置に合わせる（相手がPASならPAS側の処置）。</dd>
+<dt>接地</dt><dd>遮へい層を接地。遮へいが浮いていると、芯線–遮へい間に10,350Vが正しくかからず、遮へい自体が危険な電位になりうる。🟢（R-1220K・DR-1220MH取説を照合したページ）</dd>
+<dt>注意</dt><dd>長さに比例して充電電流が増える（I＝2πfCV）。試験器の定格電流を超えるならリアクトルで補償。事前に充電電流チェッカーで静電容量を測る。直流で試験する方法もあるが、LA内蔵PASにつながっているならDCはかけない。🟢</dd></dl>
+<p class="caption">→ <a href="ac-withstand-test-simulator.html">充電電流・リアクトル台数の計算</a> ／ <a href="ukiwamemo_kyounonande_taiatsu_reactor_ic.html">電流はどこを通って戻る？</a> ／ <a href="cable-termination-guide.html">端末処理</a></p></div>
+
+<div class="eq" id="switch"><h3>DS（断路器）・LBS（高圧交流負荷開閉器）・VCB（真空遮断器）</h3><p class="sub">開閉器・遮断器は「充電部分と大地との間」を試す</p>
+<dl><dt>印加</dt><dd>単体なら3相を短絡して印加。一括試験では、範囲に含めたいものは「入」にして、上流から電圧が届くようにする。🟡</dd>
+<dt>短絡</dt><dd>3相一括。開閉器を「切」にしたまま範囲の境目にすると、開いた接点の間（極間）に、両側の電位差がかかる。反対側が生きていると試験電圧以上の差になることもあるので、境界にするかは取説と試験条件で決める。🟢（用語の注釈で整理）</dd>
+<dt>接地</dt><dd>フレーム・外箱・架台を接地。</dd>
+<dt>注意</dt><dd>LBSのPF（限流ヒューズ）は、一括試験の範囲に含めるか、溶断・取り外しの状態をどうするかを取説と責任者に確認。VCBの真空度確認（開極間の耐電圧）は、主回路の対地耐圧とは別の試験で、電圧・時間・AC/DCは機種指定に従う（勝手に上げない）。🟢（三菱電機資料を照合したページ）</dd></dl>
+<p class="caption">→ <a href="vcb-inspection-guide.html">VCB点検</a> ／ <a href="vcb-3d.html">VCBを3Dで</a> ／ <a href="ds-3d.html">DSを3Dで</a> ／ <a href="lbs-pf-3d.html">LBS・PFを3Dで</a></p></div>
+
+<div class="eq" id="vt"><h3>VT（計器用変圧器）</h3><p class="sub">一次巻線は相と相の間。「両端を同じ電位に」がすべて</p>
+<dl><dt>印加</dt><dd>単体：一次U–Vを短絡したところ（PF付きならヒューズの表どうし）に試験器HV。</dd>
+<dt>短絡</dt><dd>一次U–Vを短絡して巻線の両端を同電位に。二次u–vは短絡して接地。🟡（VT単体3Dページの結線）</dd>
+<dt>接地</dt><dd>外箱を接地。</dd>
+<dt>注意</dt><dd>Uだけに印加してVが接地されている（短絡接地器具の付け忘れなど）と、一次巻線に試験電圧ほぼ全部（定格6,600Vの約1.6倍）がかかり、二次短絡のまま励磁される。Vが浮いていても、つながった電線の静電容量しだいで巻線の電圧が大きくなることがある。「浮いているから安全」とは言えない。試験前にPFの導通、一次–大地・一次–二次の絶縁抵抗を確認。🟡</dd></dl>
+<p class="caption">→ <a href="vt-withstand-3d.html">VT単体の耐圧を3Dで</a> ／ <a href="vt-water-analogy.html">ケーブルはよくてVTがだめな理由</a></p></div>
+
+<div class="eq" id="ct"><h3>CT（変流器）</h3><p class="sub">一次は主回路に直列。一次–大地（外箱・二次）の絶縁を試す</p>
+<dl><dt>印加</dt><dd>単体：主回路から切り離し、一次K–Lを短絡したところに試験器HV。一括試験では主回路の一部として一緒に持ち上がる。</dd>
+<dt>短絡</dt><dd>一次K–Lを短絡（両端を同電位に）。</dd>
+<dt>接地</dt><dd>二次k–lは短絡して接地、取付台も接地。🟡（CT 3Dページの結線）</dd>
+<dt>注意</dt><dd>二次を開放しない。銘板の耐電圧表示（例：CD-25ENBは6.9/22/60kV）で、機器側の耐電圧を確かめておく。🟢</dd></dl>
+<p class="caption">→ <a href="ct-3d.html">CTを3Dで（耐圧試験の結線つき）</a></p></div>
+
+<div class="eq" id="evt"><h3>EVT（接地形計器用変圧器）・ZPD（零相電圧検出器）</h3><p class="sub">相と大地の間につながる。3相一括でも守れない代表</p>
+<dl><dt>印加</dt><dd>原則として試験範囲から外す。</dd>
+<dt>短絡</dt><dd>—（3相を短絡しても、各巻線は相と大地の間なので試験電圧がそのままかかる）</dd>
+<dt>接地</dt><dd>EVTは一次の中性点を接地して使う機器。メーカーは使用時の接地を必須としている。🟢</dd>
+<dt>注意</dt><dd>EVTをつないだまま10,350Vをかけると、各巻線（定格約3,810V）に約2.7倍。三次のオープンデルタにも約520Vが出る計算。切り離すか、中性点の接地を外すかは取説の指定による。コンデンサ形のZPDも相と大地の間にあるので、扱いは取説で確認。🟡</dd></dl>
+<p class="caption">→ <a href="evt-3d.html">EVTを3Dで</a></p></div>
+
+<div class="eq" id="la"><h3>LA（避雷器）</h3><p class="sub">相と大地の間。過電圧を大地へ逃がす機器なので、試験電圧も逃がそうとする</p>
+<dl><dt>印加</dt><dd>単体のLA（キュービクル内など）は、一般に回路から切り離して試験する。🟡（用語の注釈で整理）</dd>
+<dt>短絡</dt><dd>—</dd>
+<dt>接地</dt><dd>LAの接地線（A種）は外さない側。外すのは高圧側の接続。</dd>
+<dt>注意</dt><dd>PASの内蔵LAは切り離せないので、交流10,350Vの範囲で試験する（AC12kV以上・DC17kV以上は不可：戸上電機、DC耐圧はしない：日本高圧電気）。🟢</dd></dl></div>
+
+<div class="eq" id="vct"><h3>VCT（電力需給用計器用変成器）</h3><p class="sub">取引用・電力会社の財産</p>
+<dl><dt>印加</dt><dd>需要家側が勝手に試験電圧をかけない。範囲に含めるかは電力会社との取り決めに従う。</dd>
+<dt>短絡</dt><dd>柱上VCTの設備で、竣工時にまだVCTが付いていないときは、PAS負荷側リードと立上りケーブル端末を短絡クリップでつないで、PAS＋ケーブルを一括で試験する。🔵（10/21日誌）</dd>
+<dt>接地</dt><dd>—</dd>
+<dt>注意</dt><dd>封印・検定のある機器。外観の異常に気づいたら電力会社へ連絡。</dd></dl></div>
+
+<div class="eq" id="tr"><h3>変圧器</h3><p class="sub">「試験される巻線」と「他の巻線・鉄心・外箱」の間を試す</p>
+<dl><dt>印加</dt><dd>高圧巻線の端子（U・V・W／単相はU・V）を短絡したところに試験器HV。</dd>
+<dt>短絡</dt><dd>高圧側の全端子を一括。低圧側の全端子（u・v・w・中性点o）も一括。🟡</dd>
+<dt>接地</dt><dd>低圧側の一括と外箱・鉄心を接地。これで「高圧巻線」と「低圧巻線＋鉄心＋外箱」の間に試験電圧がかかる。🟢（解釈の文言）🟡（結線の形）</dd>
+<dt>注意</dt><dd>低圧側にSPD・計器・制御回路がつながっているなら、範囲と処置を確認。B種接地はふだんから低圧側の1点にあるが、試験の接地の取り方は取説と社内手順で確認。🟡</dd></dl></div>
+
+<div class="eq" id="sc"><h3>進相コンデンサ（SC）・直列リアクトル（SR）</h3><p class="sub">電力用コンデンサも「器具等」：充電部分と大地との間</p>
+<dl><dt>印加</dt><dd>SCとSRの高圧端子を、全部同じ電位にしたところに印加。</dd>
+<dt>短絡</dt><dd>SCの3端子・SRの両側の端子を一括。SCは相と相の間にあるので、3相をそろえればコンデンサ素子には電圧がかからない。🟡</dd>
+<dt>接地</dt><dd>外箱を接地。</dd>
+<dt>注意</dt><dd>試験の前後に必ず放電。コンデンサは電源を切っても電荷が残る。一括試験に含めるか、開閉器で切り離すかは、取説・責任者の指示で決める。🟡</dd></dl>
+<p class="caption">→ <a href="sc-3d.html">SCを3Dで</a> ／ <a href="sr-3d.html">SRを3Dで</a></p></div>
+
+<div class="eq" id="secondary"><h3>計器・継電器・制御回路（二次側・低圧側）</h3><p class="sub">試験電圧をかけない側</p>
+<dl><dt>処置</dt><dd>VT・CTの二次、PASの制御線は、それぞれの取説どおり短絡・接地・切り離し。制御回路はふつう別の試験（例：日本高圧電気のPASは制御回路一括–大地間でAC2,000V）。🟢</dd></dl></div>
+</section>
+
+<section class="panel" id="table"><h2>④ 早見表</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>機器</th><th>どこに印加</th><th>何を同電位に（短絡）</th><th>どこを接地</th><th>外す・注意</th></tr></thead>
+<tbody>
+<tr><td><b>PAS</b></td><td>負荷側（ケーブル経由でキュービクル側から）</td><td>負荷側U・V・Wを全部</td><td>外箱（A種）・ケーブル遮へい・試験器E</td><td>電源側は範囲外。入／切は取説。1相ずつ禁止。制御線を外して一括接地。LA内蔵はDC不可</td></tr>
+<tr><td><b>高圧ケーブル</b></td><td>片端の三線短絡</td><td>3心一括</td><td>遮へい層</td><td>充電電流→リアクトル。端末処理済みで</td></tr>
+<tr><td><b>DS・LBS・VCB</b></td><td>3相一括</td><td>3相</td><td>フレーム・外箱</td><td>範囲に含めるなら「入」。切って境界にすると極間に電圧。真空度確認は別試験</td></tr>
+<tr><td><b>VT</b></td><td>一次U–V短絡</td><td>一次U–V</td><td>二次u–v短絡接地・外箱</td><td>片側だけの印加は焼損のおそれ</td></tr>
+<tr><td><b>CT</b></td><td>一次K–L短絡</td><td>一次K–L</td><td>二次k–l短絡接地・取付台</td><td>二次開放しない</td></tr>
+<tr><td><b>EVT・ZPD</b></td><td>かけない（範囲外）</td><td>—</td><td>—</td><td>相–大地間なので3相一括でも約2.7倍。切離し・中性点は取説</td></tr>
+<tr><td><b>LA（単体）</b></td><td>かけない（切り離す）</td><td>—</td><td>LAの接地は残す</td><td>PAS内蔵LAはAC10,350Vまで</td></tr>
+<tr><td><b>VCT</b></td><td>電力会社との取り決め</td><td>—</td><td>—</td><td>需要家側で勝手にかけない</td></tr>
+<tr><td><b>変圧器</b></td><td>高圧側全端子の短絡</td><td>高圧側一括・低圧側一括</td><td>低圧側一括・外箱・鉄心</td><td>低圧側の機器の処置を確認</td></tr>
+<tr><td><b>SC・SR</b></td><td>高圧端子一括</td><td>SC 3端子・SR両側</td><td>外箱</td><td>前後に放電</td></tr>
+</tbody></table></div>
+<p class="caption">一括試験・単体試験のどちらでも、最終的な判断は対象機器の取扱説明書と作業責任者の指示による。🟡の項目は一般的な形として自分で整理したもの。</p>
+</section>
+
+<section class="panel" id="flow"><h2>⑤ 当日の流れ（つなぐ前から、外すまで）</h2>
+<ol class="daysteps">
+<li><b>範囲を決める</b>：単線結線図で、どこからどこまでを試すか、何を外すかを責任者・操作票と照合。🔵</li>
+<li><b>停電・安全措置</b>：AS開放を含む全電源の分離、検電・放電・作業用短絡接地、誤送電防止、試験区画。</li>
+<li><b>機器の処置</b>：EVT・LAの切り離し、PAS制御線の取り外しと一括接地、VT・CT二次の処置。</li>
+<li><b>試験前の確認</b>：絶縁抵抗の測定、充電電流チェッカーで静電容量（PAS込み）を測り、試験器の定格に収まるか・リアクトルが要るかを決める（IP-1110単体は50Hzで約0.028μFが定格からの逆算の目安）。🔵🟡</li>
+<li><b>試験器の空打ち</b>：遮断が働くかを確かめる（R-1220Kは12000V端子を接地と短絡して遮断電流を設定・確認する手順が取説にある）。短絡線は外し忘れない。🟢</li>
+<li><b>結線</b>：短絡クリップの導通を確認してから、9つの点を同電位に。接地（外箱・遮へい・試験器E）を確認。</li>
+<li><b>作業用短絡接地器具を外す</b>：付けたまま印加すると、地絡させるのと同じ。短絡クリップ（同電位にするもの）と短絡接地器具（大地に落とすもの）は用途がちがい、代用しない。🔵</li>
+<li><b>印加</b>：ゆっくり10,350Vまで上げて10分間。電圧を監視して保つ。電流が急に増えたら絶縁破壊。</li>
+<li><b>降圧・放電・接地</b>：0Vに戻して電源を切り、放電棒で放電して接地。長いケーブルは残留電荷が戻ってくるので、接地をつないだままにする。</li>
+<li><b>試験後の確認と復旧</b>：絶縁抵抗をもう一度。短絡クリップを外し、外した部分のテープ巻きまで原状復帰。外した機器・制御線を戻す。🔵</li>
+</ol>
+</section>
+
+<section class="panel" id="ng"><h2>⑥ よくある間違い</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>間違い</th><th>何が起きる</th></tr></thead>
+<tbody>
+<tr><td>1相ずつ・2相ずつ印加した</td><td>相間につながるVT（PAS内蔵・キュービクルのVT）に電圧と電流がかかり、焼損のおそれ。SOG制御装置も焼損のおそれ。🟢</td></tr>
+<tr><td>柱の上でPASのどれか1相をつかみ忘れた</td><td>その相に残る道がVTの巻線だけになり、巻線に電流が通る。ケーブル上端のつかみ忘れは芯線という太い道があるので、試験されないだけで済む。🟡</td></tr>
+<tr><td>短絡クリップの導通不良</td><td>意図した3相一括にならず、つかみ忘れと同じ形になる。昇る前にテスターで確認。🔵</td></tr>
+<tr><td>作業用短絡接地器具を外し忘れた</td><td>試験電圧がかからない／「他相を接地」と同じ形で、VTの巻線に試験電圧がほぼ全部かかる。🟡</td></tr>
+<tr><td>EVTをつないだまま・中性点を接地したまま</td><td>各巻線に定格の約2.7倍。🟡</td></tr>
+<tr><td>LA内蔵PASに直流耐圧をかけた</td><td>LAが壊れる（日本高圧電気はDC耐圧を行わないとしている）。🟢</td></tr>
+<tr><td>PAS電源側を先に接続した</td><td>試験電圧が上流（AS二次側）まで及び、対象外の機器にかかるおそれ。🔵</td></tr>
+<tr><td>ケーブル遮へいが未接地</td><td>正しく試験できず、遮へいが危険な電位に。端部で放電のおそれ。🟢</td></tr>
+<tr><td>CT二次を開放した</td><td>CTの二次は、一次に電流が流れうる状態では開放しない（三菱電機カタログ）。試験では短絡して接地。🟢</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="panel" id="src"><h2>根拠資料</h2>
+<ul>
+<li>🟢 日本高圧電気「<a href="https://www.nkeco.co.jp/download/manual/PAS-07-B.pdf" target="_blank" rel="noopener">VT・LA内蔵形過電流ロック形高圧気中開閉器 取扱説明書（取説-PAS-07）</a>」：VTは負荷側U相–V相、ケーブル接続の耐電圧試験は三相一括、開閉器「切」の指定、制御線を外して端末を一括接地、制御回路AC2,000V、LA内蔵形は直流耐電圧試験を行わない。</li>
+<li>🟢 戸上電機「<a href="https://www.togami-elec.co.jp/product/sog_kaiheiki/product_103.php" target="_blank" rel="noopener">VT内蔵GR付PAS</a>」「<a href="https://www.togami-elec.co.jp/product/sog_kaiheiki/product_104.php" target="_blank" rel="noopener">VT･LA内蔵GR付PAS</a>」「<a href="https://www.togami-elec.co.jp/document/catalogs/01314.pdf" target="_blank" rel="noopener">取扱説明書（KLT-PA形）</a>」：一相のみの印加はVT・SOG制御装置焼損の原因、LA内蔵形はAC12kV以上・DC17kV以上不可、外箱A種接地、SOG制御装置の端子間の耐電圧試験は行わない。</li>
+<li>🟢 電気設備の技術基準の解釈：試験電圧（最大使用電圧の1.5倍・10分間）と、電路・変圧器・器具等ごとの印加箇所。現行版で条文を確認のこと。</li>
+<li>🟢 ムサシインテック R-1220K・DR-1220MH・IP-1110 取扱説明書（各ページの根拠欄に版・ページを記載）。</li>
+<li>🟢 三菱電機 計器用変成器カタログ・<a href="https://www.mitsubishielectric.co.jp/fa/ssl/learn/el/eln/course/fa_0220/cha_2/02020002.html" target="_blank" rel="noopener">計器用変成器の構造と動作</a>、東光高岳 モールド形EVT 製品ページ（EVT 3Dページの根拠欄）。</li>
+<li>事例：<a href="https://blog.memo-labo.com/?p=3271" target="_blank" rel="noopener">でんきメモ「PASと引込ケーブルの耐圧試験時、１相ずつ行ったら内蔵VT焼損しPASが爆発」</a>、<a href="https://jinden-tool.com/pas-in-vt-withstand-voltage/" target="_blank" rel="noopener">電気屋の気まぐれ忘備録「VT内蔵PASの絶縁耐力試験を１相毎にしてはいけない理由」</a>。</li>
+<li>🔵 うきわメモ日誌：<a href="pukapuka-diary.html#pas-withstand-20260822">PAS交換工事と耐圧試験（8/22）</a>、<a href="pukapuka-diary.html#withstand-ip1110-20261007">IP-1110で絶縁耐力試験（10/7）</a>、<a href="pukapuka-diary.html#short-clip-9points-20261021">短絡クリップの9つの点（10/21）</a>、<a href="pukapuka-diary.html#withstand-dryrun-20261028">耐圧試験器の空打ち（10/28）</a>。</li>
+</ul>
+<p class="caption">変圧器・SC/SR・LBSのPF・キュービクル内VTの一括試験での扱いは、このページを作った時点でメーカーの一次資料を照合できていません（🟡）。対象機器の取扱説明書で確認したら、ここを更新します。</p>
+</section>
+
+<section class="panel"><h2>つながる教材</h2><div class="related"><a href="pas-vt-withstand-simulator.html">VT内蔵PAS 耐圧試験シミュレーター</a><a href="pas-vtla-3d.html">VT・LA内蔵PASを3Dで</a><a href="vt-withstand-3d.html">VT単体の耐圧を3Dで</a><a href="ct-3d.html">CTを3Dで</a><a href="evt-3d.html">EVTを3Dで</a><a href="ac-withstand-test-simulator.html">充電電流・リアクトルの計算</a><a href="ukiwamemo_kyounonande_taiatsu_reactor_ic.html">耐圧試験の電流の通り道</a><a href="zukan.html">高圧機器の図鑑</a></div></section>
+<p class="caption">うきわメモ / 2026年11月30日作成 / 図は原理説明用で、実設備の試験結線図ではありません。</p>
+</main></body></html>
