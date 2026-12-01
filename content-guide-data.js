@@ -1,6 +1,18 @@
 /* Curated page purposes; not equipment operating instructions. */
 window.UkiwaContents = [
   {
+    "path": "withstand-connections.html",
+    "title": "耐圧試験のつなぎ方・機器別",
+    "category": "測定・点検",
+    "description": "PAS・ケーブル・VT・CT・EVT・LA・変圧器などを、どこに印加・何を短絡・どこを接地・何を外すかで整理。",
+    "tags": "耐圧 耐圧試験 絶縁耐力試験 10350V 結線 つなぎ方 三線短絡 3相一括 短絡クリップ PAS VT CT EVT LA VCT 変圧器 進相コンデンサ",
+    "related": [
+      "ukiwamemo_kyounonande_taiatsu_reactor_ic.html",
+      "ac-withstand-test-simulator.html",
+      "test-measurement.html"
+    ]
+  },
+  {
     "path": "scott-transformer.html",
     "title": "非常用発電機とスコットトランス",
     "category": "機器・動作",
