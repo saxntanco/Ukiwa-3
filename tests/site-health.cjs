@@ -148,15 +148,28 @@ const ignored = (text) => IGNORE_CONSOLE.some((re) => re.test(text));
   if (CHECK_EXTERNAL) {
     const ext = [...externalLinks.entries()].slice(0, MAX_EXTERNAL);
     const req = ctx.request;
-    await Promise.all(ext.map(async ([l, from]) => {
+    const noResponse = new Map(); // ドメイン -> 件数
+    const check = async (l) => {
       try {
-        let r = await req.head(l, { timeout: 20000, maxRedirects: 5 });
-        if (r.status() === 405 || r.status() === 403) r = await req.get(l, { timeout: 20000, maxRedirects: 5 });
-        if (r.status() === 404 || r.status() === 410) warnings.push({ kind: '外部リンク切れ', url: from, detail: `${r.status()} ${l}` });
-      } catch (e) {
-        warnings.push({ kind: '外部リンク応答なし', url: from, detail: `${l}` });
+        let r = await req.head(l, { timeout: 25000, maxRedirects: 5 });
+        if (r.status() >= 400) r = await req.get(l, { timeout: 30000, maxRedirects: 5 });
+        return r.status();
+      } catch { return null; }
+    };
+    let i = 0;
+    const worker = async () => {
+      while (i < ext.length) {
+        const [l, from] = ext[i++];
+        let st = await check(l);
+        if (st === null) st = await check(l); // 1回だけやり直す
+        if (st === 404 || st === 410) warnings.push({ kind: '外部リンク切れ', url: from, detail: `${st} ${l}` });
+        else if (st === null) { const h = new URL(l).hostname; noResponse.set(h, (noResponse.get(h) || 0) + 1); }
       }
-    }));
+    };
+    await Promise.all(Array.from({ length: 6 }, worker)); // 相手サイトに負担をかけないよう同時6件まで
+    for (const [h, n] of [...noResponse.entries()].sort((a, b) => b[1] - a[1])) {
+      warnings.push({ kind: '外部サイト応答なし', url: '(複数ページ)', detail: `${h}（${n}リンク）※海外からの接続を断るサイトもあるので、実際に開けるかは手元で確認` });
+    }
   }
   await browser.close();
 
