@@ -61,6 +61,7 @@ td.who .ln,td.who .inf{display:block}
 td.who .inf{color:var(--ink)}
 td.who details{font-size:13px;color:var(--ink)} td.who summary{color:var(--cyan);font-weight:700;cursor:pointer}
 td.who .wk{max-width:22em} td.who .wk b{background:#2f6e73;padding:0 2px;border-radius:3px}
+td.who a.gcal{display:inline-block;margin-top:6px;font-weight:700;font-size:13px;border:1px solid #2f6e73;border-radius:8px;padding:4px 10px;text-decoration:none;min-height:32px}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .tag.ex{border-color:var(--warn);color:var(--warn)}
 .note{font-size:14px;color:var(--muted);margin:0}
@@ -79,19 +80,19 @@ details.more ul{margin:8px 0 0;padding-left:1.2em}
   <header>
     <div class="top"><a href="hidden-menu.html">← うきわの隠れ家</a><span>TOOL / KUMI SAGYO</span></div>
     <h1>組作業カレンダー</h1>
-    <p class="lead">組作業の予定表から、自分の名前が入っている作業だけを抜き出して、Googleカレンダーに取り込めるCSVにします。</p>
+    <p class="lead">組作業の予定表（Excel・PDF）を入れると、自分の名前か作業者番号が入っている作業だけを抜き出して、カレンダーに入れられる形にします。</p>
     <div class="safe"><span class="chip">予定表は端末の外に出ない</span><span class="chip">登録・ログイン不要</span><span class="chip">住所録はこの端末だけ</span></div>
   </header>
 
   <section class="step">
-    <h2><span class="n">1</span>名前を入れる</h2>
+    <h2><span class="n">1</span>名前・作業者番号を入れる</h2>
     <div class="body">
       <div class="row">
-        <label class="f" for="q">さがす名前</label>
-        <input type="text" id="q" value="" maxlength="40" autocomplete="off" placeholder="例：大谷">
+        <label class="f" for="q">さがす人</label>
+        <input type="text" id="q" value="" maxlength="40" autocomplete="off" placeholder="例：大谷 13434">
         <button type="button" id="apply">この名前で抽出</button>
       </div>
-      <p class="hint">作業員のマスか、担当者（作業責任者）にこの名前が入っている作業を選びます。空にすると全部の作業が出ます。名前はこの端末に覚えておきます。</p>
+      <p class="hint">名前と作業者番号は、スペースで区切っていくつでも入れられます（どれか1つに当たれば抽出）。番号だけでも、Excelに載っている名前を使ってPDFの作業も拾います。空にすると全部の作業が出ます。入れた内容はこの端末に覚えておくので、次からは予定表を入れるだけです。</p>
     </div>
   </section>
 
@@ -109,7 +110,7 @@ details.more ul{margin:8px 0 0;padding-left:1.2em}
   </section>
 
   <section class="step">
-    <h2><span class="n">3</span>確認して、CSVを保存</h2>
+    <h2><span class="n">3</span>確認して、カレンダーに入れる</h2>
     <div class="body">
       <p class="sum" id="sum"></p>
       <label class="row" style="gap:8px"><input type="checkbox" id="showAll" style="width:22px;height:22px"> 名前が入っていない作業も表示する</label>
@@ -119,7 +120,8 @@ details.more ul{margin:8px 0 0;padding-left:1.2em}
       </table></div>
       <p class="note">日付・時刻・お客さま名・住所は、ここで直せます。終了が開始より早いときは、翌日に終わる作業として出します。</p>
       <div class="row">
-        <button type="button" class="pri" id="save">CSVを保存</button>
+        <button type="button" class="pri" id="ics">カレンダー用ファイル（.ics）を保存</button>
+        <button type="button" id="save">Googleカレンダー用CSVを保存</button>
         <button type="button" id="copy">CSVをコピー</button>
       </div>
       <p class="msg" id="msg" role="status"></p>
@@ -135,14 +137,19 @@ details.more ul{margin:8px 0 0;padding-left:1.2em}
         <input type="file" id="bookFile" hidden accept=".json,application/json">
       </details>
       <details class="more">
-        <summary>Googleカレンダーへの取り込み方</summary>
-        <p>パソコンのGoogleカレンダーで、右上の歯車 →「設定」→「インポート／エクスポート」→ 保存したCSVを選んで「インポート」。スマホのアプリからは取り込めないので、パソコンかスマホのブラウザ（PC版サイト）で行います。</p>
+        <summary>カレンダーへの入れ方（3通り）</summary>
+        <ul>
+          <li><b>1件ずつ、いちばん確実</b>：表の各行の「Googleカレンダーに追加」を押すと、内容が入った状態でGoogleカレンダーの登録画面が開きます。「保存」を押すだけです。</li>
+          <li><b>まとめて（スマホ）</b>：「カレンダー用ファイル（.ics）を保存」→ 保存したファイルを開く → カレンダーアプリ（Galaxyなら Samsung カレンダー）で「追加」。入れ先のアカウントにGoogleを選ぶと、Googleカレンダーにも出ます。同じファイルを2回入れても、同じ作業は重ならないようにしてあります（アプリによっては二重になることがあります）。</li>
+          <li><b>まとめて（パソコン）</b>：パソコンのGoogleカレンダーで、右上の歯車 →「設定」→「インポート／エクスポート」→ 保存した .ics か CSV を選んで「インポート」。</li>
+        </ul>
       </details>
       <details class="more">
         <summary>安全のしくみ</summary>
         <ul>
           <li>予定表は、このページを開いた端末のブラウザの中だけで読みます。ページの設定（Content-Security-Policy）で外部への通信そのものを止めているので、予定表や住所がどこかへ送られることはありません。</li>
           <li>読み込みに使う部品（SheetJS 0.20.3・PDF.js 3.11.174）は、外部のサイトから取らず、このサイトに置いた版を使います。PDF.jsは、PDFの中の命令を実行しない設定で動かしています。</li>
+          <li>「Googleカレンダーに追加」を押したときだけ、その1件の内容（日時・お客さま名・住所・作業員など）がGoogleの登録画面に渡ります。押さなければ、どこにも送られません。</li>
           <li>保存したCSVは、Excelで開いたときに式として動かないよう、= や + で始まる値の先頭に ' を付けています。</li>
           <li>名前と住所録は、この端末のブラウザにだけ残ります。消したいときは「この端末の住所録を消す」を押すか、ブラウザのサイトデータを消してください。共用のパソコンでは、使い終わったら消すのがおすすめです。</li>
           <li>このページは検索エンジンに載せない設定です。ただし、URLを知っている人は誰でも開けます。ページ自体には予定表の中身は入っていません。</li>
@@ -153,7 +160,7 @@ details.more ul{margin:8px 0 0;padding-left:1.2em}
 </div>
 <script src="assets/kumi/xlsx.full.min.js"></script>
 <script src="assets/kumi/pdf.min.js"></script>
-<script src="kumi-calendar.js?v=20261115"></script>
+<script src="kumi-calendar.js?v=20261208"></script>
 <script src="hideout-nav.js?v=20261024" defer></script>
 </body>
 </html>
