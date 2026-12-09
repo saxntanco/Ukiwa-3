@@ -45,6 +45,11 @@ button:focus-visible,input:focus-visible,.drop:focus-visible,a:focus-visible,sum
 .files input[type=month]{min-height:40px;padding:4px 8px}
 .files button{min-height:40px;padding:4px 12px;font-size:14px}
 .sum{font-weight:700;margin:0}
+.health{border:1px solid #7a4b3a;background:rgba(255,140,110,.08);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.health .hh{font-weight:700;margin:0 0 4px}
+.health ul{margin:0;padding-left:1.2em} .health li{margin:3px 0} .health li.warn{color:#ffb4a6} .health li.note{color:var(--ink)}
+.hset{margin:0 0 12px} .hset .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0} .hset input[type=number]{width:6em;font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px}
+td.who .hl{display:block;margin-top:4px;white-space:pre-line;max-width:16em;font-weight:700} td.who .hl.warn{color:#ffb4a6} td.who .hl.note{color:#e8d18f}
 .travel{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
 .travel .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
 .travel .row input{flex:1 1 16em;min-width:0}
@@ -126,6 +131,14 @@ details.more ul{margin:8px 0 0;padding-left:1.2em}
         <p class="hint">1件目は出発地から、2件目からは前の現場から、車で何分かかるかを出します（渋滞なしの目安）。前の作業が終わってから間に合わなそうなときは赤で知らせます。オンのときだけ、住所を国土地理院（住所→場所）とOSRM（道のりの計算）に送ります。一度調べた住所はこの端末に覚えておき、もう一度は送りません。</p>
         <p class="hint" id="travelMsg" aria-live="polite"></p>
       </div>
+      <div class="health" id="health" hidden aria-live="polite"></div>
+      <details class="more hset">
+        <summary>体調チェックの目安を変える</summary>
+        <div class="row"><label class="f" for="restH">勤務と勤務のあいだの休み</label><input type="number" id="restH" value="11" min="1" max="24" step="0.5" inputmode="decimal"> 時間より短いと知らせる</div>
+        <div class="row"><label class="f" for="longH">1日の拘束（最初の開始～最後の終了）</label><input type="number" id="longH" value="12" min="4" max="24" step="0.5" inputmode="decimal"> 時間より長いと知らせる</div>
+        <div class="row"><label class="f" for="dayStart">ふだんの日勤の始まり</label><input type="time" id="dayStart" value="08:30"> （夜の作業の翌日に、休みが何時間とれるかの計算に使います）</div>
+        <p class="hint">休み11時間は、国が勧めている「勤務間インターバル」（9～11時間）の長いほうです。同じ日に始まる作業と、間が4時間未満の作業は、同じ勤務の続きとして1日の拘束に数えます。予定表に載っている組作業だけで調べるので、ふだんの業務や移動の時間は入っていません。</p>
+      </details>
       <p class="sum" id="sum"></p>
       <label class="row" style="gap:8px"><input type="checkbox" id="showAll" style="width:22px;height:22px"> 名前が入っていない作業も表示する</label>
       <div class="tblwrap"><table>
@@ -175,7 +188,7 @@ details.more ul{margin:8px 0 0;padding-left:1.2em}
 </div>
 <script src="assets/kumi/xlsx.full.min.js"></script>
 <script src="assets/kumi/pdf.min.js"></script>
-<script src="kumi-calendar.js?v=20261210"></script>
+<script src="kumi-calendar.js?v=20261210b"></script>
 <script src="hideout-nav.js?v=20261024" defer></script>
 </body>
 </html>

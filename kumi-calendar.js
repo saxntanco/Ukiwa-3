@@ -360,7 +360,7 @@ function line(parent,text,cls){ var s=document.createElement('span'); s.classNam
 function render(){
   markDups();
   var q=query(), rows=allRows(), ex=!files.length, tb=$('tb'), showAll=$('showAll').checked;
-  if(ex) rows=EXAMPLE;
+  if(ex) rows=EXAMPLE; else renderHealth();
   rows=rows.slice().sort(function(a,b){ return (a.date||'9999').localeCompare(b.date||'9999')||(a.start||'').localeCompare(b.start||''); });
   var shown=rows.filter(function(r){ return ex||showAll||rowMatches(r,q)||r.on; });
   tb.textContent='';
@@ -370,10 +370,10 @@ function render(){
   shown.forEach(function(r){
     var tr=document.createElement('tr'), hit=!ex&&q.length&&rowMatches(r,q);
     tr.className=(hit?'hit ':'')+(r.on?'':'off');
-    var c1=td(); if(ex){ line(c1,'例','tag ex'); } else { var cb=inp('checkbox','','この作業を入れる'); cb.checked=!!r.on; c1.appendChild(cb); cb.addEventListener('change',function(){ r.on=cb.checked; tr.classList.toggle('off',!r.on); summary(); }); }
-    var c2=td(), di=inp('date',r.date,'日付','',ex); c2.appendChild(di); di.addEventListener('change',function(){ r.date=di.value; summary(); });
-    var c3=td(), si=inp('time',r.start,'開始','',ex); c3.appendChild(si); si.addEventListener('change',function(){ r.start=si.value; summary(); });
-    var c4=td(), ei=inp('time',r.end,'終了','',ex); c4.appendChild(ei); ei.addEventListener('change',function(){ r.end=ei.value; });
+    var c1=td(); if(ex){ line(c1,'例','tag ex'); } else { var cb=inp('checkbox','','この作業を入れる'); cb.checked=!!r.on; c1.appendChild(cb); cb.addEventListener('change',function(){ r.on=cb.checked; render(); }); }
+    var c2=td(), di=inp('date',r.date,'日付','',ex); c2.appendChild(di); di.addEventListener('change',function(){ r.date=di.value; render(); });
+    var c3=td(), si=inp('time',r.start,'開始','',ex); c3.appendChild(si); si.addEventListener('change',function(){ r.start=si.value; render(); });
+    var c4=td(), ei=inp('time',r.end,'終了','',ex); c4.appendChild(ei); ei.addEventListener('change',function(){ r.end=ei.value; render(); });
     var c5=td('place'), ci=inp('text',r.customer,'お客さま名','cust',ex), ai=inp('text',r.addr,'住所','addr',ex); ai.placeholder='住所（入れると次から自動で入ります）'; ai.maxLength=200;
     c5.appendChild(ci); c5.appendChild(ai);
     ci.addEventListener('change',function(){ r.customer=ci.value; });
@@ -389,6 +389,7 @@ function render(){
       r.info.forEach(function(o){ line(di2,(o.label?o.label+'：':'')+o.value,'inf'); }); c6.appendChild(di2); }
     if(r.travel&&r.on){ var tl0=line(c6,'🚗 '+travelShort(r.travel)+(/住所が空/.test(r.travel.err||'')?'（左の住所の欄に入れると出ます）':''),r.travel.late||/通信|見つから/.test(r.travel.err||'')?'trv warn':(r.travel.err?'trv muted':'trv'));
       if(r.travel.map){ var ma=document.createElement('a'); ma.href=r.travel.map; ma.target='_blank'; ma.rel='noopener noreferrer'; ma.textContent='道順'; ma.className='maplink'; c6.appendChild(ma); } }
+    if(r.on&&r.health&&r.health.length) r.health.forEach(function(x){ line(c6,(x.lv==='warn'?'⚠ ':'💤 ')+x.text,'hl '+x.lv); });
     if(r.dup) line(c6,'別のファイルと同じ作業（情報は上の行に足してカレンダーに入れます）','tag');
     if(r.twin) line(c6,'＋ '+r.twin._f.file.name+' の情報も入れます','tag');
     if(!ex&&r.date&&r.start){ var ga=document.createElement('a'); ga.className='gcal'; ga.href=gcalUrl(r); ga.target='_blank'; ga.rel='noopener noreferrer'; ga.textContent='Googleカレンダーに追加'; c6.appendChild(ga); }
@@ -407,6 +408,54 @@ function summary(){
   if(!busy&&travelOn()) updateTravel();
 }
 
+/* ---------- 体調チェック：休みが短い・1日が長い・夜勤明け ----------
+   カレンダーに入れる作業（チェックが入っているもの）を時刻順に並べて調べる */
+var WD='日月火水木金土';
+function absMin(d,hm){ return Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10),+hm.slice(0,2),+hm.slice(3,5))/60000; }
+function md(d){ var t=new Date(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))); return (+d.slice(5,7))+'/'+(+d.slice(8,10))+'（'+WD[t.getUTCDay()]+'）'; }
+function hmText(m){ m=Math.max(0,Math.round(m)); var h=Math.floor(m/60), mm=m%60; return h+'時間'+(mm?mm+'分':''); }
+function restMin(){ var v=parseFloat($('restH').value); return (isFinite(v)&&v>0?v:11)*60; }
+function longMin(){ var v=parseFloat($('longH').value); return (isFinite(v)&&v>0?v:12)*60; }
+function dayStart(){ var v=String($('dayStart').value||'08:30'); return /^\d{2}:\d{2}$/.test(v)?v:'08:30'; }
+function checkHealth(){
+  var rows=ready().rows, list=[];
+  rows.forEach(function(r){ r.health=[]; });
+  var ev=rows.map(function(r){ var t=span(r); return {r:r,s:absMin(t.sd,t.st),e:absMin(t.ed,t.en),ed:t.ed,en:t.en}; });
+  /* 同じ日に始まる作業と、間が4時間未満の作業はひとまとめ（同じ勤務）にして「1日の拘束」を出す */
+  var blocks=[];
+  ev.forEach(function(x){ var b=blocks[blocks.length-1];
+    if(b&&(x.s-b.e<240||x.r.date===b.items[0].r.date)){ b.items.push(x); b.e=Math.max(b.e,x.e); if(x.e>=b.e){ b.ed=x.ed; b.en=x.en; } }
+    else blocks.push({items:[x],s:x.s,e:x.e,ed:x.ed,en:x.en}); });
+  blocks.forEach(function(b,i){
+    var first=b.items[0].r, last=b.items[b.items.length-1].r;
+    var len=b.e-b.s;
+    if(len>longMin()){ var m='1日の拘束が長い：'+md(first.date)+' '+first.start+' ～ '+(b.ed!==first.date?md(b.ed)+' ':'')+b.en+'（'+hmText(len)+'）';
+      list.push({lv:'warn',text:m}); b.items.forEach(function(x){ x.r.health.push({lv:'warn',text:'この日は拘束 '+hmText(len)}); }); }
+    /* 同じ日の中で、作業と作業のあいだが2時間以上あいて再開する（例：日中の作業のあと夜にもう1件） */
+    for(var k=1;k<b.items.length;k++){ var g=b.items[k].s-b.items[k-1].e;
+      if(g>=120){ var r2=b.items[k].r; r2.health.push({lv:'note',text:'前の作業のあと '+hmText(g)+'あいて再開（1日の拘束に数えています）'}); } }
+    var nb=blocks[i+1];
+    if(nb){ var gap=nb.s-b.e, nr=nb.items[0].r;
+      if(gap<restMin()){ var t='休みが短い：'+md(last.date)+' '+last.start+'～'+b.en+' のあと、'+md(nr.date)+' '+nr.start+' まで '+hmText(gap)+'（目安 '+hmText(restMin())+'）';
+        list.push({lv:'warn',text:t}); nr.health.push({lv:'warn',text:'前の勤務から休み '+hmText(gap)+' しかない'}); } }
+    /* 夜の作業（22時以降まで、または日付をまたぐ）の翌日：組作業が入っていなくても、ふだんの日勤があると休みが足りない */
+    var endH=+b.en.slice(0,2), night=b.ed!==b.items[0].r.date||endH>=22||b.en==='00:00';
+    if(night){
+      var after=b.ed!==b.items[0].r.date?b.ed:addDay(b.ed), ds=dayStart(), ws=absMin(after,ds), rest=ws-b.e;
+      var dow=new Date(Date.UTC(+after.slice(0,4),+after.slice(5,7)-1,+after.slice(8,10))).getUTCDay();
+      if(rest<restMin()&&(!nb||nb.s>ws)&&dow!==0&&dow!==6){
+        var t2='夜の作業の明け：'+md(last.date)+' の作業が '+(b.ed!==last.date?md(b.ed)+' ':'')+b.en+' に終わり、'+md(after)+' '+ds+' から日勤なら休みは '+hmText(Math.max(0,rest))+'（明け休みかどうか確認を）';
+        list.push({lv:'note',text:t2}); last.health.push({lv:'note',text:'翌日 '+ds+' から日勤なら休み '+hmText(Math.max(0,rest))}); } }
+  });
+  return list;
+}
+function renderHealth(){
+  var box=$('health'); if(!box) return; box.textContent='';
+  if(!files.length){ box.hidden=true; return; }
+  var list=checkHealth(); box.hidden=false;
+  var h=document.createElement('p'); h.className='hh'; h.textContent=list.length?'体調チェック：気をつけたいところが '+list.length+' 件あります':'体調チェック：休みが短い日や、長すぎる日はありません（休み '+hmText(restMin())+'・1日 '+hmText(longMin())+' の目安）'; box.appendChild(h);
+  if(list.length){ var ul=document.createElement('ul'); list.forEach(function(x){ var li=document.createElement('li'); li.className=x.lv; li.textContent=x.text; ul.appendChild(li); }); box.appendChild(ul); }
+}
 /* ---------- 次の現場までの所要時間（オンにしたときだけ） ----------
    住所 → 位置：国土地理院の住所検索。位置 → 道のりと時間：OSRM（OpenStreetMapの道路で計算、渋滞なしの目安）。
    どちらも登録やキーは要らない。調べた結果はこの端末に覚えておき、同じ住所は二度と送らない */
@@ -508,6 +557,7 @@ function describe(r){
     var blocks=[];
     blocks.push(['■ 作業',(r.work?'業務：'+r.work:''),(r.leader?'作業責任者：'+(r.leaderCode?r.leaderCode+' ':'')+r.leader+(r.dept?'（'+r.dept+'）':''):(r.dept?'担当部所：'+r.dept:'')),(r.no?'お客さま番号：'+r.no:''),'時間：'+r.start+'～'+(r.end||'')].filter(Boolean).join('\n'));
     if(r.travel&&!r.travel.err) blocks.push('■ 移動（渋滞なしの目安）\n'+travelText(r.travel)+'\n道順：'+r.travel.map);
+    if(r.health&&r.health.length) blocks.push('■ 体調チェック\n'+r.health.map(function(x){ return '・'+x.text; }).join('\n'));
     var wl=workers(r); if(wl.length) blocks.push('■ 作業員（'+wl.length+'名）\n'+wl.join('、'));
     if(eq.length) blocks.push('■ 設備\n'+eq.join('\n'));
     if(pre.length) blocks.push('■ 事前確認・持ち物\n'+pre.join('\n'));
@@ -619,6 +669,8 @@ pdfjsLib.GlobalWorkerOptions.workerSrc='assets/kumi/pdf.worker.min.js';
 try{ $('travelOn').checked=localStorage.getItem('kumi.travel.on')==='1'; var sb=localStorage.getItem('kumi.travel.base'); $('base').value=sb||BASE_DEFAULT; }catch(e){ $('base').value=BASE_DEFAULT; }
 $('travelOn').addEventListener('change',function(){ try{ localStorage.setItem('kumi.travel.on',travelOn()?'1':'0'); }catch(e){} travelSig=''; travelPending=''; travelRun++; if(!travelOn()){ allRows().forEach(function(r){ r.travel=null; }); $('travelMsg').textContent=''; } render(); });
 $('base').addEventListener('change',function(){ try{ localStorage.setItem('kumi.travel.base',$('base').value.trim().slice(0,200)); }catch(e){} travelSig=''; travelPending=''; render(); });
+['restH','longH','dayStart'].forEach(function(id){ try{ var v=localStorage.getItem('kumi.'+id); if(v) $(id).value=v; }catch(e){}
+  $(id).addEventListener('change',function(){ try{ localStorage.setItem('kumi.'+id,String($(id).value).slice(0,8)); }catch(e){} render(); }); });
 loadBook(); render();
 window.__kumi={files:function(){return files;},buildCsv:buildCsv,buildIcs:buildIcs,query:query};
 })();
