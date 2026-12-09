@@ -138,8 +138,10 @@ function parseBlockSheet(aoa,sheetName,fileName){
       else if(raw==='zzzzz'||n==='作業者') tbd++;
       else if(n&&!cd&&!/\d/.test(n)) crew.push({code:'',name:n}); }); }
     addPair(j,j+1);
-    /* 次の作業か次のページの見出しまで、続きの作業者（番号の行＋名前の行）を拾う */
-    for(var x=j+2;x<aoa.length&&!isJob(x)&&!isHead(x);x++){
+    /* 次の作業まで、続きの作業者（番号の行＋名前の行）を拾う。
+       作業者が多いと次のページに続くので、ページの見出し（タイトル・列名の行）は飛ばして読み続ける */
+    for(var x=j+2;x<aoa.length&&!isJob(x);x++){
+      if(isHead(x)) continue;
       if(x<=j+3) continue;
       if(wcols.some(function(col){ return code(g(x,col))||norm(g(x,col))==='zzzzz'; })){ addPair(x,x+1); x++; } }
     var info=[];
@@ -160,7 +162,17 @@ function parseBlockSheet(aoa,sheetName,fileName){
       dept:'',leader:ln,leaderCode:lc,work:[nm(g(j,c.work))].filter(Boolean).join(''),addr:nm(g(j+2,c.cust)),
       crew:crew,names:crew.map(function(p){return p.name;}),info:info});
   }
-  return {ym:ym,rows:rows};
+  /* 同じ日・同じ時刻・同じお客さま番号が2行ある（業務内容だけ違う）ときは1件にまとめる */
+  var merged=[];
+  rows.forEach(function(r){
+    var m=merged.filter(function(k){ return k.day===r.day&&k.start===r.start&&k.end===r.end&&(r.no?k.no===r.no:k.customer===r.customer); })[0];
+    if(!m){ merged.push(r); return; }
+    r.crew.forEach(function(p){ if(!m.crew.some(function(q){return q.code===p.code&&q.name===p.name;})) m.crew.push(p); });
+    m.names=m.crew.map(function(p){return p.name;});
+    r.info.forEach(function(o){ var e=m.info.filter(function(q){return q.label===o.label;})[0];
+      if(!e) m.info.push(o); else if(e.value!==o.value&&e.value.split('・').indexOf(o.value)<0) e.value+='・'+o.value; });
+  });
+  return {ym:ym,rows:merged};
 }
 function readExcel(f,buf){
   var wb=XLSX.read(buf,{type:'array'}), out=[], ym=null, failed=[];
