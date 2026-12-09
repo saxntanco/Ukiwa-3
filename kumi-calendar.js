@@ -387,6 +387,8 @@ function render(){
     if(r.dept||r.work) line(c6,[r.dept,r.work].filter(Boolean).join(' ／ '));
     if((r.info||[]).length){ var di2=document.createElement('details'), sm2=document.createElement('summary'); sm2.textContent='設備・補足 '+r.info.length+'件'; di2.appendChild(sm2);
       r.info.forEach(function(o){ line(di2,(o.label?o.label+'：':'')+o.value,'inf'); }); c6.appendChild(di2); }
+    if(r.travel&&r.on){ var tl0=line(c6,'🚗 '+travelShort(r.travel)+(/住所が空/.test(r.travel.err||'')?'（左の住所の欄に入れると出ます）':''),r.travel.late||/通信|見つから/.test(r.travel.err||'')?'trv warn':(r.travel.err?'trv muted':'trv'));
+      if(r.travel.map){ var ma=document.createElement('a'); ma.href=r.travel.map; ma.target='_blank'; ma.rel='noopener noreferrer'; ma.textContent='道順'; ma.className='maplink'; c6.appendChild(ma); } }
     if(r.dup) line(c6,'別のファイルと同じ作業（情報は上の行に足してカレンダーに入れます）','tag');
     if(r.twin) line(c6,'＋ '+r.twin._f.file.name+' の情報も入れます','tag');
     if(!ex&&r.date&&r.start){ var ga=document.createElement('a'); ga.className='gcal'; ga.href=gcalUrl(r); ga.target='_blank'; ga.rel='noopener noreferrer'; ga.textContent='Googleカレンダーに追加'; c6.appendChild(ga); }
@@ -402,8 +404,90 @@ function summary(){
   var p=picked(), bad=p.filter(function(r){return !r.date||!r.start;}).length, busy=files.some(function(f){return f.busy;}), nd=allRows().filter(function(r){return r.dup&&!r.on;}).length;
   s.textContent=(busy?'読み込み中… ':'')+'カレンダーに入れる作業：'+p.length+' 件'+(bad?'（うち '+bad+' 件は日付か開始時刻が空なので、入れてください）':'')+(nd?'。別のファイルと同じ作業 '+nd+' 件は、二重にならないよう外してあります':'');
   $('save').disabled=$('copy').disabled=$('ics').disabled=!p.length||busy;
+  if(!busy&&travelOn()) updateTravel();
 }
 
+/* ---------- 次の現場までの所要時間（オンにしたときだけ） ----------
+   住所 → 位置：国土地理院の住所検索。位置 → 道のりと時間：OSRM（OpenStreetMapの道路で計算、渋滞なしの目安）。
+   どちらも登録やキーは要らない。調べた結果はこの端末に覚えておき、同じ住所は二度と送らない */
+var BASE_DEFAULT='群馬県高崎市東町184-14', BASE_NAME_DEFAULT='群馬事業所';
+var GEO_KEY='kumi.geo.v1', ROUTE_KEY='kumi.route.v1';
+var geoCache={}, routeCache={}, travelSig='', travelPending='', travelBusy=false, travelRun=0;
+try{ geoCache=JSON.parse(localStorage.getItem(GEO_KEY)||'{}')||{}; }catch(e){ geoCache={}; }
+try{ routeCache=JSON.parse(localStorage.getItem(ROUTE_KEY)||'{}')||{}; }catch(e){ routeCache={}; }
+function keepCache(){ try{ localStorage.setItem(GEO_KEY,JSON.stringify(geoCache)); localStorage.setItem(ROUTE_KEY,JSON.stringify(routeCache)); }catch(e){} }
+function travelOn(){ return $('travelOn').checked; }
+function baseAddr(){ return $('base').value.trim()||BASE_DEFAULT; }
+function baseName(){ var b=baseAddr(); return norm(b)===norm(BASE_DEFAULT)?BASE_NAME_DEFAULT:'出発地'; }
+function sleep(ms){ return new Promise(function(res){ setTimeout(res,ms); }); }
+function addrKey(a){ return String(a||'').normalize('NFKC').replace(/\s+/g,'').trim(); }
+async function geocode(a){
+  var k=addrKey(a); if(!k) return null;
+  if(Object.prototype.hasOwnProperty.call(geoCache,k)) return geoCache[k]||null;
+  var tries=[k, k.replace(/[0-9０-９\-－ー番地号丁目]+$/,'')], out=0;
+  for(var i=0;i<tries.length&&!out;i++){ var q=tries[i]; if(!q||(i&&q===tries[0])) continue;
+    try{ var res=await fetch('https://msearch.gsi.go.jp/address-search/AddressSearch?q='+encodeURIComponent(q),{credentials:'omit',referrerPolicy:'no-referrer'});
+      var js=await res.json(); var f=Array.isArray(js)&&js[0];
+      if(f&&f.geometry&&Array.isArray(f.geometry.coordinates)) out={lon:+f.geometry.coordinates[0],lat:+f.geometry.coordinates[1],approx:i>0};
+    }catch(e){ return undefined; } await sleep(250); }
+  geoCache[k]=out; keepCache(); return out||null;
+}
+async function route(a,b){
+  var k=[a.lon.toFixed(5),a.lat.toFixed(5),b.lon.toFixed(5),b.lat.toFixed(5)].join(',');
+  if(routeCache[k]) return routeCache[k];
+  try{ var res=await fetch('https://router.project-osrm.org/route/v1/driving/'+a.lon+','+a.lat+';'+b.lon+','+b.lat+'?overview=false',{credentials:'omit',referrerPolicy:'no-referrer'});
+    var js=await res.json(); if(js.code!=='Ok'||!js.routes||!js.routes[0]) return null;
+    var r={min:Math.round(js.routes[0].duration/60),km:Math.round(js.routes[0].distance/100)/10};
+    routeCache[k]=r; keepCache(); await sleep(1100); return r; }catch(e){ return null; }
+}
+function hm2m(hm){ return (+hm.slice(0,2))*60+(+hm.slice(3,5)); }
+function mapsUrl(from,to){ return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(from)+'&destination='+encodeURIComponent(to)+'&travelmode=driving'; }
+/* その日の作業を時刻順に並べ、1件目は出発地から、2件目からは前の現場から */
+function travelPlan(){
+  var rows=ready().rows, plan=[];
+  rows.forEach(function(r,i){ var prev=null;
+    for(var j=i-1;j>=0;j--){ if(rows[j].date===r.date){ prev=rows[j]; break; } else break; }
+    plan.push({r:r,prev:prev}); });
+  return plan;
+}
+async function updateTravel(){
+  allRows().forEach(function(r){ if(!travelOn()) r.travel=null; });
+  if(!travelOn()||!files.length){ $('travelMsg').textContent=''; return; }
+  var plan=travelPlan(), sig=baseAddr()+'|'+plan.map(function(p){ return p.r.date+p.r.start+addrKey(p.r.addr)+'<'+(p.prev?addrKey(p.prev.addr)+p.prev.end:''); }).join('|');
+  if(sig===travelSig||sig===travelPending) return;
+  var run=++travelRun; travelBusy=true; travelPending=sig;
+  var base=null, netErr=0;
+  for(var i=0;i<plan.length;i++){
+    if(run!==travelRun) return;
+    $('travelMsg').textContent='所要時間を調べています… '+(i+1)+' / '+plan.length;
+    var p=plan[i], r=p.r, fromName, fromAddr, from;
+    if(p.prev){ fromName='前の現場（'+p.prev.customer+'）'; fromAddr=p.prev.addr; }
+    else { fromName=baseName(); fromAddr=baseAddr(); }
+    if(!r.addr){ r.travel={err:'住所が空なので、所要時間を出せません'}; continue; }
+    if(!fromAddr){ r.travel={err:'前の現場の住所が空なので、所要時間を出せません',fromName:fromName}; continue; }
+    from=p.prev?await geocode(fromAddr):(base||(base=await geocode(baseAddr())));
+    var to=await geocode(r.addr);
+    if(from===undefined||to===undefined){ netErr++; r.travel={err:'通信できず、所要時間を出せませんでした',fromName:fromName,map:mapsUrl(fromAddr,r.addr)}; continue; }
+    if(!from||!to){ r.travel={err:(!to?'この現場':fromName)+'の住所の場所が見つからず、所要時間を出せません',fromName:fromName,map:mapsUrl(fromAddr,r.addr)}; continue; }
+    var rt=await route(from,to);
+    if(!rt){ netErr++; r.travel={err:'道のりを計算できませんでした（通信をご確認ください）',fromName:fromName,map:mapsUrl(fromAddr,r.addr)}; continue; }
+    var t={fromName:fromName,min:rt.min,km:rt.km,approx:!!(from.approx||to.approx),map:mapsUrl(fromAddr,r.addr)};
+    if(p.prev&&p.prev.end&&p.prev.end>p.prev.start){ t.gap=hm2m(r.start)-hm2m(p.prev.end); t.late=t.gap<rt.min; }
+    r.travel=t;
+  }
+  if(run!==travelRun) return;
+  travelSig=sig; travelPending=''; travelBusy=false; $('travelMsg').textContent=netErr?'一部、通信できずに出せませんでした。チェックを外して入れ直すと、もう一度調べます。':'所要時間を出しました（渋滞なしの目安）。';
+  render();
+}
+function travelShort(t){
+  if(!t||t.err) return travelText(t);
+  return (/^前の現場/.test(t.fromName)?'前の現場':t.fromName)+'から 約'+t.min+'分・'+t.km+'km'+(t.approx?'（概算）':'')+(t.gap!=null?(t.late?'\n※前の作業のあと '+t.gap+'分では足りない':'\n前の作業のあと '+t.gap+'分あり'):''); }
+function travelText(t){
+  if(!t) return '';
+  if(t.err) return t.err;
+  return (t.fromName||'')+'から 車で約'+t.min+'分・'+t.km+'km'+(t.approx?'（住所の一部で位置を出した概算）':'')+
+    (t.gap!=null?(t.late?'　※前の作業の終わりから '+t.gap+'分しかありません':'　前の作業の終わりから '+t.gap+'分'):'');
+}
 /* ---------- CSV ---------- */
 function ampm(hm){ var h=+hm.slice(0,2), m=hm.slice(3,5), ap=h<12?'AM':'PM', h12=h%12; if(h12===0) h12=12; return h12+':'+m+' '+ap; }
 function mdy(d){ return d.slice(5,7)+'/'+d.slice(8,10)+'/'+d.slice(0,4); }
@@ -423,6 +507,7 @@ function describe(r){
       else etc.push('・'+t); });
     var blocks=[];
     blocks.push(['■ 作業',(r.work?'業務：'+r.work:''),(r.leader?'作業責任者：'+(r.leaderCode?r.leaderCode+' ':'')+r.leader+(r.dept?'（'+r.dept+'）':''):(r.dept?'担当部所：'+r.dept:'')),(r.no?'お客さま番号：'+r.no:''),'時間：'+r.start+'～'+(r.end||'')].filter(Boolean).join('\n'));
+    if(r.travel&&!r.travel.err) blocks.push('■ 移動（渋滞なしの目安）\n'+travelText(r.travel)+'\n道順：'+r.travel.map);
     var wl=workers(r); if(wl.length) blocks.push('■ 作業員（'+wl.length+'名）\n'+wl.join('、'));
     if(eq.length) blocks.push('■ 設備\n'+eq.join('\n'));
     if(pre.length) blocks.push('■ 事前確認・持ち物\n'+pre.join('\n'));
@@ -531,6 +616,9 @@ $('files').addEventListener('click',function(e){
 $('claudeLink').href=CLAUDE_URL;
 try{ var saved=localStorage.getItem('kumi.name'); if(saved!=null) $('q').value=saved; }catch(e){}
 pdfjsLib.GlobalWorkerOptions.workerSrc='assets/kumi/pdf.worker.min.js';
+try{ $('travelOn').checked=localStorage.getItem('kumi.travel.on')==='1'; var sb=localStorage.getItem('kumi.travel.base'); $('base').value=sb||BASE_DEFAULT; }catch(e){ $('base').value=BASE_DEFAULT; }
+$('travelOn').addEventListener('change',function(){ try{ localStorage.setItem('kumi.travel.on',travelOn()?'1':'0'); }catch(e){} travelSig=''; travelPending=''; travelRun++; if(!travelOn()){ allRows().forEach(function(r){ r.travel=null; }); $('travelMsg').textContent=''; } render(); });
+$('base').addEventListener('change',function(){ try{ localStorage.setItem('kumi.travel.base',$('base').value.trim().slice(0,200)); }catch(e){} travelSig=''; travelPending=''; render(); });
 loadBook(); render();
 window.__kumi={files:function(){return files;},buildCsv:buildCsv,buildIcs:buildIcs,query:query};
 })();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self'; connect-src 'none'; font-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self'; connect-src https://msearch.gsi.go.jp https://router.project-osrm.org; font-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="description" content="組作業の予定表から、自分の名前が入っている作業だけを抜き出してGoogleカレンダー用のCSVにします。予定表は端末の外に出ません。">
@@ -45,6 +45,14 @@ button:focus-visible,input:focus-visible,.drop:focus-visible,a:focus-visible,sum
 .files input[type=month]{min-height:40px;padding:4px 8px}
 .files button{min-height:40px;padding:4px 12px;font-size:14px}
 .sum{font-weight:700;margin:0}
+.travel{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.travel .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.travel .row input{flex:1 1 16em;min-width:0}
+.travel .chk{font-weight:700;display:flex;gap:8px;align-items:center;min-height:36px}
+td.who .trv{display:block;margin-top:4px;font-weight:700;color:#8fe3d4;white-space:pre-line;overflow-wrap:anywhere;max-width:16em}
+td.who .trv.muted{color:var(--muted);font-weight:400}
+td.who .trv.warn{color:#ff9a8a}
+td.who a.maplink{display:inline-block;margin:2px 8px 0 0;font-size:13px}
 .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:14px;min-width:860px}
 th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
@@ -81,7 +89,7 @@ details.more ul{margin:8px 0 0;padding-left:1.2em}
     <div class="top"><a href="hidden-menu.html">← うきわの隠れ家</a><span>TOOL / KUMI SAGYO</span></div>
     <h1>組作業カレンダー</h1>
     <p class="lead">組作業の予定表（Excel・PDF）を入れると、自分の名前か作業者番号が入っている作業だけを抜き出して、カレンダーに入れられる形にします。</p>
-    <div class="safe"><span class="chip">予定表は端末の外に出ない</span><span class="chip">登録・ログイン不要</span><span class="chip">住所録はこの端末だけ</span></div>
+    <div class="safe"><span class="chip">予定表は端末の外に出ない</span><span class="chip">所要時間はオンのときだけ住所を送る</span><span class="chip">登録・ログイン不要</span><span class="chip">住所録はこの端末だけ</span></div>
   </header>
 
   <section class="step">
@@ -112,6 +120,12 @@ details.more ul{margin:8px 0 0;padding-left:1.2em}
   <section class="step">
     <h2><span class="n">3</span>確認して、カレンダーに入れる</h2>
     <div class="body">
+      <div class="travel">
+        <label class="chk"><input type="checkbox" id="travelOn"> 次の現場までの所要時間を自動で出す</label>
+        <div class="row"><label class="f" for="base">その日の出発地</label><input type="text" id="base" maxlength="200" autocomplete="off" placeholder="群馬県高崎市東町184-14"></div>
+        <p class="hint">1件目は出発地から、2件目からは前の現場から、車で何分かかるかを出します（渋滞なしの目安）。前の作業が終わってから間に合わなそうなときは赤で知らせます。オンのときだけ、住所を国土地理院（住所→場所）とOSRM（道のりの計算）に送ります。一度調べた住所はこの端末に覚えておき、もう一度は送りません。</p>
+        <p class="hint" id="travelMsg" aria-live="polite"></p>
+      </div>
       <p class="sum" id="sum"></p>
       <label class="row" style="gap:8px"><input type="checkbox" id="showAll" style="width:22px;height:22px"> 名前が入っていない作業も表示する</label>
       <div class="tblwrap"><table>
@@ -147,7 +161,8 @@ details.more ul{margin:8px 0 0;padding-left:1.2em}
       <details class="more">
         <summary>安全のしくみ</summary>
         <ul>
-          <li>予定表は、このページを開いた端末のブラウザの中だけで読みます。ページの設定（Content-Security-Policy）で外部への通信そのものを止めているので、予定表や住所がどこかへ送られることはありません。</li>
+          <li>予定表は、このページを開いた端末のブラウザの中だけで読みます。ページの設定（Content-Security-Policy）で、外部への通信は下の2か所以外すべて止めています。予定表のファイルそのものが送られることはありません。</li>
+          <li>「次の現場までの所要時間を自動で出す」をオンにしたときだけ、作業の住所（お客さま名・作業員などは送りません）を、国土地理院の住所検索（msearch.gsi.go.jp）と道のり計算のOSRM（router.project-osrm.org）に送ります。調べた場所と時間はこの端末に覚えておき、同じ住所は二度と送りません。オフにすれば一切送りません。</li>
           <li>読み込みに使う部品（SheetJS 0.20.3・PDF.js 3.11.174）は、外部のサイトから取らず、このサイトに置いた版を使います。PDF.jsは、PDFの中の命令を実行しない設定で動かしています。</li>
           <li>「Googleカレンダーに追加」を押したときだけ、その1件の内容（日時・お客さま名・住所・作業員など）がGoogleの登録画面に渡ります。押さなければ、どこにも送られません。</li>
           <li>保存したCSVは、Excelで開いたときに式として動かないよう、= や + で始まる値の先頭に ' を付けています。</li>
@@ -160,7 +175,7 @@ details.more ul{margin:8px 0 0;padding-left:1.2em}
 </div>
 <script src="assets/kumi/xlsx.full.min.js"></script>
 <script src="assets/kumi/pdf.min.js"></script>
-<script src="kumi-calendar.js?v=20261209"></script>
+<script src="kumi-calendar.js?v=20261210"></script>
 <script src="hideout-nav.js?v=20261024" defer></script>
 </body>
 </html>
