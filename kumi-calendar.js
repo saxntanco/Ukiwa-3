@@ -1,18 +1,19 @@
 /* 組作業カレンダー（うきわの隠れ家版）
-   予定表は、この端末のブラウザの中だけで読みます。外部への通信はページの CSP（connect-src 'none'）で止めています。 */
+   予定表は、この端末のブラウザの中だけで読みます。予定表の中身は外に送りません。
+   所要時間を出す設定をオンにしたときだけ、住所と位置を国土地理院（住所検索）とOSRM（道のり）に送ります（ページのCSPでこの2つ以外への通信は止めています）。 */
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
 var files=[], seq=0, book={};
 var CLAUDE_URL='https://claude.ai/artifact/2WRQzoGQTFxQioXBsh3jhn';
 var EXAMPLE=[
-  {date:'2026-12-13',start:'08:30',end:'14:00',customer:'（例）○○工業 △△工場',addr:'（例）群馬県太田市○○町1-2',info:[{label:'受電容量',value:'300kVA'},{label:'事前確認品',value:'鍵・立会者の連絡先'}],names:['周東','金井','大和','大谷'],leader:'増田',work:'試験業務',on:true,ex:true},
-  {date:'2026-12-18',start:'23:00',end:'05:00',customer:'（例）□□放送所',names:['大谷','大川'],leader:'伊藤',work:'試験業務',on:true,ex:true}
+  {date:'2026-12-13',start:'08:30',end:'14:00',customer:'（例）○○工業 △△工場',addr:'（例）群馬県太田市○○町1-2',info:[{label:'受電容量',value:'300kVA'},{label:'事前確認品',value:'鍵・立会者の連絡先'}],names:['山田','佐藤','鈴木','高橋'],leader:'田中',work:'試験業務',on:true,ex:true},
+  {date:'2026-12-18',start:'23:00',end:'05:00',customer:'（例）□□放送所',names:['山田','佐藤'],leader:'中村',work:'試験業務',on:true,ex:true}
 ];
 
 /* ---------- 小道具 ---------- */
 function norm(s){return String(s==null?'':s).normalize('NFKC').replace(/[\s　]+/g,'').toLowerCase();}
-/* 「大谷 13434」のように、名前と作業者番号をいくつでも入れられる（どれか1つに当たれば抽出） */
+/* 「山田 12345」のように、名前と作業者番号をいくつでも入れられる（どれか1つに当たれば抽出） */
 var codeBook={};   /* 作業者番号 → 名前（Excelから自動で覚える） */
 function query(){
   var raw=String($('q').value||'').normalize('NFKC').split(/[\s,、・\/]+/).map(norm).filter(Boolean), out=raw.slice();
@@ -218,7 +219,7 @@ function aoaFromPdfLines(lines){
   var colLab=[]; for(var h2=top;h2<first0;h2++) lines[h2].c.forEach(function(x){ var k=0; for(var q=0;q<cols.length;q++){ if(cols[q]-4<=x.c) k=q; else break; } colLab[k]=(colLab[k]||'')+x.s; });
   /* 作業員の列（見出しが 1,2,3…）が始まる位置 */
   var wStart=null; for(var hl1=hi+1;hl1<first0;hl1++){ var dg=lines[hl1].c.filter(function(x){return /^\d{1,2}$/.test(x.s);}); if(dg.length>=3){ var mx=Math.min.apply(null,dg.map(function(x){return x.x;})); var k1=0; for(var q1=0;q1<cols.length;q1++){ if(cols[q1]-4<=mx+1) k1=q1; else break; } wStart=cols[k1]; } }
-  /* 「三浦 佑介 久保」のように、担当者の名前と作業員の名前が1つの文字の塊になっていることがある。
+  /* 「山田 太郎 佐藤」のように、担当者の名前と作業員の名前が1つの文字の塊になっていることがある。
      作業員の列にかかる塊は、空白で区切って、文字の位置から1語ずつ列に入れる */
   function cw(ch){ return /[\u0000-\u00ff\uff61-\uff9f]/.test(ch)?0.5:1; }
   function pieces(x){

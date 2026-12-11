@@ -563,5 +563,101 @@ window.UkiwaContents = [
       "index.html",
       "zukan.html"
     ]
+  },
+  {
+    "path": "relay-judge-range.html",
+    "title": "保護継電器 判定範囲電卓（OCR・GR・DGR）",
+    "category": "保護・配線",
+    "description": "整定値を入れると、OCR・GR・DGRの試験電流と判定範囲がすぐ分かる。測定値を入れれば範囲内かも判定。",
+    "tags": "判定範囲 判定基準 許容差 OCR GR DGR 過電流継電器 地絡継電器 地絡方向継電器 動作時間 最小動作電流 レバー 時限整定 JIS C 4602 JIS C 4601 JIS C 4609 単体試験",
+    "related": [
+      "relay-test-reference.html",
+      "relay-quickref.html",
+      "ocr-tap-calculator.html"
+    ]
+  },
+  {
+    "path": "trigonometry.html",
+    "title": "三角関数をまるごと（cot・sec・csc・arctanまで）",
+    "category": "計算",
+    "description": "sin・cos・tanから逆三角関数・加法定理・合成まで、単位円を動かしながら力率・インピーダンス角の計算と一緒に。",
+    "tags": "三角関数 sin cos tan cot sec csc arctan atan2 ラジアン 加法定理 合成 単位円 力率 インピーダンス角 力率改善",
+    "related": [
+      "three-phase-sqrt3.html",
+      "single-line-lab.html",
+      "denken-foundations.html"
+    ]
+  },
+  {
+    "path": "three-phase-sqrt3.html",
+    "title": "三相の電力の√3はどこから来る？",
+    "category": "計算",
+    "description": "P=√3VIcosθ の√3がどこから来るかを、120°ずつずれた3相の矢印と、線間電圧・相電圧の関係を動かして確かめる。",
+    "tags": "√3 ルート3 三相 三相電力 線間電圧 相電圧 Y結線 Δ結線 スター デルタ ベクトル 120°",
+    "related": [
+      "trigonometry.html",
+      "single-line-lab.html",
+      "ct-calculator.html"
+    ]
+  },
+  {
+    "path": "evt-3d.html",
+    "title": "EVT（接地形計器用変圧器）を3Dで見る",
+    "category": "機器・動作",
+    "description": "EVTを360°回して見る。一次Y結線・二次・三次オープンデルタと制限抵抗、地絡で約190Vが出るまでを段階表示。",
+    "tags": "EVT 接地形計器用変圧器 GPT オープンデルタ 制限抵抗 零相電圧 V0 190V 3D",
+    "related": [
+      "zukan.html",
+      "withstand-connections.html",
+      "ct-3d.html"
+    ]
+  },
+  {
+    "path": "vcb-3d.html",
+    "title": "VCBの中を3Dで見る",
+    "category": "機器・動作",
+    "description": "引出形VCBの真空バルブ・操作機構・引外しコイル・補助スイッチ（52a）のつながりと、引外しの順番を3Dで再生。",
+    "tags": "VCB 真空遮断器 真空バルブ 引外しコイル トリップコイル 52a 補助スイッチ 操作機構 引出形 3D",
+    "related": [
+      "vcb-inspection-guide.html",
+      "zukan.html",
+      "relay-test-flow.html"
+    ]
+  },
+  {
+    "path": "pas-vtla-3d.html",
+    "title": "VT・LA内蔵PASを3Dで見る",
+    "category": "機器・動作",
+    "description": "VT・LA内蔵PASの主接点・ZCT・VT・LAの位置関係と、耐圧試験でどこをつかむと試験電圧がどこへ届くかを3Dで比べる。",
+    "tags": "PAS VT内蔵 LA内蔵 柱上気中開閉器 ZCT 短絡クリップ 耐圧試験 3相一括 つかみ忘れ 3D",
+    "related": [
+      "pas-vt-withstand-simulator.html",
+      "vt-water-analogy.html",
+      "withstand-connections.html"
+    ]
+  },
+  {
+    "path": "vt-withstand-3d.html",
+    "title": "VT単体の耐圧試験を3Dで見る",
+    "category": "測定・点検",
+    "description": "VT単体の耐圧試験で一次のU–Vを短絡する理由を、3つの結線を切り替えて3Dで確かめる。",
+    "tags": "VT 計器用変圧器 耐圧試験 絶縁耐力試験 U-V短絡 一次巻線 ヒューズ 3D",
+    "related": [
+      "withstand-connections.html",
+      "pas-vt-withstand-simulator.html",
+      "vt-water-analogy.html"
+    ]
+  },
+  {
+    "path": "vt-water-analogy.html",
+    "title": "ケーブルはよくてVTがだめな理由",
+    "category": "測定・点検",
+    "description": "耐圧試験の3相一括で、ケーブル上端はつかまなくてよいのにPASのU・V・Wはつかむ理由を、水の道にたとえて図で比べる。",
+    "tags": "耐圧試験 3相一括 PAS VT ケーブル 短絡クリップ つかみ忘れ 充電電流 たとえ",
+    "related": [
+      "pas-vt-withstand-simulator.html",
+      "pas-vtla-3d.html",
+      "withstand-connections.html"
+    ]
   }
 ];
