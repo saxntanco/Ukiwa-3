@@ -585,7 +585,7 @@ window.UkiwaContents = [
     "related": [
       "three-phase-sqrt3.html",
       "single-line-lab.html",
-      "denken-foundations.html"
+      "scott-transformer.html"
     ]
   },
   {
@@ -609,7 +609,7 @@ window.UkiwaContents = [
     "related": [
       "zukan.html",
       "withstand-connections.html",
-      "ct-3d.html"
+      "ct-calculator.html"
     ]
   },
   {
@@ -631,7 +631,7 @@ window.UkiwaContents = [
     "description": "VT・LA内蔵PASの主接点・ZCT・VT・LAの位置関係と、耐圧試験でどこをつかむと試験電圧がどこへ届くかを3Dで比べる。",
     "tags": "PAS VT内蔵 LA内蔵 柱上気中開閉器 ZCT 短絡クリップ 耐圧試験 3相一括 つかみ忘れ 3D",
     "related": [
-      "pas-vt-withstand-simulator.html",
+      "ac-withstand-test-simulator.html",
       "vt-water-analogy.html",
       "withstand-connections.html"
     ]
@@ -644,7 +644,7 @@ window.UkiwaContents = [
     "tags": "VT 計器用変圧器 耐圧試験 絶縁耐力試験 U-V短絡 一次巻線 ヒューズ 3D",
     "related": [
       "withstand-connections.html",
-      "pas-vt-withstand-simulator.html",
+      "ac-withstand-test-simulator.html",
       "vt-water-analogy.html"
     ]
   },
@@ -655,7 +655,7 @@ window.UkiwaContents = [
     "description": "耐圧試験の3相一括で、ケーブル上端はつかまなくてよいのにPASのU・V・Wはつかむ理由を、水の道にたとえて図で比べる。",
     "tags": "耐圧試験 3相一括 PAS VT ケーブル 短絡クリップ つかみ忘れ 充電電流 たとえ",
     "related": [
-      "pas-vt-withstand-simulator.html",
+      "ac-withstand-test-simulator.html",
       "pas-vtla-3d.html",
       "withstand-connections.html"
     ]
