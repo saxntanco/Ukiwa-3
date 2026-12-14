@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUT保護継電器 試験シート｜うきわメモ</title>
+<meta name="claude:search" content="保護継電器の現場用試験シート。過電流・不足電圧・過電圧継電器ごとに、配線図、3ステップの試験方法、合格範囲を秒やアンペアの幅で示す早見表と計算欄、記録欄をまとめ、整定値の変更方法などパネル操作のアンチョコも付けた。スマホではタブで切り替え、印刷するとA4のシートになる。点検チェックシート・作業手順カード。">
+<meta name="description" content="富士電機DUTシリーズ（6形）のOCR・UVR・OVRを、試験ツールDUTT1とIP-R2000で単体試験するための現場シート。つなぎ方・試験方法・管理値（何秒〜何秒）・パネル操作のアンチョコ。">
+<script src="island-pages.js?v=20260930-content"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#15181b,#eceff2);--mut:light-dark(#5d656d,#9ba4ac);--line:light-dark(#dfe3e7,#2d3237);--soft:light-dark(#f3f5f7,#1b1f22);--panel:#22272c}
+:root[data-theme=light],:root[data-theme=sunset]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{margin:0;line-height:1.2}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--panel);color:#f1f3f5;padding-block:22px 0}
+.top h1{font-size:clamp(28px,5vw,40px);font-weight:900}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px;font-size:14px}.crumbs a{color:#cfe3ff}
+.top p{margin:6px 0 16px;color:#b8c0c7;font-size:15px}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tab{flex:none;min-height:48px;padding:0 16px;border:0;border-radius:10px 10px 0 0;background:#30363c;color:#dfe4e8;font-weight:700;font-size:16px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tab i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header class="top">
+ <div class="wrap">
+  <nav class="crumbs"><a href="index.html">← うきわメモ</a><a href="pukapuka-diary.html#dut-relay-dutt1-20261214">この試験の日誌を読む</a></nav>
+  <h1>DUT保護継電器 試験シート</h1>
+  <p id="meta"></p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+ </div>
+</header>
+
+<style>
+.sheet{padding-block:24px 40px}
+.sheet[hidden]{display:none}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;border-bottom:6px solid var(--c);padding-bottom:14px}
+.badge{background:var(--c);color:#fff;font-weight:900;font-size:clamp(34px,7vw,52px);line-height:1;padding:10px 16px 12px;border-radius:12px}
+.head h2{font-size:clamp(22px,4vw,30px);font-weight:900}
+.head .sub{color:var(--mut);font-size:15px;margin-top:4px}
+.relays{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.relays span{border:2px solid var(--c);border-radius:8px;padding:2px 10px;font-weight:700;font-size:15px}
+.sec{margin-top:28px}
+.sec>h3{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sec>h3::before{content:"";width:6px;height:18px;border-radius:2px;background:var(--c)}
+.wiring{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:700px){.wiring{grid-template-columns:minmax(0,1fr)}}
+.wiring svg{width:100%;height:auto;display:block}
+.setup{background:var(--soft);border-radius:12px;padding:12px 16px;font-size:15px}
+.setup div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.setup div:last-child{border:0}
+.setup b{white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;counter-reset:s}
+.step{border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.step h4{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:10px}
+.step h4::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
+.step p{margin:0;font-size:15px}
+.mode{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--soft)}
+.mode.on{background:#f2b705;color:#15181b}
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.lim{border-radius:14px;padding:12px 16px;background:color-mix(in srgb,var(--c) 12%,var(--bg));border:2px solid color-mix(in srgb,var(--c) 40%,var(--bg))}
+.lim .k{font-size:14px;font-weight:700}
+.lim .v{font-size:clamp(26px,4.5vw,34px);font-weight:900;line-height:1.15;margin:4px 0;font-variant-numeric:tabular-nums}
+.lim .s{font-size:13px;color:var(--mut)}
+</style>
+<style>
+.calc{border:2px solid var(--c);border-radius:14px;padding:14px 16px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-bottom:12px}
+.inputs label{display:grid;gap:3px;font-size:13px;font-weight:700}
+.inputs input,.inputs select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.res{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.res td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.res td:first-child{font-weight:700;font-size:15px}
+.res td:nth-child(2){color:var(--mut);font-size:14px;white-space:nowrap}
+.res td:last-child{font-size:20px;font-weight:900;text-align:end;white-space:nowrap}
+.res tr.ng td:last-child{color:var(--mut);font-size:14px;font-weight:500;white-space:normal}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.seg button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.nom{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.nom th,.nom td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.nom th{font-size:13px;color:var(--mut);font-weight:500;vertical-align:bottom}
+.nom td:first-child,.nom th:first-child{font-weight:900;font-size:16px;color:var(--ink)}
+.nom td b{display:block;font-size:15px}
+.nom td small{color:var(--mut);font-size:12.5px}
+.nom tr.base td{background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.nom th.ref,.nom td.ref{color:var(--mut)}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+.rec{width:100%;border-collapse:collapse;font-size:14px}
+.rec th{font-size:12.5px;font-weight:500;color:var(--mut);text-align:start;padding:6px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.rec td{height:38px;border-bottom:1px solid var(--line);padding:4px 6px}
+.rec td:first-child{font-weight:700;white-space:nowrap}
+.warn{margin:0;padding:12px 16px 12px 34px;background:var(--soft);border-radius:12px;font-size:15px}
+.warn li{margin-bottom:4px}
+.src{margin-top:20px;font-size:13px;color:var(--mut)}
+</style>
+<style>
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:22px}
+.op{border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.op h4{font-size:19px;font-weight:900;margin-bottom:4px}
+.op .when{font-size:13px;color:var(--mut);margin:0 0 10px}
+.op ol{margin:0;padding-inline-start:1.5em}
+.op li{margin-bottom:8px;font-size:15px}
+.op .tip{margin:8px 0 0;font-size:13px;background:var(--soft);border-radius:8px;padding:8px 10px}
+.op.danger{border-color:#c92a2a}
+.op.danger h4{color:#c92a2a}
+.k{display:inline-block;background:#2b3136;color:#f4f6f8;border-radius:6px;padding:0 7px;font-size:13px;font-weight:700;line-height:1.7;margin:0 2px;white-space:nowrap;box-shadow:inset 0 -2px 0 #11151a}
+.plus{color:var(--mut);font-weight:700}
+.order{width:100%;border-collapse:collapse;font-size:15px}
+.order th,.order td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.order th{font-size:13px;color:var(--mut);font-weight:500}
+.order td:first-child{font-weight:900;white-space:nowrap}
+@media print{
+ @page{size:A4;margin:11mm}
+ :root{color-scheme:light}
+ body{font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .top,.calc .inputs,.seg{display:none}
+ .sheet,.sheet[hidden]{display:block!important;padding:0;break-after:page}
+ .wrap{padding:0;max-width:none}
+ .sec{margin-top:10px;break-inside:avoid}
+ .badge{font-size:30px}.head h2{font-size:20px}
+ .wiring{grid-template-columns:1.3fr 1fr}.wiring svg{max-height:60mm}
+ .steps{grid-template-columns:repeat(3,1fr);gap:8px}.step{padding:8px 10px}.step h4{font-size:14px}.step p{font-size:12px}
+ .limits{grid-template-columns:repeat(4,1fr);gap:8px}.lim{padding:8px 10px}.lim .v{font-size:20px}
+ .calcsec{display:none}
+ .back{break-before:page;margin-top:0}
+ .nom{font-size:11px}.nom th,.nom td{padding:2px 5px}.nom td b{font-size:11.5px}.nom td small{font-size:10px}
+ .warn{font-size:12px;padding:8px 10px 8px 28px}
+ .rec td{height:24px}
+ .ops{grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.op{padding:8px 10px;break-inside:avoid}.op h4{font-size:15px}.op li{font-size:12px;margin-bottom:3px}.op .tip{font-size:11px}
+}
+</style>
+<main id="sheets"></main>
+
+<script>
+{
+/* ===== データ：ここを書き換えると別の現場・別のリレーのシートになる ===== */
+const JOB={title:'富士電機DUTシリーズ（6形）を素子ごと引き出して単体試験（盤名は例）',tester:'IP-R2000',tool:'DUTT1'};
+const NS=[0.5,1,2,3,4,5,6,7,8,9,10,20,30,40,50];
+const SHEETS=[
+{key:'ocr',kind:'ocr',badge:'51',name:'過電流継電器（OCR）',color:'#e8590c',type:'DUTUAGCC-65',spec:'定格5A・50Hz／限時1〜12A・瞬時5〜80A',
+ relays:['51RR','51RT','51T1R','51T1T','51T2R','51T2T','51C1R','51C1T','51C2R','51C2T'],
+ wires:[{p:'OCR',c:'2523 白',t:'③',w:'電流入力'},{p:'アース',c:'2521',t:'④',w:'電流入力 共通'},{p:'トリップ',c:'2522 赤',t:'⑪',w:'トリップ共通',hot:1},{p:'トリップ',c:'2522 白',t:'⑫',w:'限時（瞬時⑬）',hot:1},{p:'AUX',c:'2520 赤 DC110V',t:'⑨',w:'制御電源 ＋'},{p:'AUX',c:'2520 黒',t:'⑩',w:'制御電源 −'},{p:'',c:'接地線',t:'⑱',w:'接地'}],
+ setup:[['試験項目','OCR'],['R相/T相','R相'],['補助電源','DC110V'],['電流計','試験値に合わせる']],
+ steps:[{h:'動作値',p:'0からゆっくり上げ、START（黄）が点いた値を読む。下げて消えた値が復帰値。',m:'接点 OFF'},
+  {h:'動作時間',p:'SETで試験電流を合わせ、TESTに戻してSTART。止まったカウンタを読む。',m:'接点 a/b AUTO',on:1},
+  {h:'瞬時',p:'白を⑬へ。上げてブザーが鳴った値が動作値。200%で時間を測る（mSEC）。',m:'値 C.CHECK／時間 a/b',on:1}],
+ limits:[{k:'動作値',v:'95〜105%',s:'整定値に対して（限時・瞬時とも）'},{k:'限時 動作時間',v:'下の早見表',s:'300・500・1000%で測る'},{k:'瞬時 動作時間',v:'整定±5%',s:'200%で。0秒整定は0.040秒以下'},{k:'復帰値',v:'95%以上',s:'動作値に対して'}],
+ calc:{def:{iset:'4',ch:'C1',tn:'10',inst:'20',instT:'0'}},
+ rec:['盤名','整定','動作値','300%','500%','1000%','瞬時 値／時間','復帰','判定'],
+ warn:['50A以下・1回60秒以内・間隔60秒以上。限時5A超なら1000%、瞬時25A超なら200%は試験できない。','限時の時間は⑪-⑫だけ見る。瞬時が先に動いても正しく測れる。']},
+{key:'uvr',kind:'uvr',badge:'27',name:'不足電圧継電器（UVR）',color:'#1c64d6',type:'DUTUUGGH-65',spec:'定格110V・50Hz／整定15〜100V',
+ relays:['27R','27B'],
+ wires:[{p:'V出力',c:'2517',t:'①',w:'電圧入力'},{p:'アース',c:'2521',t:'②',w:'電圧入力 共通'},{p:'トリップ',c:'2522 赤',t:'⑪',w:'トリップ共通',hot:1},{p:'トリップ',c:'2522 白',t:'⑫',w:'動作',hot:1},{p:'AUX',c:'2520 赤 DC110V',t:'⑨',w:'制御電源 ＋'},{p:'AUX',c:'2520 黒',t:'⑩',w:'制御電源 −'},{p:'',c:'接地線',t:'⑱',w:'接地'}],
+ setup:[['試験項目','OVR/UVR'],['OVR/UVR/DGR切換','OVR/UVR'],['電圧計','150V'],['補助電源','DC110V']],
+ steps:[{h:'特性を確認',p:'時間特性がC00（定限時）かC1（反限時）か。出荷時はC1。',m:'整定表示で'},
+  {h:'動作値',p:'110Vからゆっくり下げ、START（黄）が点いた値を読む。上げて消えた値が復帰値。',m:'接点 OFF'},
+  {h:'動作時間',p:'OVR/UVR/DGR調整器で110V、電圧電流調整器で試験電圧。STARTで急変して測る。',m:'接点 a/b AUTO',on:1}],
+ limits:[{k:'動作値',v:'95〜105%',s:'整定値に対して'},{k:'定限時 動作時間',v:'整定±0.07秒',s:'110V→整定の70%。0秒整定は0.070秒以下'},{k:'反限時 動作時間',v:'下の早見表',s:'110V→整定の70%・0V'},{k:'復帰値',v:'105%以下',s:'動作値に対して'}],
+ pts:[{v:.7,t10:12.45,lab:'70%',eps:[6,6,8,10,11,13,14,16,17,19,20]},{v:.5,t10:8.47,lab:'50%',ref:1,eps:[6,6,8,9,10,11,12,13,14,15,16]},{v:0,t10:6.35,lab:'0V',eps:[6,6,7,7,8,8,9,9,10,10,10]}],
+ calc:{def:{vset:'85',ch:'C00',tn:'2'}},
+ rec:['盤名','整定','動作値','時間 70%','時間 0V','復帰','判定'],
+ warn:['入力は143V（定格の1.3倍）まで。','電圧コードはSTART前でも充電していることがある。付け外しは調整器2つを0にしてから。']},
+{key:'ovr',kind:'ovr',badge:'59',name:'過電圧継電器（OVR）',color:'#c2255c',type:'DUTUVGGD-65',spec:'定格110V・50Hz／整定60〜150V',
+ relays:['59R'],
+ wires:[{p:'V出力',c:'2517',t:'①',w:'電圧入力'},{p:'アース',c:'2521',t:'②',w:'電圧入力 共通'},{p:'トリップ',c:'2522 赤',t:'⑪',w:'トリップ共通',hot:1},{p:'トリップ',c:'2522 白',t:'⑫',w:'動作',hot:1},{p:'AUX',c:'2520 赤 DC110V',t:'⑨',w:'制御電源 ＋'},{p:'AUX',c:'2520 黒',t:'⑩',w:'制御電源 −'},{p:'',c:'接地線',t:'⑱',w:'接地'}],
+ setup:[['試験項目','OVR/UVR'],['OVR/UVR/DGR切換','OVR/UVR'],['電圧計','150V（150V超は300V）'],['補助電源','DC110V']],
+ steps:[{h:'特性を確認',p:'時間特性がC00（定限時）かC1（反限時）か。出荷時はC1。',m:'整定表示で'},
+  {h:'動作値',p:'0Vからゆっくり上げ、START（黄）が点いた値を読む。下げて消えた値が復帰値。',m:'接点 OFF'},
+  {h:'動作時間',p:'OVR/UVR/DGR調整器は0。電圧電流調整器で試験電圧を合わせ、STARTで急変して測る。',m:'接点 a/b AUTO',on:1}],
+ limits:[{k:'動作値',v:'95〜105%',s:'整定値に対して'},{k:'定限時 動作時間',v:'整定±0.07秒',s:'0V→整定の120%。0秒整定は0.070秒以下'},{k:'反限時 動作時間',v:'下の早見表',s:'0V→整定の120%・150%'},{k:'復帰値',v:'95%以上',s:'動作値に対して'}],
+ pts:[{v:1.2,t10:20,lab:'120%',eps:[6,6,8,10,11,13,14,16,17,19,20]},{v:1.3,t10:12.75,lab:'130%',ref:1,eps:[6,6,8,9,10,12,13,14,16,17,18]},{v:1.5,t10:7.04,lab:'150%',eps:[6,6,7,8,9,10,11,12,13,14,15]}],
+ calc:{def:{vset:'130',ch:'C00',tn:'1'}},
+ rec:['盤名','整定','動作値','時間 120%','時間 150%','復帰','判定'],
+ warn:['入力は330V（定格の3倍）まで連続。','150Vを超える試験電圧は、電圧計を300Vレンジにしてから出す。']}
+];
+const OPS=[
+ {h:'整定値を見る',w:'試験の前と後に。見るだけなら値は変わらない',s:['[SELECT/SETTING]を2秒以上押す → 1項目めが出る','[SELECT/SETTING]を押すたびに次の項目へ','[SET/END]で終わる（5分さわらなくても終わる）']},
+ {h:'整定値を変える',w:'協会・お客様の指示がある場合だけ',s:['[SELECT/SETTING]を2秒以上 → 押して変えたい項目を出す','[SHIFT]＋[SELECT/SETTING] → 変更開始（点滅）','[∧/∨]で増やす、[SHIFT]＋[∧/∨]で減らす（押し続けると早送り）','[SET/END]でその項目を確定','[SELECT/SETTING]を押して全項目を見直す','[SHIFT]＋[SET/END]で変更モード終了 → 5秒後に新しい値で動く'],t:'変更中は古い値のまま動いている。時間特性（C00/C1）を先に決めてから動作時間を変える（単位が秒とnで違う）。'},
+ {h:'強制動作（シーケンス確認）',w:'遮断器連動の確認などに。盤に入ったままだと遮断器が開く',danger:1,s:['[SELECT/SETTING]を2秒以上 → 動作させたい要素を出す（OCRの限時は、さらに2回押す）','[SHIFT]＋[OPERATE] → 「OPE」表示、トリップ接点が閉じる','[OPERATE]で止める','[SET/END]で終わる']},
+ {h:'強制復帰（出力ロック）',w:'点検中に誤って出力させたくないとき',s:['[SHIFT]＋[OPERATE]を2秒以上 → 「Loc」点滅、出力ロック','解除は[OPERATE]だけを2秒以上'],t:'「Loc」のままだと特性試験で接点が閉じない。電源を切っても残るので、盤に戻す前に必ず解除。'},
+ {h:'動作表示を消す',w:'試験のたびに',s:['[INDICATION RESET]を押す（前面カバーの角穴からも押せる）']},
+ {h:'異常表示が出たら',w:'ALARM（赤）点灯・数字表示',s:['Er5：整定値の照合異常 → 整定値を書き直すと復帰','Er6：整定値データ異常 → 復帰できない。メーカーへ','Er7：A/D変換部の異常 → 直っていれば[INDICATION RESET]で復帰','表示なしでALARMだけ点灯：CPUなどの重故障 → メーカーへ'],t:'制御電源の入切りでALARMが一瞬点くのは正常。'}
+];
+const ORDER=[['OCR','瞬時の動作値 → 瞬時の動作時間 → 限時の動作値 → 時間特性（C00/C1〜C6）→ 限時の動作時間（秒またはn）→ 復帰時間'],['UVR・OVR','動作値 → 時間特性（C00/C1）→ 動作時間（秒またはn）→ 復帰時間']];
+const FACTORY=[['OCR','瞬時80A・3.0秒、限時12A・C1・n=10、復帰1.0秒'],['UVR','15V・C1・n=10・復帰1.0秒'],['OVR','150V・C1・n=10・復帰1.0秒']];
+const FOOT='管理値はDUT取扱説明書（IND-TN2DUT*A6b・U6c・V6b）の表9-3・表9-4による。協会の判定基準があればそちらを優先。';
+/* ===== データここまで ===== */
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keys=s=>esc(s).replace(/\[([^\]]+)\]/g,'<span class="k">$1</span>').replace(/＋/g,'<span class="plus">＋</span>');
+const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:null};
+const sec=x=>x.toFixed(3)+'秒';
+const rng=(lo,hi,u,d)=>`${lo.toFixed(d)}${u}〜${hi.toFixed(d)}${u}`;
+const CH={C1:[.14,'p','普通反限時'],C2:[.034,'p','短反限時'],C3:[1.12,'p','長反限時'],C4:[13.5,'l','強反限時'],C5:[120,'l','強々反限時'],C6:[80,'s','超反限時']};
+const ocrT=(ch,I,n)=>{const [k,m]=CH[ch];const t=(m==='p'?k/(I**.02-1):m==='l'?k/(I-1):k/(I*I-1))*n/10;return Math.max(t,.05)};
+const ocrRange=(ch,m,n)=>{const t=ocrT(ch,m,n),p={3:12,5:7,10:5}[m],e=Math.max(t*p/100,.1);return [t,Math.max(t-e,0),t+e]};
+const NE=[.5,1,2,3,4,5,6,7,8,9,10];
+const eps=(tab,n)=>{if(n>=10)return tab[10];if(n<=1)return tab[1];for(let i=1;i<10;i++)if(n<=NE[i+1]){const a=NE[i],b=NE[i+1];return +(tab[i]+(tab[i+1]-tab[i])*(n-a)/(b-a)).toFixed(1)}return tab[10]};
+const vT=(kind,v,n)=>(kind==='uvr'?6.35/(1-v*v):8.8/(v*v-1))*n/10;
+
+function wireSvg(s){
+ const h=s.wires.length*44+40;
+ return `<svg viewBox="0 0 440 ${h}" role="img" aria-label="${esc(s.name)}の配線図"><text x="0" y="18" font-size="14" font-weight="700" fill="currentColor">${esc(JOB.tester)}</text><text x="440" y="18" text-anchor="end" font-size="14" font-weight="700" fill="currentColor">${esc(JOB.tool)}</text>`+
+ s.wires.map((w,i)=>{const y=46+i*44,col=w.hot?s.color:'#8a939b',x1=w.p?74:200;
+  return `${w.p?`<text x="0" y="${y+5}" font-size="14" fill="currentColor">${esc(w.p)}</text><circle cx="74" cy="${y}" r="4" fill="${col}"/>`:`<path d="M${x1} ${y-10}v20M${x1-7} ${y-6}v12M${x1-14} ${y-3}v6" stroke="#8a939b" stroke-width="2"/>`}<line x1="${x1}" y1="${y}" x2="272" y2="${y}" stroke="${col}" stroke-width="${w.hot?3:2}"/><text x="${(x1+272)/2}" y="${y-8}" text-anchor="middle" font-size="12.5" fill="var(--mut)">${esc(w.c)}</text><circle cx="292" cy="${y}" r="17" fill="${w.hot?s.color:'var(--soft)'}" stroke="${col}" stroke-width="2"/><text x="292" y="${y+6}" text-anchor="middle" font-size="17" font-weight="900" fill="${w.hot?'#fff':'currentColor'}">${esc(w.t)}</text><text x="316" y="${y+5}" font-size="14" font-weight="700" fill="currentColor">${esc(w.w)}</text>`}).join('')+'</svg>';
+}
+let ocrCh='C1';
+function nomTable(s){
+ if(s.kind==='ocr'){
+  return `<div class="seg" id="seg">${Object.keys(CH).map(k=>`<button type="button" data-ch="${k}" aria-pressed="${k===ocrCh}">${k} ${CH[k][2]}</button>`).join('')}</div>
+  <div class="scroll"><table class="nom"><thead><tr><th>レバー n</th><th>300%</th><th>500%</th><th>1000%</th></tr></thead><tbody>${NS.map(n=>`<tr class="${n===10?'base':''}"><td>${n}</td>${[3,5,10].map(m=>{const [t,lo,hi]=ocrRange(ocrCh,m,n);return `<td><b>${rng(lo,hi,'',3)}秒</b><small>公称 ${sec(t)}</small></td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="note">${ocrCh} ${CH[ocrCh][2]}。許容差は300%が±12%、500%が±7%、1000%が±5%（幅が±0.1秒より狭いときは±0.1秒）。定限時（C00）は300%で整定秒±5%（最小±0.05秒）。</p>`;
+ }
+ return `<div class="scroll"><table class="nom"><thead><tr><th>レバー n</th>${s.pts.map(p=>`<th class="${p.ref?'ref':''}">${p.lab}${p.ref?'（参考）':''}</th>`).join('')}</tr></thead><tbody>${NS.map(n=>`<tr class="${n===10?'base':''}"><td>${n}</td>${s.pts.map(p=>{const t=p.t10*n/10,e=eps(p.eps,n);return `<td class="${p.ref?'ref':''}"><b>${rng(t*(1-e/100),t*(1+e/100),'',3)}秒</b><small>公称 ${sec(t)}（±${e}%）</small></td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+ <p class="note">取扱説明書の表9-4による。表9-4は網掛けの値だけが判定基準なので、実物で確認する。</p>`;
+}
+function calcHtml(s){
+ const d=s.calc.def,f=(id,l,v,extra='')=>`<label>${l}<input id="${s.key}-${id}" inputmode="decimal" value="${esc(v)}" ${extra}></label>`;
+ const chs=s.kind==='ocr'?['C00',...Object.keys(CH)]:['C00','C1'];
+ const sel=`<label>時間特性<select id="${s.key}-ch">${chs.map(c=>`<option ${c===d.ch?'selected':''}>${c}</option>`).join('')}</select></label>`;
+ return `<div class="calc"><div class="inputs">${s.kind==='ocr'?f('iset','限時 動作値（A）',d.iset)+sel+f('tn','動作時間（秒かn）',d.tn)+f('inst','瞬時（A・空欄でロック）',d.inst)+f('instT','瞬時 時間（秒）',d.instT)
+  :f('vset','動作値（V）',d.vset)+sel+f('tn','動作時間（秒かn）',d.tn)}</div><table class="res" id="${s.key}-res"></table></div>`;
+}
+function calcRows(s){
+ const g=id=>$(s.key+'-'+id),R=[],ch=g('ch').value,n=num(g('tn').value);
+ if(s.kind==='ocr'){
+  const I=num(g('iset').value);if(I==null)return R;
+  R.push(['限時 動作値','START点灯',rng(I*.95,I*1.05,'A',2)]);
+  if(n!=null)for(const m of ch==='C00'?[3]:[3,5,10]){const c=I*m;
+   if(c>50){R.push([`限時 ${m*100}%`,`${c.toFixed(1)}A`,'50A超のため試験不可',1]);continue}
+   if(ch==='C00')R.push([`限時 ${m*100}%`,`${c.toFixed(2)}A`,n===0?'0.050秒以下':rng(n-Math.max(n*.05,.05),n+Math.max(n*.05,.05),'秒',3)]);
+   else{const [,lo,hi]=ocrRange(ch,m,n);R.push([`限時 ${m*100}%`,`${c.toFixed(2)}A`,rng(lo,hi,'秒',3)])}}
+  const J=num(g('inst').value),T=num(g('instT').value);
+  if(J==null)R.push(['瞬時','ロック','試験しない',1]);
+  else{R.push(['瞬時 動作値','ブザー',rng(J*.95,J*1.05,'A',2)]);
+   if(T!=null){if(J*2>50)R.push(['瞬時 200%',`${(J*2).toFixed(1)}A`,'50A超のため試験不可',1]);
+    else R.push(['瞬時 200%',`${(J*2).toFixed(2)}A`,T===0?'0.040秒以下':rng(T-Math.max(T*.05,.04),T+Math.max(T*.05,.04),'秒',3)])}}
+  R.push(['復帰値','START消灯',`${(I*.95).toFixed(2)}A以上`]);
+  return R;
+ }
+ const V=num(g('vset').value),uv=s.kind==='uvr';if(V==null)return R;
+ R.push(['動作値','START点灯',rng(V*.95,V*1.05,'V',1)]);
+ if(n!=null){
+  if(ch==='C00'){const v=V*(uv?.7:1.2);R.push([`動作時間 ${uv?'70%':'120%'}`,`${uv?'110V→':'0V→'}${v.toFixed(1)}V`,n===0?'0.070秒以下':rng(Math.max(n-.07,0),n+.07,'秒',3)])}
+  else for(const p of s.pts){const t=p.t10*n/10,e=eps(p.eps,n);R.push([`動作時間 ${p.lab}${p.ref?'（参考）':''}`,`${uv?'110V→':'0V→'}${(V*p.v).toFixed(1)}V`,rng(t*(1-e/100),t*(1+e/100),'秒',3)])}
+ }
+ R.push(['復帰値','START消灯',uv?`${(V*1.05).toFixed(1)}V以下`:`${(V*.95).toFixed(1)}V以上`]);
+ return R;
+}
+function renderCalc(s){$(s.key+'-res').innerHTML=calcRows(s).map(r=>`<tr class="${r[3]?'ng':''}"><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')||'<tr><td>整定値を入れてください</td></tr>'}
+
+function sheet(s,i){
+ return `<section class="sheet" id="${s.key}" role="tabpanel" style="--c:${s.color}" ${i?'hidden':''}><div class="wrap">
+ <div class="head"><div class="badge">${esc(s.badge)}</div><div><h2>${esc(s.name)}</h2><div class="sub">${esc(s.type)}　${esc(s.spec)}</div></div></div>
+ <div class="relays">${s.relays.map(r=>`<span>${esc(r)}</span>`).join('')}</div>
+ <div class="sec"><h3>接続</h3><div class="wiring">${wireSvg(s)}<div class="setup">${s.setup.map(x=>`<div><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('')}</div></div></div>
+ <div class="sec"><h3>試験方法</h3><div class="steps">${s.steps.map(x=>`<div class="step"><h4>${esc(x.h)}</h4><p>${esc(x.p)}</p><span class="mode ${x.on?'on':''}">${esc(x.m)}</span></div>`).join('')}</div></div>
+ <div class="sec"><h3>管理値</h3><div class="limits">${s.limits.map(x=>`<div class="lim"><div class="k">${esc(x.k)}</div><div class="v">${esc(x.v)}</div><div class="s">${esc(x.s)}</div></div>`).join('')}</div></div>
+ <div class="sec calcsec"><h3>この台の合格範囲（整定値を入れると計算）</h3>${calcHtml(s)}</div>
+ <div class="sec back"><h3>反限時の早見表（レバーごとの合格範囲）</h3><div id="${s.key}-nom">${nomTable(s)}</div></div>
+ <div class="sec"><h3>注意</h3><ul class="warn">${s.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>
+ <div class="sec"><h3>記録</h3><div class="scroll"><table class="rec"><thead><tr>${s.rec.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.relays.map(r=>`<tr><td>${esc(r)}</td>${s.rec.slice(1).map(()=>'<td></td>').join('')}</tr>`).join('')}</tbody></table></div></div>
+ <p class="src">${esc(FOOT)}</p>
+ </div></section>`;
+}
+function opsSheet(){
+ return `<section class="sheet" id="ops" role="tabpanel" style="--c:#495057" hidden><div class="wrap">
+ <div class="head"><div class="badge">操作</div><div><h2>パネル操作のアンチョコ</h2><div class="sub">DUTシリーズ共通（OCR・UVR・OVR）</div></div></div>
+ <div class="ops">${OPS.map(o=>`<div class="op ${o.danger?'danger':''}"><h4>${esc(o.h)}</h4><p class="when">${esc(o.w)}</p><ol>${o.s.map(x=>`<li>${keys(x)}</li>`).join('')}</ol>${o.t?`<p class="tip">${esc(o.t)}</p>`:''}</div>`).join('')}</div>
+ <div class="sec"><h3>整定値が表示される順番</h3><table class="order"><tbody>${ORDER.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>
+ <div class="sec"><h3>工場出荷時の値（この値なら整定し忘れを疑う）</h3><table class="order"><tbody>${FACTORY.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>
+ <p class="src">各取扱説明書の6.5項（整定操作）・9.3項（強制動作）・9.4項（強制復帰）・8項（常時監視）による。</p>
+ </div></section>`;
+}
+$('meta').textContent=`${JOB.title}　試験器 ${JOB.tester}・試験ツール ${JOB.tool}`;
+const TABS=[...SHEETS.map(s=>({k:s.key,c:s.color,l:`${s.badge} ${s.name.replace(/継電器/,'')}`})),{k:'ops',c:'#495057',l:'パネル操作'}];
+$('tabs').innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" id="t-${t.k}" aria-controls="${t.k}" aria-selected="${!i}" style="--c:${t.c}"><i></i>${esc(t.l)}</button>`).join('');
+$('sheets').innerHTML=SHEETS.map(sheet).join('')+opsSheet();
+for(const s of SHEETS){renderCalc(s);$(s.key).addEventListener('input',e=>{if(e.target.closest('.calc'))renderCalc(s)});$(s.key).addEventListener('change',e=>{if(e.target.closest('.calc'))renderCalc(s)})}
+$('ocr').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;ocrCh=b.dataset.ch;$('ocr-nom').innerHTML=nomTable(SHEETS[0])});
+function show(k){for(const t of TABS){$(t.k).hidden=t.k!==k;$('t-'+t.k).setAttribute('aria-selected',t.k===k)}}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){const k=b.getAttribute('aria-controls');show(k);location.hash=k}});
+const h=location.hash.slice(1);if(TABS.some(t=>t.k===h))show(h);
+}
+</script>
+</body>
+</html>
