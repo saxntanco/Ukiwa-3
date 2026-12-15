@@ -205,6 +205,18 @@ window.UkiwaContents = [
     ]
   },
   {
+    "path": "3e-relay-test-sheet.html",
+    "title": "3Eリレー 試験シート（SE-KP1N・WPS-22）",
+    "category": "保護・配線",
+    "description": "オムロンSE-KP1N＋SET-3Aを、WPS-22で試験する過負荷・欠相・反相の手順・管理値・スイッチの見方。",
+    "tags": "3E 3Eリレー モータリレー オムロン SE SET-3A WPS-22 過負荷 欠相 反相 MULTIPLY",
+    "related": [
+      "dut-relay-test-sheet.html",
+      "relay-test-reference.html",
+      "protective-relay.html"
+    ]
+  },
+  {
     "path": "dut-relay-test-sheet.html",
     "title": "DUT保護継電器 試験シート",
     "category": "保護・配線",

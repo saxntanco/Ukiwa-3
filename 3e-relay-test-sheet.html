@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3Eリレー 試験シート（SE-KP1N・WPS-22）｜うきわメモ</title>
+<meta name="claude:search" content="3Eリレー（モータ・リレー オムロンSE-KP1N＋カレントコンバータSET-3A）をムサシの3EリレーテスタWPS-22で試験するための現場用シート。過負荷・欠相・反相ごとに配線、試験方法、合格範囲を秒やアンペアの幅で示す早見表と計算、記録欄、整定・操作のアンチョコ。">
+<meta name="description" content="オムロンのモータ・リレー SE-KP1N＋SET-3A（3Eリレー）を、ムサシの3EリレーテスタWPS-22で試験する現場シート。過負荷・欠相・反相のつなぎ方・試験手順・管理値（何A〜何A、何秒〜何秒）、WPS-22のスイッチの見方、SEの整定のアンチョコ。">
+<script src="island-pages.js?v=20260930-content"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#15181b,#eceff2);--mut:light-dark(#5d656d,#9ba4ac);--line:light-dark(#dfe3e7,#2d3237);--soft:light-dark(#f3f5f7,#1b1f22);--panel:#22272c}
+:root[data-theme=light],:root[data-theme=sunset]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{margin:0;line-height:1.2}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--panel);color:#f1f3f5;padding-block:22px 0}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px;font-size:14px}.crumbs a{color:#cfe3ff}
+.top h1{font-size:clamp(28px,5vw,40px);font-weight:900}
+.top p{margin:6px 0 16px;color:#b8c0c7;font-size:15px}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tab{flex:none;min-height:48px;padding:0 16px;border:0;border-radius:10px 10px 0 0;background:#30363c;color:#dfe4e8;font-weight:700;font-size:16px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tab i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header class="top">
+ <div class="wrap">
+  <nav class="crumbs"><a href="index.html">← うきわメモ</a><a href="pukapuka-diary.html#relay-3e-wps22-20261215">この試験の日誌を読む</a></nav>
+  <h1>3Eリレー 試験シート</h1>
+  <p id="meta"></p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+ </div>
+</header>
+
+<style>
+.sheet{padding-block:24px 40px}
+.sheet[hidden]{display:none}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;border-bottom:6px solid var(--c);padding-bottom:14px}
+.badge{background:var(--c);color:#fff;font-weight:900;font-size:clamp(34px,7vw,52px);line-height:1;padding:10px 16px 12px;border-radius:12px}
+.head h2{font-size:clamp(22px,4vw,30px);font-weight:900}
+.head .sub{color:var(--mut);font-size:15px;margin-top:4px}
+.relays{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.relays span{border:2px solid var(--c);border-radius:8px;padding:2px 10px;font-weight:700;font-size:15px}
+.sec{margin-top:28px}
+.sec>h3{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sec>h3::before{content:"";width:6px;height:18px;border-radius:2px;background:var(--c)}
+.wiring{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:700px){.wiring{grid-template-columns:minmax(0,1fr)}}
+.wiring svg{width:100%;height:auto;display:block}
+.setup{background:var(--soft);border-radius:12px;padding:12px 16px;font-size:15px}
+.setup div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.setup div:last-child{border:0}
+.setup b{white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;counter-reset:s}
+.step{border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.step h4{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:10px}
+.step h4::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
+.step p{margin:0;font-size:15px}
+.mode{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--soft)}
+.mode.on{background:#f2b705;color:#15181b}
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.lim{border-radius:14px;padding:12px 16px;background:color-mix(in srgb,var(--c) 12%,var(--bg));border:2px solid color-mix(in srgb,var(--c) 40%,var(--bg))}
+.lim .k{font-size:14px;font-weight:700}
+.lim .v{font-size:clamp(26px,4.5vw,34px);font-weight:900;line-height:1.15;margin:4px 0;font-variant-numeric:tabular-nums}
+.lim .s{font-size:13px;color:var(--mut)}
+</style>
+<style>
+.calc{border:2px solid var(--c);border-radius:14px;padding:14px 16px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-bottom:12px}
+.inputs label{display:grid;gap:3px;font-size:13px;font-weight:700}
+.inputs input,.inputs select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.res{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.res td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.res td:first-child{font-weight:700;font-size:15px}
+.res td:nth-child(2){color:var(--mut);font-size:14px;white-space:nowrap}
+.res td:last-child{font-size:20px;font-weight:900;text-align:end;white-space:nowrap}
+.res tr.ng td:last-child{color:var(--mut);font-size:14px;font-weight:500;white-space:normal}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.seg button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.nom{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.nom th,.nom td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.nom th{font-size:13px;color:var(--mut);font-weight:500;vertical-align:bottom}
+.nom td:first-child,.nom th:first-child{font-weight:900;font-size:16px;color:var(--ink)}
+.nom td b{display:block;font-size:15px}
+.nom td small{color:var(--mut);font-size:12.5px}
+.nom tr.base td{background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.nom th.ref,.nom td.ref{color:var(--mut)}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+.rec{width:100%;border-collapse:collapse;font-size:14px}
+.rec th{font-size:12.5px;font-weight:500;color:var(--mut);text-align:start;padding:6px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.rec td{height:38px;border-bottom:1px solid var(--line);padding:4px 6px}
+.rec td:first-child{font-weight:700;white-space:nowrap}
+.warn{margin:0;padding:12px 16px 12px 34px;background:var(--soft);border-radius:12px;font-size:15px}
+.warn li{margin-bottom:4px}
+.src{margin-top:20px;font-size:13px;color:var(--mut)}
+</style>
+<style>
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:22px}
+.op{border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.op h4{font-size:19px;font-weight:900;margin-bottom:4px}
+.op .when{font-size:13px;color:var(--mut);margin:0 0 10px}
+.op ol{margin:0;padding-inline-start:1.5em}
+.op li{margin-bottom:8px;font-size:15px}
+.op .tip{margin:8px 0 0;font-size:13px;background:var(--soft);border-radius:8px;padding:8px 10px}
+.op.danger{border-color:#c92a2a}
+.op.danger h4{color:#c92a2a}
+.k{display:inline-block;background:#2b3136;color:#f4f6f8;border-radius:6px;padding:0 7px;font-size:13px;font-weight:700;line-height:1.7;margin:0 2px;white-space:nowrap;box-shadow:inset 0 -2px 0 #11151a}
+.plus{color:var(--mut);font-weight:700}
+.order{width:100%;border-collapse:collapse;font-size:15px}
+.order th,.order td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.order th{font-size:13px;color:var(--mut);font-weight:500}
+.order td:first-child{font-weight:900;white-space:nowrap}
+@media print{
+ @page{size:A4;margin:11mm}
+ :root{color-scheme:light}
+ body{font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .top,.calc .inputs,.seg{display:none}
+ .sheet,.sheet[hidden]{display:block!important;padding:0;break-after:page}
+ .wrap{padding:0;max-width:none}
+ .sec{margin-top:10px;break-inside:avoid}
+ .badge{font-size:30px}.head h2{font-size:20px}
+ .wiring{grid-template-columns:1.3fr 1fr}.wiring svg{max-height:60mm}
+ .steps{grid-template-columns:repeat(3,1fr);gap:8px}.step{padding:8px 10px}.step h4{font-size:14px}.step p{font-size:12px}
+ .limits{grid-template-columns:repeat(4,1fr);gap:8px}.lim{padding:8px 10px}.lim .v{font-size:20px}
+ .calcsec{display:none}
+ .back{break-before:page;margin-top:0}
+ .nom{font-size:11px}.nom th,.nom td{padding:2px 5px}.nom td b{font-size:11.5px}.nom td small{font-size:10px}
+ .warn{font-size:12px;padding:8px 10px 8px 28px}
+ .rec td{height:24px}
+ .ops{grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.op{padding:8px 10px;break-inside:avoid}.op h4{font-size:15px}.op li{font-size:12px;margin-bottom:3px}.op .tip{font-size:11px}
+}
+</style>
+<style>
+.setbox{border-bottom:1px solid var(--line);background:var(--soft);padding-block:14px}
+.setbox h3{font-size:15px;margin:0 0 8px}
+.setbox .inputs{margin-bottom:0}
+.term{font-size:13px}
+@media print{.setbox{display:none}}
+.rec td,.rec th{white-space:nowrap;min-width:3.2em}
+.mx{width:100%;border-collapse:collapse;font-size:14px}
+.mx th,.mx td{padding:8px;border:1px solid var(--line);text-align:center;vertical-align:middle}
+.mx th{background:var(--soft);font-size:13px;white-space:nowrap}
+.mx td:first-child{font-weight:900;text-align:start;white-space:nowrap;background:var(--soft)}
+.mx tbody tr:first-child td{font-size:20px;font-weight:900;color:#2b8a3e}
+.mxc{display:none;gap:10px}
+.mcard{border:2px solid #2b8a3e;border-radius:12px;overflow:hidden}
+.mh{background:#2b8a3e;color:#fff;font-weight:900;padding:6px 12px;display:flex;justify-content:space-between;gap:8px}
+.mr{display:flex;justify-content:space-between;gap:10px;padding:6px 12px;border-top:1px solid var(--line);font-size:14px}
+.mr span{color:var(--mut);white-space:nowrap}.mr b{text-align:end}
+@media(max-width:600px){.sec>.scroll:has(.mx){display:none}.mxc{display:grid}}
+@media print{.mxc{display:none!important}.sec>.scroll:has(.mx){display:block!important}}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.part{border-left:6px solid var(--c);background:var(--soft);border-radius:10px;padding:10px 14px}
+.part .pn{font-weight:900;font-size:17px;letter-spacing:.02em}
+.part p{margin:4px 0 0;font-size:15px}
+.part .pt{font-size:13.5px;color:var(--mut)}
+@media print{.mx{font-size:11px}.mx th,.mx td{padding:3px}.mx tbody tr:first-child td{font-size:14px}.parts{grid-template-columns:1fr 1fr;gap:6px}.part{padding:5px 8px;break-inside:avoid}.part .pn{font-size:13px}.part p{font-size:11px}.part .pt{font-size:10px}}
+@media(max-width:600px){.res td:nth-child(2){white-space:normal;font-size:12.5px}.res td:last-child{font-size:16px;white-space:normal}.res td:first-child{white-space:nowrap}}
+</style>
+<section class="setbox"><div class="wrap"><h3>この台の整定（入れると各タブの合格範囲を計算）</h3><div class="inputs" id="form"></div></div></section>
+<main id="sheets"></main>
+
+<script>
+{
+/* ===== データ：ここを書き換えると別の現場・別のリレーのシートになる ===== */
+const JOB={title:'オムロン SE-KP1N（3Eリレー）＋カレントコンバータ SET-3A',tester:'WPS-22',tool:'試験盤'};
+const DIALS=[1,2,3,4,5,6,7,8,9,10];
+const FORM=[['mul','倍率ステッカ（A）','0.5'],['cur','CURRENT目盛（4〜10）','6'],['time','TIME目盛（1〜10）','1'],['tx','時間倍率','×1',['×1','×4']],['sens','欠相感度','L',['H','L']],['turns','MULTIPLY（表示倍率）','1'],['volt','試験電圧（V）','110']];
+/* 3本とも同じ結線（FUNCTIONだけ変える） */
+const WIRES=[{p:'電流 R',c:'赤',t:'R(k)',w:'CT'},{p:'電流 S',c:'白',t:'S(k)',w:'CT'},{p:'電流 T',c:'黒',t:'T(k)',w:'CT'},{p:'電流 N',c:'緑',t:'(l)×3',w:'3つまとめて'},
+ {p:'電圧',c:'赤',t:'U',w:'① 制御電源'},{p:'電圧',c:'白',t:'V',w:'②'},{p:'電圧',c:'黒',t:'W',w:'③'},
+ {p:'TRIP',c:'白',t:'Ta',w:'⑥ a接点',hot:1},{p:'TRIP',c:'黒',t:'Tc',w:'⑤ 共通',hot:1}];
+const SHEETS=[
+{key:'oc',badge:'OC',name:'過負荷要素',color:'#e8590c',
+ setup:[['FUNCTION','1（動作値）／2（時間）'],['MULTIPLY','1（表示＝実電流）'],['電流','BALANCE'],['HIGH／LOW','動作値LOW・600%はHIGH'],['RATE','110V']],
+ steps:[{h:'動作値',p:'FUNCTION 1・RATE 110V。START→整定電流まで上げて1分待つ→少しずつ（1段20〜30秒）上げ、OCが動いた電流をR・S・T読む。',m:'FUNCTION 1'},
+  {h:'電流を合わせる',p:'FUNCTION 2・RATE OFF。START→600%（または200%）の電流に合わせてSTOP。',m:'RATE OFF',on:1},
+  {h:'動作時間',p:'RATE 110V→RESET→START。止まった秒を読む。リレーを復帰して200%も同じ手順。',m:'FUNCTION 2',on:1}],
+ limits:[{k:'動作値',v:'115%±10%',s:'整定値×115%の±10%'},{k:'600% 動作時間',v:'整定値±10%',s:'整定秒＝TIME目盛×時間倍率'},{k:'200% 動作時間',v:'×2.8±30%',s:'整定秒×2.8の±30%'}],
+ table:1,
+ recHtml:`<table class="rec"><thead><tr><th>動作値 R</th><th>S</th><th>T</th><th>200% A</th><th>秒</th><th>600% A</th><th>秒</th><th>判定</th></tr></thead><tbody><tr>${'<td></td>'.repeat(8)}</tr></tbody></table>`,
+ warn:['反限時なので、動作値は速く上げると高めに出る。整定値で待ってから少しずつ。','600%は実電流が大きい（整定3Aなら18A）のでHIGHレンジ。','動作のたびにTRIP/RESETを押し込んで復帰、WPS-22はRESET。']},
+{key:'open',badge:'OPEN',name:'欠相要素',color:'#1c64d6',
+ setup:[['FUNCTION','3'],['OPEN PHASE','R → S → T'],['MULTIPLY','1'],['電流','BALANCE・LOW'],['RATE','110V']],
+ steps:[{h:'動作値',p:'OPEN PHASE R・RATE 110V。START→Rツマミを0からゆっくり上げ、動いたときの残り2相の電流を読む。S・Tも同じ。',m:'表示の秒は無関係'},
+  {h:'電流を合わせる',p:'リレー復帰。RATE OFFでSTART→残り2相を整定電流（100%）に合わせてSTOP。',m:'RATE OFF',on:1},
+  {h:'動作時間',p:'RATE 110V→RESET→START。動いた秒を読む。OPEN PHASEをS・Tに替えて同じ。',m:'OPEN PHASE R/S/T',on:1}],
+ limits:[{k:'動作値',v:'50%以下',s:'整定値の50%以下（欠相させた残り2相の電流）'},{k:'動作時間 H',v:'2秒以下',s:'整定電流で（成績書の基準）'},{k:'動作時間 L',v:'2〜4秒',s:'感度Lの台はメーカー仕様（3±1秒）で判定'}],
+ recHtml:`<table class="rec"><thead><tr><th></th><th>R</th><th>S</th><th>T</th><th>動作時間</th></tr></thead><tbody>${['R相欠相','S相欠相','T相欠相'].map(x=>`<tr><td>${x}</td><td></td><td></td><td></td><td></td></tr>`).join('')}<tr><td>整定電流</td><td colspan="3"></td><td>判定</td></tr></tbody></table>`,
+ warn:['動作値の試験では、STARTからの経過秒が表示に出るが記録しない。','動作時間は「電流を合わせる→STOP→RESET→START」。STARTを押したまま合わせると、合わせた時間まで入ってしまう。','OPENがOFFだと動かない。感度H／Lを試験前に記録。']},
+{key:'rvs',badge:'RVS',name:'反相要素',color:'#c2255c',
+ setup:[['FUNCTION','4'],['OPEN PHASE','UB'],['RATE','110V'],['LINE SELECT','R-S → S-T → T-R'],['VOLTAGE ADJ','最小から']],
+ steps:[{h:'動作値',p:'LINE SELECT R-S。電圧を最小にしてSTART→VOLTAGE ADJをゆっくり上げ、動いた電圧を読む。S-T・T-Rも同じ。',m:'FUNCTION 4'},
+  {h:'電圧を合わせる',p:'STOPで電圧を切ってからTRIP/RESETで復帰。VOLTAGE ADJは定格電圧（110V）にしておく。',m:'定格電圧'},
+  {h:'動作時間',p:'RESET→START。動いた秒を読む。LINE SELECTを替えて3回。',m:'FUNCTION 4',on:1}],
+ limits:[{k:'動作値',v:'80%以下',s:'定格電圧×80%以下（110Vなら88V）'},{k:'動作時間',v:'0.5秒以下',s:'定格電圧で'},{k:'復帰',v:'電源を切る',s:'STOPで電圧を切ってからTRIP/RESET'}],
+ recHtml:`<table class="rec"><thead><tr><th></th><th>動作値 V</th><th>動作時間 秒</th></tr></thead><tbody>${['R-S','S-T','T-R'].map(x=>`<tr><td>${x}</td><td></td><td></td></tr>`).join('')}<tr><td>定格電圧</td><td></td><td>判定</td></tr></tbody></table>`,
+ warn:['RVSがOFFだと動かない（単相電源の盤はOFFが正しい）。','U・V・Wは3本ともつなぐ。Wがないと反相は動かない。']}
+];
+const OPS=[
+ {h:'電流整定を読む・合わせる',w:'モータの定格電流に合わせるのが基本',s:['整定電流＝CURRENT目盛 × 倍率ステッカ','このリレーは「×0.5A」→ 目盛4〜10で2.0〜5.0A（例：目盛6＝3.0A）','ステッカとSET-3Aの巻数・タップは組で決まる（下の表）'],t:'ステッカを貼り替えるときは、SET-3Aの巻数とタップも合わせて変える。'},
+ {h:'時間整定を読む・合わせる',w:'600%過電流での動作時間（起動時間に余裕を見て）',s:['整定秒＝TIME目盛 × 時間倍率','時間倍率は機能スイッチOCで切り換え：[×1]＝1〜10秒、[×4]＝4〜40秒','例：目盛6・×4 → 24秒']},
+ {h:'機能スイッチ（FUNCTION）',w:'前面の小さいスライドスイッチ。試験前に状態を記録',s:['上から5個。左がON側','RVS：[ON]反相を保護／[OFF]しない','OPEN：[ON]欠相を保護／[OFF]しない','OPEN感度：[H]不平衡率35%・2秒以下／[L]65%・3±1秒','OC：[ON]過負荷を保護／[OFF]しない','OC時間倍率：[×4]4〜40秒／[×1]1〜10秒'],t:'単相電源（①②だけ）で使う盤はRVSをOFFにする決まり。'},
+ {h:'テストボタン（強制動作）',w:'出力回路・遮断回路の確認に。盤に入ったままだとMCが切れる',danger:1,s:['[TEST]を押す → すぐ出力リレーが動作し、TRIP/RESETが飛び出す','機能スイッチのON/OFFに関係なく動く。LEDは点かない','[TRIP/RESET]を押し込んで復帰']},
+ {h:'動作表示と復帰（手動復帰形）',w:'試験のたびに',s:['動作するとTRIP/RESETボタンが約4mm飛び出す','OPEN／OC／RVSのLEDでどの要素か分かる','過負荷・欠相：[TRIP/RESET]を押し込む','反相：制御電源を切ってから[TRIP/RESET]を押し込む']}
+];
+const TAPS=[['×0.25','1〜2.5A','8回','20'],['×0.5','2〜5A','4回','20'],['×1','4〜10A','2回','20'],['×2','8〜20A','1回','20'],['×4','16〜40A','1回','40'],['×8','32〜80A','1回','80'],['×16','64〜160A','SET-3B','—']];
+/* WPS-22：試験ごとのスイッチ位置 */
+const MXH=['過負荷 値','過負荷 時間','欠相','不平衡（参考）','反相'];
+const MX=[['FUNCTION',['1','2','3','3','4']],['OPEN PHASE',['—','—','R→S→T','UB','UB']],['LINE SELECT',['—','—','—','—','R-S→S-T→T-R']],['MULTIPLY',['1','1','1','1','—']],['BALANCE／VARIABLE',['BALANCE','BALANCE','BALANCE','BALANCE→VARIABLE','—']],['HIGH／LOW',['電流に合わせて','HIGH','HIGH','HIGH','—']],['RATE',['110V','OFFで電流合わせ→110V','OFFで電流合わせ→110V','OFFで電流合わせ→110V','110V']],['VOLTAGE ADJ',['110V','110V','110V','110V','最小から上げる（値）／110V（時間）']]];
+const PARTS=[
+ {g:'電圧（VOLTAGE）',c:'#1c64d6',items:[
+  ['RATE','電圧出力のレンジ。[OFF]／[110V]／[220V]／[440V]','SE-KP1Nは110V。OFFにすると電圧が出ない → リレーが無電源になり、動かさずに電流だけ合わせられる'],
+  ['VOLTAGE ADJ','出力電圧を調整。右に回すと上がる','試験前は左いっぱい（最小）'],
+  ['LINE SELECT','表示する線間電圧を選ぶ。[R-S]／[S-T]／[T-R]','出力は変わらない。3線とも同じ電圧か見るときに回す']]},
+ {g:'電流（CURRENT）',c:'#e8590c',items:[
+  ['BALANCE／VARIABLE','[BALANCE]＝Rツマミだけで3相いっしょに動く。[VARIABLE]＝R・S・Tを別々に動かせる','ふだんはBALANCE。VARIABLEは不平衡試験だけ。BALANCEのときS・Tツマミは効かない'],
+  ['HIGH／LOW','電流出力のレンジ。[HIGH]35Aまで／[LOW]5Aまで','LOWは細かく合わせやすい。実電流で5Aを超えるならHIGH'],
+  ['MULTIPLY','CTに巻き込んだ回数を1〜10で選ぶ','表示だけが「実電流×巻数」（アンペアターン）になる。出力は変わらない。例：実4A×5回＝20AT。リレーの整定（モータ電流）と比べるのは表示÷巻数＝実電流'],
+  ['R・S・T ツマミ','各相の電流を調整。右に回すと増える','BALANCEのときはRだけ。終わったら左いっぱいに戻す']]},
+ {g:'試験',c:'#2b8a3e',items:[
+  ['FUNCTION','試験項目を選ぶ。[1]過負荷の動作値／[2]過負荷の時間／[3]欠相／[4]反相','上の表のとおり'],
+  ['OPEN PHASE','FUNCTION 3のときだけ効く。[R]・[S]・[T]＝その相を欠相させる／[UB]＝不平衡試験','反相の試験もUBにしておく'],
+  ['START','試験出力を出す。P.Lが点き「ピッピッ」と鳴る','電源を入れてから約20秒は効かない'],
+  ['STOP','出力を止める','反相で動いたSEは、STOPで電圧を切ってから復帰'],
+  ['RESET','表示と時間をクリアする。リレー動作後のホールドや保護動作も解除','時間試験は毎回RESET→START']]},
+ {g:'表示・端子',c:'#495057',items:[
+  ['ディスプレイ','1行目：試験番号・名前、×巻数、線間電圧。2〜4行目：R・S・T電流。右側に不平衡率と動作時間','電流はアンペアターン表示'],
+  ['電流出力 R・S(T)・T(S)・N','三相電流の出力。赤R・白S・黒T・緑N（共通）','反相試験ではSとTが入れ替わるので（ ）付き'],
+  ['VOLTAGE・TRIP T','電圧出力コードと、リレー接点を見るトリップコードのコネクタ','トリップはa接点・b接点を自動で判別'],
+  ['CONTRAST・PRINT OUT','画面の濃さの調整、オプションプリンタへの印字','']]}
+];
+const TROUBLE=[['STARTを押しても出ない','電源を入れて20秒たっていない'],['S・Tツマミを回しても変わらない','BALANCEになっている'],['「ピィー」と鳴り続ける','電流コードが外れている（開放）、電圧出力の過負荷、内部の過熱 → STOPして確認'],['電流を合わせている最中にリレーが動く','RATEがOFFになっていない'],['不平衡率が狙いどおりに合わない','2相の和が残り1相より小さくはならない（例：R10A・S5AからTを3Aにするとき、Sが7Aに上がる）'],['表示が整定の4倍くらいで動く','正常。表示はアンペアターン（実電流×巻数）。÷巻数で整定と比べる']];
+const FOOT_W='ムサシ WPS-22 取扱説明書（第18版）1.4項・2.1項・3.2項による。';
+const FOOT='判定基準は現場で使っている3Eリレー試験成績書による（欠相の感度Lはオムロン 形SE データシートの3±1秒）。手順はムサシ WPS-22 取扱説明書（第18版）による。事業所の判定基準があればそちらを優先。';
+/* ===== データここまで ===== */
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keys=s=>esc(s).replace(/\[([^\]]+)\]/g,'<span class="k">$1</span>');
+const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:null};
+const f1=x=>x.toFixed(1),f2=x=>x.toFixed(2);
+const rng=(lo,hi,u,d)=>`${lo.toFixed(d)}${u}〜${hi.toFixed(d)}${u}`;
+
+function wireSvg(s){
+ const h=WIRES.length*40+40;
+ return `<svg viewBox="0 0 440 ${h}" role="img" aria-label="3Eリレー試験の配線図"><text x="0" y="18" font-size="14" font-weight="700" fill="currentColor">${esc(JOB.tester)}</text><text x="296" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">${esc(JOB.tool)}</text>`+
+ WIRES.map((w,i)=>{const y=44+i*40,col=w.hot?s.color:'#8a939b';
+  return `<text x="0" y="${y+5}" font-size="13.5" fill="currentColor">${esc(w.p)}</text><circle cx="66" cy="${y}" r="4" fill="${col}"/><line x1="66" y1="${y}" x2="262" y2="${y}" stroke="${col}" stroke-width="${w.hot?3:2}"/><text x="164" y="${y-7}" text-anchor="middle" font-size="12.5" fill="var(--mut)">${esc(w.c)}</text><rect x="262" y="${y-15}" width="68" height="30" rx="8" fill="${w.hot?s.color:'var(--soft)'}" stroke="${col}" stroke-width="2"/><text x="296" y="${y+5}" text-anchor="middle" font-size="14.5" font-weight="900" fill="${w.hot?'#fff':'currentColor'}">${esc(w.t)}</text><text x="338" y="${y+5}" font-size="12" font-weight="700" fill="currentColor">${esc(w.w)}</text>`}).join('')+'</svg>';
+}
+const t600=(d,x)=>{const T=d*x,M=10*x;return d<=1?[T-M*.05,T+M*.1]:[T-M*.1,T+M*.1]};
+function val(id){return $('f-'+id).value}
+function settings(){const m=num(val('mul')),c=num(val('cur')),t=num(val('time')),n=num(val('turns'))||1,v=num(val('volt'));
+ return {I:m!=null&&c!=null?m*c:null,T:t!=null?t*(val('tx')==='×4'?4:1):null,dial:t,n,v,sens:val('sens')}}
+function rowsFor(k){const S=settings(),R=[];
+ if(k==='oc'){if(S.I==null)return R;
+  const b=S.I*1.15,lo=Math.ceil(b*.9*100)/100,hi=Math.floor(b*1.1*100)/100;
+  R.push(['整定電流',`表示（×${S.n}）${f1(S.I*S.n)}A`,`${f2(S.I)}A`]);
+  R.push(['動作値','115%±10%',`${f2(lo)}〜${f2(hi)}A`]);
+  for(const m of [6,2]){const c=S.I*m;
+   if(c>35){R.push([`${m*100}%`,`${f1(c)}A`,'35A超で出力できない',1]);continue}
+   if(S.T==null)continue;
+   const t=m===6?S.T:S.T*2.8,e=m===6?.1:.3;
+   R.push([`${m*100}% 動作時間`,`${f1(c)}A（表示${f1(c*S.n)}A）`,rng(t*(1-e),t*(1+e),'秒',2)])}
+ }
+ if(k==='open'){if(S.I==null)return R;
+  R.push(['動作値','残り2相の電流',`${f2(S.I*.5)}A以下`]);
+  R.push([`動作時間（${S.sens}）`,`${f2(S.I)}A（表示${f1(S.I*S.n)}A）`,S.sens==='H'?'2.0秒以下':'2.0〜4.0秒']);
+ }
+ if(k==='rvs'){if(S.v==null)return R;
+  R.push(['動作値','最小から上げる',`0〜${f1(S.v*.8)}V`]);
+  R.push(['動作時間',`${f1(S.v)}Vの反相`,'0〜0.50秒']);
+ }
+ return R;
+}
+function renderAll(){for(const s of SHEETS)$(s.key+'-res').innerHTML=rowsFor(s.key).map(r=>`<tr class="${r[3]?'ng':''}"><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')||'<tr><td>上の整定を入れてください</td></tr>'}
+function quick(s){
+ return `<div class="scroll"><table class="nom"><thead><tr><th>TIME目盛</th><th>×1 600%</th><th>×1 200%</th><th>×4 600%</th><th>×4 200%</th></tr></thead><tbody>${DIALS.map(d=>`<tr class="${d===10?'base':''}"><td>${d}</td>${[1,4].map(x=>{const t=d*x,u=t*2.8;return `<td><b>${rng(t*.9,t*1.1,'',2)}秒</b><small>公称 ${f1(t)}秒</small></td><td><b>${rng(u*.7,u*1.3,'',2)}秒</b><small>公称 ${f1(u)}秒</small></td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+ <p class="note">現場の成績書の基準：600%は整定値±10%、200%は整定値×2.8±30%。</p>`;
+}
+function sheet(s,i){
+ return `<section class="sheet" id="${s.key}" role="tabpanel" style="--c:${s.color}" ${i?'hidden':''}><div class="wrap">
+ <div class="head"><div class="badge">${esc(s.badge)}</div><div><h2>${esc(s.name)}</h2><div class="sub">SE-KP1N（反限時・手動復帰・AC100/110/120V）＋SET-3A</div></div></div>
+ <div class="sec"><h3>接続（3要素とも同じ）</h3><div class="wiring">${wireSvg(s)}<div class="setup">${s.setup.map(x=>`<div><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('')}</div></div></div>
+ <div class="sec"><h3>試験方法</h3><div class="steps">${s.steps.map(x=>`<div class="step"><h4>${esc(x.h)}</h4><p>${esc(x.p)}</p><span class="mode ${x.on?'on':''}">${esc(x.m)}</span></div>`).join('')}</div></div>
+ <div class="sec"><h3>管理値</h3><div class="limits">${s.limits.map(x=>`<div class="lim"><div class="k">${esc(x.k)}</div><div class="v">${esc(x.v)}</div><div class="s">${esc(x.s)}</div></div>`).join('')}</div></div>
+ <div class="sec calcsec"><h3>この台の合格範囲</h3><div class="calc"><table class="res" id="${s.key}-res"></table></div></div>
+ ${s.table?`<div class="sec back"><h3>動作時間の早見表（TIME目盛ごとの合格範囲）</h3>${quick(s)}</div>`:''}
+ <div class="sec"><h3>注意</h3><ul class="warn">${s.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>
+ <div class="sec"><h3>記録（成績書の並び）</h3>${s.key==='oc'?HEADREC:''}<div class="scroll">${s.recHtml}</div></div>
+ <p class="src">${esc(FOOT)}</p>
+ </div></section>`;
+}
+function opsSheet(){
+ return `<section class="sheet" id="ops" role="tabpanel" style="--c:#495057" hidden><div class="wrap">
+ <div class="head"><div class="badge">操作</div><div><h2>SE 整定・操作のアンチョコ</h2><div class="sub">SE-KP1N本体（WPS-22は隣のタブ）</div></div></div>
+ <div class="ops">${OPS.map(o=>`<div class="op ${o.danger?'danger':''}"><h4>${esc(o.h)}</h4><p class="when">${esc(o.w)}</p><ol>${o.s.map(x=>`<li>${keys(x)}</li>`).join('')}</ol>${o.t?`<p class="tip">${esc(o.t)}</p>`:''}</div>`).join('')}</div>
+ <div class="sec"><h3>倍率ステッカとSET-3Aの組み合わせ</h3><div class="scroll"><table class="order"><thead><tr><th>ステッカ</th><th>整定範囲</th><th>貫通回数</th><th>タップ</th></tr></thead><tbody>${TAPS.map(r=>`<tr${r[0]==='×0.5'?' style="background:color-mix(in srgb,#e8590c 12%,var(--bg))"':''}>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">色つきの行がこの台（×0.5）。WPS-22のMULTIPLYは、試験電流を通す線の巻数に合わせる。</p></div>
+ <p class="src">${esc(FOOT)}</p>
+ </div></section>`;
+}
+const HEADREC=`<div class="scroll" style="margin-bottom:10px"><table class="rec"><tbody><tr><td>製造者</td><td>オムロン</td><td>形式</td><td>SE-KP1N</td><td>製造番号</td><td></td></tr><tr><td>年月</td><td></td><td>定格</td><td></td><td>整定値</td><td>　秒、　×0.5A</td></tr><tr><td>試験日</td><td></td><td>天候</td><td></td><td>温度・湿度</td><td>　℃　　%</td></tr></tbody></table></div>`;
+function wpsSheet(){
+ return `<section class="sheet" id="wps" role="tabpanel" style="--c:#2b8a3e" hidden><div class="wrap">
+ <div class="head"><div class="badge">WPS</div><div><h2>WPS-22 スイッチの見方</h2><div class="sub">ムサシ 3Eリレーテスタ</div></div></div>
+ <div class="sec"><h3>試験ごとのスイッチ位置</h3><div class="scroll"><table class="mx"><thead><tr><th></th>${MXH.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${MX.map(r=>`<tr><td>${esc(r[0])}</td>${r[1].map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="mxc">${MXH.map((h,i)=>`<div class="mcard"><div class="mh">${esc(h)}<b>FUNCTION ${esc(MX[0][1][i])}</b></div>${MX.slice(1).filter(r=>r[1][i]!=='—').map(r=>`<div class="mr"><span>${esc(r[0])}</span><b>${esc(r[1][i])}</b></div>`).join('')}</div>`).join('')}</div><p class="note">「OFFで電流合わせ」＝RATE OFFでSTART→電流を合わせてSTOP→RATE 110V→RESET→STARTで測る。</p></div>
+ ${PARTS.map(g=>`<div class="sec"><h3 style="--c:${g.c}">${esc(g.g)}</h3><div class="parts">${g.items.map(it=>`<div class="part" style="--c:${g.c}"><div class="pn">${esc(it[0])}</div><p>${keys(it[1])}</p>${it[2]?`<p class="pt">${esc(it[2])}</p>`:''}</div>`).join('')}</div></div>`).join('')}
+ <div class="sec"><h3>困ったとき</h3><div class="parts">${TROUBLE.map(r=>`<div class="part" style="--c:#c92a2a"><div class="pn" style="font-size:15px">${esc(r[0])}</div><p>→ ${esc(r[1])}</p></div>`).join('')}</div></div>
+ <p class="src">${esc(FOOT_W)}</p>
+ </div></section>`;
+}
+$('meta').textContent=`${JOB.title}　試験器 ムサシ ${JOB.tester}`;
+$('form').innerHTML=FORM.map(([id,l,v,opts])=>opts?`<label>${l}<select id="f-${id}">${opts.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></label>`:`<label>${l}<input id="f-${id}" inputmode="decimal" value="${esc(v)}"></label>`).join('');
+const TABS=[...SHEETS.map(s=>({k:s.key,c:s.color,l:`${s.badge} ${s.name}`})),{k:'wps',c:'#2b8a3e',l:'WPS-22'},{k:'ops',c:'#495057',l:'SE整定・操作'}];
+$('tabs').innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" id="t-${t.k}" aria-controls="${t.k}" aria-selected="${!i}" style="--c:${t.c}"><i></i>${esc(t.l)}</button>`).join('');
+$('sheets').innerHTML=SHEETS.map(sheet).join('')+wpsSheet()+opsSheet();
+renderAll();$('form').addEventListener('input',renderAll);$('form').addEventListener('change',renderAll);
+function show(k){for(const t of TABS){$(t.k).hidden=t.k!==k;$('t-'+t.k).setAttribute('aria-selected',t.k===k)}}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){const k=b.getAttribute('aria-controls');show(k);location.hash=k}});
+const h=location.hash.slice(1);if(TABS.some(t=>t.k===h))show(h);
+}
+</script>
+</body>
+</html>
