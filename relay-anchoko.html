@@ -1,0 +1,102 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="うきわメモで作ってきた保護継電器・リレー試験のアンチョコの一覧。OVGR・RPR、系統連系、オムロンKシリーズ、共通の試験方法・判定範囲、DUT・3Eの試験シート、モータ保護・絶縁監視を種類別に並べ、関連する日誌へもつなぐ。"><title>リレー試験アンチョコ一覧｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
+<link rel="stylesheet" href="menu-layout.css?v=20260930">
+<style>
+.afind{display:flex;gap:8px;align-items:center;background:#f5f9fc;border:1px solid #cbdce5;border-radius:14px;padding:10px 12px;margin:6px 0 4px;color:#203b50}
+.afind input{flex:1;min-width:0;border:1px solid #b9cdd9;border-radius:10px;padding:9px 12px;font:inherit;font-size:16px;background:#fff;color:#203b50}
+.ajump{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.ajump a{border:1px solid #b9cdd9;background:#fff;color:#203b50;border-radius:999px;padding:5px 12px;font-size:14px;text-decoration:none}
+.alist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px;margin-top:10px}
+.acard{display:flex;flex-direction:column;gap:4px;background:#fff;color:#203b50;border:1px solid #cbdce5;border-left:6px solid var(--c,#2f7fb8);border-radius:4px 14px 14px 4px;padding:12px 14px;text-decoration:none;transition:transform .12s}
+.acard:hover{transform:translateY(-2px)}
+.acard b{font-size:17px;line-height:1.35}
+.acard span{font-size:14px;color:#4b6475;line-height:1.55}
+.acard i{font-style:normal;font-size:12px;color:#577180;margin-top:2px}
+.acard em{font-style:normal;align-self:flex-start;font-size:12px;font-weight:800;background:#fff1b8;color:#6b4e00;border-radius:999px;padding:1px 9px}
+.dlist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.dlist a{display:flex;gap:10px;align-items:baseline;background:#f5f9fc;color:#203b50;border:1px solid #dbe6ed;border-radius:10px;padding:8px 12px;text-decoration:none;font-size:15px}
+.dlist time{flex:none;font-size:13px;color:#577180;font-variant-numeric:tabular-nums;min-width:6.5em}
+.anone{display:none;color:#577180;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.acard{transition:none}}
+</style>
+</head><body><header><nav><a href="index.html">🛟 うきわメモ</a><a href="protective-relay.html">保護継電器・絶縁監視</a><a href="pukapuka-diary.html">ぷかぷか日誌</a></nav></header><main>
+
+<section class="hero"><span class="eyebrow">すぐ使う / 継電器試験</span><h1>リレー試験<br>アンチョコ一覧</h1><p class="lead">セブンイレブンの竣工でRPR・OVGRを試験した日から、うきわメモに少しずつ作ってきたリレーのアンチョコを、<b>種類別</b>に1ページにまとめました。現場で「あのリレーのシートどこだっけ」となったら、ここから探します。</p>
+<div class="afind"><label for="aq">🔎</label><input id="aq" type="search" placeholder="型式・リレー名で絞り込む（例：K2、RPR、3E、IP-R2000）" autocomplete="off"></div>
+<div class="ajump"><a href="#ovgr-rpr">OVGR・RPR</a><a href="#grid">系統連系</a><a href="#omron-k">オムロンK</a><a href="#common">共通</a><a href="#sheets">試験シート</a><a href="#motor">モータ・絶縁監視</a><a href="#diary">関連する日誌</a></div>
+<p class="anone" id="anone">見つかりませんでした。型式から探すなら <a href="protective-relay.html">保護継電器・絶縁監視</a> へ。</p>
+</section>
+
+<section class="sheet agroup" id="ovgr-rpr"><h2>① OVGR・RPR（セブンの竣工から）</h2>
+<div class="alist" style="--c:#d9480f">
+<a class="acard" href="ovgr-rpr-8steps.html"><b>OVGR・RPR試験を安全に進める8ステップ</b><span>計画から完全復元まで、8つの段階で抜けをなくす。</span><i>OVGR RPR 地絡過電圧 逆電力 安全 復元</i></a>
+<a class="acard" href="relay-test-flow.html"><b>OVGR・RPR試験フロー</b><span>準備から動作・復旧までを、試験の流れで追う。</span><i>OVGR RPR フロー 手順</i></a>
+<a class="acard" href="KP-PRRV-CPC_実機準拠アンチョコ_サイト.html"><b>KP-PRRV-CPC 現場アンチョコ</b><span>戸上のRPR・OVGR。端子と試験条件を実機に合わせて照合する。</span><i>戸上 KP-PRRV-CPC RPR OVGR 零相</i></a>
+</div></section>
+
+<section class="sheet agroup" id="grid"><h2>② 系統連系</h2>
+<div class="alist" style="--c:#7048e8">
+<a class="acard" href="cpp1-a02d2-rx4744.html"><b>CPP1-A02D2 × RX4744</b><span>三菱の系統連系保護リレーをNF RX4744で。UV・DS・UF・OF・OVG・OV・RPの端子・試験値・時限。</span><i>三菱 CPP1-A02D2 NF RX4744 UV DSL DSH UF OF OVG OV RP 系統連系</i></a>
+<a class="acard" href="RX4744_系統連系保護継電器_現場アンチョコ.html"><b>RX4744 系統連系保護継電器</b><span>RX4744で行う系統連系保護の試験。型式・端子は未確定の暫定版。</span><i>NF RX4744 系統連系 暫定</i><em>暫定版</em></a>
+</div></section>
+
+<section class="sheet agroup" id="omron-k"><h2>③ オムロン Kシリーズ</h2>
+<div class="alist" style="--c:#0c8599">
+<a class="acard" href="relay-wiring.html"><b>K2DG-AV1 配線・試験（DGR）</b><span>端子配置・常設配線・動作電流と電圧・動作時間・接点動作。</span><i>オムロン K2DG-AV1 DGR 地絡方向 ZCT ZPD</i></a>
+<a class="acard" href="relay-wiring-k2ov-k2uv.html"><b>K2OV・K2UV 配線・試験（OVR・UVR）</b><span>端子配置・常設配線・動作電圧・動作時間。</span><i>オムロン K2OV K2UV OVR UVR 過電圧 不足電圧</i></a>
+<a class="acard" href="ocr-tap-calculator.html"><b>OCRタップ計算（K2OC）</b><span>限時タップ・瞬時タップ・ダイヤルの決め方を、計算過程つきで。</span><i>オムロン K2OC OCR 過電流 タップ 整定</i></a>
+</div></section>
+
+<section class="sheet agroup" id="common"><h2>④ どのリレーにも使う</h2>
+<div class="alist" style="--c:#2f7fb8">
+<a class="acard" href="relay-quickref.html"><b>保護継電器 試験方法アンチョコ</b><span>試験前の確認・試験項目・使う試験器・接点の見方・復旧確認。</span><i>試験方法 OCR DGR OVGR RPR UVR 試験器 復旧</i></a>
+<a class="acard" href="relay-test-reference.html"><b>型式別 試験早見表</b><span>10型式の確認項目・基準・困ったときを一覧で。</span><i>型式 早見表 基準</i></a>
+<a class="acard" href="relay-judge-range.html"><b>判定範囲電卓（OCR・GR・DGR）</b><span>整定値を入れると、何A流して何秒〜何秒なら良かが出る。</span><i>判定範囲 管理値 OCR GR DGR JIS</i></a>
+<a class="acard" href="relay-basics.html"><b>まず覚える4つ（OCR・DGR・OVGR・RPR）</b><span>原理→回路→接点→試験の意味→故障のときまで。</span><i>OCR DGR OVGR RPR 基本 原理</i></a>
+</div></section>
+
+<section class="sheet agroup" id="sheets"><h2>⑤ 試験シート（現場で1枚で使う）</h2>
+<div class="alist" style="--c:#2b8a3e">
+<a class="acard" href="dut-relay-test-sheet.html"><b>DUT保護継電器 試験シート</b><span>富士電機DUT（6形）のOCR・UVR・OVRを、DUTT1に差してIP-R2000で。パネル操作のアンチョコつき。</span><i>富士電機 DUT DUTT1 OCR UVR OVR 51 27 59 IP-R2000</i><em>NEW</em></a>
+<a class="acard" href="3e-relay-test-sheet.html"><b>3Eリレー 試験シート</b><span>オムロンSE-KP1N＋SET-3AをWPS-22で。過負荷・欠相・反相の手順と管理値、WPS-22のスイッチの見方。</span><i>オムロン SE SE-KP1N SET-3A 3E モータリレー WPS-22 過負荷 欠相 反相 MULTIPLY</i><em>NEW</em></a>
+</div></section>
+
+<section class="sheet agroup" id="motor"><h2>⑥ モータ保護・絶縁監視</h2>
+<div class="alist" style="--c:#c2255c">
+<a class="acard" href="motor-protection-relays.html"><b>1E・2E・3E モータ保護リレー</b><span>保護要素・主回路・制御回路・接点動作・復帰条件・試験項目。</span><i>1E 2E 3E モータ保護 サーマル 欠相 反相</i></a>
+<a class="acard" href="insulation-monitoring-test.html"><b>集合形絶縁監視・試験教材</b><span>Io・Ior・Igrの違いから、ZCT・警報接点・試験の原理と許容差まで。</span><i>絶縁監視 Io Ior Igr ZCT 光商工 LSIG</i></a>
+</div></section>
+
+<section class="sheet" id="diary"><h2>📝 関連する日誌</h2>
+<p>アンチョコを作るきっかけになった現場の記録です。</p>
+<ul class="dlist">
+<li><a href="pukapuka-diary.html#first-rpr-gcr-mini-vs"><time>入社約1か月</time>RPR試験、分からないまま現場に立った日（GCR-MiniVS）</a></li>
+<li><a href="pukapuka-diary.html#ovr-ovgr-mistake"><time>入社まもなく</time>OVRとOVGRを間違えて、V₀端子に10Vを入れてしまった話</a></li>
+<li><a href="pukapuka-diary.html#seven-eleven-completion-20260821"><time>2026.08.21</time>セブンイレブン竣工検査。RPR・OVGRリレー試験</a></li>
+<li><a href="pukapuka-diary.html#relay-training-20261005"><time>2026.10.05</time>保護継電器の研修。受電形式から継電器試験まで</a></li>
+<li><a href="pukapuka-diary.html#ipr2000-contact-mode-20261007"><time>2026.10.07</time>IP-R2000のコンタクトモードを全部まとめる</a></li>
+<li><a href="pukapuka-diary.html#autov-ocr-tester-capacity-20261007"><time>2026.10.07</time>AUTO.Vの51連動試験でいう「容量」とは</a></li>
+<li><a href="pukapuka-diary.html#voltage-trip-fuse-clip-20261020"><time>2026.10.20</time>電圧引外しの連動試験を回路から考える</a></li>
+<li><a href="pukapuka-diary.html#tc-burn-67-20261025"><time>2026.10.25</time>67の試験でトリップコイルが焼けた</a></li>
+<li><a href="pukapuka-diary.html#ocr-ct-trip-wiring-20261122"><time>2026.11.22</time>3端子OCRの時間試験とトリップ配線</a></li>
+<li><a href="pukapuka-diary.html#dut-relay-dutt1-20261214"><time>2026.12.14</time>富士電機DUTをDUTT1とIP-R2000で試験</a></li>
+<li><a href="pukapuka-diary.html#relay-3e-wps22-20261215"><time>2026.12.15</time>3Eリレー SE-KP1NをWPS-22で試験</a></li>
+</ul>
+<p class="keyline">型式から探すときは <a href="protective-relay.html">保護継電器・絶縁監視</a>、試験の手順から探すときは <a href="test-measurement.html">試験方法・測定器具</a> へ。</p>
+</section>
+
+</main><footer>うきわメモ / 2026年12月15日作成 / 判定は各リレーの取扱説明書と事業所の基準を優先します。</footer>
+<script>
+(function(){
+ var q=document.getElementById('aq'),none=document.getElementById('anone');
+ if(!q)return;
+ q.addEventListener('input',function(){
+  var v=q.value.trim().toLowerCase(),hit=0;
+  document.querySelectorAll('.agroup').forEach(function(g){
+   var n=0;g.querySelectorAll('.acard').forEach(function(c){var ok=!v||c.textContent.toLowerCase().indexOf(v)>=0;c.hidden=!ok;if(ok)n++});
+   g.hidden=n===0;hit+=n;
+  });
+  none.style.display=hit?'none':'block';
+ });
+})();
+</script>
+</body></html>

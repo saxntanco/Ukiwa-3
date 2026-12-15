@@ -205,6 +205,18 @@ window.UkiwaContents = [
     ]
   },
   {
+    "path": "relay-anchoko.html",
+    "title": "リレー試験アンチョコ一覧",
+    "category": "保護・配線",
+    "description": "これまで作ったリレーのアンチョコ・試験シートを、種類別に1ページで探す。",
+    "tags": "アンチョコ 一覧 OVGR RPR K2 DUT 3E 系統連系 試験シート",
+    "related": [
+      "protective-relay.html",
+      "relay-quickref.html",
+      "relay-judge-range.html"
+    ]
+  },
+  {
     "path": "3e-relay-test-sheet.html",
     "title": "3Eリレー 試験シート（SE-KP1N・WPS-22）",
     "category": "保護・配線",
