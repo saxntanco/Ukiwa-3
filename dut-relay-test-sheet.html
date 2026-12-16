@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DUT保護継電器 試験シート｜うきわメモ</title>
-<meta name="claude:search" content="保護継電器の現場用試験シート。過電流・不足電圧・過電圧継電器ごとに、配線図、3ステップの試験方法、合格範囲を秒やアンペアの幅で示す早見表と計算欄、記録欄をまとめ、整定値の変更方法などパネル操作のアンチョコも付けた。スマホではタブで切り替え、印刷するとA4のシートになる。点検チェックシート・作業手順カード。">
-<meta name="description" content="富士電機DUTシリーズ（6形）のOCR・UVR・OVRを、試験ツールDUTT1とIP-R2000で単体試験するための現場シート。つなぎ方・試験方法・管理値（何秒〜何秒）・パネル操作のアンチョコ。">
+<meta name="claude:search" content="保護継電器の現場用試験シート。過電流・不足電圧・過電圧・地絡過電圧・地絡方向・地絡過電流継電器ごとに、配線図、3ステップの試験方法、合格範囲を秒やアンペアの幅で示す早見表と計算欄、記録欄をまとめ、整定値の変更方法などパネル操作のアンチョコも付けた。スマホではタブで切り替え、印刷するとA4のシートになる。点検チェックシート・作業手順カード。">
+<meta name="description" content="富士電機DUTシリーズ（6形）のOCR・UVR・OVR・OVGR・DGR・OCGRを、試験ツールDUTT1とIP-R2000で単体試験するための現場シート。つなぎ方・試験方法・管理値（何秒〜何秒）・パネル操作のアンチョコ。">
 <script src="island-pages.js?v=20260930-content"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
@@ -171,6 +171,7 @@ const SHEETS=[
   {h:'動作時間',p:'OVR/UVR/DGR調整器で110V、電圧電流調整器で試験電圧。STARTで急変して測る。',m:'接点 a/b AUTO',on:1}],
  limits:[{k:'動作値',v:'95〜105%',s:'整定値に対して'},{k:'定限時 動作時間',v:'整定±0.07秒',s:'110V→整定の70%。0秒整定は0.070秒以下'},{k:'反限時 動作時間',v:'下の早見表',s:'110V→整定の70%・0V'},{k:'復帰値',v:'105%以下',s:'動作値に対して'}],
  pts:[{v:.7,t10:12.45,lab:'70%',eps:[6,6,8,10,11,13,14,16,17,19,20]},{v:.5,t10:8.47,lab:'50%',ref:1,eps:[6,6,8,9,10,11,12,13,14,15,16]},{v:0,t10:6.35,lab:'0V',eps:[6,6,7,7,8,8,9,9,10,10,10]}],
+ dtMul:.7,
  calc:{def:{vset:'85',ch:'C00',tn:'2'}},
  rec:['盤名','整定','動作値','時間 70%','時間 0V','復帰','判定'],
  warn:['入力は143V（定格の1.3倍）まで。','電圧コードはSTART前でも充電していることがある。付け外しは調整器2つを0にしてから。']},
@@ -182,22 +183,61 @@ const SHEETS=[
   {h:'動作値',p:'0Vからゆっくり上げ、START（黄）が点いた値を読む。下げて消えた値が復帰値。',m:'接点 OFF'},
   {h:'動作時間',p:'OVR/UVR/DGR調整器は0。電圧電流調整器で試験電圧を合わせ、STARTで急変して測る。',m:'接点 a/b AUTO',on:1}],
  limits:[{k:'動作値',v:'95〜105%',s:'整定値に対して'},{k:'定限時 動作時間',v:'整定±0.07秒',s:'0V→整定の120%。0秒整定は0.070秒以下'},{k:'反限時 動作時間',v:'下の早見表',s:'0V→整定の120%・150%'},{k:'復帰値',v:'95%以上',s:'動作値に対して'}],
- pts:[{v:1.2,t10:20,lab:'120%',eps:[6,6,8,10,11,13,14,16,17,19,20]},{v:1.3,t10:12.75,lab:'130%',ref:1,eps:[6,6,8,9,10,12,13,14,16,17,18]},{v:1.5,t10:7.04,lab:'150%',eps:[6,6,7,8,9,10,11,12,13,14,15]}],
+ pts:[{v:1.2,t10:20,lab:'120%',judge:[10,7,4,1],eps:[6,6,8,10,11,13,14,16,17,19,20]},{v:1.3,t10:12.75,lab:'130%',judge:[10],eps:[6,6,8,9,10,12,13,14,16,17,18]},{v:1.5,t10:7.04,lab:'150%',judge:[10,7,4,1],eps:[6,6,7,8,9,10,11,12,13,14,15]}],
+ dtMul:1.2,
  calc:{def:{vset:'130',ch:'C00',tn:'1'}},
  rec:['盤名','整定','動作値','時間 120%','時間 150%','復帰','判定'],
- warn:['入力は330V（定格の3倍）まで連続。','150Vを超える試験電圧は、電圧計を300Vレンジにしてから出す。']}
+ warn:['入力は330V（定格の3倍）まで連続。','150Vを超える試験電圧は、電圧計を300Vレンジにしてから出す。']},
+{key:'ovgr',kind:'ovgr',badge:'64',name:'地絡過電圧継電器（OVGR）',color:'#7048e8',type:'DUTUGGGB-65（190V形はDUTUGGDB-65）',spec:'定格110V／190V・50Hz／整定5〜70V',
+ relays:['64'],
+ wires:[{p:'V出力',c:'2517',t:'①',w:'零相電圧入力'},{p:'アース',c:'2521',t:'②',w:'零相電圧 共通'},{p:'トリップ',c:'2522 赤',t:'⑪',w:'トリップ共通',hot:1},{p:'トリップ',c:'2522 白',t:'⑫',w:'動作',hot:1},{p:'AUX',c:'2520 赤 DC110V',t:'⑨',w:'制御電源 ＋'},{p:'AUX',c:'2520 黒',t:'⑩',w:'制御電源 −'},{p:'',c:'接地線',t:'⑱',w:'接地'}],
+ setup:[['試験項目','OVR/UVR'],['OVR/UVR/DGR切換','OVR/UVR'],['電圧計','150V'],['補助電源','DC110V']],
+ steps:[{h:'特性を確認',p:'時間特性がC00（定限時）かC1（反限時）か。出荷時はC1・70V・n=10。',m:'整定表示で'},
+  {h:'動作値',p:'0Vからゆっくり上げ、START（黄）が点いた値を読む。下げて消えた値が復帰値。',m:'接点 OFF'},
+  {h:'動作時間',p:'OVR/UVR/DGR調整器は0。試験電圧（反限時120・150・200%、定限時150%）を合わせ、STARTで急変。',m:'接点 a/b AUTO',on:1}],
+ limits:[{k:'動作値',v:'95〜105%',s:'整定値に対して'},{k:'定限時 動作時間',v:'整定±0.07秒',s:'0V→整定の150%。0秒整定は0.070秒以下'},{k:'反限時 動作時間',v:'下の早見表',s:'0V→整定の120%・150%・200%'},{k:'復帰値',v:'95%以上',s:'動作値に対して'}],
+ pts:[{v:1.2,t10:22.727,lab:'120%',judge:[10],eps:[6,6,8,10,11,13,14,16,17,19,20]},{v:1.5,t10:8,lab:'150%',judge:[10,7,4,1],eps:[6,6,7,8,9,10,11,12,13,14,15]},{v:2,t10:3.333,lab:'200%',judge:[10,7,4,1],eps:[6,6,7,7,8,8,9,9,10,10,10]}],
+ dtMul:1.5,
+ calc:{def:{vset:'20',ch:'C00',tn:'1'}},
+ rec:['盤名','整定','動作値','時間 120%','時間 150%','時間 200%','復帰','判定'],
+ warn:['入力は定格の1.3倍まで連続（110V形143V・190V形247V）、1.5倍は10秒まで。整定は最大70Vなので、200%でも140V（150Vレンジで足りる）。','OVR（59）と同じ①-②だが、整定が5〜70Vと低い。OVRの感覚で100V以上を入れない。','反限時の式は t＝10／(V²−1)×n／10。OVRと式が違う（n=10・150%でOVGRは8.0秒、OVRは7.04秒）。'],
+ src:'管理値はDUT地絡過電圧継電器-6形 取扱説明書（IND-TN2DUT_G6）の表2-3・表9-3・表9-4による。協会の判定基準があればそちらを優先。'},
+{key:'dgr',kind:'dgr',badge:'67G',name:'地絡方向継電器（DGR）',color:'#0b7285',type:'DUTUDTAA-65 など',spec:'3Vo 110V／190V・3Io 2A・50Hz／Vo 5〜30V・Io 1〜10mA（BA・BB形は10〜100mA）・θ 45〜75°・0〜3秒',
+ relays:['67G'],
+ wires:[{p:'V出力',c:'電圧 ±（極性）側',t:'①',w:'零相電圧 3Vo ＋'},{p:'V出力',c:'電圧 COM',t:'②',w:'零相電圧 共通'},{p:'I出力',c:'電流 ±（極性）側',t:'③',w:'零相電流 3Io ＋'},{p:'I出力',c:'電流 COM',t:'④',w:'零相電流 共通'},{p:'トリップ',c:'2522 赤',t:'⑪',w:'トリップ共通',hot:1},{p:'トリップ',c:'2522 白',t:'⑫',w:'動作',hot:1},{p:'AUX',c:'2520 赤 DC110V',t:'⑨',w:'制御電源 ＋'},{p:'AUX',c:'2520 黒',t:'⑩',w:'制御電源 −'},{p:'',c:'接地線',t:'⑱',w:'接地'}],
+ setup:[['試験項目','DGR'],['OVR/UVR/DGR切換','DGR'],['位相','同相（反転OFF）'],['電圧計','150V（190V形は300V）'],['補助電源','DC110V']],
+ steps:[{h:'整定を確認',p:'電圧・電流・位相角θ・時間を整定表示で読む。極性は①と③が＋側。',m:'整定表示で'},
+  {h:'動作値',p:'電圧を定格で入れて電流を0から上げ、「動作電流」LEDが点いた値がIo。次に電流を整定の10倍にして電圧を0から上げた値がVo。',m:'接点 OFF'},
+  {h:'動作時間',p:'電圧を定格、電流を整定の10倍に合わせ、STARTで同時に急変。最後に位相を反転して動かないことを見る。',m:'接点 a/b AUTO',on:1}],
+ limits:[{k:'電流動作値',v:'90〜110%',s:'Io整定に対して（電圧は定格）'},{k:'電圧動作値',v:'90〜110%',s:'Vo整定に対して（電流は整定の10倍）'},{k:'動作時間',v:'整定+0.2±0.35秒',s:'0.3〜3秒整定。0.2秒は±0.25、0.1秒は±0.15、0秒は0.15〜0.25秒'},{k:'位相反転',v:'不動作',s:'位相特性はθ+80°／θ+280°の±5°（位相可変の試験器で）'}],
+ calc:{def:{rate:'110',vset:'10',iset:'5',th:'60',tn:'0.5'}},
+ rec:['盤名','整定','Io動作値','Vo動作値','動作時間','反転 不動作','判定'],
+ warn:['IP-R2000は位相反転スイッチだけで、角度を連続で変えられない。動作位相角と最大感度角θまで管理するなら、位相を変えられる試験器（GCR-miniなど）で測る。','電流はZCTを通さない単体の値（mA）が管理値。ZCT一次から入れると参考試験になり、動作値は整定の54〜137倍、位相は±20°に広がる（取説 表10-3 注2）。','電圧は定格の1.15倍まで連続（110V形127V・190V形219V）、1.5倍は5秒まで。電流は2Aまで連続。','IP-R2000で数mAを読めるレンジ・コードの組み合わせは、試験器の取扱説明書で確かめてから。'],
+ src:'管理値はDUT地絡方向継電器-6形 取扱説明書（IND-TN2DUT_D6）の表2-3・表10-3・図3-1による。協会の判定基準があればそちらを優先。'},
+{key:'ocgr',kind:'ocr',badge:'51G',name:'地絡過電流継電器（OCGR）',color:'#2b8a3e',type:'DUTUE□□□-65（形式で定格・整定が違う）',spec:'定格5A／1A・50Hz／限時0.02〜4A・瞬時0.1〜20A（形式による）',
+ relays:['51G'],
+ wires:[{p:'OCR',c:'2523 白',t:'③',w:'電流入力'},{p:'アース',c:'2521',t:'④',w:'電流入力 共通'},{p:'トリップ',c:'2522 赤',t:'⑪',w:'トリップ共通',hot:1},{p:'トリップ',c:'2522 白',t:'⑫',w:'限時（瞬時⑬）',hot:1},{p:'AUX',c:'2520 赤 DC110V',t:'⑨',w:'制御電源 ＋'},{p:'AUX',c:'2520 黒',t:'⑩',w:'制御電源 −'},{p:'',c:'接地線',t:'⑱',w:'接地'}],
+ setup:[['試験項目','OCR'],['R相/T相','R相'],['補助電源','DC110V'],['電流計','試験値に合わせる']],
+ steps:[{h:'動作値',p:'先に0→定格電流→0をゆっくり流して残留磁気を消す。0から上げてSTART（黄）が点いた値。',m:'接点 OFF'},
+  {h:'動作時間',p:'SETで試験電流を合わせ、TESTに戻してSTART。止まったカウンタを読む。',m:'接点 a/b AUTO',on:1},
+  {h:'瞬時',p:'白を⑬へ。上げてブザーが鳴った値が動作値。200%で時間を測る。',m:'値 C.CHECK／時間 a/b',on:1}],
+ limits:[{k:'動作値',v:'95〜105%',s:'整定値に対して（限時・瞬時とも）'},{k:'限時 動作時間',v:'下の早見表',s:'300・500・1000%で測る'},{k:'瞬時 動作時間',v:'整定±5%',s:'200%で。幅の最小と0秒整定はG形80ms・X形40ms'},{k:'復帰値',v:'95%以上',s:'動作値に対して'}],
+ calc:{def:{rate:'5A',h2:'G',iset:'0.4',ch:'C1',tn:'10',inst:'2',instT:'0'}},
+ rec:['盤名','整定','動作値','300%','500%','1000%','瞬時 値／時間','復帰','判定'],
+ warn:['5A定格は50A以下、1A定格は10A以下。1回60秒以内・間隔60秒以上（取説9.5項）。','形式7・8桁目で整定範囲が違う（AA：限時0.1〜0.8A、BB：0.5〜4A、FF：0.02〜0.16A、GG：0.1〜0.8A）。銘板の形式を先に見る。','形式6桁目がG（第2高調波ロックあり）かX（なし）かで、定限時・瞬時の幅が違う。'],
+ src:'管理値はDUT地絡過電流継電器-6形 取扱説明書（IND-TN2DUT_E6）の表2-3・図3-1〜3-8・表9-3・9.5項による。協会の判定基準があればそちらを優先。'}
 ];
 const OPS=[
  {h:'整定値を見る',w:'試験の前と後に。見るだけなら値は変わらない',s:['[SELECT/SETTING]を2秒以上押す → 1項目めが出る','[SELECT/SETTING]を押すたびに次の項目へ','[SET/END]で終わる（5分さわらなくても終わる）']},
  {h:'整定値を変える',w:'協会・お客様の指示がある場合だけ',s:['[SELECT/SETTING]を2秒以上 → 押して変えたい項目を出す','[SHIFT]＋[SELECT/SETTING] → 変更開始（点滅）','[∧/∨]で増やす、[SHIFT]＋[∧/∨]で減らす（押し続けると早送り）','[SET/END]でその項目を確定','[SELECT/SETTING]を押して全項目を見直す','[SHIFT]＋[SET/END]で変更モード終了 → 5秒後に新しい値で動く'],t:'変更中は古い値のまま動いている。時間特性（C00/C1）を先に決めてから動作時間を変える（単位が秒とnで違う）。'},
- {h:'強制動作（シーケンス確認）',w:'遮断器連動の確認などに。盤に入ったままだと遮断器が開く',danger:1,s:['[SELECT/SETTING]を2秒以上 → 動作させたい要素を出す（OCRの限時は、さらに2回押す）','[SHIFT]＋[OPERATE] → 「OPE」表示、トリップ接点が閉じる','[OPERATE]で止める','[SET/END]で終わる']},
+ {h:'強制動作（シーケンス確認）',w:'遮断器連動の確認などに。盤に入ったままだと遮断器が開く',danger:1,s:['[SELECT/SETTING]を2秒以上 → 動作させたい要素を出す（OCR・OCGRの限時はさらに2回、DGRは1回押して電流動作値を出す）','[SHIFT]＋[OPERATE] → 「OPE」表示、トリップ接点が閉じる','[OPERATE]で止める','[SET/END]で終わる']},
  {h:'強制復帰（出力ロック）',w:'点検中に誤って出力させたくないとき',s:['[SHIFT]＋[OPERATE]を2秒以上 → 「Loc」点滅、出力ロック','解除は[OPERATE]だけを2秒以上'],t:'「Loc」のままだと特性試験で接点が閉じない。電源を切っても残るので、盤に戻す前に必ず解除。'},
  {h:'動作表示を消す',w:'試験のたびに',s:['[INDICATION RESET]を押す（前面カバーの角穴からも押せる）']},
  {h:'異常表示が出たら',w:'ALARM（赤）点灯・数字表示',s:['Er5：整定値の照合異常 → 整定値を書き直すと復帰','Er6：整定値データ異常 → 復帰できない。メーカーへ','Er7：A/D変換部の異常 → 直っていれば[INDICATION RESET]で復帰','表示なしでALARMだけ点灯：CPUなどの重故障 → メーカーへ'],t:'制御電源の入切りでALARMが一瞬点くのは正常。'}
 ];
-const ORDER=[['OCR','瞬時の動作値 → 瞬時の動作時間 → 限時の動作値 → 時間特性（C00/C1〜C6）→ 限時の動作時間（秒またはn）→ 復帰時間'],['UVR・OVR','動作値 → 時間特性（C00/C1）→ 動作時間（秒またはn）→ 復帰時間']];
-const FACTORY=[['OCR','瞬時80A・3.0秒、限時12A・C1・n=10、復帰1.0秒'],['UVR','15V・C1・n=10・復帰1.0秒'],['OVR','150V・C1・n=10・復帰1.0秒']];
-const FOOT='管理値はDUT取扱説明書（IND-TN2DUT*A6b・U6c・V6b）の表9-3・表9-4による。協会の判定基準があればそちらを優先。';
+const ORDER=[['OCR・OCGR','瞬時の動作値 → 瞬時の動作時間 → 限時の動作値 → 時間特性（C00/C1〜C6）→ 限時の動作時間（秒またはn）→ 復帰時間'],['UVR・OVR・OVGR','動作値 → 時間特性（C00/C1）→ 動作時間（秒またはn）→ 復帰時間'],['DGR','電圧動作値 → 電流動作値 → 最大感度位相角θ → 動作時間 → 復帰時間']];
+const FACTORY=[['OCR','瞬時80A・3.0秒、限時12A・C1・n=10、復帰1.0秒'],['UVR','15V・C1・n=10・復帰1.0秒'],['OVR','150V・C1・n=10・復帰1.0秒'],['OVGR','70V・C1・n=10・復帰1.0秒（110V形・190V形とも）'],['DGR','30V・10mA（10〜100mA形は100mA）・θ60°・3.0秒・復帰1.0秒'],['OCGR','C1・n=10・瞬時3.0秒・復帰1.0秒。限時／瞬時はAA形0.8A／4A、BB形4A／20A、FF形0.16A／0.8A、GG形0.8A／4A']];
+const FOOT='管理値はDUT取扱説明書（IND-TN2DUT*A6b・U6c・V6b）の表9-3・表9-4による。電圧継電器の反限時の許容差は表9-4注1の式（JEC-2511）で計算。協会の判定基準があればそちらを優先。';
 /* ===== データここまで ===== */
 
 const $=id=>document.getElementById(id);
@@ -211,7 +251,6 @@ const ocrT=(ch,I,n)=>{const [k,m]=CH[ch];const t=(m==='p'?k/(I**.02-1):m==='l'?k
 const ocrRange=(ch,m,n)=>{const t=ocrT(ch,m,n),p={3:12,5:7,10:5}[m],e=Math.max(t*p/100,.1);return [t,Math.max(t-e,0),t+e]};
 const NE=[.5,1,2,3,4,5,6,7,8,9,10];
 const eps=(tab,n)=>{if(n>=10)return tab[10];if(n<=1)return tab[1];for(let i=1;i<10;i++)if(n<=NE[i+1]){const a=NE[i],b=NE[i+1];return +(tab[i]+(tab[i+1]-tab[i])*(n-a)/(b-a)).toFixed(1)}return tab[10]};
-const vT=(kind,v,n)=>(kind==='uvr'?6.35/(1-v*v):8.8/(v*v-1))*n/10;
 
 function wireSvg(s){
  const h=s.wires.length*44+40;
@@ -219,45 +258,73 @@ function wireSvg(s){
  s.wires.map((w,i)=>{const y=46+i*44,col=w.hot?s.color:'#8a939b',x1=w.p?74:200;
   return `${w.p?`<text x="0" y="${y+5}" font-size="14" fill="currentColor">${esc(w.p)}</text><circle cx="74" cy="${y}" r="4" fill="${col}"/>`:`<path d="M${x1} ${y-10}v20M${x1-7} ${y-6}v12M${x1-14} ${y-3}v6" stroke="#8a939b" stroke-width="2"/>`}<line x1="${x1}" y1="${y}" x2="272" y2="${y}" stroke="${col}" stroke-width="${w.hot?3:2}"/><text x="${(x1+272)/2}" y="${y-8}" text-anchor="middle" font-size="12.5" fill="var(--mut)">${esc(w.c)}</text><circle cx="292" cy="${y}" r="17" fill="${w.hot?s.color:'var(--soft)'}" stroke="${col}" stroke-width="2"/><text x="292" y="${y+6}" text-anchor="middle" font-size="17" font-weight="900" fill="${w.hot?'#fff':'currentColor'}">${esc(w.t)}</text><text x="316" y="${y+5}" font-size="14" font-weight="700" fill="currentColor">${esc(w.w)}</text>`}).join('')+'</svg>';
 }
-let ocrCh='C1';
+const chOf={};
+const isJ=(p,n)=>!p.ref&&(!p.judge||p.judge.includes(n));
+/* 表9-4注1（JEC-2511）：n≦10は基準時間T10に対する%、n>10は公称時間に対する% */
+const vRange=(p,n)=>{const t=p.t10*n/10,e=eps(p.eps,n),d=e/100*p.t10*Math.max(1,n/10);return [t,Math.max(t-d,0),t+d,e]};
+const ocrP=s=>{if(s.key!=='ocgr')return {max:50,dtMin:.05,dt0:.05,inMin:.04,in0:.04};
+ const g=$(s.key+'-h2').value==='G',a1=$(s.key+'-rate').value==='1A';
+ return {max:a1?10:50,dtMin:g?.08:.05,dt0:g?.08:.05,inMin:g?.08:.04,in0:g?.08:.04}};
+const dgrTol=T=>{const r=Math.round(T*10)/10;return r>=.3?.35:r>=.2?.25:r>=.1?.15:.05};
 function nomTable(s){
- if(s.kind==='ocr'){
-  return `<div class="seg" id="seg">${Object.keys(CH).map(k=>`<button type="button" data-ch="${k}" aria-pressed="${k===ocrCh}">${k} ${CH[k][2]}</button>`).join('')}</div>
-  <div class="scroll"><table class="nom"><thead><tr><th>レバー n</th><th>300%</th><th>500%</th><th>1000%</th></tr></thead><tbody>${NS.map(n=>`<tr class="${n===10?'base':''}"><td>${n}</td>${[3,5,10].map(m=>{const [t,lo,hi]=ocrRange(ocrCh,m,n);return `<td><b>${rng(lo,hi,'',3)}秒</b><small>公称 ${sec(t)}</small></td>`}).join('')}</tr>`).join('')}</tbody></table></div>
-  <p class="note">${ocrCh} ${CH[ocrCh][2]}。許容差は300%が±12%、500%が±7%、1000%が±5%（幅が±0.1秒より狭いときは±0.1秒）。定限時（C00）は300%で整定秒±5%（最小±0.05秒）。</p>`;
+ if(s.kind==='ocr'){const ch=chOf[s.key]||'C1';
+  return `<div class="seg">${Object.keys(CH).map(k=>`<button type="button" data-ch="${k}" aria-pressed="${k===ch}">${k} ${CH[k][2]}</button>`).join('')}</div>
+  <div class="scroll"><table class="nom"><thead><tr><th>レバー n</th><th>300%</th><th>500%</th><th>1000%</th></tr></thead><tbody>${NS.map(n=>`<tr class="${n===10?'base':''}"><td>${n}</td>${[3,5,10].map(m=>{const [t,lo,hi]=ocrRange(ch,m,n);return `<td><b>${rng(lo,hi,'',3)}秒</b><small>公称 ${sec(t)}</small></td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="note">${ch} ${CH[ch][2]}。許容差は300%が±12%、500%が±7%、1000%が±5%（幅が±0.1秒より狭いときは±0.1秒）。定限時（C00）は300%で整定秒±5%（最小±${s.key==='ocgr'?'0.08秒、X形は±0.05秒':'0.05秒'}）。</p>`;
  }
- return `<div class="scroll"><table class="nom"><thead><tr><th>レバー n</th>${s.pts.map(p=>`<th class="${p.ref?'ref':''}">${p.lab}${p.ref?'（参考）':''}</th>`).join('')}</tr></thead><tbody>${NS.map(n=>`<tr class="${n===10?'base':''}"><td>${n}</td>${s.pts.map(p=>{const t=p.t10*n/10,e=eps(p.eps,n);return `<td class="${p.ref?'ref':''}"><b>${rng(t*(1-e/100),t*(1+e/100),'',3)}秒</b><small>公称 ${sec(t)}（±${e}%）</small></td>`}).join('')}</tr>`).join('')}</tbody></table></div>
- <p class="note">取扱説明書の表9-4による。表9-4は網掛けの値だけが判定基準なので、実物で確認する。</p>`;
+ if(s.kind==='dgr'){
+  const TS=[0,.1,.2,.3,.5,1,1.5,2,2.5,3],TH=[45,50,55,60,65,70,75];
+  return `<div class="scroll"><table class="nom"><thead><tr><th>時間整定</th><th>合格範囲</th><th>公称</th></tr></thead><tbody>${TS.map(T=>{const c=T+.2,d=dgrTol(T);return `<tr class="${T===.5?'base':''}"><td>${T}秒</td><td><b>${rng(c-d,c+d,'',2)}秒</b></td><td><small>${c.toFixed(1)}秒±${d}</small></td></tr>`}).join('')}</tbody></table></div>
+  <h3 style="font-size:15px;margin:18px 0 8px">位相特性（位相を変えられる試験器で。参考）</h3>
+  <div class="scroll"><table class="nom"><thead><tr><th>θ 整定</th><th>進み側の境界</th><th>遅れ側の境界</th></tr></thead><tbody>${TH.map(h=>`<tr class="${h===60?'base':''}"><td>${h}°</td><td><b>Io進み ${h+75}〜${h+85}°</b></td><td><b>Io遅れ ${75-h}〜${85-h}°</b></td></tr>`).join('')}</tbody></table></div>
+  <p class="note">位相はVo基準でIoが進む向き。境界はθ+80°とθ+280°（＝θ−80°）の±5°。電圧は定格の30%、電流は整定の10倍で測る。θ＝（進み側＋遅れ側−360°）÷2 で求め、整定±5°。</p>`;
+ }
+ const anyJ=s.pts.some(p=>p.judge);
+ return `<div class="scroll"><table class="nom"><thead><tr><th>レバー n</th>${s.pts.map(p=>`<th class="${p.ref?'ref':''}">${p.lab}${p.ref?'（参考）':''}</th>`).join('')}</tr></thead><tbody>${NS.map(n=>`<tr class="${n===10?'base':''}"><td>${n}</td>${s.pts.map(p=>{const [t,lo,hi,e]=vRange(p,n);return `<td class="${isJ(p,n)?'':'ref'}"><b>${rng(lo,hi,'',3)}秒</b><small>公称 ${sec(t)}（±${e}%）</small></td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+ <p class="note">${anyJ?`判定に使うのは黒字の値だけ（${s.pts.map(p=>`${p.lab}はn=${p.judge?p.judge.join('・'):'全部'}`).join('、')}）。灰色は参考。`:'表9-4は網掛けの値だけが判定基準なので、実物で確認する。'}許容差±ε%は、n≦10では基準時間（n=10の公称時間）に対する%（表9-4注1・JEC-2511）。例：n=1でも幅はn=10の時間のε%。</p>`;
 }
 function calcHtml(s){
- const d=s.calc.def,f=(id,l,v,extra='')=>`<label>${l}<input id="${s.key}-${id}" inputmode="decimal" value="${esc(v)}" ${extra}></label>`;
+ const d=s.calc.def,f=(id,l,v)=>`<label>${l}<input id="${s.key}-${id}" inputmode="decimal" value="${esc(v)}"></label>`;
+ const sl=(id,l,opts,v)=>`<label>${l}<select id="${s.key}-${id}">${opts.map(o=>`<option value="${o[0]}" ${o[0]===v?'selected':''}>${o[1]}</option>`).join('')}</select></label>`;
+ if(s.kind==='dgr')return `<div class="calc"><div class="inputs">${sl('rate','定格電圧（3Vo）',[['110','110V'],['190','190V']],d.rate)+f('vset','電圧動作値（V）',d.vset)+f('iset','電流動作値（mA）',d.iset)+f('th','位相角θ（°）',d.th)+f('tn','動作時間（秒）',d.tn)}</div><table class="res" id="${s.key}-res"></table></div>`;
  const chs=s.kind==='ocr'?['C00',...Object.keys(CH)]:['C00','C1'];
  const sel=`<label>時間特性<select id="${s.key}-ch">${chs.map(c=>`<option ${c===d.ch?'selected':''}>${c}</option>`).join('')}</select></label>`;
- return `<div class="calc"><div class="inputs">${s.kind==='ocr'?f('iset','限時 動作値（A）',d.iset)+sel+f('tn','動作時間（秒かn）',d.tn)+f('inst','瞬時（A・空欄でロック）',d.inst)+f('instT','瞬時 時間（秒）',d.instT)
+ const gx=s.key==='ocgr'?sl('rate','定格',[['5A','5A'],['1A','1A']],d.rate)+sl('h2','形式6桁目',[['G','G（2高調波ロックあり）'],['X','X（なし）']],d.h2):'';
+ return `<div class="calc"><div class="inputs">${s.kind==='ocr'?gx+f('iset','限時 動作値（A）',d.iset)+sel+f('tn','動作時間（秒かn）',d.tn)+f('inst','瞬時（A・空欄でロック）',d.inst)+f('instT','瞬時 時間（秒）',d.instT)
   :f('vset','動作値（V）',d.vset)+sel+f('tn','動作時間（秒かn）',d.tn)}</div><table class="res" id="${s.key}-res"></table></div>`;
 }
 function calcRows(s){
- const g=id=>$(s.key+'-'+id),R=[],ch=g('ch').value,n=num(g('tn').value);
+ const g=id=>$(s.key+'-'+id),R=[];
+ if(s.kind==='dgr'){
+  const RV=num(g('rate').value),V=num(g('vset').value),I=num(g('iset').value),th=num(g('th').value),T=num(g('tn').value);
+  if(I!=null)R.push(['電流動作値',`Vo ${RV}V・同相`,rng(I*.9,I*1.1,'mA',2)]);
+  if(V!=null&&I!=null)R.push(['電圧動作値',`Io ${+(I*10).toFixed(1)}mA・同相`,rng(V*.9,V*1.1,'V',1)]);
+  if(T!=null&&I!=null){const c=T+.2,d=dgrTol(T);R.push(['動作時間',`0→${RV}V・${+(I*10).toFixed(1)}mA`,rng(c-d,c+d,'秒',2)])}
+  R.push(['位相反転','反転ON','不動作']);
+  if(th!=null){R.push(['進み側（参考）','Vo 30%・Io×10',`Io進み${th+80}±5°`]);R.push(['遅れ側（参考）','Vo 30%・Io×10',`Io遅れ${80-th}±5°`])}
+  return R;
+ }
+ const ch=g('ch').value,n=num(g('tn').value);
  if(s.kind==='ocr'){
-  const I=num(g('iset').value);if(I==null)return R;
-  R.push(['限時 動作値','START点灯',rng(I*.95,I*1.05,'A',2)]);
+  const P=ocrP(s),I=num(g('iset').value);if(I==null)return R;
+  R.push(['限時 動作値','START点灯',rng(I*.95,I*1.05,'A',3)]);
   if(n!=null)for(const m of ch==='C00'?[3]:[3,5,10]){const c=I*m;
-   if(c>50){R.push([`限時 ${m*100}%`,`${c.toFixed(1)}A`,'50A超のため試験不可',1]);continue}
-   if(ch==='C00')R.push([`限時 ${m*100}%`,`${c.toFixed(2)}A`,n===0?'0.050秒以下':rng(n-Math.max(n*.05,.05),n+Math.max(n*.05,.05),'秒',3)]);
+   if(c>P.max){R.push([`限時 ${m*100}%`,`${c.toFixed(2)}A`,`${P.max}A超のため試験不可`,1]);continue}
+   if(ch==='C00')R.push([`限時 ${m*100}%`,`${c.toFixed(2)}A`,n===0?`${P.dt0.toFixed(3)}秒以下`:rng(n-Math.max(n*.05,P.dtMin),n+Math.max(n*.05,P.dtMin),'秒',3)]);
    else{const [,lo,hi]=ocrRange(ch,m,n);R.push([`限時 ${m*100}%`,`${c.toFixed(2)}A`,rng(lo,hi,'秒',3)])}}
   const J=num(g('inst').value),T=num(g('instT').value);
   if(J==null)R.push(['瞬時','ロック','試験しない',1]);
-  else{R.push(['瞬時 動作値','ブザー',rng(J*.95,J*1.05,'A',2)]);
-   if(T!=null){if(J*2>50)R.push(['瞬時 200%',`${(J*2).toFixed(1)}A`,'50A超のため試験不可',1]);
-    else R.push(['瞬時 200%',`${(J*2).toFixed(2)}A`,T===0?'0.040秒以下':rng(T-Math.max(T*.05,.04),T+Math.max(T*.05,.04),'秒',3)])}}
-  R.push(['復帰値','START消灯',`${(I*.95).toFixed(2)}A以上`]);
+  else{R.push(['瞬時 動作値','ブザー',rng(J*.95,J*1.05,'A',3)]);
+   if(T!=null){if(J*2>P.max)R.push(['瞬時 200%',`${(J*2).toFixed(1)}A`,`${P.max}A超のため試験不可`,1]);
+    else R.push(['瞬時 200%',`${(J*2).toFixed(2)}A`,T===0?`${P.in0.toFixed(3)}秒以下`:rng(T-Math.max(T*.05,P.inMin),T+Math.max(T*.05,P.inMin),'秒',3)])}}
+  R.push(['復帰値','START消灯',`${(I*.95).toFixed(3)}A以上`]);
   return R;
  }
  const V=num(g('vset').value),uv=s.kind==='uvr';if(V==null)return R;
  R.push(['動作値','START点灯',rng(V*.95,V*1.05,'V',1)]);
  if(n!=null){
-  if(ch==='C00'){const v=V*(uv?.7:1.2);R.push([`動作時間 ${uv?'70%':'120%'}`,`${uv?'110V→':'0V→'}${v.toFixed(1)}V`,n===0?'0.070秒以下':rng(Math.max(n-.07,0),n+.07,'秒',3)])}
-  else for(const p of s.pts){const t=p.t10*n/10,e=eps(p.eps,n);R.push([`動作時間 ${p.lab}${p.ref?'（参考）':''}`,`${uv?'110V→':'0V→'}${(V*p.v).toFixed(1)}V`,rng(t*(1-e/100),t*(1+e/100),'秒',3)])}
+  if(ch==='C00'){const v=V*s.dtMul;R.push([`動作時間 ${Math.round(s.dtMul*100)}%`,`${uv?'110V→':'0V→'}${v.toFixed(1)}V`,n===0?'0.070秒以下':rng(Math.max(n-.07,0),n+.07,'秒',3)])}
+  else for(const p of s.pts){const [,lo,hi]=vRange(p,n);R.push([`動作時間 ${p.lab}${isJ(p,n)?'':'（参考）'}`,`${uv?'110V→':'0V→'}${(V*p.v).toFixed(1)}V`,rng(lo,hi,'秒',3)])}
  }
  R.push(['復帰値','START消灯',uv?`${(V*1.05).toFixed(1)}V以下`:`${(V*.95).toFixed(1)}V以上`]);
  return R;
@@ -272,15 +339,15 @@ function sheet(s,i){
  <div class="sec"><h3>試験方法</h3><div class="steps">${s.steps.map(x=>`<div class="step"><h4>${esc(x.h)}</h4><p>${esc(x.p)}</p><span class="mode ${x.on?'on':''}">${esc(x.m)}</span></div>`).join('')}</div></div>
  <div class="sec"><h3>管理値</h3><div class="limits">${s.limits.map(x=>`<div class="lim"><div class="k">${esc(x.k)}</div><div class="v">${esc(x.v)}</div><div class="s">${esc(x.s)}</div></div>`).join('')}</div></div>
  <div class="sec calcsec"><h3>この台の合格範囲（整定値を入れると計算）</h3>${calcHtml(s)}</div>
- <div class="sec back"><h3>反限時の早見表（レバーごとの合格範囲）</h3><div id="${s.key}-nom">${nomTable(s)}</div></div>
+ <div class="sec back"><h3>${s.kind==='dgr'?'動作時間の早見表（整定ごとの合格範囲）':'反限時の早見表（レバーごとの合格範囲）'}</h3><div id="${s.key}-nom">${nomTable(s)}</div></div>
  <div class="sec"><h3>注意</h3><ul class="warn">${s.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>
  <div class="sec"><h3>記録</h3><div class="scroll"><table class="rec"><thead><tr>${s.rec.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.relays.map(r=>`<tr><td>${esc(r)}</td>${s.rec.slice(1).map(()=>'<td></td>').join('')}</tr>`).join('')}</tbody></table></div></div>
- <p class="src">${esc(FOOT)}</p>
+ <p class="src">${esc(s.src||FOOT)}</p>
  </div></section>`;
 }
 function opsSheet(){
  return `<section class="sheet" id="ops" role="tabpanel" style="--c:#495057" hidden><div class="wrap">
- <div class="head"><div class="badge">操作</div><div><h2>パネル操作のアンチョコ</h2><div class="sub">DUTシリーズ共通（OCR・UVR・OVR）</div></div></div>
+ <div class="head"><div class="badge">操作</div><div><h2>パネル操作のアンチョコ</h2><div class="sub">DUTシリーズ共通（OCR・UVR・OVR・OVGR・DGR・OCGR）</div></div></div>
  <div class="ops">${OPS.map(o=>`<div class="op ${o.danger?'danger':''}"><h4>${esc(o.h)}</h4><p class="when">${esc(o.w)}</p><ol>${o.s.map(x=>`<li>${keys(x)}</li>`).join('')}</ol>${o.t?`<p class="tip">${esc(o.t)}</p>`:''}</div>`).join('')}</div>
  <div class="sec"><h3>整定値が表示される順番</h3><table class="order"><tbody>${ORDER.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>
  <div class="sec"><h3>工場出荷時の値（この値なら整定し忘れを疑う）</h3><table class="order"><tbody>${FACTORY.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>
@@ -292,7 +359,7 @@ const TABS=[...SHEETS.map(s=>({k:s.key,c:s.color,l:`${s.badge} ${s.name.replace(
 $('tabs').innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" id="t-${t.k}" aria-controls="${t.k}" aria-selected="${!i}" style="--c:${t.c}"><i></i>${esc(t.l)}</button>`).join('');
 $('sheets').innerHTML=SHEETS.map(sheet).join('')+opsSheet();
 for(const s of SHEETS){renderCalc(s);$(s.key).addEventListener('input',e=>{if(e.target.closest('.calc'))renderCalc(s)});$(s.key).addEventListener('change',e=>{if(e.target.closest('.calc'))renderCalc(s)})}
-$('ocr').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;ocrCh=b.dataset.ch;$('ocr-nom').innerHTML=nomTable(SHEETS[0])});
+for(const s of SHEETS.filter(x=>x.kind==='ocr'))$(s.key).addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;chOf[s.key]=b.dataset.ch;$(s.key+'-nom').innerHTML=nomTable(s)});
 function show(k){for(const t of TABS){$(t.k).hidden=t.k!==k;$('t-'+t.k).setAttribute('aria-selected',t.k===k)}}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){const k=b.getAttribute('aria-controls');show(k);location.hash=k}});
 const h=location.hash.slice(1);if(TABS.some(t=>t.k===h))show(h);

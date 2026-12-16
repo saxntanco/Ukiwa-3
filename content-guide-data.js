@@ -232,8 +232,8 @@ window.UkiwaContents = [
     "path": "dut-relay-test-sheet.html",
     "title": "DUT保護継電器 試験シート",
     "category": "保護・配線",
-    "description": "富士電機DUT（6形）のOCR・UVR・OVRを、DUTT1とIP-R2000で試験するつなぎ方・管理値・パネル操作。",
-    "tags": "富士電機 DUT DUTT1 OCR UVR OVR 51 27 59 IP-R2000 整定 管理値",
+    "description": "富士電機DUT（6形）のOCR・UVR・OVR・OVGR・DGR・OCGRを、DUTT1とIP-R2000で試験するつなぎ方・管理値・パネル操作。",
+    "tags": "富士電機 DUT DUTT1 OCR UVR OVR OVGR DGR OCGR GR 51 27 59 64 67G 51G IP-R2000 整定 管理値",
     "related": [
       "relay-judge-range.html",
       "relay-test-reference.html",
