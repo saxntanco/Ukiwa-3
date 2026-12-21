@@ -27,3 +27,4 @@
 @media(max-width:600px){.diary-contents{padding:16px 12px}}
 @media print{.dl-back,.dl-pager{display:none!important}}
 .entry [id]{scroll-margin-top:110px}
+.diary-js .entry.is-open{scroll-margin-top:190px}
