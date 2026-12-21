@@ -1,0 +1,29 @@
+/* ぷかぷか日誌：記事カード一覧・絞り込み・1記事表示（diary-list.js とセット） */
+.diary-contents h2{margin:0 0 12px}
+.diary-contents ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.diary-contents li{margin:0}
+.diary-contents li a{display:block;padding:11px 14px;border:1px solid var(--island-line-cbdbe4-100,#cbdbe4);border-radius:12px;line-height:1.5;color:var(--island-fg-173749-100,#173749)}
+.diary-contents li a:hover{border-color:var(--island-fg-0c648c-100,#0c648c)}
+.diary-contents li b{display:block;font-size:16px;font-weight:800}
+.dl-meta{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;color:var(--island-fg-294d62-100,#294d62)}
+.dl-meta time{font-weight:800;font-variant-numeric:tabular-nums}
+.dl-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.dl-filter button,.dl-more{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:8px 13px;border:1px solid var(--island-line-a9c2d0-100,#a9c2d0);border-radius:999px;background:var(--island-bg-eaf3f7-100,#eaf3f7);color:var(--island-fg-173749-100,#173749);cursor:pointer}
+.dl-filter button[aria-pressed="true"]{background:var(--island-fg-0c648c-100,#0c648c);border-color:var(--island-fg-0c648c-100,#0c648c);color:var(--island-bg-ffffff-100,#fff)}
+.dl-more{width:100%;margin-top:12px;border-radius:12px}
+.dl-count{margin:0 0 10px;font-size:13px}
+.dl-back{display:none}
+.diary-js .entry{display:none}
+.diary-js .entry.is-open{display:block;margin-top:0}
+.diary-reading .hero,.diary-reading .diary-contents{display:none}
+.diary-reading .dl-back{display:inline-flex;align-items:center;min-height:44px;margin:0 0 14px;padding:0 16px;border:1px solid var(--island-line-cbdbe4-100,#cbdbe4);border-radius:12px;background:var(--island-bg-ffffff-100,#fff);font-size:14px;font-weight:800}
+.diary-reading .wrap{padding-top:20px}
+.dl-pager{display:grid;gap:8px;margin-top:34px;padding-top:20px;border-top:1px solid var(--island-line-cbdbe4-100,#cbdbe4)}
+.dl-pager a{display:block;padding:11px 14px;border:1px solid var(--island-line-cbdbe4-100,#cbdbe4);border-radius:12px;font-size:15px;font-weight:700;line-height:1.5}
+.dl-pager small{display:block;font-size:12px;font-weight:400}
+.entry h2:focus{outline:none}
+.diary-contents :focus-visible,.dl-pager a:focus-visible,.dl-back:focus-visible{outline:3px solid #ce952d;outline-offset:2px}
+@media(min-width:760px){.diary-contents ol{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.diary-contents{padding:16px 12px}}
+@media print{.dl-back,.dl-pager{display:none!important}}
+.entry [id]{scroll-margin-top:110px}
