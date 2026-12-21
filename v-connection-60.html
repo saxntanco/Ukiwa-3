@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>V結線60°のしくみ｜うきわメモ</title>
+<meta name="description" content="電圧2相のリレー試験器で、V2の位相を60°ずらすと三相の線間電圧がそろう理由を、ベクトル図を動かして確かめる。RX47022の位相の符号（−60°）と結線つき。">
+<link rel="icon" href="favicon.svg">
+<meta name="claude:search" content="電圧2相のリレー試験器で、V2の位相を60°にすると三相の線間電圧がそろう理由を、ベクトル図を指で動かして確かめる学習ページ。角度を変えるとR-S・S-T・T-Rの電圧、波形、相順がその場で変わる。V結線シミュレーター、位相の符号、RX47022の設定と結線の説明つき。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="island-pages.js?v=20260930-content"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071d29);--sea:light-dark(#c9eefa,#0b3143);--ink:light-dark(#06283a,#eaf8fd);--sub:light-dark(#36586a,#a9cad8);--line:light-dark(#8fc4d8,#2c5f76);--card:light-dark(#fff,#071d29);--r:light-dark(#cf2222,#ff8077);--t:light-dark(#0a5cc0,#7cc0ff);--x:light-dark(#b3128c,#ff86dc);--on:light-dark(#fff,#071d29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+h1{font-size:clamp(29px,5vw,46px);line-height:1.2;font-weight:900;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(23px,3.4vw,32px);line-height:1.3;font-weight:900;margin:0 0 12px;text-wrap:balance}h1,h2,h3{word-break:auto-phrase}
+p{margin:0 0 14px;max-width:44em}b{font-weight:900}.r{color:var(--r)}.t{color:var(--t)}.x{color:var(--x)}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:10px;min-height:46px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+:focus-visible{outline:3px solid var(--x);outline-offset:2px}
+svg{display:block;width:100%;height:auto}svg text{font:700 17px "Zen Kaku Gothic New","Hiragino Sans",sans-serif;fill:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.site{background:#06283a}.site nav{max-width:1120px;margin:auto;padding:4px 0;display:flex;flex-wrap:wrap;gap:0 22px}.site{padding-inline:max(5vw,16px)}.site a{color:#fff;font-weight:700;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.lcd *,#ver *{color:inherit!important}
+</style></head><body>
+<header class="site"><nav aria-label="サイト内"><a href="index.html">🛟 うきわメモ</a><a href="three-phase-sqrt3.html">三相の√3</a><a href="relay-anchoko.html">リレー試験アンチョコ</a></nav></header>
+
+<style>
+.hero{background:var(--sea)}
+#steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0 12px}
+@media(max-width:760px){#steps{grid-template-columns:repeat(2,minmax(0,1fr))}#steps button:first-child{grid-column:1/-1}}
+#say{min-height:5.3em;margin:0;font-size:17px}
+#pic{max-width:520px;margin:auto}#tip{cursor:grab;touch-action:none}
+.ang{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ang output{font-size:34px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--t);margin:0}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin:-6px 0 14px}
+.bar{display:grid;grid-template-columns:7.6em minmax(0,1fr) 5em;gap:10px;align-items:center;margin:9px 0}
+.bar i{display:block;height:22px;border-radius:4px;background:var(--c)}.bar span:last-child{text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.bar small{display:block;font-size:13px;line-height:1.3;color:var(--sub)}
+#ver{font-weight:900;font-size:19px;line-height:1.5;border-radius:10px;padding:12px 16px;margin-top:14px;background:var(--card);min-height:5em}#ver span{display:block;font-weight:500;font-size:15px}
+#ver.ok{background:var(--ink);color:var(--on)}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+</style>
+<section class="band hero"><div class="in">
+<h1>2相しか出せない試験器で、三相がそろう理由</h1>
+<p>つなぐのは<b class="r">V1→R</b>、<b>COM→S</b>、<b class="t">V2→T</b>の3本だけ。<b class="x">RとTの間</b>には何も出していないのに、V2を60°ずらすとちゃんと同じ電圧が出ます。順番に押してみてください。</p>
+<div id="steps"></div>
+<p id="say" aria-live="polite"></p>
+<div class="two">
+<svg id="pic" viewBox="-205 -190 420 380" role="img" aria-label="V1とV2のベクトル図。青い丸を動かすと角度が変わる"></svg>
+<div>
+<div class="ang"><label for="deg"><b>試験器のV2位相</b></label><output id="dv" for="deg"></output></div>
+<input type="range" id="deg" min="-180" max="180" step="1" value="-60">
+<div class="ends"><span>−180° 進み</span><span>0°</span><span>遅れ ＋180°</span></div>
+<div id="bars"></div>
+<div id="ver" data-no-term-help></div>
+<details><summary>電圧の大きさも変えてみる</summary>
+<label for="a1">V1（R-S間） <b id="a1v"></b></label><input type="range" id="a1" min="0" max="150" step="1" value="110">
+<label for="a2">V2（T-S間） <b id="a2v"></b></label><input type="range" id="a2" min="0" max="150" step="1" value="110">
+</details>
+</div></div>
+</div></section>
+
+<style>.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.tri h3{margin:0 0 4px;font-size:19px;line-height:1.4}.tri p{margin:0}@media(max-width:760px){.tri{grid-template-columns:minmax(0,1fr);gap:16px}}</style>
+<section class="band"><div class="in">
+<h2>電圧は「2点の距離」だと思えばいい</h2>
+<div class="tri">
+<div><h3>S から R まで 110</h3><p>V1が作る距離です。Sに立って、右へ110歩の場所がRです。</p></div>
+<div><h3>S から T まで 110</h3><p>V2が作る距離です。同じSから110歩ですが、どの方角へ歩くかはV2位相で決まります。</p></div>
+<div><h3>では R から T までは？</h3><p>2辺が110で、間の角が60°の三角形は<b>正三角形</b>です。だから残りの1辺も、自動的に110になります。</p></div>
+</div></div></section>
+
+<style>.sea{background:var(--sea)}#star{max-width:430px;margin:auto}#st{transition:transform .9s ease-in-out}</style>
+<section class="band sea"><div class="in two">
+<svg id="star" viewBox="-190 -180 380 360" role="img" aria-label="120度ずつずれた三相の線間電圧の矢印"></svg>
+<div><h2>三相は120°ずれなのに、なぜ60°？</h2>
+<p>三相の線間電圧は、R→S、S→T、T→Rと<b>一筆書きの向き</b>で測ると120°ずつずれます。</p>
+<p>でも試験器のV2は、COM（S）を基準にTを出します。S-Tではなく<b class="t">T-S</b>、つまり<b>逆向き</b>です。矢印を180°ひっくり返すと、V1との開きは 180° − 120° ＝ <b>60°</b>になります。</p>
+<button id="flip" aria-pressed="false">S-Tの矢印をひっくり返す</button>
+<p id="fsay" aria-live="polite" style="margin-top:12px"></p></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>波形で見ても、60°で3つの山がそろう</h2>
+<p>上の図の角度と連動しています。今のV2位相は<b id="wd"></b>です。<b class="x">T-R</b>は出力していない波ですが、<b class="t">V2</b>から<b class="r">V1</b>を引いた差として現れます。</p>
+<svg id="wave" style="height:250px" role="img" aria-label="R-S、S-T、T-Rの3つの線間電圧の波形"></svg>
+<h2 style="margin-top:36px">60°からずれると、R-T間だけが変わる</h2>
+<p>V1もV2も110Vのままです。R-T間の電圧は <b>2 × 110 × sin(角度 ÷ 2)</b> で決まります。よくある間違いが、三相だからと120°にすることです。</p>
+<div id="tab"></div>
+</div></section>
+
+<style>.lcd{background:#a9cf3a;color:#15230a;border-radius:8px;padding:12px 14px;font:700 clamp(14px,3.6vw,18px)/1.6 ui-monospace,Menlo,Consolas,monospace;border:8px solid #22282b;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}.lcd small{font:700 13px "Zen Kaku Gothic New",sans-serif;display:block}
+ol,ul{padding-left:1.4em;margin:0 0 14px}li{margin:6px 0;max-width:44em}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+.warn{background:var(--card);border:2px solid var(--r);border-radius:10px;padding:14px 16px;max-width:none}
+.src{font-size:14px;color:var(--sub)}.src a{color:inherit}</style>
+<section class="band sea"><div class="in">
+<h2>NF RX47022では、<span style="white-space:nowrap">＋60°ではなく</span> <span style="white-space:nowrap">−60°</span></h2>
+<p>RX47022は<b>「＋」が遅れ</b>です。＋60°でも大きさは3つとも110Vになりますが、V1→R、COM→S、V2→Tの結線では回る順番が<b>逆相順</b>になります。</p>
+<div class="two" style="align-items:start"><div>
+<div class="lcd" data-no-term-help aria-label="試験器の表示例"><div><small>V1振幅</small><span id="l1"></span></div><div><small>V2振幅</small><span id="l2"></span></div><div><small>線間電圧</small><span id="l3"></span></div><div><small>周波数</small>50.00 Hz</div><div><small>V2位相</small><span id="l4"></span></div></div>
+<p class="src" style="margin-top:8px">上の図と連動する表示例です。「線間電圧」はV1-V2間、つまりR-T間の計算値です。</p>
+<table><thead><tr><th>V2位相</th><th>大きさ</th><th>相順</th></tr></thead><tbody><tr><td><b>−60°</b></td><td>そろう</td><td><b>正相順 R→S→T</b></td></tr><tr><td>＋60°</td><td>そろう</td><td class="r"><b>逆相順 R→T→S</b></td></tr></tbody></table>
+<p>27（不足電圧）は大きさを見るので、どちらでも測れます。<b>67（方向）や47（逆相・欠相）</b>は向きや順番を見るので、−60°にします。</p>
+</div><div>
+<h3 style="margin:0 0 6px">設定は2通り</h3>
+<ul><li><b>300V：3φ3W</b>　V1振幅を入れるだけ。V2は同じ電圧、−60°に自動で固定されます。平衡三相ならこれが簡単です。</li><li><b>300V：unbal</b>　V1振幅、V2振幅、V2位相を自分で入れます。V2位相は<b>−60</b>。1相だけ下げる試験はこちらです。</li></ul>
+<h3 style="margin:18px 0 6px">結線（例：三菱 CPP1）</h3>
+<table><thead><tr><th>試験器</th><th>相</th><th>リレー端子</th></tr></thead><tbody><tr><td><b class="r">V1</b></td><td>R</td><td>A-09</td></tr><tr><td><b>COM</b></td><td>S</td><td>A-10 と A-11</td></tr><tr><td><b class="t">V2</b></td><td>T</td><td>A-12</td></tr></tbody></table>
+<ul><li>故障側の電圧も使うときは、<b>故障側のV2位相も−60°</b>にします。定常側だけ直すと、急変した瞬間に三相が崩れます。</li><li>リレーにつなぐ前に、R-S、S-T、T-Rの3か所をテスタで測り、そろっているか確かめます。</li></ul>
+</div></div>
+<p class="warn"><b>感電注意。</b>結線は出力オフ、電源スイッチを切り、電源コードを抜いてから行います。V1-V2間には、角度しだいで最大600Vが出ます。</p>
+<p class="src">位相の符号、出力設定、最大電圧：<a href="https://www.nfcorp.co.jp/files/RX47022_InstructionManual_Jp.pdf">エヌエフ回路設計ブロック RX47022 取扱説明書</a> 3.6節。リレー端子：三菱電機 CPP1 取扱説明書（JEP0-IL2109）。</p>
+</div></section>
+
+<section class="band"><div class="in"><p class="src" style="margin:0">うきわメモ / 2026年12月21日作成 / 図は原理説明用です。</p></div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),RAD=Math.PI/180,S={d:-60,a:110,b:110};
+const steps=[
+ ['① V1だけ出す',{b:0,d:0},'まずV1だけ。S（COM）からRまでの110Vが1本できました。Tにはまだ何も出していません。'],
+ ['② V2を0°で足す',{b:110,d:0},'V2も110V。でも同じ方角なので、TはRとぴったり重なります。距離がないので、R-T間は0Vです。'],
+ ['③ 60°ひらく',{b:110,d:-60},'V2を60°進めると、3点が正三角形になります。R-T間にも110Vが現れて、三相がそろいました。'],
+ ['④ 120°は開きすぎ',{b:110,d:-120},'「三相だから120°」と入れるとこうなります。R-T間だけが190.5Vに伸びてしまいます。'],
+ ['⑤ 逆に60°',{b:110,d:60},'下向きに60°でも正三角形です。3つとも110Vですが、回る順番が逆になっています。']];
+$('steps').innerHTML=steps.map((s,i)=>`<button id="s${i}" aria-pressed="${i==2}">${s[0]}</button>`).join('');
+let step=2,raf=0;
+const f1=v=>v.toFixed(1),sg=d=>(d>0?'＋':d<0?'−':'')+Math.abs(Math.round(d))+'°';
+const pt=(m,d)=>[m*1.35*Math.cos(d*RAD),m*1.35*Math.sin(d*RAD)]; // ＋＝遅れ＝時計回り
+const gap=()=>Math.sqrt(Math.max(0,S.a**2+S.b**2-2*S.a*S.b*Math.cos(S.d*RAD)));
+function draw(){
+ const {a,b,d}=S,g=gap(),[rx,ry]=pt(a,0),[tx,ty]=pt(b,d),up=d<=0,on=b>0;
+ const mx=(rx+tx)/2,my=(ry+ty)/2,L=Math.hypot(mx,my)||1,arc=pt(38,d),am=pt(Math.abs(d)>90?25:58,d/2);
+ $('pic').innerHTML=`<defs>${['r','t'].map(c=>`<marker id="m${c}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--${c})"/></marker>`).join('')}</defs>
+ <circle r="${b*1.35}" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 6"/>
+ ${on?`<path d="M0 0L${rx} ${ry}L${tx} ${ty}z" fill="var(--card)" opacity=".75"/>
+ <path d="M${pt(38,0)}A51.3 51.3 0 0 ${up?0:1} ${arc}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+ ${Math.abs(d)>=25?`<text x="${am[0]}" y="${am[1]+6}" text-anchor="middle">${Math.abs(Math.round(d))}°</text>`:''}
+ <line x1="${rx}" y1="${ry}" x2="${tx}" y2="${ty}" stroke="var(--x)" stroke-width="7" stroke-linecap="round"/>`:''}
+ <line x2="${rx}" y2="${ry}" stroke="var(--r)" stroke-width="7" marker-end="url(#mr)"/>
+ ${on?`<line x2="${tx}" y2="${ty}" stroke="var(--t)" stroke-width="7" marker-end="url(#mt)"/>`:''}
+ ${on&&Math.abs(d)>=35&&Math.abs(d)<=150?`<text x="${mx+mx/L*50}" y="${my+my/L*30+6}" text-anchor="middle" style="fill:var(--x);font-size:20px;font-weight:900">${f1(g)}V</text>`:''}
+ <circle r="13" fill="var(--ink)"/><text x="${Math.abs(d)>150&&on?0:-20}" y="${Math.abs(d)>150&&on?34:up?26:-16}" text-anchor="${Math.abs(d)>150&&on?'middle':'end'}">S（COM）</text>
+ <circle cx="${rx}" cy="${ry}" r="13" fill="var(--r)"/><text x="${rx+20}" y="${ry+(up?30:-18)}" text-anchor="middle">R（V1）</text>
+ ${on?`<circle cx="${tx}" cy="${ty}" r="16" fill="var(--t)" stroke="var(--card)" stroke-width="3"/><text x="${tx}" y="${Math.max(-172,Math.min(180,ty+(up?-24:36)))}" text-anchor="middle">T（V2）</text><circle id="tip" cx="${tx}" cy="${ty}" r="34" fill="transparent"/>`:''}`;
+ $('dv').textContent=on?sg(d):'—';$('deg').value=Math.round(d);
+ $('deg').setAttribute('aria-valuetext',`${Math.abs(Math.round(d))}度 ${d<0?'進み':d>0?'遅れ':''}`);
+ $('a1').value=a;$('a2').value=b;$('a1v').textContent=Math.round(a)+'V';$('a2v').textContent=Math.round(b)+'V';
+ $('bars').innerHTML=[['R-S','V1が出す',a,'r'],['S-T','V2が出す',b,'t'],['T-R','自然に現れる',g,'x']].map(([n,m,v,c])=>`<div class="bar" style="--c:var(--${c})"><span><b class="${c}">${n}</b><small>${m}</small></span><span><i style="width:${!on&&n!='R-S'?0:v/3}%"></i></span><span>${!on&&n!='R-S'?'出力なし':f1(v)+'V'}</span></div>`).join('');
+ const hi=Math.max(a,b,g),eq=hi>1&&hi-Math.min(a,b,g)<hi*.02,q=Math.abs(d),V=$('ver');V.className=eq&&d<0?'ok':'';
+ V.innerHTML=!on?'まだ1相だけ<span>単相の試験ならこれで足ります。</span>':eq&&d<0?'三相がそろった（正相順）<span>R→S→Tの順に回る、いつもの三相です。</span>':eq?'大きさはそろったが、逆相順<span>R→T→Sの順に回っています。方向や相順を見るリレーでは注意。</span>':q<.5||q>179.5?'三相になっていない<span>矢印が一直線なので、回る順番がありません。</span>':'三相がそろっていない<span>3本の長さが同じになる角度を探してください。</span>';
+ $('wd').textContent=on?sg(d):'出力なし';
+ $('l1').textContent=a.toFixed(2)+' V';$('l2').textContent=b.toFixed(2)+' V';$('l3').textContent=g.toFixed(2)+' V';$('l4').textContent=(d>0?'+':d<0?'-':'')+Math.abs(d).toFixed(1)+' °';
+ wave();
+}
+function wave(){
+ const s=$('wave'),w=s.clientWidth||320,h=250,m=112,{a,b,d}=S,k=96/Math.max(a,b,gap(),1),fs=[t=>a*Math.cos(t),t=>-b*Math.cos(t-d*RAD),t=>b*Math.cos(t-d*RAD)-a*Math.cos(t)];
+ s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ s.innerHTML=`<line x2="${w}" y1="${m}" y2="${m}" stroke="var(--line)" stroke-width="2"/>`+fs.map((f,j)=>{let p='';for(let i=0;i<=160;i++)p+=(i?'L':'M')+(i/160*w).toFixed(1)+' '+(m-k*f(i/160*4*Math.PI)).toFixed(1);return`<path d="${p}" fill="none" stroke="var(--${'rtx'[j]})" stroke-width="4"/>`}).join('')+['R-S','S-T','T-R'].map((n,j)=>`<text x="${j*70+4}" y="242" style="fill:var(--${'rtx'[j]});font-weight:900">${n}</text>`).join('')+`<text x="${w-4}" y="242" text-anchor="end" style="font-size:14px;fill:var(--sub)">2サイクル分</text>`;
+}
+function talk(){steps.forEach((s,i)=>$('s'+i).setAttribute('aria-pressed',i===step));$('say').textContent=step<0?'自由に動かしています。3本の棒が同じ長さになるのは、開きが60°のときだけです。':steps[step][2]}
+function go(i){step=i;talk();cancelAnimationFrame(raf);const o={...S},n={a:110,...steps[i][1]},t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:800;
+ const f=t=>{const u=Math.min(1,Math.max(0,(t-t0)/D)),e=u*u*(3-2*u);for(const k in n)S[k]=u<1?o[k]+(n[k]-o[k])*e:n[k];draw();if(u<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+steps.forEach((s,i)=>$('s'+i).onclick=()=>go(i));
+function free(){cancelAnimationFrame(raf);step=-1;talk();draw();save()}
+$('deg').oninput=e=>{S.d=+e.target.value;if(S.b<1)S.b=110;free()};
+$('a1').oninput=e=>{S.a=+e.target.value;free()};$('a2').oninput=e=>{S.b=+e.target.value;free()};
+let drag=false;const pic=$('pic');
+pic.addEventListener('pointerdown',e=>{if(e.target.id==='tip'){drag=true;e.preventDefault()}});
+addEventListener('pointermove',e=>{if(!drag)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(pic.getScreenCTM().inverse());let d=Math.round(Math.atan2(p.y,p.x)/RAD);if(Math.abs(Math.abs(d)-60)<3)d=Math.sign(d)*60;S.d=d;free()});
+for(const n of['pointerup','pointercancel'])addEventListener(n,()=>drag=false);
+pic.addEventListener('touchstart',e=>{if(e.target.id==='tip')e.preventDefault()},{passive:false});
+// 120°の矢印
+const arw=(d,c,n,id)=>{const x=120*Math.cos(d*RAD),y=120*Math.sin(d*RAD);return`<g ${id?`id="${id}"`:''}><line x2="${x}" y2="${y}" stroke="var(--${c})" stroke-width="7" marker-end="url(#n${c})"/></g><text ${id?`id="${id}l"`:''} x="${x*1.27}" y="${y*1.27+6}" text-anchor="middle" style="fill:var(--${c});font-weight:900">${n}</text>`};
+$('star').innerHTML=`<defs>${['r','t','x'].map(c=>`<marker id="n${c}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--${c})"/></marker>`).join('')}</defs><g id="ar"></g>${arw(0,'r','R-S')}${arw(-120,'x','T-R')}${arw(120,'t','S-T','st')}<circle r="9" fill="var(--ink)"/>`;
+let fl=false;
+function flip(){const g=$('st');g.style.transform=`rotate(${fl?180:0}deg)`;const l=$('stl'),d=fl?-60:120;l.setAttribute('x',152*Math.cos(d*RAD));l.setAttribute('y',152*Math.sin(d*RAD)+6);l.textContent=fl?'T-S（V2）':'S-T';
+ const p=q=>[45*Math.cos(q*RAD),45*Math.sin(q*RAD)],m=d/2;$('ar').innerHTML=`<path d="M45 0A45 45 0 0 ${fl?0:1} ${p(d)}" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="${72*Math.cos(m*RAD)}" y="${72*Math.sin(m*RAD)+6}" text-anchor="middle">${fl?60:120}°</text>`;
+ $('flip').setAttribute('aria-pressed',fl);$('flip').textContent=fl?'元の向きに戻す':'S-Tの矢印をひっくり返す';$('fsay').textContent=fl?'V1より60°進んだ位置に来ました。これがV2に入れる角度です。':'今はS-Tの向き。R-Sより120°遅れています。'}
+$('flip').onclick=()=>{fl=!fl;flip()};flip();
+$('tab').innerHTML=[[0,'重なる'],[30,''],[60,'そろう'],[90,''],[120,'開きすぎ'],[180,'一直線']].map(([d,n])=>{const v=220*Math.sin(d/2*RAD);return`<div class="bar" style="--c:var(--${d==60?'x':'line'})"><span><b>${d}°</b> ${n}</span><span><i style="width:${v/2.2}%"></i></span><span>${f1(v)}V</span></div>`}).join('');
+const hot=window.claude?.hot;function save(){hot?.snapshot?.(()=>({S,step}))}
+const start=d=>{if(d?.S){Object.assign(S,d.S);step=d.step}talk();draw()};
+hot?.ready?hot.ready(start):start(hot?.data);
+const ro=new ResizeObserver(wave);ro.observe($('wave'));
+}
+</script></body></html>

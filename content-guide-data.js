@@ -625,6 +625,18 @@ window.UkiwaContents = [
     ]
   },
   {
+    "path": "v-connection-60.html",
+    "title": "V結線60°のしくみ（2相の試験器で三相を出す）",
+    "category": "保護・配線",
+    "description": "電圧2相のリレー試験器で、V2を60°ずらすと三相の線間電圧がそろう理由を、ベクトル図を動かして確かめる。",
+    "tags": "V結線 60° -60° 120° 位相 三相 線間電圧 相順 正相順 逆相順 V1 COM V2 リレー試験器 NF RX47022 CPP1 不足電圧 ベクトル",
+    "related": [
+      "three-phase-sqrt3.html",
+      "relay-anchoko.html",
+      "trigonometry.html"
+    ]
+  },
+  {
     "path": "three-phase-sqrt3.html",
     "title": "三相の電力の√3はどこから来る？",
     "category": "計算",
