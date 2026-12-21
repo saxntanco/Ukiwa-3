@@ -15,46 +15,54 @@
 <meta name="description" content="仕事・勉強・サイトづくりの記録を日付から読む。"><link rel="stylesheet" href="field-notebook.css?v=20261004"><style>.checkgrid.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.diagram-card.scroll-x{overflow-x:auto}.scroll-hint{display:none}@media(max-width:650px){.checkgrid.grid3{grid-template-columns:1fr}.diagram-card.scroll-x svg{min-width:540px}.scroll-hint{display:block}}</style></head><body><header class="top"><div class="topin"><a class="brand" href="index.html">🛟 うきわメモ</a><a class="home" href="index.html">⌂ ホームへ</a></div></header><main class="wrap"><section class="hero"><span class="tag">PUKAPUKA FIELD DIARY</span><h1>📝 ぷかぷか日誌</h1><p>現場で初めてやったこと、分からなかったこと、テンパったこと。その日のうちに残しておく自分用のフィールドノート。</p><p class="updated">最終更新：2026.12.21</p></section><!-- 新しい日誌記事には id と data-update-date="YYYY/MM/DD" を付けると、トップページの「更新・おすすめ」に自動反映されます。 -->
 
 
-<nav class="diary-contents" aria-label="日誌の目次"><h2>記事を選ぶ</h2><ol><li><a href="#uvr-3phase-cpp1-20261221">三相の不足電圧試験を、CPP1とIPMAT3でやった。出力接点の割付が変わっていて、トリップが取れないことがあった。</a></li><li><a href="#relay-3e-wps22-20261215">オムロンの3Eリレー SE-KP1Nを、ムサシのWPS-22で試験した。MULTIPLYで迷ったので、過負荷・欠相・反相の手順と管理値を1枚にした。</a></li><li><a href="#dut-relay-dutt1-20261214">富士電機DUTシリーズのOCR・UVR・OVRを、試験ツールDUTT1に差し込んでIP-R2000で試験した。つなぎ方・試験方法・管理値を1枚の試験シートにした。</a></li><li><a href="#three-phase-sqrt3-20261123">P＝√3VIcosθ の√3は、どこから来る？ 「1相分×3」と「120°のずれ」から考えるページを作った。</a></li><li><a href="#ocr-ct-trip-wiring-20261122">3端子OCRの時間試験で、既設のトリップ配線にトリップコードをつないだら、時間が少しおかしかった。 電流引外し・電圧引外し・コントリで、試験器のつなぎ方を整理する。</a></li><li><a href="#pv-self-consumption-20261111">進み力率80%、160kvar。 自家消費太陽光の工場で、受電点の力率とパネルから受電盤までを一本につなげる。</a></li><li><a href="#cable-termination-20261105">柱の上のケーブルヘッドは、何形？ 端末処理は「作り方」と「置き場所」の2本の軸で見る。</a></li><li><a href="#withstand-dryrun-20261028">耐圧試験器の「空打ち」。 R-1220Kは、出力を接地と短絡して遮断を確かめる。</a></li><li><a href="#tc-burn-67-20261025">67の試験でトリップコイルが焼けて、67まで壊れた。 引外し回路は「1本の直列回路」だった。</a></li><li><a href="#short-clip-9points-20261021">ローソンの竣工の前に、短絡クリップのつなぎ方を整理した。 9つの点を同電位にすれば、つなぎ方は何通りあってもいい。</a></li><li><a href="#voltage-trip-fuse-clip-20261020">ヒューズクリップでT1-T2をつなぐと、なぜ遮断器が動くのか。 電圧引外しの連動試験を、回路から考える。</a></li><li><a href="#smart-hoan-3p4w-ct-20261013">三相4線式のトランスにスマート保安を付けてきた。 負荷電流を見るのに、なぜCTは2つではなく3つなのか。</a></li><li><a href="#ipr2000-contact-mode-20261007">IP-R2000のコンタクトモード（接点構造切換スイッチ）を全部まとめる。 「止めるか、鳴らすか」と「何を見て止めるか」の2つで選ぶ。</a></li><li><a href="#autov-ocr-tester-capacity-20261007">AUTO.Vの51連動試験でいう「容量」とは？ 電流出力の負担と入力電源を分けて考える。</a></li><li><a href="#pas-vt-simulator-20261007">耐圧試験シミュレーターを作った。 VTの中を電流がどう流れるか、描いて確かめる。</a></li><li><a href="#withstand-ip1110-20261007">IP-1110で絶縁耐力試験。充電電流88mAで、定格91mAぎりぎりだった。 VT内蔵PASを三線短絡で3相一括にする理由まで、一本につなげる。</a></li><li><a href="#leak-search-training-20261007">絶縁監視と漏電探査の研修に行ってきた。 漏れ電流の通り道から、どこを測ってどう絞り込むかまで整理する。</a></li><li><a href="#relay-training-20261005">保護継電器の研修に行ってきた。 受電形式から継電器試験まで、一本の線でつなげて整理する。</a></li><li><a href="#ground-abcd-no-terminal-20261004">接地端子盤がないキュービクルで、A・B・C・D種の接地はどこを測る？</a></li><li><a href="#evt-zpd-backfeed-20261004">T-Eから零相電圧を入れると、高圧側へ「ステップアップ」する？ 電磁形EVTとコンデンサ形ZPDで答えが逆になる</a></li><li><a href="#tokko-oil-ground-20261003">特高変電所で、変圧器の採油（油中ガス分析）と接地抵抗測定。接地極側と設備側を分けて測る理由。</a></li><li><a href="#ct-excitation-saturation-20260829">CTの磁気飽和は、結局なにが起きている？ B-H・ヒステリシス・励磁特性・膝点を一本につなげる</a></li><li><a href="#cable-capacitance-shield-ground-20260829">高圧ケーブルはなぜコンデンサになる？ 芯線・絶縁体・金属遮へい層・接地を「導体－絶縁体－導体」で理解する</a></li><li><a href="#pas-sog-ocr-lock-20260829">PASの過電流ロックはどう動く？ OCR・C接点・TC・Va/Vb/Vc・GR・SOを実機から理解する</a></li><li><a href="#igr-insulation-monitor-20260829">Igr絶縁監視装置は何を見ている？ Io・Iorとの違い、監視信号、漏電探査、異常表示まで</a></li><li><a href="#pas-withstand-20260822">PAS交換工事と耐圧試験。 「どこまで耐圧するか」を結線から考える。</a></li><li><a href="#seven-eleven-completion-20260821">初めてPASの上まで昇った。 セブンイレブン竣工検査の日。</a></li><li><a href="#first-rpr-gcr-mini-vs">RPR試験、分からないまま現場に立った日のこと。</a></li><li><a href="#ovr-ovgr-mistake">OVRとOVGRを間違えて、V₀端子に10Vを入れてしまった話。</a></li><li><a href="#first-system-check">初めての系統確認。 トランシーバー片手に、けっこうテンパった。</a></li><li><a href="#first-medimul">初めてMEDIMULを触った日のこと。</a></li></ol></nav>
+<nav class="diary-contents" aria-label="日誌の目次"><h2>記事を選ぶ</h2><ol><li><a href="#uvr-3phase-cpp1-20261221">今日は勉強会をやりました。保護継電器を実際に動かして、三相の不足電圧と「トリップが取れない」を体験。</a></li><li><a href="#relay-3e-wps22-20261215">オムロンの3Eリレー SE-KP1Nを、ムサシのWPS-22で試験した。MULTIPLYで迷ったので、過負荷・欠相・反相の手順と管理値を1枚にした。</a></li><li><a href="#dut-relay-dutt1-20261214">富士電機DUTシリーズのOCR・UVR・OVRを、試験ツールDUTT1に差し込んでIP-R2000で試験した。つなぎ方・試験方法・管理値を1枚の試験シートにした。</a></li><li><a href="#three-phase-sqrt3-20261123">P＝√3VIcosθ の√3は、どこから来る？ 「1相分×3」と「120°のずれ」から考えるページを作った。</a></li><li><a href="#ocr-ct-trip-wiring-20261122">3端子OCRの時間試験で、既設のトリップ配線にトリップコードをつないだら、時間が少しおかしかった。 電流引外し・電圧引外し・コントリで、試験器のつなぎ方を整理する。</a></li><li><a href="#pv-self-consumption-20261111">進み力率80%、160kvar。 自家消費太陽光の工場で、受電点の力率とパネルから受電盤までを一本につなげる。</a></li><li><a href="#cable-termination-20261105">柱の上のケーブルヘッドは、何形？ 端末処理は「作り方」と「置き場所」の2本の軸で見る。</a></li><li><a href="#withstand-dryrun-20261028">耐圧試験器の「空打ち」。 R-1220Kは、出力を接地と短絡して遮断を確かめる。</a></li><li><a href="#tc-burn-67-20261025">67の試験でトリップコイルが焼けて、67まで壊れた。 引外し回路は「1本の直列回路」だった。</a></li><li><a href="#short-clip-9points-20261021">ローソンの竣工の前に、短絡クリップのつなぎ方を整理した。 9つの点を同電位にすれば、つなぎ方は何通りあってもいい。</a></li><li><a href="#voltage-trip-fuse-clip-20261020">ヒューズクリップでT1-T2をつなぐと、なぜ遮断器が動くのか。 電圧引外しの連動試験を、回路から考える。</a></li><li><a href="#smart-hoan-3p4w-ct-20261013">三相4線式のトランスにスマート保安を付けてきた。 負荷電流を見るのに、なぜCTは2つではなく3つなのか。</a></li><li><a href="#ipr2000-contact-mode-20261007">IP-R2000のコンタクトモード（接点構造切換スイッチ）を全部まとめる。 「止めるか、鳴らすか」と「何を見て止めるか」の2つで選ぶ。</a></li><li><a href="#autov-ocr-tester-capacity-20261007">AUTO.Vの51連動試験でいう「容量」とは？ 電流出力の負担と入力電源を分けて考える。</a></li><li><a href="#pas-vt-simulator-20261007">耐圧試験シミュレーターを作った。 VTの中を電流がどう流れるか、描いて確かめる。</a></li><li><a href="#withstand-ip1110-20261007">IP-1110で絶縁耐力試験。充電電流88mAで、定格91mAぎりぎりだった。 VT内蔵PASを三線短絡で3相一括にする理由まで、一本につなげる。</a></li><li><a href="#leak-search-training-20261007">絶縁監視と漏電探査の研修に行ってきた。 漏れ電流の通り道から、どこを測ってどう絞り込むかまで整理する。</a></li><li><a href="#relay-training-20261005">保護継電器の研修に行ってきた。 受電形式から継電器試験まで、一本の線でつなげて整理する。</a></li><li><a href="#ground-abcd-no-terminal-20261004">接地端子盤がないキュービクルで、A・B・C・D種の接地はどこを測る？</a></li><li><a href="#evt-zpd-backfeed-20261004">T-Eから零相電圧を入れると、高圧側へ「ステップアップ」する？ 電磁形EVTとコンデンサ形ZPDで答えが逆になる</a></li><li><a href="#tokko-oil-ground-20261003">特高変電所で、変圧器の採油（油中ガス分析）と接地抵抗測定。接地極側と設備側を分けて測る理由。</a></li><li><a href="#ct-excitation-saturation-20260829">CTの磁気飽和は、結局なにが起きている？ B-H・ヒステリシス・励磁特性・膝点を一本につなげる</a></li><li><a href="#cable-capacitance-shield-ground-20260829">高圧ケーブルはなぜコンデンサになる？ 芯線・絶縁体・金属遮へい層・接地を「導体－絶縁体－導体」で理解する</a></li><li><a href="#pas-sog-ocr-lock-20260829">PASの過電流ロックはどう動く？ OCR・C接点・TC・Va/Vb/Vc・GR・SOを実機から理解する</a></li><li><a href="#igr-insulation-monitor-20260829">Igr絶縁監視装置は何を見ている？ Io・Iorとの違い、監視信号、漏電探査、異常表示まで</a></li><li><a href="#pas-withstand-20260822">PAS交換工事と耐圧試験。 「どこまで耐圧するか」を結線から考える。</a></li><li><a href="#seven-eleven-completion-20260821">初めてPASの上まで昇った。 セブンイレブン竣工検査の日。</a></li><li><a href="#first-rpr-gcr-mini-vs">RPR試験、分からないまま現場に立った日のこと。</a></li><li><a href="#ovr-ovgr-mistake">OVRとOVGRを間違えて、V₀端子に10Vを入れてしまった話。</a></li><li><a href="#first-system-check">初めての系統確認。 トランシーバー片手に、けっこうテンパった。</a></li><li><a href="#first-medimul">初めてMEDIMULを触った日のこと。</a></li></ol></nav>
 <article class="entry" id="uvr-3phase-cpp1-20261221" data-update-date="2026/12/21">
-<div class="date">2026.12.21｜継電器試験・不足電圧（27）</div>
-<h2 id="uvr-3phase-cpp1-entry">三相の不足電圧試験を、CPP1とIPMAT3でやった。<br>出力接点の割付が変わっていて、トリップが取れないことがあった。</h2>
-<p class="lead">三菱の<b>CPP1-A43D1</b>（系統連系保護継電器）と、明電舎の<b>IPMAT3</b>（デジタル継電器）で、三相の不足電圧（27）を試験した。試験器はNFの<b>RX47022</b>。電圧は2相しか出せないが、<b>V2を60°ずらすV結線</b>で三相がそろう。つまずいたのは電圧ではなく<b>接点</b>。CPP1は出力接点の割付が出荷時から変えられていて、取扱説明書どおりの端子ではトリップが取れないことがあった。</p>
-<div class="pillrow"><a class="pill" href="v-connection-60.html">△ V結線60°のしくみ</a><a class="pill" href="relay-anchoko.html">📋 リレー試験アンチョコ一覧</a></div>
+<div class="date">2026.12.21｜勉強会・保護継電器</div>
+<h2 id="uvr-3phase-cpp1-entry">今日は勉強会をやりました。<br>保護継電器を実際に動かして、三相の不足電圧と「トリップが取れない」を体験。</h2>
+<p class="lead">今日は保護継電器の勉強会をやりました。机の上に実物を置いて、三菱の<b>CPP1-A43D1</b>と明電舎の<b>IPMAT3</b>で、三相の不足電圧（27）を試験しました。試験器はNFの<b>RX47022</b>です。やってみると、「電圧はどこに入れる？」「接点はどこで取る？」と、手が止まるところがたくさんありました。忘れないうちに、今日わかったことを残しておきます。</p>
+<div class="pillrow"><a class="pill" href="#study1221-trip">1 トリップが取れない</a><a class="pill" href="#study1221-v">2 2相で三相を出す</a><a class="pill" href="#study1221-67">3 短絡方向</a><a class="pill" href="#study1221-87">4 比率差動</a><a class="pill" href="#study1221-field">5 界磁喪失</a></div>
 
-<h3>📝 わかったこと（3行で）</h3>
-<ul>
-<li><b>出力接点の割付は、台ごとに違うことがある。</b>CPP1はパソコンのソフト（PC-HMI）で、どの要素をどの接点に出すかを変えられる。取扱説明書に載っているのは<b>出荷時の割付</b>。</li>
-<li><b>ランプが点くのに接点が来ないなら、まず割付を疑う。</b>継電器が動いていても、別の接点に出ていればトリップは取れない。</li>
-<li><b>2相の試験器でも三相の試験はできる。</b>V1→R、COM→S、V2→Tにつなぎ、V2を60°ずらすと、R-T間にも同じ電圧が出る。</li>
-</ul>
-
-<h3>🔌 この日のCPP1の割付</h3>
+<h3 id="study1221-trip">🔌 1. いちばんの学び：トリップが取れない</h3>
+<p>継電器は動いているのに、トリップが取れないことがありました。原因は配線ではなく、<b>出力接点の割付が変わっていた</b>ことです。CPP1は、どの要素をどの接点に出すかをパソコンのソフト（PC-HMI）で変えられます。取扱説明書に載っているのは、あくまで<b>出荷時の割付</b>でした。</p>
 <table><thead><tr><th>接点・端子</th><th>出荷時 → この日</th><th>27のトリップ</th></tr></thead><tbody><tr><td><b>DO3</b><br>B-09 / B-10</td><td>27 → <b>F_UV</b><br>周波数要素のロック用</td><td><b>× 取れない</b></td></tr><tr><td><b>DO7</b><br>B-17 / B-18</td><td>27 → <b>UV-3T_O</b><br>27</td><td><b>○ 取れる</b></td></tr><tr><td><b>DO10</b><br>E-03 / E-04</td><td>逆電力 → <b>UV-3T_O</b><br>27</td><td><b>○ 取れる</b></td></tr><tr><td><b>DO2</b><br>B-07 / B-08</td><td>TRIP1 → <b>ALLEL-O</b><br>全要素のどれか</td><td>△ 他の要素でも閉じる</td></tr></tbody></table>
-<p>出荷時は27がDO3とDO7の2か所に出る。この日はDO3が別の信号になっていたので、<b>B-09 / B-10で待っていても27の動作は取れない</b>。</p>
+<p>27は出荷時ならB-09 / B-10でも取れますが、今日の1台では別の信号になっていました。割付は、PC-HMIの「整定」→「オンラインPLC」→「DO」で見られます。<b>接点をつなぐ前に、まず割付を見る。</b>これは現場でも必ずやろうと思います。</p>
 
-<div class="checkgrid">
-<div class="checkcard"><b>割付の見かた</b><br>PC-HMIを継電器につなぎ、「整定」→「オンラインPLC」→「DO」。DO1〜DO13の左に、割り付けた信号名が並ぶ。</div>
-<div class="checkcard"><b>電圧のつなぎ方</b><br>V1→A-09、COM→A-10とA-11、V2→A-12。VT 2台のV結線と同じ形で、S相がA-10とA-11の共通になる。</div>
-<div class="checkcard"><b>単相で測るとき</b><br>27は3相のOR。試験しない相をテストモードでロックしないと、0Vの相が動作したままで接点が開かない。</div>
-<div class="checkcard"><b>管理値（CPP1の取扱説明書）</b><br>動作値：整定値±5%以内。復帰値：動作値の105%以下。動作時間：整定0秒は50ms以下、0.01秒以上1秒未満は±50ms、1〜15秒は±5%。</div>
-</div>
+<h3 id="study1221-v">△ 2. 電圧2相の試験器で、三相を出す</h3>
+<p>RX47022の電圧はV1とV2の2相だけ。それでも、V1→R、COM→S、V2→Tにつないで<b>V2を60°ずらす</b>と、何も出していないR-T間にも同じ電圧が出ます。これがV結線です。CPP1では、V1をA-09、COMをA-10とA-11、V2をA-12につなぎます。</p>
+<p>今日は＋60°で試験しました。あとで取扱説明書を見ると、RX47022は<b>「＋」が遅れ</b>。＋60°だと電圧の大きさはそろいますが、回る順番が逆になります。大きさを見る27は測れますが、方向（67）や逆相（47）を三相で見るときは<b>−60°</b>です。</p>
+<p>「三相は120°なのに、なぜ60°？」がどうしても引っかかったので、矢印を動かして確かめられるページを作りました。</p>
+<div class="pillrow"><a class="pill" href="v-connection-60.html">△ V結線60°のしくみを動かす</a></div>
 
-<p class="keyline">この日はV2位相を<b>＋60°</b>にした。RX47022は「＋」が遅れなので、この結線では<b>逆相順</b>になる。大きさだけを見る27は測れるが、方向（67）や逆相（47）を三相で試験するときは<b>−60°</b>にする。</p>
+<h3 id="study1221-67">🧭 3. 短絡方向（67）は、電流と電圧の組み合わせ</h3>
+<p>短絡方向は、電流と電圧の<b>向き</b>を比べる要素です。B相の電流Ibの相手は、Vca。ところがCPP1にはVcaの端子がなく、VabとVbcから計算しています。A-09 / A-10だけに電圧を入れて試すときは、<b>＋と−を入れ替えないと向きが逆</b>になります。</p>
+<p>電流端子はA-03 / A-04です。資料に「A03-A06」とあって迷いましたが、取扱説明書で確かめると、A-06はC相の端子でした。<b>迷ったら取扱説明書の端子図に戻る</b>のがいちばん早いです。</p>
+
+<h3 id="study1221-87">⚖️ 4. 比率差動（87）は、割り算の意味がわかると怖くない</h3>
+<p>比率差動は、出入りする電流の<b>差</b>が、流れている電流の何％になったかを見ます。資料の数字で計算してみました。</p>
+<ul>
+<li>小さい電流の領域（K1）：3Aと3.54Aなら、差は0.54A。0.54 ÷ 3.54 ＝ <b>約15%</b></li>
+<li>大きい電流の領域（K2）：8Aと10.17Aなら、（2.17 − 0.9）÷（10.17 − 6）＝ <b>約30%</b>。6AはK1とK2の切り替わる電流、0.9Aはそこまでの分（6A × 15%）</li>
+</ul>
+<p>流れる電流が大きいほどCTの誤差も増えるので、K2では比率を大きくして、誤って動かないようにしています。</p>
+
+<h3 id="study1221-field">🌀 5. 「界磁喪失」と「界磁損失」は別もの</h3>
+<p>話の中で出てきた言葉です。<b>界磁喪失</b>は、発電機の界磁（回転子を磁石にする電流）がなくなる故障で、器具番号は40。<b>界磁損失</b>は、界磁巻線が熱になって失う電力のこと。音は似ていますが、片方は故障、片方はふつうの運転でも出るロスです。</p>
 
 <section class="memo">
 <h3>🛟 今日のうきわメモ</h3>
-<p><b>① 接点をつなぐ前に、割付を見る。取扱説明書の端子は「出荷時」の話。</b></p>
-<p><b>② ランプは点くのに接点が来ない → 配線より先に、割付を確認。</b></p>
-<p><b>③ 試験のために割付や相ロックを変えたら、必ず元に戻す。変える前の画面を写真に残す。</b></p>
+<p><b>① ランプは点くのに接点が来ない → 配線より先に、割付を確認。</b></p>
+<p><b>② 取扱説明書の接点は「出荷時」の話。実機の画面で見る。</b></p>
+<p><b>③ V結線は60°。RX47022なら −60°。</b></p>
+<p><b>④ 割付や相ロックを変えたら、必ず元に戻す。変える前の画面を写真に残す。</b></p>
 </section>
+<p>本で読むだけだと素通りしていたところで、実物はちゃんとつまずかせてくれます。勉強会のうちにつまずけてよかったです。</p>
 <div class="sourcebox"><h3>📚 根拠・確認状況</h3><ul>
-<li><span class="badge official">🟢</span>端子、出荷時の割付、信号名の意味、相ロック、管理値：三菱電機 CPP1 取扱説明書（JEP0-IL2109）。</li>
+<li><span class="badge official">🟢</span>CPP1の端子、出荷時の割付、信号名の意味、短絡方向の組み合わせ：三菱電機 CPP1 取扱説明書（JEP0-IL2109）。</li>
 <li><span class="badge official">🟢</span>位相の符号（＋が遅れ）：<a href="https://www.nfcorp.co.jp/files/RX47022_InstructionManual_Jp.pdf">エヌエフ回路設計ブロック RX47022 取扱説明書</a>。</li>
-<li><span class="badge official">🟢</span>この日の割付：PC-HMIの「オンラインPLC」画面。</li>
+<li><span class="badge official">🟢</span>今日の割付：PC-HMIの「オンラインPLC」画面。比率差動の数字：勉強会の資料。</li>
 <li><span class="badge infer">🟡</span>IPMAT3の端子・割付・管理値は、取扱説明書でまだ確認していないので載せていない。</li>
 </ul></div>
-<div class="note">※ 割付は台ごとに違います。この表をほかの現場にそのまま使わず、必ず実機の画面で確認してください。</div>
+<div class="note">※ 割付は台ごとに違います。この表をそのまま使わず、必ず実機の画面で確認してください。</div>
 </article>
 
 <article class="entry" id="relay-3e-wps22-20261215" data-update-date="2026/12/15">
