@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>雷と停電の街｜うきわメモ</title>
+<meta name="description" content="66kVの配電用変電所と夜の街を立体で再現。建物・電柱・送電鉄塔に雷を落とすと、需要家と変電所の継電器がスローで競い、短絡・地絡、再送電、波及事故、もらい動作までを系統図と波形で確かめられる学習用の模型。">
+<link rel="icon" href="favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="island-pages.js?v=20260930-content"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a1d23;--line:#24444c;--ink:#eaf3f1;--sub:#9db7ba;--lamp:#ffcf8a;--red:#ff5a47;--green:#46d38c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.55 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+#app{height:calc(100vh - 48px);height:calc(100svh - 48px);min-height:540px;display:flex;flex-direction:column}
+.site{background:#050f13;height:48px;display:flex;align-items:center;gap:6px;padding:0 10px 0 14px;overflow:hidden}.site nav{flex:1;display:flex;align-items:center;gap:0 14px;white-space:nowrap}.site a{color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;min-height:44px;display:flex;align-items:center}.site .uc-entry,.site .ut-entry{margin:0!important;min-height:36px;padding:5px 9px!important;font-size:13px!important;flex:none}.site .uc-entry{margin-left:auto!important}@media(max-width:374px){.site .ut-entry{display:none}}
+button,input{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site"><nav aria-label="サイト内"><a href="index.html">🛟 うきわメモ</a><a href="#explain">解説</a></nav></header>
+<main>
+<div id="app" data-no-term-help>
+<style>
+#stage{position:relative;flex:1 1 0;min-height:220px;overflow:hidden;touch-action:none;background:linear-gradient(#07141a,#12313a 60%,var(--bg));user-select:none;-webkit-user-select:none}
+#stage canvas{position:absolute;inset:0;display:block}
+#head{position:absolute;inset:0 0 auto;padding:10px 14px 34px;background:linear-gradient(#050f13d0,#050f1300);pointer-events:none}
+h1{margin:0;font:400 clamp(21px,5.8vw,34px)/1.15 "Dela Gothic One","Zen Kaku Gothic New",sans-serif}
+#views{display:flex;gap:6px;margin-top:7px;pointer-events:auto}
+#views button{min-height:36px;padding:0 11px;border:1px solid #ffffff38;border-radius:18px;background:#071419a8;font-size:13px;font-weight:700}
+#views [aria-pressed=true]{background:var(--ink);color:#0a1d23;border-color:var(--ink)}
+#out{position:absolute;right:14px;top:9px;margin:0;text-align:right;line-height:1.1;font-size:13px;font-weight:700;pointer-events:none}
+#out b{display:block;font:400 clamp(21px,5.8vw,34px)/1.15 "Dela Gothic One",sans-serif;font-variant-numeric:tabular-nums}
+#out.on b{color:#ff8a78}
+#clock{position:absolute;left:14px;bottom:96px;margin:0;padding:2px 9px;border-radius:4px;background:#050f13c8;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .25s}
+#clock.on{opacity:1}
+#msg{position:absolute;inset:auto 0 0;margin:0;padding:26px 14px 9px;min-height:88px;display:flex;align-items:flex-end;font-weight:700;font-size:15px;line-height:1.5;background:linear-gradient(#0a1d2300,#0a1d23d8 45%,var(--bg));pointer-events:none}
+#msg b{color:var(--lamp)}#msg span{word-break:auto-phrase;text-wrap:pretty}
+#tags button{position:absolute;left:0;top:0;min-height:40px;padding:0 5px;border:0;background:none;display:flex;align-items:center;will-change:transform}
+#tags span{display:flex;align-items:center;gap:5px;padding:1px 8px 1px 6px;border-radius:12px;background:#050f13bd;font-size:13px;font-weight:700;white-space:nowrap;line-height:1.55}
+#tags i{width:9px;height:9px;border-radius:50%;background:var(--lamp);flex:none}
+#tags .off i{background:var(--red)}#tags .off span{background:#4a120cd8}
+#tags .race i{width:20px;height:20px;background:conic-gradient(var(--c) calc(var(--p)*360deg),#ffffff30 0);-webkit-mask:radial-gradient(#0000 5px,#000 6px);mask:radial-gradient(#0000 5px,#000 6px)}
+#tags .part span{background:#eaf3f1e6;color:#0a1d23}#tags .part i{display:none}#tags .part span{padding:1px 9px}
+#load{position:absolute;inset:auto 0 45%;text-align:center;margin:0;font-weight:700;color:var(--sub)}
+</style>
+<div id="stage" role="group" aria-label="夜の街と変電所の立体模型">
+  <div id="head"><h1>雷と停電の街</h1><nav id="views" aria-label="見る場所"><button data-v="town">街</button><button data-v="sub">変電所</button><button data-v="tower">鉄塔</button><button data-v="top">真上</button><button id="snd" aria-pressed="false">音 切</button></nav></div>
+  <p id="out">停電<b id="outn">0軒</b></p>
+  <p id="load">街を建てています…</p>
+  <div id="tags"></div>
+  <p id="clock"></p>
+  <p id="msg" aria-live="polite"><span id="msgt"></span></p>
+</div>
+<style>
+#panel{padding:4px 14px max(10px,env(safe-area-inset-bottom));display:grid;gap:8px;background:var(--bg)}
+#cta{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
+#cta button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:#12313a;font-weight:700;font-size:14px;padding:0 12px;line-height:1.25}
+#next{background:var(--lamp)!important;border-color:var(--lamp)!important;color:#1b1204;text-align:left}
+#cta [aria-pressed=true]{background:var(--ink);color:#0a1d23}
+#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+#tabs button{min-height:38px;border:0;border-bottom:3px solid #0000;background:none;font-size:14px;font-weight:700;color:var(--sub);padding:0}
+#tabs [aria-selected=true]{color:var(--ink);border-color:var(--lamp)}
+.pane{height:164px}.pane[hidden]{display:none}.pane h2{display:none;margin:0 0 4px;font-size:15px;line-height:1.3}.pane canvas{width:100%;height:164px;display:block;touch-action:manipulation}
+#p3{display:grid;gap:7px;align-content:start;height:auto;min-height:164px}
+#p3[hidden]{display:none}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{min-height:38px;border:0;background:none;font-size:14px;font-weight:700;padding:0;color:var(--sub)}
+.seg button+button{border-left:1px solid var(--line)}.seg [aria-pressed=true]{background:var(--ink);color:#0a1d23}
+#lv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;font-weight:700;font-size:14px}
+input[type=range]{width:100%;height:30px;margin:0;accent-color:var(--lamp);cursor:pointer}
+.tog{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px}
+.tog button{min-height:38px;border:1px solid var(--line);border-radius:8px;background:none;font-size:14px;font-weight:700;padding:0 4px}
+.tog [aria-pressed=true]{background:#1d4a56;border-color:#3d7a88}
+[hidden]{display:none!important}
+@media(max-width:819px){#panel{max-height:62%;overflow:auto}}
+#judge{margin:0;font-size:14px;font-weight:700;line-height:1.45;color:var(--sub)}#judge b{color:#ff9486}
+@media(max-height:660px) and (max-width:819px){.pane,.pane canvas{height:140px}}
+@media (min-width:820px),(min-width:600px) and (max-height:480px){#app{flex-direction:row;min-height:340px}#panel{width:min(400px,46vw);max-height:none!important;flex:none;overflow:auto;align-content:start;padding:18px 20px;gap:14px;border-left:1px solid var(--line)}#tabs{display:none}.pane,.pane[hidden]{display:block!important;height:auto}#p3,#p3[hidden]{display:grid!important}.pane h2{display:block}.pane canvas{height:178px}#msg{font-size:18px;padding:40px 24px 20px;min-height:110px}#msg span{max-width:40em}#clock{left:24px;bottom:112px}#head{padding:18px 24px 40px}#out{right:24px;top:18px}}
+</style>
+<section id="panel">
+  <div id="cta"><button id="next"></button><button id="fix">復旧</button><button id="auto" aria-pressed="false">自動</button></div>
+  <div id="tabs" role="tablist"><button role="tab" data-i="0">系統図</button><button role="tab" data-i="1">波形</button><button role="tab" data-i="2">協調曲線</button><button role="tab" data-i="3">整定</button></div>
+  <div class="pane" id="p0"><h2>系統図（四角をタップで入切）</h2><canvas id="cs"></canvas></div>
+  <div class="pane" id="p1" hidden><h2>故障波形</h2><canvas id="cw"></canvas></div>
+  <div class="pane" id="p2" hidden><h2>保護協調曲線（タップで需要家を切替）</h2><canvas id="ct"></canvas></div>
+  <div class="pane" id="p3" hidden><h2>整定</h2>
+    <div class="seg" id="kind"><button data-v="short">短絡</button><button data-v="ground">地絡</button></div>
+    <div class="seg" id="curve"><button data-v="NI">反限時</button><button data-v="VI">強反限時</button><button data-v="EI">超反限時</button><button data-v="DT">定限時</button></div>
+    <label id="lv" for="lever"><span>レバー <output id="lvo"></output></span><input id="lever" type="range" min="1" max="10" step="1"></label>
+    <div class="tog"><button id="inst"></button><button id="sog"></button><button id="dir"></button></div>
+    <p id="judge" role="status"></p>
+  </div>
+</section>
+</div>
+<style>
+#explain{max-width:760px;margin:auto;padding:36px 16px 20px;scroll-margin-top:12px}
+#explain h2{font:400 26px/1.35 "Dela Gothic One","Zen Kaku Gothic New",sans-serif;margin:0 0 6px;text-wrap:balance}
+#explain>p{margin:0 0 18px;color:var(--sub)}
+#explain details{border-top:1px solid var(--line)}#explain details:last-of-type{border-bottom:1px solid var(--line)}
+#explain summary{cursor:pointer;font-weight:900;font-size:17px;line-height:1.5;padding:14px 0}
+#explain details>div{padding:0 0 16px}#explain p{line-height:1.8}#explain details p{margin:0 0 12px}
+#explain ol,#explain ul{margin:0 0 12px;padding-left:1.5em;line-height:1.8}#explain li{margin-bottom:5px}
+#explain b{color:var(--lamp)}#explain a{color:var(--lamp)}
+#explain table{border-collapse:collapse;width:100%;font-size:14px;margin:0 0 12px}#explain th,#explain td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:7px 8px 7px 0;font-weight:500}#explain th{white-space:nowrap;color:var(--sub)}
+</style>
+<section id="explain">
+  <h2>この街で起きていること</h2>
+  <p>知りたい所だけ開いてください。</p>
+  <details><summary>なぜ、需要家が先に切れないといけない？</summary><div>
+    <p>短絡すると、需要家の過電流継電器と変電所の過電流継電器が<b>同時に数え始めます</b>。需要家が先に遮断すれば、停電はその1軒で済みます。変電所が先なら、同じ配電線の全員が停電します。</p>
+    <p>この模型の変電所は短絡域を0.2秒で動作させます。需要家は、継電器の動作時間に遮断器の0.06秒を足して<b>0.18秒より早く</b>切り終える必要があります。0.2秒でなく0.18秒なのは、電流が止まっても継電器がすぐには戻らない分（慣性）を見込むためです。</p>
+    <p>「整定」で瞬時要素を「無」にし、レバーを上げると間に合わなくなります。「協調曲線」で、需要家の線が変電所の線より下にあるかを確かめてください。</p>
+    <p>整定値そのものの決め方は <a href="ocr-tap-calculator.html">OCRタップ計算</a> へ。</p></div></details>
+  <details><summary>街の明かりが、近い所から順に戻るのはなぜ？</summary><div>
+    <p>配電線は途中の開閉器でいくつかの区間に分かれています。停電すると開閉器が開き、送電し直すと電気が来てから7秒後に1つずつ入ります。</p>
+    <ol><li>事故で変電所の遮断器が開き、配電線が全部停電する。</li><li>1分後、変電所の遮断器が入る（再送電）。区間が7秒ずつ遅れて戻る。</li><li>事故が残っている区間に送った瞬間、また遮断する。どの区間で落ちたかで事故区間がわかり、その開閉器をロックする。</li><li>さらに1分後にもう一度送り、ロックした開閉器の手前まで戻す。先の区間へは、隣の配電線から逆向きに送る。</li></ol>
+    <p>街の画面では、待ち時間を早送りしています。</p></div></details>
+  <details><summary>波及事故になるとき、ならないとき</summary><div>
+    <p>構内の事故で配電線が停電しても、<b>自動の再閉路で復電すれば</b>、電気関係報告規則の供給支障事故からは除かれます。再送電しても事故が残っていると、停電が続いて波及事故になります。</p>
+    <p>分かれ目が、引込口のPASに付くSOG制御装置です。短絡のときPASは電流を切れないので、開かずに待ちます。変電所が遮断して無電圧になってから開き、1分後の再送電までに事故点を切り離します。</p>
+    <p>関連：<a href="pukapuka-diary.html#pas-sog-ocr-lock-20260829">PASの過電流ロック（日誌）</a></p></div></details>
+  <details><summary>もらい動作と、方向性</summary><div>
+    <p>地絡では大電流は流れず、街の明かりは暗くなりません。その代わり、つながっているすべてのケーブルの対地静電容量を通って零相電流が流れます。</p>
+    <p>構内のケーブルが長い需要家では、よその地絡でも自分のケーブルの充電電流がZCTを通ります。この模型の病院はケーブル300mで約0.34A。整定0.2Aを超えるので、方向性のない地絡継電器は動いてしまいます。電流の向きまで見る方向性の継電器なら動きません。</p></div></details>
+  <details><summary>計算の前提と出典</summary><div>
+    <p>学習用の模型です。<b>実際の整定には使わないでください。</b>整定は電力会社との協議値と、対象機器の取扱説明書に従います。軒数と街は架空です。</p>
+    <table><tr><th>短絡電流</th><td>主変圧器20MVA・%Z 15%、66kV側1,500MVA、配電線0.30＋j0.37Ω/kmから計算。三相短絡、事故点の抵抗は0。</td></tr><tr><th>変電所</th><td>360Aで0.5秒、720Aで0.2秒の2段（解説例の値）。慣性係数0.9。地絡は0.5秒。</td></tr><tr><th>需要家</th><td>反限時などは公称式。20倍で頭打ち、下限0.05秒。瞬時要素0.05秒、遮断器3サイクル（50Hzで0.06秒）。地絡は0.2A・0.2秒。機種ごとの許容差は入れていない。</td></tr><tr><th>充電電流</th><td>CVT38mm²の0.32µF/km、50Hz、対地3,810Vで1.149A/km。</td></tr><tr><th>送電線の事故</th><td>もう1回線へ約10秒で切り替わる設定。</td></tr></table>
+    <ul><li><a href="https://www.jeea.or.jp/course/contents/05204/" target="_blank" rel="noopener">日本電気技術者協会「高圧自家用受電設備の保護について」</a>：変電所の2段整定の例、0.18秒</li><li><a href="https://www.tepco.co.jp/pg/consignment/retailservice/pdf/20260925_teidenhukkyuu.pdf" target="_blank" rel="noopener">東京電力パワーグリッドの停電復旧の資料</a>：1分後の再送電、7秒ごとの投入、ロック、逆送電（地絡の例）</li><li><a href="https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/houkoku3zyou.pdf" target="_blank" rel="noopener">経済産業省「電気関係報告規則第3条及び第3条の2の運用について（内規）」</a>：再閉路が成功したときの扱い</li><li><a href="https://www.ieiej.or.jp/news/file/20251014100721.pdf" target="_blank" rel="noopener">電気設備学会 FAQ Q167の訂正</a>：短絡時のPASの動き</li><li><a href="https://www.jstage.jst.go.jp/article/ieiej/41/6/41_327/_pdf/-char/ja" target="_blank" rel="noopener">電気設備学会誌41巻6号</a>：地絡の0.2A・0.2秒と変電所0.5秒以上</li></ul>
+    <p>立体の描画に <a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a>（MITライセンス）を使っています。確認日：2026年12月22日。</p></div></details>
+</section>
+</main>
+<script src="assets/three/three.min.js"></script>
+<script src="lightning-town-grid.js?v=20261222"></script>
+<script src="lightning-town.js?v=20261222"></script>
+</body>
+</html>

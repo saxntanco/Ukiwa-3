@@ -1,6 +1,18 @@
 /* Curated page purposes; not equipment operating instructions. */
 window.UkiwaContents = [
   {
+    "path": "lightning-town.html",
+    "title": "雷と停電の街（保護協調と波及事故）",
+    "category": "保護・配線",
+    "description": "66kV変電所と街の立体模型に雷を落とし、需要家と変電所の継電器の競争、再送電、波及事故、もらい動作を系統図・波形・協調曲線で確かめる。",
+    "tags": "保護協調 波及事故 もらい動作 再閉路 再送電 時限順送 OCR 過電流継電器 瞬時要素 超反限時 SOG PAS GR DGR 地絡 短絡 短絡電流 配電用変電所 変電所 送電鉄塔 避雷器 断路器 主変圧器 系統図 雷 落雷 停電 シミュレーター 3D",
+    "related": [
+      "ocr-tap-calculator.html",
+      "relay-judge-range.html",
+      "single-line-lab.html"
+    ]
+  },
+  {
     "path": "withstand-connections.html",
     "title": "耐圧試験のつなぎ方・機器別",
     "category": "測定・点検",
