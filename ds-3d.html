@@ -1,34 +1,62 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="断路器（DS）を360°回して見る。V字形のエポキシ碍子、固定接触子、ブレード、ラッチ、開極ストッパー。無負荷で開く順番と、電流が流れたまま開くとどうなるかを段階表示。参考：三菱電機 DV-1。"><title>断路器（DS）を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
-<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv3d.css?v=20261027">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="断路器（DS）を360°回して、部品の名前を見て、分解して、フック棒で1相ずつ開閉して確かめる3Dモデル。VCBで電流を切ってから開く順番、負荷電流のまま開くとアークが出ること、開いた相にも電圧が回り込むこと、検電・接地と、接地したまま閉じる事故を再現する。参考：三菱電機 DV-1。"><title>断路器（DS）を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
+<link rel="stylesheet" href="menu-layout.css?v=20260930">
+<link rel="stylesheet" href="hv-studio.css?v=20261223">
+<style>.steps{padding-left:1.4em;margin:0}.steps li{margin:5px 0}</style>
 </head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="zukan.html#models3d">360°で見る高圧機器</a></nav></header><main>
-<section class="hero"><span class="eyebrow">3Dモデル / DS・断路器</span><h1>断路器を、3Dで見る。<br>見える切れ目をつくる</h1><p class="lead">断路器は電流を切る機器ではなく、電路を目に見える形で切り離す機器です。ブレードが開く動きと、使ってよい場面・いけない場面を確かめます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav></section>
+<section class="hero"><span class="eyebrow">3Dモデル / DS・断路器</span><h1>断路器を、3Dで見る。<br>見える切れ目をつくる</h1><p class="lead">断路器は電流を切る機器ではなく、電路を目に見える形で切り離す機器です。フック棒でラッチを外して1相ずつ開き、検電して接地するまでを動かして確かめます。負荷電流のまま開くと何が起きるかも見られます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#order">開く順番・閉じる順番</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav></section>
 
 <section class="sheet" id="model"><h2>3Dモデル</h2>
-<p class="caption">参考型式：<b>三菱電機 DV形・形番1（DV-1）</b>（単極単投・F–F接続・フック棒操作、7.2kV 200・400A）。「外観」「内部」「動作」「結線」で切り替えます。部品をタップすると、名前・役割・つながる相手と、資料で確かめた範囲が出ます。</p>
+<p class="caption">参考型式：<b>三菱電機 DV形・形番1（DV-1）</b>（単極単投・F–F接続・フック棒操作、7.2kV 200・400A）。<b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は3台（3相）を盤に並べた場面でフック棒・VCB・検電器・接地金具を操作、<b>結線</b>は単線の図です。部品をタップすると、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。動きは順番を示すためのもので、時間や電流・電圧の大きさは表していません。</p>
 <div id="hvRoot"></div>
-<template id="dsWire"><svg viewBox="0 0 360 300" style="font-size:15px" role="img" aria-label="断路器の単線図。上側端子から固定接触子、ブレード、支点を通って下側端子へ">
-<text x="20" y="40" fill="#203b50">電源側（上側端子）</text><text x="20" y="290" fill="#203b50">負荷側（下側端子）</text>
-<g data-part="fixed"><line x1="140" y1="50" x2="140" y2="100" stroke="#203b50" stroke-width="3"/><circle cx="140" cy="100" r="5" fill="#203b50"/></g>
-<g data-part="blade"><path id="ds-sw" d="M140 220 L140 100" stroke="#c9874a" stroke-width="6" fill="none"/></g>
-<g data-part="hinge"><circle cx="140" cy="220" r="6" fill="#203b50"/><line x1="140" y1="220" x2="140" y2="270" stroke="#203b50" stroke-width="3"/></g>
-<path id="ds-flow" d="M128 50 V270" stroke="#f2b233" stroke-width="5" opacity=".6" style="display:none"/>
-<g id="ds-arc" style="display:none"><path d="M140 104 l10 14 l-12 8 l14 12 l-10 14" stroke="#8a4fd8" stroke-width="3" fill="none"/><text x="200" y="130" fill="#b83a2b" font-weight="700">アーク</text></g>
-<g data-part="latch"><text x="200" y="100" fill="#4b6475" font-size="13">ラッチ・フック穴は刃の先</text></g>
-<text x="200" y="230" fill="#4b6475" font-size="13">支点（約90°開く）</text>
+<template id="dsWire"><svg viewBox="0 0 520 380" style="font-size:15px" role="img" aria-label="断路器まわりの結線図。電源側から3相それぞれ断路器DS、遮断器VCBを通って変圧器へ。DSとVCBのあいだに接地金具を付ける">
+<text id="ds-bus" x="20" y="26" fill="#203b50" font-weight="700">電源側（充電）</text>
+<g data-part="src" stroke="#4b6475" stroke-width="2.6"><line x1="150" y1="40" x2="390" y2="40"/><line x1="170" y1="40" x2="170" y2="90"/><line x1="270" y1="40" x2="270" y2="90"/><line x1="370" y1="40" x2="370" y2="90"/></g>
+<g fill="#203b50" font-weight="700" text-anchor="middle"><text x="170" y="62" dx="-14">U</text><text x="270" y="62" dx="-14">V</text><text x="370" y="62" dx="-14">W</text></g>
+<path id="ds-f-U" d="M170 40 V290" stroke="#f2b233" stroke-width="8" opacity=".55" style="display:none"/><path id="ds-f-V" d="M270 40 V290" stroke="#f2b233" stroke-width="8" opacity=".55" style="display:none"/><path id="ds-f-W" d="M370 40 V290" stroke="#f2b233" stroke-width="8" opacity=".55" style="display:none"/>
+<g data-part="blade" stroke="#c9874a" stroke-width="5" fill="none"><path id="ds-sw-U" d="M170 160 V90"/><path id="ds-sw-V" d="M270 160 V90"/><path id="ds-sw-W" d="M370 160 V90"/></g>
+<g fill="#203b50"><circle cx="170" cy="90" r="4"/><circle cx="270" cy="90" r="4"/><circle cx="370" cy="90" r="4"/><circle cx="170" cy="160" r="4"/><circle cx="270" cy="160" r="4"/><circle cx="370" cy="160" r="4"/></g>
+<text x="20" y="130" fill="#203b50" font-weight="700">DS（1相ずつ）</text>
+<g stroke="#8a4fd8" stroke-width="3" fill="none"><path id="ds-a-U" d="M178 96 l10 10 l-8 8 l12 10" style="display:none"/><path id="ds-a-V" d="M278 96 l10 10 l-8 8 l12 10" style="display:none"/><path id="ds-a-W" d="M378 96 l10 10 l-8 8 l12 10" style="display:none"/></g>
+<g data-part="mid" stroke="#4b6475" stroke-width="2.6"><line x1="170" y1="160" x2="170" y2="210"/><line x1="270" y1="160" x2="270" y2="210"/><line x1="370" y1="160" x2="370" y2="210"/></g>
+<g fill="#c2410c" font-size="12.5" font-weight="700"><text id="ds-v-U" x="176" y="196" style="display:none">電圧</text><text id="ds-v-V" x="276" y="196" style="display:none">電圧</text><text id="ds-v-W" x="376" y="196" style="display:none">電圧</text></g>
+<g id="ds-gnd" data-part="gnd" style="display:none" stroke="#2f7a2a" stroke-width="2.6" fill="none"><path d="M170 182 H440 M440 182 V204 M426 204 H454 M431 210 H449 M436 216 H444"/><circle cx="170" cy="182" r="3.5" fill="#2f7a2a"/><circle cx="270" cy="182" r="3.5" fill="#2f7a2a"/><circle cx="370" cy="182" r="3.5" fill="#2f7a2a"/><text x="448" y="176" fill="#2f7a2a" stroke="none" font-size="13">接地金具</text></g>
+<g data-part="vcb" stroke="#203b50" stroke-width="3.4" fill="none"><path id="ds-vc-U" d="M170 250 V210"/><path id="ds-vc-V" d="M270 250 V210"/><path id="ds-vc-W" d="M370 250 V210"/><line x1="150" y1="232" x2="400" y2="232" stroke="#7a7a76" stroke-width="2" stroke-dasharray="5 4"/></g>
+<text x="20" y="236" fill="#203b50" font-weight="700">VCB</text>
+<g stroke="#4b6475" stroke-width="2.6"><line x1="170" y1="250" x2="170" y2="290"/><line x1="270" y1="250" x2="270" y2="290"/><line x1="370" y1="250" x2="370" y2="290"/></g>
+<g data-part="load"><rect x="140" y="290" width="260" height="44" rx="8" fill="#dbe8f2" stroke="#3d5a78" stroke-width="2"/><text x="270" y="318" text-anchor="middle" fill="#203b50" font-weight="700">変圧器（負荷）</text></g>
+<text x="20" y="364" fill="#4b6475" font-size="12.5">黄＝電流（往路）・橙の「電圧」＝負荷側に電圧がある相・紫＝アーク</text>
 </svg></template>
 </section>
 
 <section class="sheet" id="points"><h2>見るポイント</h2>
 <ul>
 <li><b>電流を切る機器ではない。</b>開く前に、遮断器（VCBなど）で電流を切ります。カタログでは、無負荷変圧器の励磁電流・無負荷電路の充電電流が実用上1A以下なら開閉できるとし、それより大きい電流は負荷開閉器を使うよう示しています。</li>
-<li><b>ラッチで自然に開かない。</b>単極品はラッチ付きで、振動や電磁力で開かないようにしています。開くときはフック棒で外します。</li>
+<li><b>ラッチで自然に開かない。</b>単極品はラッチ付きで、振動や電磁力で開かないようにしています。開くときはフック棒でラッチを外します。</li>
 <li><b>約90°開く。</b>開極ストッパー付きで、80°以上開くよう指示があります。開くと目で見える切れ目ができます。</li>
-<li><b>開いても電源側は充電部。</b>作業の前は検電して接地します。</li>
+<li><b>開いても電源側は充電部。</b>さらに、VCBが入ったまま1相だけ開くと、変圧器の巻線を通して、開いた相の負荷側にも電圧が回り込みます。作業の前は、負荷側を検電してから接地します。</li>
 </ul>
 </section>
 
+<section class="sheet" id="order"><h2>開く順番・閉じる順番</h2>
+<div class="table-wrap"><table class="hv-evtab">
+<tr><th>開く（停電作業の前）</th><th>閉じる（送電）</th></tr>
+<tr><td><ol class="steps"><li>VCBを「切」にする。「切」表示と電流計がゼロであることを確かめる。</li><li>フック棒で、1相ずつラッチを外して開く。開極ストッパーまで開いたことを見る。</li><li>負荷側を検電し、3相とも電圧がないことを確かめる。</li><li>接地線を先に接地端子へつなぎ、次に電路側へ接地金具を付ける。</li></ol></td><td><ol class="steps"><li>接地金具を、電路側から先に外す。全員が離れたことを確かめる。</li><li>断路器を1相ずつ閉じ、ラッチが掛かったことを見る。</li><li>VCBを「入」にする。</li></ol></td></tr>
+</table></div>
+<p class="caption">実際の操作は、取扱説明書・社内手順・作業責任者の指示に従います。高圧の操作では絶縁用保護具を着用します。</p>
+<details><summary>まちがえると何が起きるか（モデルの「いじる」で再現できること）</summary>
+<div class="table-wrap"><table class="hv-evtab">
+<tr><th>まちがい</th><th>起きること</th></tr>
+<tr><td>VCBが入ったまま断路器を開く</td><td>ブレードが離れた瞬間にアークが出る。消えないと相間・対地の短絡・地絡に発展し、アークでやけどするおそれ。1相だけ開いた状態では、残り2相に電流が流れ続ける（欠相）</td></tr>
+<tr><td>開ききらずに途中で止める</td><td>開いた距離が足りず、断路としての絶縁が保証されない。電流が流れていればアークが続く</td></tr>
+<tr><td>検電せずに接地する</td><td>充電中なら地絡・短絡になり、上位の保護で停電する</td></tr>
+<tr><td>接地金具を付けたまま閉じる・送電する</td><td>地絡・短絡になり、受電点から停電する。まわりの需要家まで止めることがある（波及事故）</td></tr>
+<tr><td>接触圧が落ちている</td><td>見た目は正常と同じ。負荷電流が流れると接触部が発熱し、変色・溶着につながる</td></tr>
+</table></div>
+</details>
+</section>
+
 <section class="sheet" id="evidence"><h2>根拠と未確認</h2>
-<details open><summary>資料で確認できたこと・簡略化したこと・未確認のこと</summary>
+<details><summary>資料で確認できたこと・簡略化したこと・未確認のこと</summary>
 <div class="table-wrap"><table class="hv-evtab">
 <tr><th>表したもの</th><th>扱い</th><th>根拠・理由</th></tr>
 <tr><td>単極単投・フック棒操作、7.2kV 200・400A</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.2 表1・表2</td></tr>
@@ -36,8 +64,12 @@
 <tr><td>単極品のラッチ（自然開路しない）</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.3</td></tr>
 <tr><td>開極ストッパー・開極角度約90°（80°以上開く）</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.3 図3-5 注3（F–F 200・400A標準品）</td></tr>
 <tr><td>励磁電流・充電電流は実用上1A以下なら開閉可、それより大きい電流は負荷開閉器</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.2 表1 注1</td></tr>
-<tr><td>外形寸法：全高275、台座の高さ135・幅60、台座から端子板まで81、ブレード中心まで120、ブレード175×30、開極時の奥行296、充電部最大幅44、端子幅20、取付穴2-φ11・ピッチ40、碍子のひだ5枚</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.3 図3-5（外形図を画像で読み取り、モデルの寸法を合わせた。2026年11月12日）</td></tr><tr><td>取付けるときの離隔：壁から130以上、相間145以上、前方400以上、上下100以上</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.6 図3-13・表8（機器の寸法ではなく、取付関係寸法。モデルには描いていない）</td></tr><tr><td>固定接触子・支点・ラッチの細かな形、碍子の太さ</td><td><span class="hv-ev unk">未確認</span></td><td>外形図は輪郭だけで、接触部の構造は読み取れない。模式で描いた</td></tr>
-<tr><td>接触ばね</td><td><span class="hv-ev unk">未確認</span></td><td>DV-1の接触構造はカタログに記述がない。一般的な形の模式</td></tr>
+<tr><td>外形寸法（単位mm）：全高275、台座の高さ135・幅60、台座から端子板まで81、ブレード中心まで120、ブレード175×30、開極時の奥行296、充電部最大幅44、端子幅20・端子穴φ11、取付穴2-φ11・ピッチ40、碍子のひだ5枚</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.3 図3-5（外形図を画像で読み取り、モデルの寸法を合わせた。2026年11月12日）</td></tr>
+<tr><td>取付けるときの離隔（単位mm）：壁から130以上、相間145以上、前方400以上、上下100以上。取付アングル50×50×6</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.6 図3-13・表8、p.3 図3-5の注記（取付関係寸法。「いじる」の3台の間隔220mmはこれを満たすように置いた模式）</td></tr>
+<tr><td>固定接触子・支点・ラッチとその受けの細かな形、碍子の太さ</td><td><span class="hv-ev unk">未確認</span></td><td>外形図は輪郭だけで、接触部の構造は読み取れない。模式で描いた。ラッチの外し方は機種で違うので取扱説明書で確かめる</td></tr>
+<tr><td>接触ばね・碍子の埋込金具</td><td><span class="hv-ev unk">未確認</span></td><td>DV-1の接触構造・碍子の中はカタログに記述がない。一般的な形の模式</td></tr>
+<tr><td>固定接触子の側を電源側にする</td><td><span class="hv-ev simp">一般的な使い方</span></td><td>開いたブレードが充電されないようにするための一般的な接続。実際の向きは盤の設計で決まる</td></tr>
+<tr><td>「いじる」の3台の並び・VCB・変圧器・検電器・接地金具</td><td><span class="hv-ev simp">場面の模式</span></td><td>電源側 → DS → VCB → 変圧器 は一般的な受電設備の例。形・大きさは模式</td></tr>
 </table></div>
 <p class="caption">動きは順番を示すためのもので、時間や電流・電圧の大きさは表していません。実際の操作・試験は、取扱説明書・社内手順・作業責任者の指示に従います。</p>
 </details>
@@ -49,8 +81,8 @@
 </ul>
 </section>
 <section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="lbs-pf-3d.html">PF付きLBSを3Dで見る</a><a href="vcb-3d.html">VCBを3Dで見る</a></div></section>
-</main><footer>うきわメモ / 2026年10月27日作成 / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
-<script src="hv3d.js?v=20261027"></script><script src="ds-3d.js?v=20261112"></script>
+</main><footer>うきわメモ / 2026年10月27日作成・2026年12月23日作り直し / 中の構造で資料にないところは模式で、実機の構造図・操作手順ではありません。</footer>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261223"></script><script src="ds-3d.js?v=20261223"></script>
 <script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.ds);</script>
 <script src="menu-layout.js?v=20260930"></script>
 </body></html>

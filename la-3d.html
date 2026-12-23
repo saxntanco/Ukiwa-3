@@ -1,41 +1,49 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="避雷器（LA）を360°回して見る。磁器がいし、直列ギャップ、特性要素。ふだんは電流を通さず、雷サージのときだけ大地へ逃がして続流を止めるまでを段階表示。参考：音羽電機 GL-B6G。"><title>避雷器（LA）を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
-<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv3d.css?v=20261027">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="避雷器（LA）を360°回して、部品の名前を見て、分解して、雷サージ・接地線・断路器・耐圧試験・絶縁抵抗計を動かして確かめる3Dモデル。雷サージを大地へ逃がして続流を止める順番、接地線が外れていると変圧器を守れないこと、素子が劣化すると続流が止まらないこと、耐圧試験の前に避雷器を切り離す理由を再現。参考：音羽電機 GL-B6G-T。"><title>避雷器（LA）を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
+<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261223">
 </head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="zukan.html#models3d">360°で見る高圧機器</a></nav></header><main>
-<section class="hero"><span class="eyebrow">3Dモデル / LA・避雷器</span><h1>避雷器を、3Dで見る。<br>雷のときだけ道をあける</h1><p class="lead">ふだんは電流を通さず、雷サージで電圧が上がったときだけ大地への道をあけ、終わったらまた閉じる。その順番を確かめます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav></section>
+<section class="hero"><span class="eyebrow">3Dモデル / LA・避雷器</span><h1>避雷器をさわって確かめる。<br>雷のときだけ道をあける</h1><p class="lead">ふだんは電流を通さず、雷サージで電圧が上がったときだけ大地への道をあけ、終わったらまた閉じる。接地線が外れていたら、素子が劣化していたら、耐圧試験のときはどうするか。自分で動かして確かめます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav><p class="caption">参考型式は<b>音羽電機 GL-B6G-T</b>（6.6kV配電用・直列ギャップ付・磁器がいし形・一般用・電線直付タイプ、定格電圧8.4kV・公称放電電流2.5kA）です。LAコネクタ接続タイプの GL-B6G（全高245mm）もありますが、モデルは外形寸法図を読み取った GL-B6G-T（全高250mm）に合わせました。<b>中のギャップの形・素子の枚数は模式</b>です。</p></section>
 
 <section class="sheet" id="model"><h2>3Dモデル</h2>
-<p class="caption">参考型式：<b>音羽電機 GL-B6G</b>（直列ギャップ付・磁器がいし形・一般用、定格電圧8.4kV・公称放電電流2.5kA）。「外観」「内部」「動作」「結線」で切り替えます。部品をタップすると、名前・役割・つながる相手と、資料で確かめた範囲が出ます。</p>
+<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作するとどうなるか、<b>結線</b>は線路から接地までの回路です。名前や部品をタップすると、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。動きは順番を示すためのもので、時間や電流・電圧の大きさは表していません。断路器と変圧器は場面の説明用です。</p>
 <div id="hvRoot"></div>
-<template id="laWire"><svg viewBox="0 0 360 300" style="font-size:15px" role="img" aria-label="避雷器の結線図。線路から直列ギャップと特性要素を通って接地へ">
-<g data-part="line"><line x1="20" y1="40" x2="300" y2="40" stroke="#203b50" stroke-width="3"/><text x="20" y="28" fill="#203b50">線路（高圧）</text><line x1="160" y1="40" x2="160" y2="80" stroke="#203b50" stroke-width="3"/></g>
+<template id="laWire"><svg viewBox="0 0 360 310" style="font-size:15px" role="img" aria-label="避雷器の結線図。線路から断路器、直列ギャップと特性要素を通って接地へ">
+<g data-part="wire"><line x1="20" y1="40" x2="300" y2="40" stroke="#203b50" stroke-width="3"/><text x="20" y="28" fill="#203b50">線路（高圧）</text><text x="250" y="28" fill="#203b50" font-size="13">→ 変圧器</text></g>
+<g data-part="ds"><line x1="160" y1="40" x2="160" y2="52" stroke="#203b50" stroke-width="3"/><path id="la-ds" d="M160 52 V72" stroke="#203b50" stroke-width="3.4"/><circle cx="160" cy="52" r="3.5" fill="#203b50"/><circle cx="160" cy="72" r="3.5" fill="#203b50"/><text x="100" y="66" fill="#4b6475" font-size="13">断路器</text><line x1="160" y1="72" x2="160" y2="80" stroke="#203b50" stroke-width="3"/></g>
 <g id="la-surge" style="display:none"><path d="M40 40 l12 -22 l8 14 l12 -26" stroke="#b83a2b" stroke-width="3" fill="none"/><text x="80" y="20" fill="#b83a2b" font-weight="700">雷サージ</text></g>
 <g data-part="gap"><line x1="140" y1="88" x2="180" y2="88" stroke="#203b50" stroke-width="3"/><line x1="140" y1="104" x2="180" y2="104" stroke="#203b50" stroke-width="3"/><line x1="160" y1="80" x2="160" y2="88" stroke="#203b50" stroke-width="3"/><line x1="160" y1="104" x2="160" y2="130" stroke="#203b50" stroke-width="3"/><text x="190" y="100" fill="#4b6475" font-size="14">直列ギャップ</text></g>
 <g id="la-spark" style="display:none"><path d="M150 89 l6 6 l-4 3 l6 5" stroke="#8a4fd8" stroke-width="2.5" fill="none"/><path d="M168 89 l-5 5 l4 4 l-5 5" stroke="#8a4fd8" stroke-width="2.5" fill="none"/></g>
-<g data-part="elem"><rect x="145" y="130" width="30" height="70" rx="4" fill="#e7e2d8" stroke="#203b50"/><path d="M150 150 l20 10 M150 175 l20 -10" stroke="#203b50"/><text x="190" y="170" fill="#4b6475" font-size="14">特性要素</text><line x1="160" y1="200" x2="160" y2="240" stroke="#203b50" stroke-width="3"/></g>
+<g data-part="elem"><rect x="145" y="130" width="30" height="70" rx="4" fill="#e7e2d8" stroke="#203b50"/><path d="M150 150 l20 10 M150 175 l20 -10" stroke="#203b50"/><text x="190" y="170" fill="#4b6475" font-size="14">特性要素（ZnO）</text><line x1="160" y1="200" x2="160" y2="240" stroke="#203b50" stroke-width="3"/></g>
 <g data-part="gnd"><path d="M140 240 H180 M146 248 H174 M152 256 H168" stroke="#3b6d11" stroke-width="3"/><text x="190" y="252" fill="#27500a">接地</text></g>
+<g id="la-gx" style="display:none"><path d="M150 214 l20 16 M170 214 l-20 16" stroke="#b83a2b" stroke-width="3"/></g>
 <path id="la-flow" d="M150 40 V245" stroke="#e24b4a" stroke-width="5" opacity=".5" style="display:none"/>
-<text x="20" y="290" fill="#4b6475" font-size="13">ふだん：ギャップが絶縁して電流なし</text>
+<text id="la-msg" x="20" y="295" fill="#4b6475" font-size="13">ふだん：ギャップが絶縁して電流なし</text>
 </svg></template>
 </section>
 
 <section class="sheet" id="points"><h2>見るポイント</h2>
 <ul>
-<li><b>ふだんは電流を通さない。</b>直列ギャップが空間で絶縁しています。</li>
+<li><b>ふだんは電流を通さない。</b>直列ギャップが空間で絶縁しています。線路側端子には対地 約3.8kV（6.6kV÷√3）がかかっています。</li>
 <li><b>雷サージのときだけ道をあける。</b>電圧が上がるとギャップが放電し、特性要素を通ってサージ電流が接地へ流れ、端子間の電圧が低く抑えられます。</li>
-<li><b>終わったら続流を止める。</b>系統の電圧に戻ると特性要素の抵抗が大きくなり、電流はほとんど流れません（「非直線抵抗性により続流が流れない」）。</li>
-<li><b>接地が命。</b>接地線が外れていたり接地抵抗が大きかったりすると、サージを逃がせません。</li>
+<li><b>終わったら続流を止める。</b>系統の電圧にもどると特性要素の抵抗が大きくなり、電流はほとんど流れません（「非直線抵抗性により続流が流れない」）。</li>
+<li><b>接地が命。</b>接地線が外れていたり接地抵抗が大きかったりすると、サージを逃がせず、守りたい機器に高い電圧がかかります。ふだんは電流が流れないので、外れていても気づきにくいところです。</li>
+<li><b>劣化は外から見えにくい。</b>素子が劣化すると、サージのあとも系統の電圧で電流が流れ続けるおそれがあります。直列ギャップ付は、絶縁抵抗計の直流ではギャップが放電しないので、この測定では素子の劣化はほとんど見えません。</li>
+<li><b>耐圧試験の前に切り離す。</b>試験電圧10,350V（6.9kV×1.5）は避雷器の定格電圧8.4kVを超えます。試験のあとは避雷器をもどすのを忘れないようにします。</li>
 </ul>
 </section>
 
 <section class="sheet" id="evidence"><h2>根拠と未確認</h2>
-<details open><summary>資料で確認できたこと・簡略化したこと・未確認のこと</summary>
+<details><summary>資料で確認できたこと・簡略化したこと・未確認のこと</summary>
 <div class="table-wrap"><table class="hv-evtab">
 <tr><th>表したもの</th><th>扱い</th><th>根拠・理由</th></tr>
-<tr><td>直列ギャップ付・磁器がいし形・一般用、公称電圧6.6kV・定格電圧8.4kV、公称放電電流2.5kA、JEC-2374</td><td><span class="hv-ev doc">資料で確認</span></td><td>音羽電機 高圧用避雷器 選定表</td></tr>
-<tr><td>非直線抵抗性で続流が流れない</td><td><span class="hv-ev doc">資料で確認</span></td><td>同 選定表の製品説明</td></tr>
-<tr><td>外形：全高250mm・碍管φ72mm（電線直付タイプ GL-B6G-T。LAコネクタ接続タイプ GL-B6G は245mm）、上に黒い安全キャップ、ひだ7枚、下寄りに支持バンド、いちばん下に接地側端子、質量約1.5kg</td><td><span class="hv-ev doc">資料で確認</span></td><td><a href="https://www.otowadenki.co.jp/cms/wp-content/uploads/catalog/#target/page_no=138" target="_blank" rel="noopener">音羽電機 総合カタログ 2024-2025</a> p.136 の外形寸法図・特性表（図を画像で読み取り、モデルを合わせた。2026年11月12日）</td></tr><tr><td>特性要素は酸化亜鉛（ZnO）素子。中の並びは、上にギャップ、下に ZnO 素子</td><td><span class="hv-ev doc">資料で確認</span></td><td>同カタログ p.136「ZnO素子の非直線抵抗性により無続流」、p.135「6kV系統用の配電用避雷器の代表的な構造例（直列ギャップ付）」。構造例は代表図で、GL-B6G そのものの断面図ではない</td></tr>
+<tr><td>直列ギャップ付・磁器がいし形・一般用（汚損区分0.06mg/cm²）、公称電圧6.6kV・定格電圧8.4kV、公称放電電流2.5kA</td><td><span class="hv-ev doc">資料で確認</span></td><td>音羽電機 高圧用避雷器 選定表（GL-B6G-T・GL-B6G）</td></tr>
+<tr><td>規格</td><td><span class="hv-ev simp">一部だけ確認</span></td><td>選定表の規格欄に「JEC-2374」と書かれている（2026年12月23日確認）。規格の正式名称と、直列ギャップ付の製品への適用のしかたは、規格本文を見ていないので確かめていない。<b>前の版の訂正</b>：「直列ギャップ付…JEC-2374」と規格を断定する書き方をしていた</td></tr>
+<tr><td>非直線抵抗性で続流が流れない</td><td><span class="hv-ev doc">資料で確認</span></td><td>同 選定表の製品説明、総合カタログ p.136</td></tr>
+<tr><td>外形：全高250mm・碍管φ72mm（電線直付タイプ GL-B6G-T）、上に黒い安全キャップ、ひだ7枚、下寄りに支持バンド、いちばん下に接地側端子、質量約1.5kg。LAコネクタ接続タイプ GL-B6G は245mm</td><td><span class="hv-ev doc">資料で確認</span></td><td><a href="https://www.otowadenki.co.jp/cms/wp-content/uploads/catalog/#target/page_no=138" target="_blank" rel="noopener">音羽電機 総合カタログ 2024-2025</a> p.136 の外形寸法図・特性表（2026年11月12日に画像で読み取り）。<b>前の版の訂正</b>：参考型式を GL-B6G と書きながら、モデルは GL-B6G-T の図に合わせていた。参考型式を GL-B6G-T にそろえた</td></tr><tr><td>特性要素は酸化亜鉛（ZnO）素子。中の並びは、上にギャップ、下に ZnO 素子</td><td><span class="hv-ev doc">資料で確認</span></td><td>同カタログ p.136、p.135「6kV系統用の配電用避雷器の代表的な構造例（直列ギャップ付）」。構造例は代表図で、GL-B6G-T そのものの断面図ではない</td></tr>
 <tr><td>直列ギャップの数・電極の形、ZnO 素子の枚数・寸法</td><td><span class="hv-ev unk">未確認</span></td><td>構造例の図からは読み取れない。模式で描いた。押えばねは資料にないので描いていない</td></tr>
-<tr><td>サージ電流の帰路</td><td><span class="hv-ev simp">簡略化</span></td><td>大地から系統の対地静電容量などを通って戻る。設備と雷の条件で変わるので、図では接地極までを描いた</td></tr>
+<tr><td>切り離し装置（アレスタ断路器）</td><td><span class="hv-ev unk">未確認</span></td><td>GL-B6G-T に付くかは、確かめた資料に記述がない。描いていない</td></tr>
+<tr><td>劣化で続流が止まらなくなる・碍管が割れる、という故障の筋書き</td><td><span class="hv-ev simp">簡略化</span></td><td>一般的な説明で、この形式の資料ではない</td></tr>
+<tr><td>メガで素子の劣化が見えにくいこと、耐圧試験の前の切り離し</td><td><span class="hv-ev simp">簡略化</span></td><td>直列ギャップの働きと、試験電圧10,350V（最大使用電圧6.9kV×1.5）と定格電圧8.4kVの比較からの説明。手順は社内基準に従う</td></tr>
+<tr><td>サージ電流の帰路、断路器と変圧器</td><td><span class="hv-ev simp">簡略化</span></td><td>帰路は大地から系統の対地静電容量などを通って戻る。設備と雷の条件で変わるので、図では接地極までを描いた。断路器・変圧器は場面の説明用</td></tr>
 </table></div>
 <p class="caption">動きは順番を示すためのもので、時間や電流・電圧の大きさは表していません。実際の操作・試験は、取扱説明書・社内手順・作業責任者の指示に従います。</p>
 </details>
@@ -43,13 +51,13 @@
 
 <section class="sheet" id="sources"><h2>出典</h2>
 <ul class="caption">
-<li><a href="https://www.otowadenki.co.jp/products_list07/" target="_blank" rel="noopener">音羽電機「高圧用避雷器」製品一覧・選定表</a>：更新日は未記載。2026年10月27日閲覧。</li>
+<li><a href="https://www.otowadenki.co.jp/products_list07/" target="_blank" rel="noopener">音羽電機「高圧用避雷器」製品一覧・選定表</a>：更新日は未記載。2026年10月27日閲覧、12月23日に再確認。</li>
 <li><a href="https://www.otowadenki.co.jp/cms/wp-content/uploads/catalog/#target/page_no=138" target="_blank" rel="noopener">音羽電機「OTOWA 総合カタログ 2024-2025」</a> p.135（代表的な構造例）、p.136（GL-B6G-T・GL-B6G の外形寸法図・特性表）。2026年11月12日閲覧。</li>
 </ul>
 </section>
-<section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="pas-vtla-3d.html">VT・LA内蔵PASを3Dで見る</a></div></section>
-</main><footer>うきわメモ / 2026年10月27日作成 / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
-<script src="hv3d.js?v=20261027"></script><script src="la-3d.js?v=20261112"></script>
+<section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="pas-vtla-3d.html">VT・LA内蔵PASを3Dで見る</a><a href="ac-withstand-test-simulator.html">耐圧試験シミュレーター</a></div></section>
+</main><footer>うきわメモ / 作成日・2026年12月23日作り直し（初版 2026年10月27日） / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261223"></script><script src="la-3d.js?v=20261223"></script>
 <script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.la);</script>
 <script src="menu-layout.js?v=20260930"></script>
 </body></html>

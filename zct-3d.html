@@ -1,28 +1,47 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="零相変流器（ZCT）を360°回して見る。貫通孔、セパレータ、環状鉄心と二次巻線。ふだんは3本の電流の合計が0、地絡すると孔の外を通る帰り道ができて磁束が回るまでを段階表示。参考：オムロン OTG-N68。"><title>ZCT（零相変流器）を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
-<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv3d.css?v=20261027">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="零相変流器（ZCT）を360°回して、部品の名前を見て、分解して、さわって確かめる3Dモデル。貫通孔とセパレータ、環状鉄心と二次巻線、試験端子kt・lt。3線の電流の合計が0になること、不平衡でも0、構内の地絡と構外の地絡、ケーブルを1本だけ通した誤り、シールド接地線を孔に通すかどうかで検出が変わることまで。参考：オムロン OTG-N68。"><title>ZCT（零相変流器）を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
+<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261223">
 </head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="zukan.html#models3d">360°で見る高圧機器</a></nav></header><main>
-<section class="hero"><span class="eyebrow">3Dモデル / ZCT・零相変流器</span><h1>ZCTを、3Dで見る。<br>3本の合計を見る</h1><p class="lead">3相の電線をまとめて孔に通すと、ふだんは電流の合計が0。地絡で孔の外を通る帰り道ができると、合計が0でなくなり、鉄心に磁束が回ります。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav></section>
+<section class="hero"><span class="eyebrow">3Dモデル / ZCT・零相変流器</span><h1>ZCTをさわって確かめる。<br>3本の合計を見る</h1><p class="lead">3相の電線をまとめて孔に通すと、ふだんは電流の合計が0。地絡で孔の外を通る帰り道ができると、合計が0でなくなり、鉄心に磁束が回ります。ケーブルの遮へい層とシールド接地線の通し方で、見え方が変わることも確かめられます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#shield">シールド接地線</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav></section>
 
 <section class="sheet" id="model"><h2>3Dモデル</h2>
-<p class="caption">参考型式：<b>オムロン 形OTG-N68</b>（エポキシモールド高圧用貫通形・屋内用、定格一次電流400A、定格零相一次電流200mA、内径φ68）。「外観」「内部」「動作」「結線」で切り替えます。部品をタップすると、名前・役割・つながる相手と、資料で確かめた範囲が出ます。</p>
+<p class="caption">参考型式：<b>オムロン 形OTG-N68</b>（エポキシモールド高圧用貫通形・屋内用、定格一次電流400A、定格零相一次電流200mA、内径φ68）。<b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>はさわるとどうなるか、<b>結線</b>は ZCT・ケーブル・継電器のつながりです。<b>鉄心・巻線・端子の記号は模式</b>で、電流の大きさ・位相・時間は表していません。</p>
 <div id="hvRoot"></div>
-<template id="zctWire"><svg viewBox="0 0 380 280" style="font-size:15px" role="img" aria-label="ZCTの結線図。3相の電線を孔に通し、二次を地絡継電器へ">
-<g data-part="cable" stroke="#203b50" stroke-width="3"><line x1="20" y1="60" x2="360" y2="60"/><line x1="20" y1="90" x2="360" y2="90"/><line x1="20" y1="120" x2="360" y2="120"/></g>
-<g fill="#203b50" font-size="14"><text x="4" y="65">U</text><text x="4" y="95">V</text><text x="4" y="125">W</text><text x="300" y="40">負荷側 →</text></g>
-<g data-part="core"><ellipse cx="160" cy="90" rx="22" ry="52" fill="none" stroke="#7d8085" stroke-width="5"/><text x="160" y="164" text-anchor="middle" fill="#4b6475" font-size="14">ZCT</text></g>
-<g data-part="term"><path d="M182 80 H230 M182 100 H230" stroke="#378add" stroke-width="2.5"/><rect x="230" y="70" width="90" height="40" rx="5" fill="#fff" stroke="#203b50"/><text x="275" y="95" text-anchor="middle" fill="#203b50" font-size="13">地絡継電器</text></g>
-<g id="zc-fault" style="display:none"><path d="M330 120 V220 H20" stroke="#b83a2b" stroke-width="3" stroke-dasharray="7 4" fill="none"/><path d="M330 120 l-6 10 h12 z" fill="#b83a2b"/><text x="40" y="212" fill="#b83a2b" font-weight="700">地絡：孔の外を通る帰り道</text></g>
-<text id="zc-out" x="230" y="140" fill="#203b50" font-size="14">二次出力：なし</text>
-<text x="20" y="260" fill="#4b6475" font-size="13">ふだん：孔の中の3本の合計は0</text>
+<template id="zctWire"><svg viewBox="0 0 440 330" style="font-size:15px" role="img" aria-label="ZCTの結線図。3相のケーブルを孔に通し、二次k・lを地絡継電器へ。ケーブルの遮へい層は電源側の端末で接地し、接地線をZCTの孔に通してから接地する">
+<g fill="#203b50" font-size="13"><text x="8" y="22">電源側（端末）</text><text x="340" y="22">負荷側 →</text></g>
+<g id="zc-three"><g data-part="cable" stroke="#203b50" stroke-width="3"><line x1="40" y1="60" x2="420" y2="60"/><line x1="40" y1="90" x2="420" y2="90"/><line x1="40" y1="120" x2="420" y2="120"/></g></g>
+<g id="zc-one" style="display:none"><g data-part="cable" stroke="#203b50" stroke-width="3" fill="none"><line x1="40" y1="90" x2="420" y2="90"/><path d="M40 60 H120 V30 H220 V60 H420"/><path d="M40 120 H120 V170 H220 V120 H420"/></g><text x="230" y="36" fill="#b83a2b" font-weight="700" font-size="13">V・W が孔の外</text></g>
+<g fill="#203b50" font-size="14"><text x="22" y="65">U</text><text x="22" y="95">V</text><text x="22" y="125">W</text></g>
+<g data-part="shield"><path d="M60 52 V128" stroke="#c07b45" stroke-width="5"/><text x="48" y="146" fill="#7a4a24" font-size="12">遮へい層</text></g>
+<g data-part="core"><ellipse cx="170" cy="90" rx="22" ry="54" fill="none" stroke="#7d8085" stroke-width="5"/><text x="170" y="160" text-anchor="middle" fill="#4b6475" font-size="14">ZCT</text></g>
+<g data-part="sgnd"><g id="zc-shok"><path d="M60 128 V138 H120 Q150 138 150 128 V118 H200 V200 H230" fill="none" stroke="#3b8a2b" stroke-width="2.6"/><text x="236" y="196" fill="#27500a" font-size="12">接地線を孔に通す</text></g><g id="zc-shng" style="display:none"><path d="M60 128 V200 H90" fill="none" stroke="#3b8a2b" stroke-width="2.6"/><text x="96" y="196" fill="#b83a2b" font-weight="700" font-size="12">接地線が孔の外</text></g></g>
+<g data-part="earth"><path d="M30 214 H330 M170 214 V222 M160 222 H180 M164 228 H176 M168 234 H172" stroke="#3b6d11" stroke-width="2.5" fill="none"/><text x="186" y="234" fill="#27500a" font-size="12">接地母線 → 大地</text></g>
+<g data-part="term"><path d="M192 74 H240 M192 92 H240" stroke="#378add" stroke-width="2.5"/><text x="196" y="70" fill="#203b50" font-size="12">k</text><text x="196" y="106" fill="#203b50" font-size="12">l</text></g>
+<g data-part="relay"><rect x="240" y="64" width="110" height="40" rx="5" fill="#fff" stroke="#203b50"/><text x="295" y="82" text-anchor="middle" fill="#203b50" font-size="13">地絡継電器</text><text id="zc-ry" x="295" y="98" text-anchor="middle" fill="#b83a2b" font-size="12">待機</text></g>
+<g data-part="tterm"><g id="zc-test" style="display:none"><path d="M180 36 H260 V14 H330" fill="none" stroke="#d08a2a" stroke-width="2.4"/><text x="336" y="18" fill="#7a4a24" font-size="12">kt・lt 試験</text></g></g>
+<g id="zc-fault" style="display:none"><path d="M380 120 V250 H20" stroke="#b83a2b" stroke-width="3" stroke-dasharray="7 4" fill="none"/><path d="M380 120 l-6 10 h12 z" fill="#b83a2b"/><text x="40" y="270" fill="#b83a2b" font-weight="700" font-size="13">構内の地絡：大地→電源側の対地静電容量へ</text></g>
+<g id="zc-src" style="display:none"><path d="M40 120 l-10 8 10 8" stroke="#b83a2b" stroke-width="3" fill="none"/><text x="40" y="270" fill="#b83a2b" font-weight="700" font-size="13">構外の地絡：構内の充電電流が逆向きに通る</text></g>
+<text id="zc-out" x="20" y="296" fill="#203b50" font-size="13">孔の中の合計：0　二次出力：なし</text>
+<text x="20" y="318" fill="#4b6475" font-size="12">遮へい層の接地点がZCTより電源側にある場合の結線</text>
 </svg></template>
 </section>
 
 <section class="sheet" id="points"><h2>見るポイント</h2>
 <ul>
 <li><b>3本まとめて通す。</b>ふだんは、ある瞬間の3本の電流の合計が0なので、磁束が打ち消し合い、二次に何も出ません。負荷が不平衡でも、電流がすべて孔の中を往復していれば合計は0です。</li>
-<li><b>地絡で合計が0でなくなる。</b>地絡電流は大地や対地静電容量など孔の外を通って戻るので、その分だけ磁束が鉄心を回り、二次に出力が出ます。</li>
+<li><b>地絡で合計が0でなくなる。</b>地絡電流は大地を通り、電源側の配電線の対地静電容量など孔の外を通って戻るので、その分だけ磁束が鉄心を回り、二次に出力が出ます。</li>
+<li><b>ケーブルを1本だけ通すと、負荷電流を見てしまう。</b>地絡ではないのに継電器が動作します（不要動作）。</li>
+<li><b>構外の地絡でも、ZCT には電流が通る。</b>構内のケーブルの充電電流が、構内から構外へ向かって通ります。方向性の継電器（DGR）は零相電圧と比べて構外と判定します。</li>
 <li><b>200mAと400Aは別の意味。</b>定格零相一次電流200mAと定格一次電流400Aは意味が違い、継電器の整定値とも別です。</li>
 </ul>
+</section>
+
+<section class="sheet" id="shield"><h2>シールド接地線の処理で、検出が変わる</h2>
+<p>高圧ケーブルの遮へい層（銅テープ）は、心線といっしょに ZCT の孔を通ります。ケーブルの中で地絡すると、地絡電流は心線から遮へい層へ流れこみ、遮へい層を通って接地点へ向かいます。</p>
+<ul>
+<li><b>接地点が ZCT より電源側（端末側）にあるとき</b>：遮へい層を戻る電流は、孔を逆向きに通ります。心線の電流と打ち消し合うので、<b>接地線を ZCT の孔に通してから接地</b>し、もう一度打ち消し返します。通さないと、ZCT は地絡を見られません（不動作）。</li>
+<li><b>遮へい層の電流が孔を通らない配置のとき</b>：接地線を孔に通すと、かえって打ち消しが合わなくなります。</li>
+</ul>
+<p class="caption">どちらが正しいかは、遮へい層の接地点と ZCT の位置関係で決まります。この模型は前者の場合です。実際の処理は、設備の図面とメーカーの施工説明で確かめてください。「いじる」の「シールド接地線を孔に通さない」で、違いを試せます。</p>
 </section>
 
 <section class="sheet" id="evidence"><h2>根拠と未確認</h2>
@@ -31,13 +50,13 @@
 <tr><th>表したもの</th><th>扱い</th><th>根拠・理由</th></tr>
 <tr><td>定格一次電流400A、定格零相一次電流200mA、定格電圧6,600V、質量約1kg、適合継電器（K2GRなど）</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.2</td></tr>
 <tr><td>内径φ68・セパレータ付き（取り外し可）・使用可能電線外形φ26、M5端子ねじ、2-φ8.5穴または2-M8ねじ穴</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.3</td></tr>
-<tr><td>エポキシモールド高圧用貫通形</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.2</td></tr>
-<tr><td>外形の丸み・寸法比</td><td><span class="hv-ev unk">未確認</span></td><td>外形図に 158・182・76.5・134・60 などの数値はあるが、どこの寸法かを図で確かめられていない</td></tr>
-<tr><td>端子の数・位置・記号（k・l など）</td><td><span class="hv-ev unk">未確認</span></td><td>N68の資料に記述が見当たらない。端子は位置を仮に描いた</td></tr>
-<tr><td>環状鉄心・二次巻線の形と巻数</td><td><span class="hv-ev unk">未確認</span></td><td>資料に記述がない。貫通形の一般的な原理として模式で描いた</td></tr>
-<tr><td>孔に通す3相の電線・地絡継電器</td><td><span class="hv-ev simp">簡略化</span></td><td>製品の部品ではなく、場面の説明用</td></tr>
+<tr><td>エポキシモールド高圧用貫通形、一次導体は高圧シールドつきケーブルなど</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.2</td></tr>
+<tr><td>外形の丸み・寸法比、銘板の位置</td><td><span class="hv-ev unk">未確認</span></td><td>外形図に 158・182・76.5・134・60 などの数値はあるが、どこの寸法かを図で確かめられていない</td></tr>
+<tr><td>端子の数・位置・記号（k・l、試験端子 kt・lt）</td><td><span class="hv-ev unk">未確認</span></td><td>N68の資料に記述が見当たらない。ZCT と地絡継電器で一般的な端子名として、位置を仮に描いた</td></tr>
+<tr><td>環状鉄心・二次巻線・試験巻線の形と巻数</td><td><span class="hv-ev unk">未確認</span></td><td>資料に記述がない。貫通形の一般的な原理として模式で描いた</td></tr>
+<tr><td>3相のケーブル・遮へい層・ケーブル端末・シールド接地線・接地母線・地絡継電器</td><td><span class="hv-ev simp">簡略化</span></td><td>製品の部品ではなく、場面の説明用。継電器は方向性（DGR）として描いた</td></tr>
 </table></div>
-<p class="caption">動きは順番を示すためのもので、時間や電流・電圧の大きさは表していません。実際の操作・試験は、取扱説明書・社内手順・作業責任者の指示に従います。</p>
+<p class="caption">動きは順番を示すためのもので、時間や電流・電圧の大きさ・位相は表していません。矢印は交流のある瞬間の向きです。実際の操作・試験は、取扱説明書・社内手順・作業責任者の指示に従います。</p>
 </details>
 </section>
 
@@ -47,8 +66,8 @@
 </ul>
 </section>
 <section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="pas-vtla-3d.html">VT・LA内蔵PASを3Dで見る</a><a href="ct-3d.html">CTを3Dで見る</a></div></section>
-</main><footer>うきわメモ / 2026年10月27日作成 / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
-<script src="hv3d.js?v=20261027"></script><script src="zct-3d.js?v=20261027"></script>
+</main><footer>うきわメモ / 2026年10月27日作成・2026年12月23日作り直し / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261223"></script><script src="zct-3d.js?v=20261223"></script>
 <script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.zct);</script>
 <script src="menu-layout.js?v=20260930"></script>
 </body></html>

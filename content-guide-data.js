@@ -662,10 +662,10 @@ window.UkiwaContents = [
   },
   {
     "path": "evt-3d.html",
-    "title": "EVT（接地形計器用変圧器）を3Dで見る",
+    "title": "EVTをさわって確かめる（360°・分解）",
     "category": "機器・動作",
-    "description": "EVTを360°回して見る。一次Y結線・二次・三次オープンデルタと制限抵抗、地絡で約190Vが出るまでを段階表示。",
-    "tags": "EVT 接地形計器用変圧器 GPT オープンデルタ 制限抵抗 零相電圧 V0 190V 3D",
+    "description": "EVTを360°回して部品を見て、地絡・抵抗地絡で三次に零相電圧が出るまでや、三次から逆加圧したときの危険、E接地外れ・試験端子のもどし忘れの故障例を確かめる。",
+    "tags": "EVT 接地形計器用変圧器 GPT オープンデルタ 制限抵抗 零相電圧 V0 190V 3D 分解 部品名 逆加圧 抵抗地絡 OVGR",
     "related": [
       "zukan.html",
       "withstand-connections.html",
@@ -686,10 +686,10 @@ window.UkiwaContents = [
   },
   {
     "path": "pas-vtla-3d.html",
-    "title": "VT・LA内蔵PASを3Dで見る",
+    "title": "PASをさわって確かめる（VT・LA内蔵・360°）",
     "category": "機器・動作",
-    "description": "VT・LA内蔵PASの主接点・ZCT・VT・LAの位置関係と、耐圧試験でどこをつかむと試験電圧がどこへ届くかを3Dで比べる。",
-    "tags": "PAS VT内蔵 LA内蔵 柱上気中開閉器 ZCT 短絡クリップ 耐圧試験 3相一括 つかみ忘れ 3D",
+    "description": "VT・LA内蔵PASの部品を見て、SOGが地絡で開く・短絡では無電圧になってから開く順番、Vc端子の接地や耐圧試験のつかみ忘れで起きることを動かして確かめる。",
+    "tags": "PAS VT内蔵 LA内蔵 柱上気中開閉器 ZCT 短絡クリップ 耐圧試験 3相一括 つかみ忘れ 3D SOG 過電流ロック Vc端子 波及事故 分解 部品名",
     "related": [
       "ac-withstand-test-simulator.html",
       "vt-water-analogy.html",
@@ -698,10 +698,10 @@ window.UkiwaContents = [
   },
   {
     "path": "vt-withstand-3d.html",
-    "title": "VT単体の耐圧試験を3Dで見る",
+    "title": "VTをさわって確かめる（耐圧試験・360°）",
     "category": "測定・点検",
-    "description": "VT単体の耐圧試験で一次のU–Vを短絡する理由を、3つの結線を切り替えて3Dで確かめる。",
-    "tags": "VT 計器用変圧器 耐圧試験 絶縁耐力試験 U-V短絡 一次巻線 ヒューズ 3D",
+    "description": "VT単体の耐圧試験でU–Vを短絡する理由と、短絡を忘れたとき（二次短絡なら短絡電流、二次開放なら過励磁）の違い、ヒューズの役割を3Dで動かして確かめる。",
+    "tags": "VT 計器用変圧器 耐圧試験 絶縁耐力試験 U-V短絡 一次巻線 ヒューズ 3D 過励磁 短絡電流 二次短絡 分解 部品名",
     "related": [
       "withstand-connections.html",
       "ac-withstand-test-simulator.html",

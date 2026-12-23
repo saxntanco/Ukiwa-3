@@ -1,5 +1,5 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="VT単体の耐圧試験で、一次のU–Vを短絡する理由を、360°回せる3Dモデルで確かめる。U–V短絡・Uだけ（V浮き）・Uだけ（V接地）の3つの結線を切り替えて、一次巻線にかかる電圧と電流の通り道を比べる。CTの結線とヒューズの表裏の見分け方も。"><title>VT単体の耐圧試験を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
-<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv3d.css?v=20261027">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="計器用変圧器（VT・参考：三菱電機 PD-100HF）を360°回して、部品の名前を見て、分解して、いじって確かめる3Dモデル。計器をつなぐ・二次側の短絡と二次ヒューズ・巻線の絶縁破壊で一次ヒューズが切れるまで、耐圧試験のU–V短絡と、短絡を忘れてVが大地に触れたとき（二次短絡なら短絡電流、二次開放なら過励磁）を再生。ヒューズの表裏をテスターで見分ける手順も。"><title>VT単体の耐圧試験を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
+<link rel="stylesheet" href="menu-layout.css?v=20260930">
 <style>
 .seg{display:flex;flex-wrap:wrap;border:1px solid var(--island-line-cbdbe4-100,#ccdfe7);border-radius:12px;overflow:hidden;margin:0 0 10px}
 .seg button{flex:1 1 0;min-width:0;border:0;border-right:1px solid var(--island-line-cbdbe4-100,#ccdfe7);background:var(--island-bg-ffffff-100,#fff);color:inherit;padding:10px 6px;font-size:14px;line-height:1.35}
@@ -7,15 +7,6 @@
 .seg button[aria-pressed=true]{background:#167888;color:#fff;font-weight:800}
 .simfig{background:#f5f9fc;border:1px solid #cbdce5;border-radius:16px;padding:10px;margin:0 0 16px}
 .simfig svg{width:100%;height:auto;display:block}
-.vt3d{position:relative;width:100%;height:min(440px,92vw);touch-action:none;user-select:none;-webkit-user-select:none}
-.vt3d canvas{width:100%;height:100%;display:block;cursor:grab}
-.vt3d canvas.drag{cursor:grabbing}
-.vt3d .lbls{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.vt3d .lb{position:absolute;transform:translate(-50%,-50%);font-size:12px;line-height:1.3;padding:1px 7px;border-radius:7px;background:rgba(255,255,255,.92);color:#203b50;border:1px solid #9fb4c2;white-space:nowrap}
-.vt3d .lb.hot{border-color:#b83a2b;color:#7a2118}
-.vt3d .msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;color:#4b6475;font-size:14px}
-.tools3d{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-.tools3d button{border:1px solid var(--island-line-cbdbe4-100,#ccdfe7);border-radius:10px;background:var(--island-bg-ffffff-100,#fff);color:inherit;padding:7px 12px;font-size:14px}
 .verdict{border-radius:14px;padding:14px 16px;margin:12px 0 10px;border:2px solid;font-weight:700;line-height:1.7}
 .verdict.ok{border-color:#2f8a4e;background:#eaf6ee;color:#1d5b33}
 .verdict.warn{border-color:#b7791f;background:#fdf4e3;color:#6b4510}
@@ -25,12 +16,11 @@
 .rtab th,.rtab td{padding:9px 8px;border-bottom:1px solid var(--island-line-cbdbe4-100,#ccdfe7);text-align:left;vertical-align:top}
 .rtab th{font-weight:800}
 .rtab .ok{color:#1d5b33;font-weight:800}.rtab .warn{color:#6b4510;font-weight:800}.rtab .ng{color:#7a2118;font-weight:800}
-.legend3d{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#4b6475;margin:6px 2px 0}
-.legend3d i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
 .steps{padding-left:1.4em}.steps li{margin:4px 0}
 </style>
+<link rel="stylesheet" href="hv-studio.css?v=20261223">
 </head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="pas-vt-withstand-simulator.html">VT内蔵PAS 耐圧試験シミュレーター</a></nav></header><main>
-<section class="hero"><span class="eyebrow">3Dモデル / VT・CT単体</span><h1>VT単体の耐圧試験、<br>U–Vを短絡しないとどうなる？</h1><p class="lead">VTの中は、鉄心に一次巻線と二次巻線を重ねて巻いた小さな変圧器です。なぜU–Vを短絡するのか。360°回せる3Dモデルで、正しい結線と2つのまちがった結線を切り替えて確かめます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#structure">中のつくり</a><a href="#model">3Dで比べる</a><a href="#compare">3つの結線</a><a href="#wiring">正しい結線</a><a href="#front-back">ヒューズの表と裏</a><a href="#ct">CTの場合</a><a href="#note">確かめたこと</a></nav><p class="caption">参考型式は三菱電機 PD-100HF（6,600/110V、ヒューズ付）。外観は実機写真をもとにし、寸法比はカタログの外形図（幅155・奥行195・高さ173mm、U–V の間隔90mm）に合わせています。鉄心の形、巻線を重ねる順番、ヒューズの手前・奥のどちらが電源側かは資料で確かめられず、内部は原理を示す模式です。試験電圧は6,600V系の10,350V（最大使用電圧6,900V×1.5）。実際の試験は取扱説明書・社内手順・作業責任者の指示に従います。</p></section>
+<section class="hero"><span class="eyebrow">3Dモデル / VT・CT単体</span><h1>VT単体の耐圧試験、<br>U–Vを短絡しないとどうなる？</h1><p class="lead">VTの中は、鉄心に一次巻線と二次巻線を重ねて巻いた小さな変圧器です。部品の名前を見て、ばらして、計器をつないだり、二次を短絡させたり、耐圧試験の結線をまちがえたりして、何が起きるかを3Dモデルで確かめます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#structure">中のつくり</a><a href="#model">3Dでいじる</a><a href="#compare">3つの結線</a><a href="#wiring">正しい結線</a><a href="#front-back">ヒューズの表と裏</a><a href="#ct">CTの場合</a><a href="#note">確かめたこと</a></nav><p class="caption">参考型式は三菱電機 PD-100HF（6,600/110V、ヒューズ付）。外観は実機写真をもとにし、寸法比はカタログの外形図（幅155・奥行195・高さ173mm、U–V の間隔90mm）に合わせています。鉄心の形、巻線を重ねる順番、ヒューズの手前・奥のどちらが電源側かは資料で確かめられず、内部は原理を示す模式です。試験電圧は6,600V系の10,350V（最大使用電圧6,900V×1.5）。実際の試験は取扱説明書・社内手順・作業責任者の指示に従います。</p></section>
 
 <section class="sheet" id="structure"><h2>VTの中はこうなっている</h2>
 <p class="takeaway">鉄心に<b>一次巻線（細い線を何千回）</b>と<b>二次巻線（太い線を少し）</b>を重ねて巻き、樹脂で固めたもの。一次巻線の両端が、それぞれヒューズを通って U・V に出ている。</p>
@@ -64,44 +54,50 @@
 <p class="caption">巻線抵抗の値は目安です。実際の値は機種で変わります。</p>
 </section>
 
-<section class="sheet" id="model"><h2>3Dで見る：外観・内部・動作・結線</h2>
-<p class="caption">参考型式：<b>三菱電機 PD-100HF</b>（6,600/110V・ヒューズ付）。外観は、うきわメモの利用者が撮った実機写真をもとにしています。<b>鉄心・巻線・リードは資料がないので模式</b>で、外観とは分けて「内部」で表示します。「動作」で、ふだんの使い方と3つの耐圧の結線を切り替えられます。</p>
+<section class="sheet" id="model"><h2>3Dでいじる：外観・内部・分解・いじる・結線</h2>
+<p class="caption">参考型式：<b>三菱電機 PD-100HF</b>（6,600/110V・ヒューズ付）。外観は、うきわメモの利用者が撮った実機写真をもとにしています。<b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作するとどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。<b>鉄心・巻線・リードは資料がないので模式</b>です。粒は電流の向きの例（交流なので往復させています）で、電流の大きさや時間は表していません。</p>
 <div id="hvRoot"></div>
-<template id="vtWire"><svg viewBox="0 0 440 330" role="img" aria-label="VTの結線図。場面に合わせて、ふだんの使い方、U–V短絡、Uだけ・V浮きの等価回路、Uだけ・V接地を表示する" style="font-size:15px">
+<template id="vtWire"><svg viewBox="0 0 440 330" role="img" aria-label="VTの結線図。受電中は、U・Vから一次ヒューズを通って一次巻線、二次巻線から二次側ヒューズを通って計器へ。耐圧試験では、試験器のHVをUへ、U–V短絡、二次u–v短絡接地。短絡を忘れてVが大地に触れた場合も表示する" style="font-size:15px">
 <g id="vt-normal">
-<text x="20" y="30" fill="#203b50" font-weight="700">ふだんの使い方</text>
-<g data-part="termU"><path d="M60 60 H120" stroke="#203b50" stroke-width="2.5"/><text x="40" y="65" fill="#203b50">U</text></g>
-<g data-part="termV"><path d="M60 200 H120" stroke="#203b50" stroke-width="2.5"/><text x="40" y="205" fill="#203b50">V</text></g>
-<g data-part="fuseU"><rect x="120" y="52" width="40" height="16" rx="3" fill="#fff" stroke="#203b50"/></g>
-<g data-part="fuseV"><rect x="120" y="192" width="40" height="16" rx="3" fill="#fff" stroke="#203b50"/></g>
-<g data-part="prim"><path d="M160 60 H190 V90 q16 8 0 16 q16 8 0 16 q16 8 0 16 q16 8 0 16 V200 H160" fill="none" stroke="#c9874a" stroke-width="3"/><text x="150" y="135" fill="#4b6475" text-anchor="end" font-size="13">6,600V</text></g>
-<g data-part="core"><path d="M214 86 V174 M222 86 V174" stroke="#7d8085" stroke-width="3"/></g>
-<g data-part="secw"><path d="M246 104 q-16 6 0 12 q-16 6 0 12 q-16 6 0 12 M246 104 H300 M246 140 H300" fill="none" stroke="#378add" stroke-width="2.5"/></g>
-<g data-part="sec"><text x="306" y="108" fill="#203b50">u</text><text x="306" y="146" fill="#203b50">v</text><text x="330" y="128" fill="#4b6475" font-size="13">110V → 計器・継電器</text></g>
+<text x="16" y="24" fill="#203b50" font-weight="700">受電中（ふだんの使い方）</text>
+<g data-part="line"><path d="M30 60 H70 M30 200 H70" stroke="#203b50" stroke-width="2.5"/><text x="12" y="65" fill="#203b50">U</text><text x="12" y="205" fill="#203b50">V</text></g>
+<path id="vt-pflow" d="M30 60 H150 V180 H30" fill="none" stroke="#f2b233" stroke-width="9" opacity=".6" style="display:none"/>
+<g data-part="fuseU"><rect x="70" y="52" width="36" height="16" rx="3" fill="#fff" stroke="#203b50"/><path id="vt-pfb" d="M72 50 L104 70 M104 50 L72 70" stroke="#b83a2b" stroke-width="3" style="display:none"/></g>
+<g data-part="fuseV"><rect x="70" y="192" width="36" height="16" rx="3" fill="#fff" stroke="#203b50"/></g>
+<text x="88" y="90" text-anchor="middle" fill="#4b6475" font-size="12">一次ヒューズ</text>
+<g data-part="prim"><path d="M106 60 H150 V84 q14 6 0 12 q14 6 0 12 q14 6 0 12 q14 6 0 12 q14 6 0 12 q14 6 0 12 q14 6 0 12 V200 H106" fill="none" stroke="#c9874a" stroke-width="3"/><text x="132" y="140" fill="#4b6475" text-anchor="end" font-size="12">6,600V</text></g>
+<g data-part="core"><path d="M178 80 V184 M184 80 V184" stroke="#7d8085" stroke-width="3"/></g>
+<g data-part="secw"><path d="M212 104 q-14 6 0 12 q-14 6 0 12 q-14 6 0 12 q-14 6 0 12 M212 104 H250 M212 152 H250" fill="none" stroke="#378add" stroke-width="2.5"/></g>
+<g data-part="sec"><text x="236" y="98" fill="#203b50">u</text><text x="236" y="172" fill="#203b50">v</text></g>
+<path id="vt-sflow" d="M250 104 H372 V152 H250" fill="none" stroke="#f2b233" stroke-width="9" opacity=".6" style="display:none"/>
+<g data-part="sfuse"><path d="M250 104 H268 M298 104 H330 M250 152 H330" stroke="#203b50" stroke-width="2.5"/><rect x="268" y="97" width="30" height="14" rx="3" fill="#fff" stroke="#203b50"/><text x="283" y="90" text-anchor="middle" fill="#4b6475" font-size="12">二次ヒューズ</text><path id="vt-sfb" d="M268 95 L298 113 M298 95 L268 113" stroke="#b83a2b" stroke-width="3" style="display:none"/><path id="vt-nosf" d="M268 104 H298" stroke="#b83a2b" stroke-width="2.5" style="display:none"/></g>
+<g data-part="meter"><path id="vt-ld" d="M330 104 H360 M330 152 H360" stroke="#203b50" stroke-width="2.5" style="display:none"/><rect x="360" y="86" width="66" height="86" rx="6" fill="#eef2f5" stroke="#203b50"/><text x="393" y="110" text-anchor="middle" fill="#203b50" font-size="13">計器</text><text x="393" y="128" text-anchor="middle" fill="#203b50" font-size="13">継電器</text><text id="vt-mv" x="393" y="156" text-anchor="middle" fill="#203b50" font-size="14" font-weight="700">0 V</text></g>
+<g data-part="sshort"><path id="vt-ss" d="M322 104 V152" stroke="#b83a2b" stroke-width="3.5" style="display:none"/></g>
+<text id="vt-nv" x="16" y="250" fill="#203b50" font-size="14" font-weight="700">一次 6,600V → 二次 110V</text>
+<text x="16" y="276" fill="#4b6475" font-size="12.5">二次は開放してよい（CT と逆）。短絡は禁止。</text>
+<text x="16" y="296" fill="#4b6475" font-size="12.5">二次側ヒューズは盤側の一般的な保護として描いた。</text>
 </g>
-<g id="vt-short" style="display:none">
-<text x="20" y="30" fill="#1d5b33" font-weight="700">耐圧：U–V短絡（正しい）</text>
-<g data-part="test"><rect x="20" y="60" width="80" height="50" rx="6" fill="#fdeee8" stroke="#d85a30"/><text x="60" y="90" text-anchor="middle" fill="#712b13" font-size="13">試験器</text><path d="M100 70 H150 V60 H330 M150 60 V200 H190" stroke="#d85a30" stroke-width="3" fill="none"/><text x="250" y="52" fill="#712b13" font-size="13">U–V 短絡</text></g>
-<g data-part="termU"><text x="140" y="56" fill="#203b50">U</text></g><g data-part="termV"><text x="196" y="205" fill="#203b50">V</text></g>
-<g data-part="prim"><path d="M330 60 V90 q16 8 0 16 q16 8 0 16 q16 8 0 16 V200 H210" fill="none" stroke="#c9874a" stroke-width="3"/><text x="356" y="130" fill="#1d5b33" font-size="13">巻線の電圧 0</text></g>
-<g data-part="sec"><path d="M60 110 V280 H400 M300 240 H330 V280" stroke="#3b6d11" stroke-width="2.5" fill="none"/><text x="250" y="270" fill="#27500a" font-size="13">二次 u–v 短絡・接地</text><path d="M390 280 v10 M378 290 h24 M383 296 h14 M388 302 h4" stroke="#3b6d11" stroke-width="2.5"/></g>
-</g>
-<g id="vt-float" style="display:none">
-<text x="20" y="30" fill="#6b4510" font-weight="700">耐圧：Uだけ・V浮き（等価回路）</text>
-<g data-part="test"><rect x="20" y="60" width="80" height="50" rx="6" fill="#fdeee8" stroke="#d85a30"/><text x="60" y="90" text-anchor="middle" fill="#712b13" font-size="13">試験器</text><path d="M100 70 H170" stroke="#d85a30" stroke-width="3"/></g>
-<g data-part="prim"><rect x="170" y="58" width="90" height="24" rx="4" fill="#fff" stroke="#c9874a" stroke-width="2.5"/><text x="215" y="75" text-anchor="middle" fill="#712b13" font-size="12">巻線 Z（小）</text><path d="M260 70 H320" stroke="#203b50" stroke-width="2.5"/></g>
-<g data-part="termV"><text x="300" y="60" fill="#203b50">V 端</text><path d="M320 70 V150 M300 150 H340 M300 162 H340 M320 162 V230" stroke="#203b50" stroke-width="2.5" fill="none"/><text x="350" y="160" fill="#203b50" font-size="13">対地静電容量 C</text><text x="350" y="178" fill="#203b50" font-size="13">（インピーダンス大）</text></g>
-<path d="M60 110 V230 H400 M390 230 v10 M378 240 h24 M383 246 h14 M388 252 h4" stroke="#3b6d11" stroke-width="2.5" fill="none"/>
-<text x="20" y="284" fill="#4b6475" font-size="13">仮定：二次は短絡・接地、V の先には何もつながらない。</text>
-<text x="20" y="304" fill="#4b6475" font-size="13">電圧の大部分は C に、巻線にはわずか。数値は計算していない。</text>
-</g>
-<g id="vt-vgnd" style="display:none">
-<text x="20" y="30" fill="#7a2118" font-weight="700">耐圧：Uだけ・V接地（危険）</text>
-<g data-part="test"><rect x="20" y="60" width="80" height="50" rx="6" fill="#fdeee8" stroke="#d85a30"/><text x="60" y="90" text-anchor="middle" fill="#712b13" font-size="13">試験器</text><path d="M100 70 H200" stroke="#d85a30" stroke-width="3"/></g>
-<g data-part="prim"><path d="M200 70 H230 V90 q16 8 0 16 q16 8 0 16 q16 8 0 16 V200 H260" fill="none" stroke="#b83a2b" stroke-width="3.5"/><text x="260" y="130" fill="#7a2118" font-size="13">巻線に試験電圧ほぼ全部</text></g>
-<g data-part="termV"><path d="M260 200 H330 V230" stroke="#3b6d11" stroke-width="2.5" fill="none"/><text x="270" y="194" fill="#7a2118" font-size="13">V が大地に接触</text></g>
-<g data-part="sec"><text x="120" y="160" fill="#7a2118" font-size="13">二次短絡 → 大電流</text></g>
-<path d="M60 110 V230 H400 M390 230 v10 M378 240 h24 M383 246 h14 M388 252 h4" stroke="#3b6d11" stroke-width="2.5" fill="none"/>
+<g id="vt-test" style="display:none">
+<text x="16" y="24" fill="#203b50" font-weight="700">耐圧試験（VT単体・10,350V）</text>
+<path id="vt-tflow" d="M86 60 H200 V200 H100 V260 H51 V98" fill="none" stroke="#e24b4a" stroke-width="9" opacity=".55" style="display:none"/>
+<path id="vt-t2flow" d="M300 104 H320 V152 H300 Z" fill="none" stroke="#e24b4a" stroke-width="9" opacity=".55" style="display:none"/>
+<g data-part="test"><rect x="16" y="44" width="70" height="54" rx="6" fill="#fdeee8" stroke="#d85a30"/><text x="51" y="66" text-anchor="middle" fill="#712b13" font-size="13">試験器</text><text x="51" y="86" text-anchor="middle" fill="#712b13" font-size="12">HV・E</text><path d="M86 60 H130" stroke="#d85a30" stroke-width="3"/><path d="M51 98 V260" stroke="#3b6d11" stroke-width="2.5"/></g>
+<g data-part="termU"><circle cx="118" cy="60" r="4" fill="#203b50"/><text x="112" y="50" fill="#203b50" font-size="13">U</text></g>
+<g data-part="fuseU"><rect x="130" y="52" width="36" height="16" rx="3" fill="#fff" stroke="#203b50"/></g>
+<g data-part="fuseV"><rect x="130" y="192" width="36" height="16" rx="3" fill="#fff" stroke="#203b50"/></g>
+<g data-part="prim"><path d="M166 60 H200 V84 q14 6 0 12 q14 6 0 12 q14 6 0 12 q14 6 0 12 q14 6 0 12 q14 6 0 12 q14 6 0 12 V200 H166" fill="none" stroke="#c9874a" stroke-width="3"/></g>
+<g data-part="termV"><path d="M130 200 H100" stroke="#203b50" stroke-width="2.5"/><circle cx="100" cy="200" r="4" fill="#203b50"/><text x="84" y="196" fill="#203b50" font-size="13">V</text></g>
+<g data-part="shortw"><path id="vt-uv" d="M118 60 C 92 100, 92 160, 100 200" fill="none" stroke="#d85a30" stroke-width="3" style="display:none"/></g>
+<g data-part="clip"><path id="vt-vg" d="M100 200 V260" stroke="#b83a2b" stroke-width="3" style="display:none"/></g>
+<g id="vt-vf" style="display:none"><path d="M100 204 V222 M90 222 H110 M90 228 H110 M100 228 V252" stroke="#6b4510" stroke-width="2" fill="none" stroke-dasharray="4 3"/><text x="112" y="240" fill="#6b4510" font-size="12">V 浮き：対地静電容量だけ</text></g>
+<g data-part="core"><path d="M228 80 V184 M234 80 V184" stroke="#7d8085" stroke-width="3"/></g>
+<g data-part="secw"><path d="M262 104 q-14 6 0 12 q-14 6 0 12 q-14 6 0 12 q-14 6 0 12 M262 104 H300 M262 152 H300" fill="none" stroke="#378add" stroke-width="2.5"/></g>
+<g data-part="sec"><text x="304" y="100" fill="#203b50" font-size="13">u</text><text x="304" y="168" fill="#203b50" font-size="13">v</text><text id="vt-sv" x="340" y="132" fill="#203b50" font-size="12.5">開放</text></g>
+<g data-part="gndw"><path id="vt-s2" d="M300 104 H320 V152 H300 M320 152 V260" fill="none" stroke="#3b6d11" stroke-width="2.5" style="display:none"/></g>
+<g data-part="gnd"><path d="M51 260 H400 M392 172 V260 M380 270 H404 M385 276 H399 M390 282 H394" stroke="#3b6d11" stroke-width="2.5" fill="none"/><path d="M392 260 V270" stroke="#3b6d11" stroke-width="2.5"/><text x="388" y="166" text-anchor="end" fill="#3b6d11" font-size="12">外箱 接地</text></g>
+<text id="vt-wv" x="430" y="50" text-anchor="end" fill="#203b50" font-size="14" font-weight="700">電圧をかけていない</text>
+<text x="16" y="304" fill="#4b6475" font-size="12.5">正しくは U–V 短絡、二次 u–v 短絡・接地、外箱接地。</text>
+<text x="16" y="322" fill="#4b6475" font-size="12.5">電圧の分かれ方の数値は計算していない。</text>
 </g>
 </svg></template>
 </section>
@@ -111,16 +107,18 @@
 <tr><th>結線</th><th>一次巻線にかかる電圧</th><th>二次</th><th>結果</th></tr>
 <tr><td>U–V短絡</td><td>0V（両端が同電位）</td><td>電流は流れない</td><td class="ok">正しい試験</td></tr>
 <tr><td>Uだけ・V浮き</td><td>小さい（浮遊容量と分け合う）</td><td>ほとんど流れない</td><td class="warn">通ることもあるが不確実</td></tr>
-<tr><td>Uだけ・V接地</td><td>約10,350V（定格の約1.6倍）</td><td>短絡のまま励磁され、定格を大きく超えうる</td><td class="ng">焼損・試験器トリップ</td></tr>
+<tr><td>Uだけ・V接地（二次は短絡・接地）</td><td>約10,350V（定格の約1.57倍）</td><td>短絡試験と同じ状態。大きな短絡電流が流れる</td><td class="ng">焼損・試験器トリップのおそれ</td></tr>
+<tr><td>Uだけ・V接地（二次も開放）</td><td>約10,350V（定格の約1.57倍）</td><td>VTとして変圧し、二次に約172V。鉄心が飽和して励磁電流が増える</td><td class="ng">過励磁・二次端子が危険</td></tr>
 </table></div>
 <details open><summary>Vが浮いていると、なぜ「通ってしまう」？</summary>
 <p>Vの先に電線がなければ、V端は小さな浮遊容量（静電容量）でしか大地とつながっていません。一次巻線と浮遊容量が直列になって試験電圧を分け合いますが、浮遊容量のインピーダンスのほうがずっと大きいので、電圧の大部分は浮遊容量側にかかります。巻線にかかるのはその残りだけです。</p>
 <p>ただし、Vに電線などがつながって静電容量が大きくなると、巻線のインダクタンスとの組み合わせで、巻線にかかる電圧が大きくなることがあります（共振することもある）。<b>「浮いているから安全」とは言い切れません。</b>静電容量で電圧がどう変わるかは、<a href="pas-vt-withstand-simulator.html#sim">VT内蔵PAS 耐圧試験シミュレーター</a>で相を「開放」にして確かめられます。</p>
 </details>
 <details open><summary>Vが大地とつながると、何が起きる？</summary>
-<p>試験電圧10,350Vが、一次巻線の両端にそのままかかります。定格6,600Vの約1.6倍で、VTが本来の仕事（変圧）を始めてしまいます。しかも二次は耐圧試験のために短絡・接地しているので、<b>二次を短絡したまま一次を励磁する</b>状態になります。</p>
+<p>試験電圧10,350Vが、一次巻線の両端にそのままかかります。定格6,600Vの約1.57倍です。二次は耐圧試験のために短絡・接地しているので、これは<b>変圧器の短絡試験と同じ状態</b>です。電圧のほとんどは巻線の漏れインピーダンス（巻線の抵抗と漏れリアクタンス）にかかり、鉄心の磁束はむしろ小さくなります。危険なのは磁束ではなく、<b>一次・二次に流れる大きな短絡電流</b>です。</p>
 <p>このときの電流は、そのVTの短絡インピーダンスで決まり、定格の何倍にもなりえます。参考までに、PD-100HF（100VA）の定格電流は一次が約15mA、二次が約0.91Aです。何倍の電流になるか、何秒で焼損するかは、機種ごとの短絡インピーダンスと熱特性がないと決められないので、ここでは数値を断定しません。</p>
 <p>一次側の電流がヒューズ（T1A）の定格を超えるとは限らないので、<b>ヒューズが先に切れて守ってくれるとも言えません。</b></p>
+<p>もし二次の短絡・接地も忘れて<b>二次が開放</b>のままだと、こんどはVTとして変圧します。磁束は電圧に比例して定格の約1.57倍になろうとし、鉄心が飽和して励磁電流が急に増えます（過励磁）。二次端子には約172V（10,350÷60）が出て、接地もされていません。3Dモデルの「いじる」で、二次短絡のままと二次開放のままを分けて試せます。</p>
 <p>現場でV端が大地とつながってしまう例：</p>
 <ul><li>ワニ口や仮配線が、外箱や架台に触れている</li><li>キュービクル内で、V相側に短絡接地器具を付けたままにしている</li><li>V端子が、接地された別の回路とつながっている</li></ul>
 <p class="keyline">浮いているはずの端子が本当に浮いているかは、現場で毎回保証できない。だから<b>U–Vを短絡して、巻線の両端を同じ電位にしておく</b>。</p>
@@ -178,7 +176,9 @@
 <li>PD-100HFのヒューズは PL-G 形、定格 7.2/3.6kV・T1A・40kA。ヒューズは一次側に付いていて、一次巻線の両端がそれぞれヒューズを通って U・V に出る構成です。</li>
 <li>メーカーのカタログでは、VTの一次側ヒューズは VT 自体を守るためではなく、VT が絶縁破壊したときに主回路の短絡事故へ広がる前に、事故を起こした VT 回路を切り離すためのもの、と説明されています。</li>
 <li>確かめられなかったこと：鉄心の形、巻線を重ねる順番、リード線の通り道、ヒューズの前後どちらが電源側か。3Dモデルと断面図のこれらの部分は推定です。</li>
-<li>「Vが大地とつながったとき」の電流は、機種の短絡インピーダンスと熱特性がないと決められないため、数値を出していません。</li>
+<li>「Vが大地とつながったとき」の電流は、機種の短絡インピーダンスと熱特性がないと決められないため、数値を出していません。過励磁で励磁電流がどこまで増えるかも、鉄心の特性がないので出していません。</li>
+<li>二次側のヒューズ（または配線用遮断器）は、二次の短絡が禁止されていること（カタログ p.5）から一般的な保護として描いたもので、PD-100HF の付属品ではありません。巻線の絶縁破壊でヒューズが切れる場面も、ヒューズの役割（カタログ p.12）を示す例で、どちらのヒューズが先に切れるかは決まりません。</li>
+<li><b>前の版からの訂正（2026年12月23日）</b>：「Uだけ・V接地」で「VTとして動いてしまい、鉄心は強く励磁される」と書いていましたが、二次を短絡・接地しているこの場面では、電圧のほとんどは漏れインピーダンスにかかり、鉄心の磁束はむしろ小さくなります。危険なのは大きな短絡電流です。鉄心が過励磁になるのは、二次が開放のときです。</li>
 <li>「Vが浮いている」場面の説明は、二次を短絡・接地し、V の先には何もつながっていないと仮定した等価回路（巻線のインピーダンスと V 端の対地静電容量の直列）によるものです。電圧の数値は計算していません。</li>
 <li>外観の根拠は、うきわメモの利用者が撮った PD-100HF の実機写真（一方向）です。寸法比は、三菱計器用変成器カタログ p.63 図2（PD-50HF・PD-100HF形）の外形図に合わせました（2026年11月12日）：幅155・奥行195・高さ173mm、一次端子 U–V の間隔90mm、取付寸法90×140mm（4-M8）、質量8.5kg。裏側の細かな形は外形図からも読み取れず、簡略化しています。</li>
 <li>実際の試験は、機器の取扱説明書の指定と、作業責任者の指示に従ってください。</li>
@@ -187,8 +187,8 @@
 </section>
 
 <section class="sheet"><h2>つながる教材</h2><div class="related"><a href="withstand-connections.html">耐圧試験のつなぎ方・機器別</a><a href="pas-vt-withstand-simulator.html">VT内蔵PAS 耐圧試験シミュレーター</a><a href="pas-vtla-3d.html">VT・LA内蔵PASを3Dで見る</a><a href="vt-water-analogy.html">ケーブルはよくてVTがだめな理由</a><a href="pukapuka-diary.html#short-clip-9points-20261021">短絡クリップのつなぎ方を整理した日誌</a></div></section>
-</main><footer>うきわメモ / 2026年10月26日作成 / 図とモデルは原理説明用で、実設備の試験結線図・実機の構造図ではありません。</footer>
-<script src="hv3d.js?v=20261027"></script><script src="vt-3d.js?v=20261112"></script>
+</main><footer>うきわメモ / 2026年10月26日作成・2026年12月23日作り直し / 図とモデルは原理説明用で、実設備の試験結線図・実機の構造図ではありません。</footer>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261223"></script><script src="vt-3d.js?v=20261223"></script>
 <script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.vt);</script>
 <script src="menu-layout.js?v=20260930"></script>
 </body></html>

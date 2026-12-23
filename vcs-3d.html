@@ -1,62 +1,85 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="高圧真空電磁接触器（VCS）を360°回して見る。真空バルブ、電力ヒューズ、投入コイル・永久磁石・引外しコイル・引外しばね。ラッチ式の投入と引外し、常時励磁式との違い、ヒューズ溶断で3相が開くまでを段階表示。参考：三菱電機 VZ-E。"><title>VCS（真空電磁接触器）を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
-<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv3d.css?v=20261027">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="高圧真空電磁接触器（VCS）を360°回して、部品の名前を見て、分解して、押しボタンや手動引外しレバーを動かして確かめる3Dモデル。投入コイル・永久磁石・LS1・引外しコイル・引外しばね、ラッチ式と常時励磁式の停電したときの違い、2相短絡でヒューズが溶断してLS2で3相が開くまで。LS1やLS2の故障で何が起きるかも再現。参考：三菱電機 VZ-E。"><title>VCS（真空電磁接触器）を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
+<link rel="stylesheet" href="menu-layout.css?v=20260930">
+<style>
+.steps{padding-left:1.4em}.steps li{margin:5px 0}
+.rtab{width:100%;min-width:0;border-collapse:collapse;font-size:14px}
+.rtab th,.rtab td{padding:9px 8px;border-bottom:1px solid var(--island-line-cbdbe4-100,#ccdfe7);text-align:left;vertical-align:top}
+.rtab th{font-weight:800}
+</style>
+<link rel="stylesheet" href="hv-studio.css?v=20261223">
 </head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="zukan.html#models3d">360°で見る高圧機器</a></nav></header><main>
-<section class="hero"><span class="eyebrow">3Dモデル / VCS・真空電磁接触器</span><h1>VCSを、3Dで見る。<br>磁石で入れて、磁石で保つ</h1><p class="lead">電動機・変圧器・コンデンサの回路をひんぱんに開閉する接触器。投入コイルで入れ、永久磁石で保ち、引外しコイルで外す。短絡はヒューズにまかせる。その分担を確かめます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav></section>
+<section class="hero"><span class="eyebrow">3Dモデル / VCS・真空電磁接触器</span><h1>VCSをさわって動かす。<br>磁石で入れて、磁石で保つ</h1><p class="lead">電動機・変圧器・コンデンサの回路をひんぱんに開閉する接触器。投入コイルで入れ、永久磁石で保ち、引外しコイルで外す。短絡はヒューズにまかせる。押しボタンを押したり、停電させたり、わざと故障させたりして、その分担を確かめます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav><p class="caption">参考型式は<b>三菱電機 VZ-Eシリーズ コンビネーションユニット 200A</b>（定格使用電圧3.3/6.6kV）です。外形と、ヒューズ・接触子・前面の部品の位置はカタログの外形図に合わせました。<b>電磁石・ばね・主軸・真空バルブの中は、公開資料に構造図がなく模式</b>です。手元のVCSは、銘板の形名で取扱説明書を確認してください。</p></section>
 
 <section class="sheet" id="model"><h2>3Dモデル</h2>
-<p class="caption">参考型式：<b>三菱電機 VZ-Eシリーズ コンビネーションユニット 200A・ラッチ式（L）</b>（定格使用電圧3.3/6.6kV）。「外観」「内部」「動作」「結線」で切り替えます。部品をタップすると、名前・役割・つながる相手と、資料で確かめた範囲が出ます。</p>
+<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作するとどうなるか、<b>結線</b>は主回路と操作回路です。名前や部品をタップすると、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。「いじる」では、方式をラッチ式（L）と常時励磁式（E）で切り替えられます。制御電源は、同じ母線から取っている場合として描きました（母線が停電すると制御電源も切れる）。動きは順番を示すためのもので、時間や電流の大きさは表していません。</p>
 <div id="hvRoot"></div>
-<template id="vcsWire"><svg viewBox="0 0 420 260" style="font-size:15px" role="img" aria-label="VCSの結線図。電源、電力ヒューズ、真空接触器の接点、負荷。操作回路に投入コイルと引外しコイル">
-<line x1="210" y1="10" x2="210" y2="30" stroke="#203b50" stroke-width="3"/><text x="220" y="24" fill="#203b50">電源</text>
-<g data-part="fuse"><rect x="200" y="30" width="20" height="30" rx="3" fill="#fff" stroke="#203b50" stroke-width="2"/><text x="230" y="50" fill="#203b50" font-size="13">PF</text></g>
-<g id="vs-blow" style="display:none"><path d="M202 36 l16 18 M218 36 l-16 18" stroke="#b83a2b" stroke-width="3"/></g>
-<g data-part="vi"><path id="vs-sw" d="M210 100 L190 64" stroke="#203b50" stroke-width="3" fill="none"/><circle cx="210" cy="60" r="3.5" fill="#203b50"/><circle cx="210" cy="100" r="3.5" fill="#203b50"/><text x="230" y="86" fill="#203b50" font-size="13">真空接触器</text></g>
-<line x1="210" y1="100" x2="210" y2="130" stroke="#203b50" stroke-width="3"/><text x="220" y="128" fill="#203b50" font-size="13">負荷（電動機・変圧器・SC）</text>
-<g data-part="cc"><rect id="vs-cc" x="40" y="160" width="80" height="30" rx="5" fill="#fff" stroke="#203b50"/><text x="80" y="180" text-anchor="middle" fill="#203b50" font-size="13">投入コイル</text></g>
-<g data-part="tc"><rect id="vs-tc" x="150" y="160" width="90" height="30" rx="5" fill="#fff" stroke="#203b50"/><text x="195" y="180" text-anchor="middle" fill="#203b50" font-size="13">引外しコイル</text></g>
-<g data-part="pm"><rect x="270" y="160" width="100" height="30" rx="5" fill="#e8f0fa" stroke="#2f6fb5"/><text x="320" y="180" text-anchor="middle" fill="#203b50" font-size="13">永久磁石で保持</text></g>
-<text x="40" y="214" fill="#4b6475" font-size="12">LS1：投入が終わると投入コイルの電流を切る</text>
-<text x="40" y="234" fill="#4b6475" font-size="12">LS2：ヒューズが溶断すると引外し（欠相を防ぐ）</text>
+<template id="vcsWire"><svg viewBox="0 0 540 372" style="font-size:15px" role="img" aria-label="VCSの結線図。主回路：母線、電力ヒューズPF、真空接触器の接点、電動機。投入回路：P、入の押しボタン、LS1、投入コイル、N。引外し回路（ラッチ式）：P、切の押しボタンとLS2の並列、引外しコイル、N">
+<g fill="#203b50" font-weight="700"><text x="20" y="16">主回路</text><text x="250" y="16" font-size="13" font-weight="400" fill="#4b6475">短絡は PF が切る・負荷電流の開閉は接触器</text></g>
+<path d="M40 26 H220" stroke="#203b50" stroke-width="3"/><text x="226" y="31" fill="#203b50" font-size="13">母線（電源側）</text>
+<g stroke="#4b6475" stroke-width="2.5" fill="none"><path d="M70 26 V40 M70 72 V104 M70 136 V160 L118 172"/><path d="M130 26 V40 M130 72 V104 M130 136 V158"/><path d="M190 26 V40 M190 72 V104 M190 136 V160 L142 172"/></g>
+<g data-part="fuse"><rect x="62" y="40" width="16" height="32" rx="3" fill="#fff" stroke="#203b50" stroke-width="2"/><rect x="122" y="40" width="16" height="32" rx="3" fill="#fff" stroke="#203b50" stroke-width="2"/><rect x="182" y="40" width="16" height="32" rx="3" fill="#fff" stroke="#203b50" stroke-width="2"/><text x="206" y="61" fill="#203b50" font-size="13">PF</text></g>
+<g id="vs-blow-U" style="display:none"><path d="M62 42 l16 28 M78 42 l-16 28" stroke="#b83a2b" stroke-width="3"/></g><g id="vs-blow-V" style="display:none"><path d="M122 42 l16 28 M138 42 l-16 28" stroke="#b83a2b" stroke-width="3"/><text x="250" y="61" fill="#b83a2b" font-size="13" font-weight="700">V相溶断 → U・Wだけ（欠相）</text></g><g id="vs-blow-W" style="display:none"><path d="M182 42 l16 28 M198 42 l-16 28" stroke="#b83a2b" stroke-width="3"/></g>
+<g data-part="vi" stroke="#203b50" stroke-width="3" fill="none"><path id="vs-sw-U" d="M70 136 L54 108"/><path id="vs-sw-V" d="M130 136 L114 108"/><path id="vs-sw-W" d="M190 136 L174 108"/><circle cx="70" cy="104" r="3" fill="#203b50"/><circle cx="130" cy="104" r="3" fill="#203b50"/><circle cx="190" cy="104" r="3" fill="#203b50"/><text x="206" y="125" fill="#203b50" stroke="none" font-size="13">真空接触器の接点（3相同時）</text></g>
+<g data-part="load"><circle cx="130" cy="178" r="17" fill="#dbe8f2" stroke="#3d5a78" stroke-width="2"/><text x="130" y="184" text-anchor="middle" fill="#203b50" font-weight="700">M</text><text x="156" y="184" fill="#203b50" font-size="13">電動機</text></g>
+<text id="vs-typ" x="20" y="216" fill="#203b50" font-size="13" font-weight="700">ラッチ式：入ったあとは永久磁石で保つ</text>
+<text id="vs-pwr" x="520" y="216" text-anchor="end" fill="#b83a2b" font-size="13" font-weight="700"></text>
+<path id="vs-cflow" d="M30 236 H512 V266 H30" fill="none" stroke="#f2b233" stroke-width="9" opacity=".6" style="display:none"/>
+<path id="vs-tflow" d="M30 300 H512 V350 H30" fill="none" stroke="#f2b233" stroke-width="9" opacity=".6" style="display:none"/>
+<g fill="#203b50" font-weight="700" data-part="dc"><text x="12" y="241">P</text><text x="12" y="271">N</text><text x="12" y="305">P</text><text x="12" y="355">N</text></g>
+<g stroke="#4b6475" stroke-width="2.5" fill="none"><path d="M30 236 H60 M92 236 H130 M162 236 H402 M492 236 H512 V266 H30"/><path d="M30 300 H60 M92 300 H402 M492 300 H512 V350 H30 M45 300 V330 H130 M162 330 H200 V300"/></g>
+<g data-part="cmd"><path id="vs-pbon" d="M60 236 l28 -14" stroke="#203b50" stroke-width="3.2" fill="none"/><circle cx="60" cy="236" r="3.5" fill="#203b50"/><circle cx="92" cy="236" r="3.5" fill="#203b50"/><text x="76" y="256" text-anchor="middle" fill="#203b50" font-size="12">入</text><path id="vs-pboff" d="M60 300 l28 -14" stroke="#203b50" stroke-width="3.2" fill="none"/><circle cx="60" cy="300" r="3.5" fill="#203b50"/><circle cx="92" cy="300" r="3.5" fill="#203b50"/><text x="76" y="318" text-anchor="middle" fill="#203b50" font-size="12">切</text></g>
+<g data-part="ls1"><path id="vs-ls1" d="M130 236 H162" stroke="#203b50" stroke-width="3.2" fill="none"/><circle cx="130" cy="236" r="3.5" fill="#203b50"/><circle cx="162" cy="236" r="3.5" fill="#203b50"/><text x="146" y="256" text-anchor="middle" fill="#203b50" font-size="12">LS1</text></g>
+<g data-part="ls2"><path id="vs-ls2" d="M130 330 l28 -14" stroke="#203b50" stroke-width="3.2" fill="none"/><circle cx="130" cy="330" r="3.5" fill="#203b50"/><circle cx="162" cy="330" r="3.5" fill="#203b50"/><text x="146" y="348" text-anchor="middle" fill="#203b50" font-size="12">LS2（溶断）</text></g>
+<g data-part="cc"><rect x="402" y="222" width="90" height="28" rx="6" fill="#f0d6bd" stroke="#8a5a3a" stroke-width="2"/><text x="447" y="241" text-anchor="middle" fill="#203b50" font-size="13" font-weight="700">投入コイル</text></g>
+<g data-part="tc"><rect x="402" y="286" width="90" height="28" rx="6" fill="#f0d6bd" stroke="#8a5a3a" stroke-width="2"/><text x="447" y="305" text-anchor="middle" fill="#203b50" font-size="13" font-weight="700">引外しコイル</text></g>
+<text x="200" y="230" fill="#4b6475" font-size="12">投入回路（LS1は投入後に開く）</text><text x="220" y="294" fill="#4b6475" font-size="12">引外し回路（ラッチ式）</text>
+<text x="20" y="368" fill="#4b6475" font-size="12">並び順と端子番号は展開接続図で確認。接点の位置関係は学習用の模式</text>
 </svg></template>
 </section>
 
 <section class="sheet" id="points"><h2>見るポイント</h2>
 <ul>
-<li><b>負荷電流の開閉が得意。</b>開閉頻度600回/時、機械的耐久25万回（カタログ）。短絡電流は組み合わせた電力ヒューズが切ります。</li>
-<li><b>ラッチ式は永久磁石で保つ。</b>投入コイルで吸引し、LS1 が投入コイルの電流を切ったあとは永久磁石で保持。制御電源が切れても開きません。</li>
+<li><b>負荷電流の開閉が得意。</b>カタログには開閉頻度600回/時、機械的耐久25万回とあります（ラッチ式・常時励磁式のどちらの値か、共通の値かは確かめられていません）。短絡電流は組み合わせた電力ヒューズが切ります。</li>
+<li><b>ラッチ式は永久磁石で保つ。</b>投入コイルで吸引し、LS1 が投入コイルの電流を切ったあとは永久磁石で保持。制御電源が切れても開きません。電気で切れないときは、前面の手動引外しレバーで切ります。</li>
 <li><b>引外しは磁束の打ち消し。</b>引外しコイルの磁束が永久磁石の磁束を打ち消し、引外しばねで開きます。</li>
-<li><b>常時励磁式は電源が切れると開く。</b>16msの停電でも開くので、停電後に勝手に再始動させたくない回路に向きます。</li>
-<li><b>ヒューズ溶断で3相とも開く。</b>溶断検出（LS2）が接触器を引き外し、欠相を防ぎます。</li>
+<li><b>常時励磁式は、制御電源が切れると開く。</b>停電で開くので、電気がもどっても勝手に再始動しません。停電後に勝手に再始動させたくない回路に向きます。何ms以上の停電で開くかの条件は、手元の機種の取扱説明書で確かめてください（旧版ではカタログの「16ms」を引用していましたが、条件の書き方を原文で再確認できていません）。</li>
+<li><b>ヒューズ溶断で3相とも開く。</b>2相（または3相）の短絡で1相のヒューズが先に溶断すると、残りの相がつながったままの欠相になります。溶断検出（LS2）が接触器を引き外し、欠相運転を防ぎます。LS2 の配線外れや制御電源の喪失があると、欠相のまま運転が続きます。</li>
+<li><b>LS1 が開かないと、投入コイルに電流が流れ続ける。</b>入切表示は「入」で正常に見えます。投入のあと、投入コイルの電流が止まったかまで確かめます。</li>
 </ul>
 </section>
 
 <section class="sheet" id="evidence"><h2>根拠と未確認</h2>
-<details open><summary>資料で確認できたこと・簡略化したこと・未確認のこと</summary>
+<details><summary>資料で確認できたこと・簡略化したこと・未確認のこと</summary>
 <div class="table-wrap"><table class="hv-evtab">
 <tr><th>表したもの</th><th>扱い</th><th>根拠・理由</th></tr>
-<tr><td>定格使用電圧3.3/6.6kV、200/400A、AC4級（開閉耐久AC3級）</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.3〜4</td></tr>
+<tr><td>定格使用電圧3.3/6.6kV、定格使用電流200/400A</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.3〜4</td></tr>
+<tr><td>使用負荷種別（AC3・AC4）と開閉耐久の区分</td><td><span class="hv-ev unk">再確認できず</span></td><td>旧版ではカタログから「AC4級（開閉耐久AC3級）」と記録していました。JEMでは使用負荷種別と開閉耐久の区分は別の項目で、どちらの級をどう書いているかを2026年12月23日に原文で確かめようとしましたが、資料を取得できませんでした。断定しません</td></tr>
 <tr><td>形名の E（常時励磁）・L（ラッチ式）、2・4（200・400A）</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.28〜29</td></tr>
 <tr><td>ラッチ式は永久磁石で電磁的に保持・注油不要</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.1・p.23、国内製品ページ</td></tr>
 <tr><td>投入：投入コイル → 可動鉄心が固定鉄心に吸引 → LS1が投入コイル電流を切る。引外し：引外しコイルの磁束が永久磁石の磁束を打ち消し、引外しばねで開く</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.22〜23</td></tr>
-<tr><td>常時励磁式は制御電源が16ms切れても開く</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.22</td></tr>
-<tr><td>補助スイッチ2a2b、LS0・LS1・LS2、動作回数計・電力ヒューズ溶断検出装置</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.14〜16、国内製品ページ</td></tr>
-<tr><td>開閉頻度600回/時、機械的耐久25万回、電気的耐久 電動機・変圧器25万回・コンデンサ10万回、15年以内または耐久回数で更新</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.4・p.25〜26</td></tr>
-<tr><td>電磁石・ヨーク・永久磁石・ばね・リンクの形と位置</td><td><span class="hv-ev unk">未確認</span></td><td>資料に構造図の記述がない。動作の順番は資料どおりで、形は模式</td></tr>
-<tr><td>外形：幅437・全高543mm、フェースプレートから主回路接触子の先端まで525mm、相間120mm、上部接触子は床から422mm・下部接触子は260mm、車輪φ60。電力ヒューズは上に前後方向へ寝かせて載り（上はバリア）、溶断検出装置はヒューズの前の端。前面に動作回数計・入切表示・取手・二次プラグ・手動引外しレバー（ラッチ式）</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.5 Figure 3.2（引出形コンビネーションユニット 標準形の外形図を画像で読み取り、モデルを合わせた。2026年11月12日。それまでヒューズを前に縦向きで描いていたのを直した）</td></tr><tr><td>真空バルブの位置と大きさ、後ろの絶縁支持の形、上下どちらの接触子が電源側か</td><td><span class="hv-ev unk">未確認</span></td><td>外形図からは読み取れない。模式で描いた。電源側・負荷側は設備の結線図で確かめる</td></tr>
+<tr><td>常時励磁式は制御電源が切れると開く</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.22。開く条件（何ms以上の停電で開くか）は、旧版の記録では「16ms」。条件の書き方は原文で再確認できていない</td></tr>
+<tr><td>常時励磁式で、保持の電流をどのコイル・回路で流すか</td><td><span class="hv-ev unk">未確認</span></td><td>モデルでは投入コイルと同じコイルで描いた。展開接続図で確かめる</td></tr>
+<tr><td>補助スイッチ2a2b、LS0（位置）・LS1（投入コイル遮断）・LS2（電力ヒューズ溶断）、動作回数計・電力ヒューズ溶断検出装置</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.14〜16、国内製品ページ</td></tr>
+<tr><td>開閉頻度600回/時、機械的耐久25万回、電気的耐久 電動機・変圧器25万回・コンデンサ10万回、15年以内または耐久回数で更新</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.4・p.25〜26。ラッチ式・常時励磁式のどちらの値か、共通の値かは未確認</td></tr>
+<tr><td>外形：幅437・全高543mm、フェースプレートから主回路接触子の先端まで525mm、相間120mm、上部接触子は床から422mm・下部接触子は260mm、車輪φ60mm（前後の間隔337mm）、台車の長さ417mm。電力ヒューズは上に前後方向へ寝かせて載り（上はバリア）、溶断検出装置はヒューズの前の端。前面に動作回数計・入切表示・取手・二次プラグ・手動引外しレバー（ラッチ式）</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ p.5 Figure 3.2（引出形コンビネーションユニット 標準形の外形図を画像で読み取り、モデルを合わせた。2026年11月12日。それまでヒューズを前に縦向きで描いていたのを直した）</td></tr>
+<tr><td>電磁石・ヨーク・永久磁石・ばね・主軸・リンク・LS1・補助スイッチの形と位置、手動引外しレバーの中の仕組み</td><td><span class="hv-ev unk">未確認</span></td><td>資料に構造図がない。動作の順番は資料どおりで、形は模式</td></tr>
+<tr><td>真空バルブの位置と大きさ、後ろの絶縁支持の形、上下どちらの接触子が電源側か</td><td><span class="hv-ev unk">未確認</span></td><td>外形図からは読み取れない。模式で描いた。電源側・負荷側は設備の結線図で確かめる</td></tr>
+<tr><td>ストライカが横棒を押して LS2 を動かす形</td><td><span class="hv-ev simp">簡略化</span></td><td>溶断検出装置の位置（ヒューズの前の端）は外形図どおり。押し方は模式</td></tr>
+<tr><td>「入」のまま引き出せないインタロックの有無</td><td><span class="hv-ev unk">未確認</span></td><td>モデルでは「切」を確かめてから出し入れする形にした。取扱説明書の手順に従う</td></tr>
 <tr><td>ヒューズと組み合わせたときの短絡遮断の値</td><td><span class="hv-ev unk">未確認</span></td><td>抽出した表の単位が読み取れず、数値は載せていない</td></tr>
 </table></div>
-<p class="caption">動きは順番を示すためのもので、時間や電流・電圧の大きさは表していません（計算で示した値は、そのつど式を書いています）。実際の操作・試験は、取扱説明書・社内手順・作業責任者の指示に従います。</p>
+<p class="caption">動きは順番を示すためのもので、時間や電流・電圧の大きさは表していません。電動機の保護継電器（過負荷・欠相）の動きも表していません。実際の操作・試験は、取扱説明書・社内手順・作業責任者の指示に従います。</p>
 </details>
 </section>
 
 <section class="sheet" id="sources"><h2>出典</h2>
 <ul class="caption">
-<li><a href="https://www.mitsubishielectric.com/eig/energysystems/products/switchgear/pdf/CB86.pdf" target="_blank" rel="noopener">三菱電機「VZ-E Series High-voltage Vacuum Electromagnetic Contactors and Combination Units」カタログ（G-199-1-C8651-E、2023年3月改訂）</a>。2026年10月27日閲覧。</li><li><a href="https://www.mitsubishielectric.co.jp/fa/products/mvd/vcbvmc/pmerit/vmc/index.html" target="_blank" rel="noopener">三菱電機 高圧真空電磁接触器 VZ-Eシリーズ 製品ページ</a>：2026年10月27日閲覧。</li>
+<li><a href="https://www.mitsubishielectric.com/eig/energysystems/products/switchgear/pdf/CB86.pdf" target="_blank" rel="noopener">三菱電機「VZ-E Series High-voltage Vacuum Electromagnetic Contactors and Combination Units」カタログ（G-199-1-C8651-E、2023年3月改訂）</a>。2026年10月27日・11月12日閲覧（12月23日は再取得できず）。</li><li><a href="https://www.mitsubishielectric.co.jp/fa/products/mvd/vcbvmc/pmerit/vmc/index.html" target="_blank" rel="noopener">三菱電機 高圧真空電磁接触器 VZ-Eシリーズ 製品ページ</a>：2026年10月27日閲覧。</li>
 </ul>
 </section>
-<section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="vcb-3d.html">VCBを3Dで見る</a><a href="sc-3d.html">進相コンデンサを3Dで見る</a></div></section>
-</main><footer>うきわメモ / 2026年10月27日作成 / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
-<script src="hv3d.js?v=20261027"></script><script src="vcs-3d.js?v=20261112b"></script>
+<section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="vcb-3d.html">VCBを3Dで見る</a><a href="sc-3d.html">進相コンデンサを3Dで見る</a><a href="lbs-pf-3d.html">PF付LBSを3Dで見る</a></div></section>
+</main><footer>うきわメモ / 2026年10月27日作成・2026年12月23日作り直し / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261223"></script><script src="vcs-3d.js?v=20261223"></script>
 <script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.vcs);</script>
 <script src="menu-layout.js?v=20260930"></script>
 </body></html>
