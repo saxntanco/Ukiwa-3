@@ -164,3 +164,4 @@ html.hv-lock,html.hv-lock body{overflow:hidden!important}
 .hv .hv-tools button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:800}.hv.dark .hv-tools button.pri{color:#062029}
 @media(prefers-reduced-motion:reduce){.hv-canvas .hv-info{animation:none}}
 .hv .hv-info.card .x{padding:6px 5px}.hv.sm .hv-info.card .hd{gap:4px}.hv.sm .hv-info.card .nv{padding:4px 9px}
+.hv-info.card .miss{margin:7px 0 0;font-size:13px;line-height:1.6;padding:6px 10px;border-radius:9px;border:1px solid var(--wab);background:var(--wag);color:var(--wa)}

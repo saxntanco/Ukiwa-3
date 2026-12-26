@@ -710,7 +710,7 @@
     function labelSet() {
       var out = [], seen = {}, all = S.names === 1, bmode = { ext: 'ext', int: 'int', exp: 'int', op: 'op', wire: 'op' }[S.mode], st = S.vis || S.st;
       if (quiz) return out;
-      if (S.sel && !playing) {
+      if (S.sel && !playing && !S.miss) {
         var m0 = stage.anchor(S.sel); if (m0) out.push({ id: 'p' + S.sel, t: short(parts[S.sel].name), part: S.sel, p: m0, pr: 9 });
         if (!S.solo) S.links.forEach(function (q) { var a = stage.has(q) && stage.anchor(q, m0); if (a) out.push({ id: 'p' + q, t: short(parts[q].name), part: q, lnk: 1, p: a, pr: 5 }); });
         return out;
@@ -735,7 +735,7 @@
       var wh = stage.size(), W = wh[0], H = wh[1], dpr = S.dpr || Math.min(window.devicePixelRatio || 1, 2), i;
       if (lead.width !== Math.round(W * dpr) || lead.height !== Math.round(H * dpr)) { lead.width = Math.round(W * dpr); lead.height = Math.round(H * dpr); }
       lctx.setTransform(dpr, 0, 0, dpr, 0, 0); lctx.clearRect(0, 0, W, H);
-      var set = S.mode === 'wire' ? [] : labelSet(), keep = {}, cx = stage.project(stage.ctr || S.target)[0], small = W < 640, gap = small ? 3 : 5, foc = !!S.sel && !playing, mw = mapEl.hidden ? 0 : mapEl.offsetWidth + 8, top = foc ? 9 : banner.offsetHeight + 12, bot = H - (!info.hidden && small ? info.offsetHeight + 16 : cap.hidden ? 26 : cap.offsetHeight + 14), RW = !info.hidden && !small ? W - info.offsetWidth - 14 : W, move = false;
+      var set = S.mode === 'wire' ? [] : labelSet(), keep = {}, cx = stage.project(stage.ctr || S.target)[0], small = W < 640, gap = small ? 3 : 5, foc = !!S.sel && !playing && !S.miss, mw = mapEl.hidden ? 0 : mapEl.offsetWidth + 8, top = foc ? 9 : banner.offsetHeight + 12, bot = H - (!info.hidden && small ? info.offsetHeight + 16 : cap.hidden ? 26 : cap.offsetHeight + 14), RW = !info.hidden && !small ? W - info.offsetWidth - 14 : W, move = false;
       set.forEach(function (o) {
         var e = LB[o.id];
         if (!e) { e = LB[o.id] = { e: el(o.op ? 'button' : 'div', { class: 'hv-lb' }) }; if (o.op) e.e.type = 'button'; e.e.setAttribute('tabindex', '-1'); lbls.appendChild(e.e); }
@@ -811,20 +811,21 @@
       if (quiz && id) return; if (tour && from !== 'tour') stopTour(true);
       if (id && !parts[id]) id = null; var same = id && id === S.sel, had = S.sel;
       if (id && playing) flush();
-      if (id && stage && S.mode !== 'wire' && !stage.has(id)) { S.sel = null; if (S.mode !== 'op') setMode(S.mode === 'ext' ? 'int' : 'op'); if (!stage.has(id) && S.mode !== 'op' && O) setMode('op'); }
+      if (id && stage && S.mode !== 'wire' && !stage.has(id)) { S.sel = null; if (S.mode !== 'op') setMode(S.mode === 'ext' ? 'int' : 'op'); if (!stage.has(id) && S.mode !== 'op' && O) setMode('op'); if (!stage.has(id) && S.mode === 'op' && SC.length && sub_ === 'free') { setSub('scen'); stage.rebuild(); if (!stage.has(id)) { setSub('free'); stage.rebuild(); } stage.setBounds(); need = false; } }
+      S.miss = !!id && !!stage && S.mode !== 'wire' && !stage.has(id);
       if (id && !had && stage && !same) back = { yaw: S.yaw, pitch: S.pitch, dist: S.dist, target: S.target.slice(), mode: S.mode };
       S.sel = id || null; S.hov = null; S.links = id ? (parts[id].links || []).filter(function (q) { return parts[q]; }) : []; if (!id) S.solo = false; if (!same) S.lock = 0; S.dirty = true;
       Array.prototype.forEach.call(list.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-part') === S.sel)); });
       if (svg) Array.prototype.forEach.call(svg.querySelectorAll('[data-part]'), function (n) { n.classList.toggle('hv-sel', n.getAttribute('data-part') === S.sel); });
       hv.classList.toggle('focus', !!id && S.mode !== 'wire'); if (stage) stage.hi();
       if (!id) { info.hidden = true; hush(); if (had && stage && S.mode !== 'wire' && from !== 'keep') { if (back && back.mode === S.mode) fly({ yaw: back.yaw, pitch: back.pitch, dist: back.dist, target: back.target, lx: 0, ly: 0 }); else home(); } back = null; return; }
-      card(id); if (stage && S.mode !== 'wire') { if (from !== 'stay') aim(id); if (from === 'list') { var q = cwrap.getBoundingClientRect(); if (q.top < -40 || q.top > innerHeight * 0.45) hv.scrollIntoView({ behavior: S.reduce ? 'auto' : 'smooth', block: 'start' }); } }
+      card(id); if (stage && S.mode !== 'wire') { if (S.miss) home(); else if (from !== 'stay') aim(id); if (from === 'list') { var q = cwrap.getBoundingClientRect(); if (q.top < -40 || q.top > innerHeight * 0.45) hv.scrollIntoView({ behavior: S.reduce ? 'auto' : 'smooth', block: 'start' }); } }
       if (voice && from !== 'tour') speak(id);
     }
     function card(id) {
       var P = parts[id], k = order.indexOf(id), ops = opsFor(id), T0 = [['role', '役割', P.role], ['touch', 'さわると', P.touch], ['trouble', 'こわれると', P.trouble], ['ev', '根拠', '<span class="hv-ev ' + (P.ev || 'unk') + '">' + EVN[P.ev || 'unk'] + '</span>' + (P.note || '')]].filter(function (t) { return t[2]; });
       info.className = 'hv-info card'; if (!T0.some(function (t) { return t[0] === tab_; }) || tab_ === 'ev') tab_ = 'role';
-      info.innerHTML = '<div class="hd"><button type="button" class="nv" data-go="-1" aria-label="前の部品">◀</button><span class="no">' + (k + 1) + ' / ' + order.length + '</span><button type="button" class="nv" data-go="1" aria-label="次の部品">▶</button>' + (tour ? '<button type="button" class="nv tr" data-tour="p">' + (tour.pause ? '▶ 続ける' : '❚❚ 止める') + '</button>' : S.mode === 'wire' ? '' : '<button type="button" class="nv solo" aria-pressed="' + S.solo + '">これだけ見る</button>') + '<button type="button" class="nv vo" aria-pressed="' + voice + '" aria-label="読み上げ">' + (voice ? '🔊' : '🔈') + '</button><button type="button" class="x" aria-label="説明を閉じる">×</button></div>' + (tour ? '<i class="tbar"><i></i></i>' : '') + '<h3></h3><div class="tb" role="group">' + T0.map(function (t) { return '<button type="button" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div><p class="role" aria-live="polite"></p>' + (ops.length && !tour ? '<div class="hv-do"></div>' : '') + (S.mode === 'wire' && S.links.length ? '<p class="lk">つながる相手</p><div class="hv-links"></div>' : '');
+      info.innerHTML = '<div class="hd"><button type="button" class="nv" data-go="-1" aria-label="前の部品">◀</button><span class="no">' + (k + 1) + ' / ' + order.length + '</span><button type="button" class="nv" data-go="1" aria-label="次の部品">▶</button>' + (tour ? '<button type="button" class="nv tr" data-tour="p">' + (tour.pause ? '▶ 続ける' : '❚❚ 止める') + '</button>' : S.mode === 'wire' ? '' : '<button type="button" class="nv solo" aria-pressed="' + S.solo + '">これだけ見る</button>') + '<button type="button" class="nv vo" aria-pressed="' + voice + '" aria-label="読み上げ">' + (voice ? '🔊' : '🔈') + '</button><button type="button" class="x" aria-label="説明を閉じる">×</button></div>' + (tour ? '<i class="tbar"><i></i></i>' : '') + '<h3></h3><div class="tb" role="group">' + T0.map(function (t) { return '<button type="button" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div><p class="role" aria-live="polite"></p>' + (S.miss ? '<p class="miss">操作や試験の途中でだけ使う道具です。いまの場面には出ていません。「いじる」で使うと、ここに現れます。</p>' : '') + (ops.length && !tour ? '<div class="hv-do"></div>' : '') + (S.mode === 'wire' && S.links.length ? '<p class="lk">つながる相手</p><div class="hv-links"></div>' : '');
       info.querySelector('h3').textContent = P.name;
       function show(t) { tab_ = t; T0.forEach(function (q) { if (q[0] === t) info.querySelector('.role').innerHTML = q[2]; }); info.querySelector('.role').scrollTop = 0; Array.prototype.forEach.call(info.querySelectorAll('[data-tab]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tab') === t)); }); }
       show(tab_); Array.prototype.forEach.call(info.querySelectorAll('[data-tab]'), function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-tab')); if (tour) tour.w += 4; }); });
@@ -1061,7 +1062,7 @@
       if ((readT -= dt) < 0 && O && S.mode === 'op' && sub_ === 'free') { readT = 0.15; drawReads(); }
       if (S.auto) { S.yaw += dt * 0.35; S.dirty = true; } if (S.solo && S.spin && !flying && !S.reduce) { S.yaw += dt * 0.5; S.dirty = true; }
       if (S.lock < 9) { if (S.lock < 1.2) S.dirty = true; S.lock += dt; }
-      var ft = playing ? (S.hi ? 0.4 : 0) : quiz && S.hi ? 0.85 : S.sel ? 1 : 0; if (S.fo !== ft) { S.fo += (ft - S.fo) * (S.reduce ? 1 : 1 - Math.exp(-dt * 8)); if (Math.abs(S.fo - ft) < 0.004) S.fo = ft; S.dirty = true; }
+      var ft = playing ? (S.hi ? 0.4 : 0) : quiz && S.hi ? 0.85 : S.sel && !S.miss ? 1 : 0; if (S.fo !== ft) { S.fo += (ft - S.fo) * (S.reduce ? 1 : 1 - Math.exp(-dt * 8)); if (Math.abs(S.fo - ft) < 0.004) S.fo = ft; S.dirty = true; }
       if (tour && !tour.pause) { if (!tour.wait) tour.w -= dt; else tour.w = Math.max(tour.w - dt * 0.8, 0.8); var tb = info.querySelector('.tbar i'); if (tb) tb.style.width = Math.round((tour.i + 1 - clamp(tour.w / tour.d, 0, 1)) / tour.q.length * 100) + '%'; if (tour.w <= 0) tourGo(tour.i + 1); }
       if (flying) { flying.t = Math.min(1, flying.t + dt / 0.75); var k = ease(flying.t), A = flying.a, Z = flying.b; ['yaw', 'pitch', 'dist', 'lx', 'ly'].forEach(function (q) { if (Z[q] !== undefined) S[q] = A[q] + (Z[q] - A[q]) * k; }); if (Z.target) S.target = [0, 1, 2].map(function (j) { return A.target[j] + (Z.target[j] - A.target[j]) * k; }); if (flying.t >= 1) flying = null; S.dirty = true; }
       if (need && stage) { stage.rebuild(); need = false; }
