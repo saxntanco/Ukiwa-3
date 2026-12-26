@@ -1,13 +1,18 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>保護継電器 判定範囲電卓（OCR・GR・DGR）｜うきわメモ</title>
+<title>保護継電器 判定範囲電卓（OCR・DGR・OVGR・RPR・電圧・周波数ほか）｜うきわメモ</title>
 <link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
 <link rel="stylesheet" href="relay-test-reference.css?v=20261011">
-<meta name="description" content="整定値を入れると、OCR・GR・DGRの試験電流と判定範囲（JIS C 4602・4601・4609）がすぐ分かる。測定値を入れれば範囲内かも判定。">
+<meta name="description" content="整定値を入れると、OCR・GR・DGR・OVGR・OVR・UVR・RPR・UPR・UFR・OFR・DSR・3E・ELRの試験入力と判定範囲がすぐ分かる。測定値を入れれば範囲内かも判定。型式ごとのメーカーの判定基準つき。">
 <style>
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
-.tabs button{font:inherit;font-weight:800;padding:10px 18px;border-radius:999px;border:1px solid #7399ad;background:#fff;color:#07577e;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:18px 0 0;scroll-margin-top:80px}
+.tabs button{font:inherit;font-weight:800;padding:8px 6px;border-radius:14px;border:1px solid #7399ad;background:#fff;color:#07577e;cursor:pointer;line-height:1.3;min-height:52px}
+.tabs button small{display:block;font-size:11.5px;font-weight:650;opacity:.85}
 .tabs button[aria-selected="true"]{background:#07577e;color:#fff}
+#more .grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}#more .field.wide{grid-column:1/-1}.field label small{margin-left:6px}@media(max-width:480px){.rows .row .meas input{max-width:104px}}
+.basis{font-size:13px;margin:10px 0 0;color:var(--island-fg-607d8c-100,#526e80)}
+.row .sub{font-size:14px;margin:0 0 6px;color:var(--island-fg-123954-100,#123954)}
+.quick{overflow-x:auto;margin:10px 0}.quick table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}.quick th,.quick td{border-bottom:1px solid var(--island-line-cbdbe4-100,#cbdbe4);padding:8px 6px;text-align:left;vertical-align:top}.quick th{font-size:13px}.quick td{white-space:nowrap}.quick td small{display:block;color:var(--island-fg-607d8c-100,#526e80);font-size:12.5px}.quick tr.now td{background:var(--island-bg-eef9fd-100,#e6f4fa);font-weight:800}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
 .field label{display:block;font-weight:750;font-size:14px;margin-bottom:4px}
 .field label small{font-weight:500;color:var(--island-fg-607d8c-100,#526e80)}
@@ -31,13 +36,13 @@ input[type=number],.panel select{width:100%;font:inherit;padding:11px;border:1px
 <header><a href="index.html">◎ うきわメモ</a><a href="protective-relay.html">保護継電器一覧へ</a></header>
 <main>
 <section class="intro"><p class="eyebrow">FIELD TOOL · 判定範囲</p><h1>整定値を入れる。<br>試験電流と判定範囲が出る。</h1>
-<p>OCR・GR・DGRの単体試験で「何Aを流して、何秒〜何秒なら良か」をその場で計算します。測定値を入れると範囲内かも表示します。</p>
-<p class="muted">基準：JIS C 4602（OCR）・JIS C 4601（GR）・JIS C 4609（DGR）の公開値。会社・団体独自の管理値は登録していません。メーカーが別の判定値を示す型式は、その値を優先してください。</p></section>
+<p>単体試験で「何を加えて、何〜何なら良か」をその場で計算します。測定値を入れると、範囲内かも表示します。</p>
+<p class="muted">OCR・GR・DGRはJISの値、それ以外は選んだ型式のメーカー資料の値です。会社・団体独自の管理値は登録していないので、決まった値があれば「手入力」で計算してください。</p></section>
 
-<div class="tabs" role="tablist">
-<button role="tab" aria-selected="true" data-tab="ocr">OCR 過電流</button>
-<button role="tab" aria-selected="false" data-tab="gr">GR 地絡</button>
-<button role="tab" aria-selected="false" data-tab="dgr">DGR 地絡方向</button>
+<div class="tabs" role="tablist" aria-label="継電器の種類">
+<button role="tab" type="button" aria-selected="true" data-tab="ocr">OCR<small>過電流</small></button>
+<button role="tab" type="button" aria-selected="false" data-tab="gr">GR<small>地絡</small></button>
+<button role="tab" type="button" aria-selected="false" data-tab="dgr">DGR<small>地絡方向</small></button>
 </div>
 
 <!-- ================= OCR ================= -->
@@ -104,19 +109,26 @@ input[type=number],.panel select{width:100%;font:inherit;padding:11px;border:1px
 </details>
 </section>
 
+<div id="more"></div>
+
 <details class="panel"><summary>使うときの注意・出典</summary>
-<p class="warn">ここでの範囲は規格の一般値です。製造業者が型式ごとに別の判定値・試験条件を示している場合は、そちらに従ってください。公称値・許容差は「試験で良否を見るための値」で、保護協調の成立を保証するものではありません。</p>
+<p class="warn">OCR・GR・DGRの範囲は規格の一般値、それ以外は選んだ型式の資料の値です。型式の末尾がちがうと、判定値も試験のしかたも変わることがあります。手元の取扱説明書に値があれば、そちらに従ってください。公称値・許容差は「試験で良否を見るための値」で、保護協調の成立を保証するものではありません。</p>
 <ul class="sources">
 <li>JIS C 4602:2017 高圧受電用過電流継電器（<a href="https://kikakurui.com/c4/C4602-2017-01.html" target="_blank" rel="noopener">規格本文の参照</a>）</li>
 <li>JIS C 4601 高圧受電用地絡継電装置／JIS C 4609 高圧受電用地絡方向継電装置</li>
 <li>公称動作時間・許容差の照合：<a href="https://www.hikari-gr.co.jp/dcms_media/other/C019_LOC-23_24.pdf" target="_blank" rel="noopener">光商工 LOC-23/24 カタログ</a>、<a href="https://www.marutsu.co.jp/contents/shop/marutsu/datasheet/KANC-716B.pdf" target="_blank" rel="noopener">オムロン K2CA→K2OC 置換資料</a></li>
+<li>OVGR・OVR・UVR・DSR・UFR・OFR・RPR・UPR：<a href="https://takaharaelec.co.jp/wp-content/uploads/2022/08/%EF%BE%95%EF%BD%B0%EF%BD%BB%EF%BE%9E%EF%BD%B0%EF%BD%BD%EF%BE%9E%EF%BE%8F%EF%BE%86%EF%BD%AD%EF%BD%B1%EF%BE%99_k2zc-n.pdf" target="_blank" rel="noopener">オムロン K2ZC-N ユーザーズマニュアル</a>（販売店の掲載）、<a href="https://www.fa.omron.co.jp/data_pdf/cat/k2zc-n_ds_j_2_23.pdf" target="_blank" rel="noopener">K2ZC-N データシート</a></li>
+<li>OVR・UVR：<a href="https://www.fa.omron.co.jp/data_pdf/cat/k2ov_k2uv_ds_j_1_15.pdf" target="_blank" rel="noopener">オムロン K2OV/K2UV データシート</a>、<a href="https://dl.mitsubishielectric.co.jp/dl/fa/document/catalog/pror/k-k06-0-ca550/melpro-na.pdf" target="_blank" rel="noopener">三菱電機 MELPRO-A カタログ K-K06-0-CA550</a>（MVG-A3・A4 も）</li>
+<li>3E・ELR：<a href="https://www.fa.omron.co.jp/data_pdf/cat/k2cm_ds_j_6_10.pdf" target="_blank" rel="noopener">オムロン K2CM データシート</a>、<a href="https://www.fa.omron.co.jp/data_pdf/cat/k6el_ds_j_9_12.pdf?id=850" target="_blank" rel="noopener">オムロン K6EL データシート</a>、SE-KP1N は<a href="3e-relay-test-sheet.html">3Eリレー 試験シート</a></li>
+<li>富士 DUT は <a href="dut-relay-test-sheet.html">DUT 試験シート</a>、KP-PRRV-CPC は <a href="KP-PRRV-CPC_%E5%AE%9F%E6%A9%9F%E6%BA%96%E6%8B%A0%E3%82%A2%E3%83%B3%E3%83%81%E3%83%A7%E3%82%B3_%E3%82%B5%E3%82%A4%E3%83%88.html">アンチョコ</a>と同じ値</li>
 </ul>
-<p class="muted">資料確認：2026/11/24</p>
+<p class="muted">資料確認：OCR・GR・DGR 2026/11/24、そのほか 2026/12/26</p>
 </details>
 
 <footer><a href="relay-test-reference.html">型式別 試験早見表</a> · <a href="relay-quickref.html">試験方法アンチョコ</a> · <a href="ocr-tap-calculator.html">OCR整定計算</a></footer>
 </main>
 
+<script src="relay-judge-core.js?v=20261226"></script>
 <script>
 (()=>{
 'use strict';
@@ -136,7 +148,7 @@ function rowHTML(r){
   const rangeTxt=r.range?r.range:'—';
   const meas=r.lo!==undefined||r.hi!==undefined
     ?`<div class="meas"><label for="m-${key}">測定値</label><input id="m-${key}" type="number" step="any" inputmode="decimal" data-meas="${key}" data-lo="${r.lo??''}" data-hi="${r.hi??''}" value="${esc(val)}" placeholder="${esc(r.unit)}"><span>${esc(r.unit)}</span><span class="verdict na" aria-live="polite">未入力</span></div>`:'';
-  return `<div class="row"><h3>${esc(r.title)}</h3><p class="cond">${r.cond}</p><p class="range">${rangeTxt}</p>${r.note?`<p class="cond">${r.note}</p>`:''}${meas}</div>`;
+  return `<div class="row"><h3>${esc(r.title)}</h3><p class="cond">${r.cond}</p><p class="range">${rangeTxt}</p>${r.sub?`<p class="sub">${r.sub}</p>`:''}${r.note?`<p class="cond">${r.note}</p>`:''}${meas}</div>`;
 }
 function updateVerdict(inp){
   const span=inp.parentElement.querySelector('.verdict');
@@ -256,10 +268,39 @@ $('ocrCurve').addEventListener('change',ocr);
 ['grIo','grDelay'].forEach(id=>$(id).addEventListener('input',gr));
 ['dgrIo','dgrVo','dgrSys','dgrDelay'].forEach(id=>$(id).addEventListener('input',dgr));
 
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
-  for(const t of ['ocr','gr','dgr']) $('tab-'+t).hidden=t!==b.dataset.tab;
-}));
+// ---------- OCR・GR・DGR 以外（計算は relay-judge-core.js） ----------
+const J=window.RelayJudge,nav=document.querySelector('.tabs'),more=$('more'),ids=['ocr','gr','dgr'];
+const tbl=(t,now)=>t?`<div class="quick"><table><thead><tr>${t.head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr class="${now&&r[0].replace(/[^0-9.]/g,'')===now?'now':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
+for(const T of J.TABS){
+  ids.push(T.id);
+  nav.insertAdjacentHTML('beforeend',`<button role="tab" type="button" aria-selected="false" data-tab="${T.id}">${T.code}<small>${T.name}</small></button>`);
+  more.insertAdjacentHTML('beforeend',`<section class="panel" id="tab-${T.id}" hidden><h2>${T.h}</h2><div class="grid">${T.fields.map(q=>`<div class="field${q.id==='model'?' wide':''}" data-f="${q.id}"><label for="${T.id}-${q.id}">${q.label}<small></small></label>${q.opts?`<select id="${T.id}-${q.id}">${q.opts.map(o=>`<option value="${o[0]}"${o[0]===q.def?' selected':''}>${o[1]}</option>`).join('')}</select>`:`<input id="${T.id}-${q.id}" type="number" step="any" inputmode="decimal" value="${q.def}"${q.ph?` placeholder="${q.ph}"`:''}>`}</div>`).join('')}</div><div class="rows" id="${T.id}Rows"></div><p class="basis" id="${T.id}Note"></p><details id="${T.id}Quick"><summary>早見表（ほかの整定の範囲）</summary><div></div></details></section>`);
+  const box=$('tab-'+T.id),read=()=>{const v={};T.fields.forEach(q=>{v[q.id]=q.opts?$(T.id+'-'+q.id).value:num(T.id+'-'+q.id);});return v;};
+  const KEEP='ukiwa-judge-free';if(T.id==='free')try{const o=JSON.parse(localStorage.getItem(KEEP)||'{}');T.fields.forEach(q=>{if(typeof o[q.id]==='string')$('free-'+q.id).value=o[q.id];});}catch(e){/* 保存できなくても動く */}
+  let touched=false,unit=T.unit?T.unit(read()):'';
+  const draw=()=>{
+    const v=read();
+    T.fields.forEach(q=>{const el=box.querySelector(`[data-f="${q.id}"]`);el.hidden=!!q.show&&!q.show(v);const sm=typeof q.small==='function'?q.small(v):q.small;el.querySelector('small').textContent=sm||'';});
+    const r=T.calc(v);render(T.id+'Rows',r.rows.map(x=>Object.assign({},x,{key:T.id+'-'+x.key})));
+    $(T.id+'Note').innerHTML='根拠：'+r.src+(r.note?'<br>'+r.note:'');
+    const Q=$(T.id+'Quick'),now=ok(v.set)?J.fmt(v.set):ok(v.i)?J.fmt(v.i):'',h=(r.table?tbl(r.table,now):'')+(r.times?tbl(J.timeTable(r.times),ok(v.time)?J.fmt(v.time):''):'');
+    Q.hidden=!h;Q.lastElementChild.innerHTML=h;
+  };
+  box.addEventListener('input',e=>{if(e.target.dataset.meas)return;if(e.target.id===T.id+'-set')touched=true;
+    if(T.auto&&e.target.tagName==='SELECT'){const v=read(),u=T.unit(v);if(!touched||u!==unit){$(T.id+'-set').value=T.auto(v);touched=false;Object.keys(measured).forEach(k=>{if(k.startsWith(T.id+'-'))delete measured[k];});}unit=u;}
+    if(T.id==='free')try{const o={};T.fields.forEach(q=>{o[q.id]=$('free-'+q.id).value;});localStorage.setItem(KEEP,JSON.stringify(o));}catch(x){/* 保存できなくても動く */}
+    draw();});
+  draw();
+}
+function show(id,from){
+  if(!ids.includes(id))id='ocr';
+  nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===id)));
+  ids.forEach(t=>{$('tab-'+t).hidden=t!==id;});
+  if(from==='tap')history.replaceState(null,'','#'+id);
+}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.tab,'tap');});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
 all();
 })();
 </script>

@@ -614,10 +614,10 @@ window.UkiwaContents = [
   },
   {
     "path": "relay-judge-range.html",
-    "title": "保護継電器 判定範囲電卓（OCR・GR・DGR）",
+    "title": "継電器の判定範囲電卓（13種類＋手入力）",
     "category": "保護・配線",
-    "description": "整定値を入れると、OCR・GR・DGRの試験電流と判定範囲がすぐ分かる。測定値を入れれば範囲内かも判定。",
-    "tags": "判定範囲 判定基準 許容差 OCR GR DGR 過電流継電器 地絡継電器 地絡方向継電器 動作時間 最小動作電流 レバー 時限整定 JIS C 4602 JIS C 4601 JIS C 4609 単体試験",
+    "description": "OCR・GR・DGR・OVGR・OVR・UVR・RPR・UPR・UFR・OFR・DSR・3E・ELRの整定値から、試験の入力と判定範囲を計算し、測定値を判定する。",
+    "tags": "判定範囲 管理値 許容差 合格範囲 OCR GR DGR OVGR OVR UVR RPR UPR UFR OFR DSR 3E ELR 漏電リレー 過電圧 不足電圧 逆電力 不足電力 周波数 短絡方向 JIS オムロン 三菱 富士 K2ZC K2OV K2UV MVG MOV MUV K2CM K6EL 手入力",
     "related": [
       "relay-test-reference.html",
       "relay-quickref.html",

@@ -15,7 +15,7 @@
     node.onload = resolve; node.onerror = reject; document.head.append(node);
   });
   const ready = document.readyState === 'loading' ? new Promise(r => document.addEventListener('DOMContentLoaded', r, {once:true})) : Promise.resolve();
-  Promise.all([ready, asset('content-guide.css?v=20260930b', 'css'), asset('content-guide-data.js?v=20261226'), ...(isPrivate ? [asset('content-guide-private.js?v=20261004')] : [])]).then(init).catch(() => {});
+  Promise.all([ready, asset('content-guide.css?v=20260930b', 'css'), asset('content-guide-data.js?v=20261226b'), ...(isPrivate ? [asset('content-guide-private.js?v=20261004')] : [])]).then(init).catch(() => {});
   ready.then(() => {
     const excluded = ['ac-withstand-test-simulator.html', 'ac-withstand-test-simulator (1).html', 'ukiwamemo_kyounonande_taiatsu_reactor_ic.html'];
     if (!excluded.includes(localPath)) asset('learning-workbench.js?v=20261004').catch(() => {});
