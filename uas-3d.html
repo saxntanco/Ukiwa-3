@@ -1,0 +1,51 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="UAS・UGS（地中線用GR付高圧負荷開閉器）と高圧キャビネットを360°回して見る。母線、第1・第2回路、第3回路、ZCT、内蔵VT、SOG制御装置。構内の地絡・短絡、ガス漏れの減圧ロック、湿気によるトラッキング。参考：戸上電機。"><title>UAS・UGS（地中線用SOG開閉器）を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
+<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261226d">
+</head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="zukan.html#models3d">360°で見る高圧機器</a></nav></header><main>
+<section class="hero"><span class="eyebrow">3Dモデル / UAS・UGS</span><h1>UAS・UGSを、3Dで見る。<br>地中線の、PASの仲間</h1><p class="lead">地中線で引き込む設備の、電力会社との境目に付く開閉器です。道ばたの高圧キャビネットの中で、電力会社の開閉器のとなりに入っています。UGSだけにある「減圧ロック」も確かめます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav></section>
+
+<section class="sheet" id="model"><h2>3Dモデル</h2>
+<p class="caption">参考型式：<b>戸上電機 UKL-AM-D2T</b>（UAS・気中式）、<b>UGL-C-D2T</b>（UGS・ガス式）。架空線用は<a href="pas-vtla-3d.html">PASのページ</a>で見られます。</p>
+<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、<b>その部分だけが光って大きく映り</b>、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。「おまかせ案内」は、部品を順番に回って説明します（🔊で読み上げ）。<b>いじれること</b>：入・切とリセット、構内の地絡・短絡、よその地絡、ガス漏れ（UGS）、湿気、SOGの電源なし。</p>
+<div id="hvRoot"></div>
+<template id="uasWire"><svg viewBox="0 0 430 260" style="font-size:15px" role="img" aria-label="UASの単線図。第1回路と第2回路が母線でつながり、第3回路にUASが付いて構内へ"><g data-part="bus"><line x1="50" y1="50" x2="300" y2="50" stroke="#203b50" stroke-width="5"/><text x="140" y="40" fill="#203b50" font-size="13">母線</text></g><g data-part="dis"><path d="M70 50 V90 M170 50 V90" stroke="#203b50" stroke-width="3" fill="none"/><rect x="50" y="90" width="40" height="36" rx="4" fill="#eef5f9" stroke="#203b50" stroke-width="2"/><rect x="150" y="90" width="40" height="36" rx="4" fill="#eef5f9" stroke="#203b50" stroke-width="2"/><text x="78" y="146" fill="#203b50" font-size="13">第1回路</text><text x="178" y="146" fill="#203b50" font-size="13">第2回路</text></g><g data-part="cin"><path d="M70 126 V200 M170 126 V200" stroke="#203b50" stroke-width="3" fill="none"/><text x="34" y="220" fill="#203b50" font-size="13">変電所へ</text><text x="140" y="220" fill="#203b50" font-size="13">近所へ</text></g><g data-part="zct"><path d="M300 50 V90" stroke="#203b50" stroke-width="3" fill="none"/><ellipse cx="300" cy="70" rx="18" ry="7" fill="none" stroke="#2f6fb5" stroke-width="2.5"/><text x="324" y="74" fill="#203b50" font-size="13">ZCT</text></g><g data-part="contact"><path id="ua-sw" d="M300 90 V130" stroke="#203b50" stroke-width="3" fill="none"/><circle cx="300" cy="90" r="3.5" fill="#203b50"/><circle cx="300" cy="130" r="3.5" fill="#203b50"/><text x="330" y="114" fill="#203b50" font-size="13">UAS・UGS</text></g><g data-part="vt"><path d="M300 150 H340" stroke="#203b50" stroke-width="3" fill="none"/><circle cx="352" cy="150" r="11" fill="none" stroke="#203b50" stroke-width="2"/><circle cx="366" cy="150" r="11" fill="none" stroke="#203b50" stroke-width="2"/><text x="384" y="155" fill="#203b50" font-size="13">VT</text></g><g data-part="sog"><rect x="336" y="178" width="70" height="28" rx="5" fill="#fff" stroke="#203b50" stroke-width="2"/><text x="371" y="197" text-anchor="middle" fill="#203b50" font-size="13">SOG</text></g><g data-part="cout"><path d="M300 130 V200" stroke="#203b50" stroke-width="3" fill="none"/><text x="262" y="220" fill="#203b50" font-size="13">構内へ</text></g><line x1="240" y1="20" x2="240" y2="236" stroke="#b45f00" stroke-dasharray="5 5"/><text x="60" y="250" fill="#b45f00" font-size="12">電力会社</text><text x="256" y="250" fill="#b45f00" font-size="12">お客様（第3回路）</text></svg></template>
+</section>
+
+<section class="sheet" id="points"><h2>見るポイント</h2>
+<ul>
+<li><b>役目は PAS と同じ。</b>構内の地絡で開き、短絡ではロックして停電を待ってから開きます。架空線なら PAS、地中線なら UAS・UGS です。</li>
+<li><b>同じ箱に、電力会社の設備がある。</b>お客様側を「切」にしても、母線と第1・第2回路は充電されたままです。</li>
+<li><b>UAS は気中式、UGS はガス式。</b>UGS はガス圧が下がると<b>減圧ロック</b>が働き、入・切できなくなります。電気は来たままなので、警報を見落とすと気づきません。</li>
+<li><b>敵は湿気。</b>さび、扉のすき間、底にたまった水。端末の表面で放電（トラッキング）が始まると、音とにおいが出ます。</li>
+<li><b>ケーブルが長いと、もらい動作しやすい。</b>方向性の SOG で、構内の事故かどうかを見分けます。</li>
+</ul>
+</section>
+
+<section class="sheet" id="evidence"><h2>根拠と未確認</h2>
+<details open><summary>資料で確認できたこと・簡略化したこと・未確認のこと</summary>
+<div class="table-wrap"><table class="hv-evtab">
+<tr><th>表したもの</th><th>扱い</th><th>根拠・理由</th></tr>
+<tr><td>高圧キャビネットの第3回路（お客様側）に取り付ける過電流ロック形。第3回路が正面に向かって右側のタイプに付く</td><td><span class="hv-ev doc">資料で確認</span></td><td>戸上電機 製品ページ（VT内蔵GR付UAS）</td></tr>
+<tr><td>7.2kV 300A・3極、VT内蔵 6600/105V・10VA、GRとSOを分けて表示、自己診断、CVT150mm²まで</td><td><span class="hv-ev doc">資料で確認</span></td><td>同上・カタログ C0121</td></tr>
+<tr><td>ロック電流 460±40A、地絡動作時間 0.2-0.4-0.6秒、動作電圧 完全地絡時の5%、位相 遅れ45°〜進み135°</td><td><span class="hv-ev doc">資料で確認</span></td><td>戸上電機 自立型UASの仕様</td></tr>
+<tr><td>UGS はガス圧センサを内蔵し、規定値以下で「そのときの入・切のまま」ロックする</td><td><span class="hv-ev doc">資料で確認</span></td><td>戸上電機 製品ページ（VT内蔵GR付UGS）</td></tr>
+<tr><td>動作したあとは「切」へ操作してリセットする</td><td><span class="hv-ev doc">資料で確認</span></td><td>戸上電機 取扱説明書 No.00788e</td></tr>
+<tr><td>ZCT を内蔵し、それより先が検出範囲</td><td><span class="hv-ev doc">資料で確認</span></td><td>NITE「地中線用GR付高圧交流負荷開閉器の絶縁監視」評価資料</td></tr>
+<tr><td>キャビネットの寸法、中の並び、母線・第1・第2回路の形</td><td><span class="hv-ev unk">未確認</span></td><td>電力会社ごとに違う。一般的な形で描いた模式</td></tr>
+<tr><td>UAS・UGS の中（接点・ZCT・VT・トリップコイル）の形と位置</td><td><span class="hv-ev unk">未確認</span></td><td>構造図は公開されていない</td></tr>
+</table></div>
+<p class="caption">動きは順番を示すためのもので、時間や電流・電圧の大きさは表していません（計算で示した値は、そのつど式や条件を書いています）。実際の操作・試験は、取扱説明書・社内手順・作業責任者の指示に従います。</p>
+</details>
+</section>
+
+<section class="sheet" id="sources"><h2>出典</h2>
+<ul class="caption">
+<li><a href="https://www.togami-elec.co.jp/product/sog_kaiheiki/product_115.php" target="_blank" rel="noopener">戸上電機「VT内蔵GR付UAS」</a>、<a href="https://www.togami-elec.co.jp/product/sog_kaiheiki/product_116.php" target="_blank" rel="noopener">「VT内蔵GR付UGS」</a>、<a href="https://www.togami-elec.co.jp/product/sog_kaiheiki/product_119.php" target="_blank" rel="noopener">「自立型UASタイプ」</a>、<a href="https://www.togami-elec.co.jp/document/catalogs/chichusenyo_gr_C0121.pdf" target="_blank" rel="noopener">カタログ C0121</a>、<a href="https://www.togami-elec.co.jp/document/catalogs/00788.pdf" target="_blank" rel="noopener">取扱説明書 No.00788e</a>：2026年12月26日閲覧。</li>
+<li><a href="https://www.nite.go.jp/data/000141691.pdf" target="_blank" rel="noopener">NITE 地中線用GR付高圧交流負荷開閉器の絶縁監視機能の評価資料</a>（2022年11月）：2026年12月26日閲覧。</li>
+</ul>
+</section>
+<section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="cubicle-3d.html">キュービクル全体を3Dで見る</a><a href="pas-vtla-3d.html">PASを3Dで見る</a><a href="cable-3d.html">高圧ケーブルを3Dで見る</a><a href="lightning-town.html">雷と停電の街</a></div></section>
+</main><footer>うきわメモ / 2026年12月26日作成 / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261226d"></script><script src="hv-kit.js?v=20261226d"></script><script src="uas-3d.js?v=20261226d"></script>
+<script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.uas);</script>
+<script src="menu-layout.js?v=20260930"></script>
+</body></html>

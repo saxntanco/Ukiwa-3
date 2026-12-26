@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 global.window = global.window || {};
-const files = ['vcb-model', 'ds-3d', 'lbs-pf-3d', 'vcs-3d', 'ct-3d', 'vt-3d', 'evt-3d', 'zct-3d', 'tr-3d', 'sc-3d', 'sr-3d', 'la-3d', 'scott-3d', 'pas-vtla-model'];
+const files = ['hv-kit', 'vmc-3d', 'pc-3d', 'uas-3d', 'cable-3d', 'vct-3d', 'zpd-3d', 'mold-tr-3d', 'cubicle-3d', 'vcb-model', 'ds-3d', 'lbs-pf-3d', 'vcs-3d', 'ct-3d', 'vt-3d', 'evt-3d', 'zct-3d', 'tr-3d', 'sc-3d', 'sr-3d', 'la-3d', 'scott-3d', 'pas-vtla-model'];
 files.forEach(f => require('../' + f + '.js'));
 const M = global.window.HV_MODELS;
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -92,4 +92,33 @@ test('EVT・ZCT・スコット：検出と平衡', () => {
   L = go(M.zct, 'load'); assert.equal(L.trip, true); L = go(M.zct, 'src'); assert.equal(L.trip, false); L = go(M.zct, 'low', 'src'); assert.equal(L.trip, true); L = go(M.zct, 'one'); assert.equal(L.trip, true); L = go(M.zct, 'wire', 'load'); assert.equal(L.trip, false);
   const v = m => Object.fromEntries(M.scott.ops.read(m).map(q => [q[0], q[1]]));
   L = go(M.scott); assert.equal(v(L)['三相側'], '平衡'); assert.equal(v(L)['R線'], v(L)['S線']); L = go(M.scott, 'b'); assert.equal(v(L)['三相側'], '不平衡'); assert.equal(v(L)['R線'], '0.00 A');
+});
+
+const R2 = id => (...a) => { const m = M[id], set = typeof a[0] === 'object' ? a.shift() : {}, L = Object.assign(init(m), set); let r; a.forEach(k => { r = press(m, L, k).r; }); return { L, r }; };
+test('VMC単体・PC・UAS：操作の決まりごと', () => {
+  let run = R2('vmc'), x = run('on'); assert.ok(x.L.closed > 0.5);
+  run = R2('pc'); x = run('oU'); assert.equal(x.L.oU, 1); assert.equal(x.L.oV, 0, 'ほかの相はいっしょに開かない'); assert.equal(x.r.s, 'warn');
+  x = run('over'); assert.equal(x.L.bl, true); assert.equal(x.L.oU, 0, '1相切れても3相は開かない'); x = run({ type: 'nk' }, 'sc'); assert.equal(x.L.pw, false, '素通しは上位まで停電'); x = run({ type: 'cl' }, 'sc'); assert.equal(x.L.pw, true);
+  x = run('type'); assert.equal(x.L.type, 'tf', '閉じたままでは替えられない'); x = run('oU', 'oV', 'oW', 'type'); assert.equal(x.L.type, 'cl');
+  run = R2('uas'); x = run('gf'); assert.equal(x.L.k, 0); assert.equal(x.L.sub, true); assert.equal(x.L.tgt, 'GR'); x = run('gf', 'hand'); assert.equal(x.L.k, 0, '1回目はリセット'); assert.equal(x.L.trp, false);
+  x = run('sc'); assert.equal(x.L.tgt, 'SO'); assert.equal(x.L.pw, true, '再送電で近所は直る'); x = run({ type: 'G' }, 'leak', 'hand'); assert.equal(x.L.k, 1, '減圧ロックで動かない'); x = run({ type: 'G' }, 'leak', 'gf'); assert.equal(x.L.sub, false, '波及事故'); x = run('away'); assert.equal(x.L.k, 1);
+});
+test('ケーブル・VCT・ZPD・モールド変圧器：計算と決まりごと', () => {
+  let run = R2('cable'), x = run({ rt: 0 }, 'gf'); assert.equal(x.L.up, false, '通し忘れは上位まで停電'); assert.equal(x.L.det, false); x = run('gf'); assert.equal(x.L.up, true); assert.equal(x.L.det, true); x = run({ rt: 0 }, 'of'); assert.equal(x.L.det, true, '負荷側の地絡は通し方に関係なく見つかる');
+  x = run('pw', 'touch'); assert.equal(x.r.s, 'ng', '残留電荷'); x = run('pw', 'disch', 'touch'); assert.notEqual(x.r.s, 'ng'); x = run('meg'); assert.equal(x.r.s, 'ng'); x = run({ wet: true }, 'pw', 'disch', 'meg'); assert.match(x.r.t, /^40 MΩ/); x = run({ wet: true }, 'pw', 'disch', 'grd', 'meg'); assert.match(x.r.t, /^2000/);
+  // VCT：√3 V I cosφ と二電力計法の合計が合う
+  const rd = (m, L, n) => m.ops.read(L).find(q => q[0] === n)[1]; let L = init(M.vct); assert.equal(rd(M.vct, L, '計器の表示'), Math.round(Math.sqrt(3) * 6600 * 30 * 0.9 / 1000) + 'kW'); assert.equal(rd(M.vct, Object.assign(L, { pf: 0.5 }), 'W₁'), '0W');
+  run = R2('vct'); x = run('ds', 'touch'); assert.equal(x.r.s, 'ng', '断路器を開いても充電中'); x = run('ds', 'pas', 'touch'); assert.notEqual(x.r.s, 'ng');
+  // ZPD：完全地絡7.6V、1相断線は3分の1、向きと極性
+  L = init(M.zpd); assert.match(rd(M.zpd, L, 'ZPDの出力'), /^0\.0V/); assert.match(rd(M.zpd, Object.assign(clone(L), { k: 1 }), 'ZPDの出力'), /^7\.6V/); assert.match(rd(M.zpd, Object.assign(clone(L), { offp: 'U' }), 'ZPDの出力'), /^2\.5V/); assert.equal(rd(M.zpd, Object.assign(clone(L), { k: 1 }), 'V相'), '6.6kV');
+  run = R2('zpd'); x = run('full'); assert.equal(x.L.trp, true); x = run('away'); assert.equal(x.L.trp, false); x = run('pol', 'full'); assert.equal(x.L.trp, false); assert.equal(x.r.s, 'ng'); x = run('pol', 'away'); assert.equal(x.L.trp, true); x = run('lite'); assert.equal(x.L.trp, true, '5%ちょうどで動く');
+  run = R2('mtr'); x = run('blk'); assert.ok(x.L.tmp >= 115); x = run('ld'); assert.ok(x.L.tmp >= 115); x = run('tap'); assert.equal(x.L.tp, 1, '充電中は替えられない'); x = run('pw', 'tap', 'pw'); assert.equal(x.L.tp, 2); assert.equal(rd(M.mtr, x.L, '二次電圧'), '210V'); x = run('touch'); assert.equal(x.r.s, 'ng');
+});
+test('キュービクル：どこを切るとどこまで消えるか、どこで事故が起きると何が切れるか', () => {
+  const m = M.cubicle, run = R2('cubicle'), on = L => m.ops.read(L).filter(q => q[1] === '充電中').map(q => q[0]);
+  let x = run('vcb'); assert.deepEqual(on(x.L), ['引込〜VCT', 'DS〜VCB']); x = run('vcb', 'ds'); assert.deepEqual(on(x.L), ['引込〜VCT']); x = run('vcb', 'ds', 'pas'); assert.deepEqual(on(x.L), []); assert.equal(x.L.util, 1);
+  x = run('ds'); assert.equal(x.r.s, 'ng'); assert.equal(x.L.util, 0, '負荷電流を断路器で切ると近所まで停電'); x = run('vcb', 'ds', 'pas', 'kd', 'gd'); assert.equal(x.r.s, 'ok'); assert.equal(x.L.gd, true); x = run('vcb', 'ds', 'pas', 'gd'); assert.equal(x.r.s, 'warn', '検電なし'); x = run('gd'); assert.equal(x.r.s, 'ng');
+  x = run('fa'); assert.equal(x.L.pas, 0); assert.equal(x.L.vcb, 1); assert.equal(x.L.util, 1); x = run('fbus'); assert.equal(x.L.vcb, 0); assert.equal(x.L.pas, 1); x = run('ftr'); assert.equal(x.L.lbs, 0); assert.equal(x.L.vcb, 1); assert.ok(on(x.L).includes('モールド変圧器')); x = run('fbus', 'vcb'); assert.equal(x.L.vcb, 0, '直さず入れてもまた切れる');
+  m.ops.tries.slice(0, 2).forEach(t => { const L = Object.assign(init(m), t.set || {}); t.ops.forEach(k => { const r = press(m, L, k).r; assert.notEqual(r.s, 'ng', t.t + ' ' + k + ' ' + r.t); }); });
+  Object.values(m.parts).forEach(p => p.url && assert.ok(fs.existsSync(path.join(__dirname, '..', p.url)), p.url));
 });

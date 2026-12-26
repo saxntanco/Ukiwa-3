@@ -118,7 +118,7 @@
 .hv .hv-links button{border:1px solid var(--l);border-radius:999px;background:var(--pan);color:var(--acc);padding:4px 12px;font-size:13px}
 .hv .hv-do button{border:1px solid var(--op);border-radius:999px;background:var(--opbg);color:var(--op);font-weight:800;padding:6px 14px;font-size:13.5px}
 .hv-ev{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 9px;border:1px solid;margin-right:6px}
-.hv-ev.doc{color:var(--ok);border-color:var(--okb);background:var(--okg)}.hv-ev.simp{color:var(--acc);border-color:var(--acc);background:var(--pan)}.hv-ev.unk{color:var(--wa);border-color:var(--wab);background:var(--wag)}
+.hv-ev.doc{color:var(--ok);border-color:var(--okb);background:var(--okg)}.hv-ev.simp{color:var(--acc);border-color:var(--acc);background:var(--pan)}.hv-ev.unk{color:var(--wa);border-color:var(--wab);background:var(--wag)}.hv-ev.calc{color:var(--acc);border-color:var(--acc);background:var(--pan);border-style:dashed}
 .hv-quiz{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 8px}
 .hv .hv-quiz button{border:1px solid var(--l);border-radius:11px;background:var(--pan);padding:9px 8px;font-size:14px;font-weight:700;min-height:46px}
 .hv .hv-quiz button.ok{background:var(--okb);border-color:var(--okb);color:#fff}.hv .hv-quiz button.ng{background:var(--ngb);border-color:var(--ngb);color:#fff}
@@ -165,3 +165,4 @@ html.hv-lock,html.hv-lock body{overflow:hidden!important}
 @media(prefers-reduced-motion:reduce){.hv-canvas .hv-info{animation:none}}
 .hv .hv-info.card .x{padding:6px 5px}.hv.sm .hv-info.card .hd{gap:4px}.hv.sm .hv-info.card .nv{padding:4px 9px}
 .hv-info.card .miss{margin:7px 0 0;font-size:13px;line-height:1.6;padding:6px 10px;border-radius:9px;border:1px solid var(--wab);background:var(--wag);color:var(--wa)}
+.hv-info .hv-go{display:inline-block;margin:8px 0 0;font-weight:800;font-size:13.5px;color:var(--acc);text-decoration:none;border:1px solid var(--acc);border-radius:999px;padding:6px 14px;background:var(--pan)}.hv-info .hv-go:hover{text-decoration:underline}

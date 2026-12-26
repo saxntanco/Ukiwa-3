@@ -1,0 +1,52 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="モールド変圧器を360°回して見る。樹脂で固めた高圧コイル、シート巻きの低圧コイル、鉄心、冷却ダクト、タップ切換器、混触防止板、ダイヤル温度計。風をふさいだときの温度、過負荷、タップの差替え、混触。参考：日新電機 三相100kVA。"><title>モールド変圧器を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
+<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261226d">
+</head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="zukan.html#models3d">360°で見る高圧機器</a></nav></header><main>
+<section class="hero"><span class="eyebrow">3Dモデル / モールド変圧器</span><h1>モールド変圧器を、3Dで見る。<br>油の代わりに、樹脂と空気</h1><p class="lead">コイルを樹脂で固めて、まわりの空気で冷やす変圧器です。油がないので燃えにくい一方、ほこり・湿気・風通しに弱く、樹脂の表面も触ってはいけません。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav></section>
+
+<section class="sheet" id="model"><h2>3Dモデル</h2>
+<p class="caption">参考：<b>日新電機 三相100kVA</b>（全長860×奥行490×全高740mm・485kg）。油入変圧器は<a href="tr-3d.html">こちら</a>。</p>
+<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、<b>その部分だけが光って大きく映り</b>、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。「おまかせ案内」は、部品を順番に回って説明します（🔊で読み上げ）。<b>いじれること</b>：負荷、風通し、ほこりと湿気、樹脂の表面、タップの差替え、高圧と低圧の混触。</p>
+<div id="hvRoot"></div>
+<template id="mtrWire"><svg viewBox="0 0 430 250" style="font-size:15px" role="img" aria-label="モールド変圧器の結線図。高圧側はデルタ結線、低圧側210V、あいだに混触防止板"><g data-part="hvt"><path d="M70 40 L30 110 L110 110 Z" fill="none" stroke="#c0392b" stroke-width="3"/><text x="66" y="30" fill="#203b50" font-size="13">U</text><text x="14" y="126" fill="#203b50" font-size="13">V</text><text x="112" y="126" fill="#203b50" font-size="13">W</text><text x="30" y="156" fill="#203b50" font-size="13">6600V（Δ）</text></g><g data-part="hv"><rect x="150" y="50" width="22" height="80" rx="6" fill="#a4513d"/><text x="112" y="156" fill="#203b50" font-size="13">高圧コイル</text></g><g data-part="mp" id="mt-mp"><path d="M196 46 V140" stroke="#5a8aa6" stroke-width="4" stroke-dasharray="7 4"/><path d="M196 140 V186 M184 186 H208 M189 192 H203 M193 198 H199" stroke="#203b50" stroke-width="3" fill="none"/><text x="160" y="218" fill="#203b50" font-size="13">混触防止板</text></g><g data-part="lv"><rect x="220" y="50" width="18" height="80" rx="4" fill="#d8cdb5" stroke="#8a7a5a"/><text x="222" y="156" fill="#203b50" font-size="13">低圧コイル</text></g><g data-part="core"><path d="M262 44 V136 M270 44 V136" stroke="#5f6468" stroke-width="4"/><text x="256" y="36" fill="#203b50" font-size="13">鉄心</text></g><g data-part="lvt"><path d="M238 70 H250 V60 H360 M238 90 H360 M238 110 H250 V120 H360" stroke="#203b50" stroke-width="3" fill="none"/><text x="366" y="65" fill="#203b50" font-size="13">u</text><text x="366" y="95" fill="#203b50" font-size="13">v</text><text x="366" y="125" fill="#203b50" font-size="13">w</text><text x="330" y="156" fill="#203b50" font-size="13">210V</text></g></svg></template>
+</section>
+
+<section class="sheet" id="points"><h2>見るポイント</h2>
+<ul>
+<li><b>油がない。</b>燃えにくいので、ビルの中や屋上で使われます。点検でも、油漏れや油の劣化を見る必要がありません。</li>
+<li><b>その代わり、空気が命。</b>下から上へ抜ける空気だけで冷えます。前に物を置かない、換気を止めない、ほこりをためない。</li>
+<li><b>樹脂は「触ってよい絶縁」ではない。</b>表面は、ふつう接地されていません。充電中は充電部と同じに扱います。</li>
+<li><b>湿気とほこりでトラッキング。</b>高圧部が空気の中に出ているからです。長く止めたあとの再投入は、結露に注意します。</li>
+<li><b>タップは無電圧で。</b>3相とも同じ位置に差し替えます。数字を下げると、二次電圧は上がります。</li>
+<li><b>混触防止板はオプション。</b>あるかないかで、低圧側の接地の考え方が変わります。</li>
+</ul>
+</section>
+
+<section class="sheet" id="evidence"><h2>根拠と未確認</h2>
+<details open><summary>資料で確認できたこと・簡略化したこと・未確認のこと</summary>
+<div class="table-wrap"><table class="hv-evtab">
+<tr><th>表したもの</th><th>扱い</th><th>根拠・理由</th></tr>
+<tr><td>三相100kVA 50Hz：全長860×奥行490×全高740mm、485kg</td><td><span class="hv-ev doc">資料で確認</span></td><td>日新電機 モールド変圧器カタログ</td></tr>
+<tr><td>標準：無電圧タップ切換器、透明タップ切換器カバー、高圧端子カバー、接地端子、警告マーク、つり耳、固定座</td><td><span class="hv-ev doc">資料で確認</span></td><td>同上</td></tr>
+<tr><td>オプション：ダイヤル温度計（0〜200℃・警報115℃）、混触防止板（コイル間の接地金属板）、防振ゴム</td><td><span class="hv-ev doc">資料で確認</span></td><td>同上</td></tr>
+<tr><td>高圧は樹脂の真空注型、低圧はシート巻線</td><td><span class="hv-ev doc">資料で確認</span></td><td>明電舎 モールド変圧器の資料 EA19-2960</td></tr>
+<tr><td>タップ電圧 6750・6600・6450・6300・6150V</td><td><span class="hv-ev doc">資料で確認</span></td><td>三菱電機の変圧器カタログの例。日新電機の値は未確認</td></tr>
+<tr><td>二次電圧（210×6450÷タップ）、130%で熱が約1.7倍</td><td><span class="hv-ev calc">計算</span></td><td>巻数比と、電流の2乗から</td></tr>
+<tr><td>コイル温度の値（95℃・130℃ など）</td><td><span class="hv-ev simp">簡略化</span></td><td>しくみを示すための例。実機の値ではない</td></tr>
+<tr><td>コイル・鉄心の寸法、渡り線、温度計の位置</td><td><span class="hv-ev simp">簡略化</span></td><td>外形寸法に合わせた模式</td></tr>
+</table></div>
+<p class="caption">動きは順番を示すためのもので、時間や電流・電圧の大きさは表していません（計算で示した値は、そのつど式や条件を書いています）。実際の操作・試験は、取扱説明書・社内手順・作業責任者の指示に従います。</p>
+</details>
+</section>
+
+<section class="sheet" id="sources"><h2>出典</h2>
+<ul class="caption">
+<li><a href="https://kdeveloper.nissin.jp/product/pdf/tr/catalog_0312.pdf" target="_blank" rel="noopener">日新電機 モールド変圧器カタログ</a>：2026年12月26日閲覧。</li>
+<li>明電舎「モールド変圧器」EA19-2960：2026年12月26日閲覧。</li>
+</ul>
+</section>
+<section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="cubicle-3d.html">キュービクル全体を3Dで見る</a><a href="tr-3d.html">油入変圧器を3Dで見る</a><a href="scott-3d.html">スコット結線変圧器を3Dで見る</a><a href="ukiwamemo_kyounonande_b_ground_transformer.html">B種接地の話</a></div></section>
+</main><footer>うきわメモ / 2026年12月26日作成 / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261226d"></script><script src="hv-kit.js?v=20261226d"></script><script src="mold-tr-3d.js?v=20261226d"></script>
+<script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.mtr);</script>
+<script src="menu-layout.js?v=20260930"></script>
+</body></html>

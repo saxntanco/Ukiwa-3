@@ -13,7 +13,7 @@
     node.onload = resolve; node.onerror = reject; document.head.append(node);
   });
   const ready = document.readyState === 'loading' ? new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true })) : Promise.resolve();
-  Promise.all([ready, load('term-help.css?v=20261012-3', true), load('term-help-data.js?v=20261018b'), load('glossary-data.js?v=20261018b').catch(() => null)])
+  Promise.all([ready, load('term-help.css?v=20261012-3', true), load('term-help-data.js?v=20261018b'), load('glossary-data.js?v=20261226').catch(() => null)])
     .then(() => init(core.mergeGlossary(root.UkiwaTermData.entries, root.UkiwaGlossary || [], root.UkiwaGlossaryCats || []))).catch(() => { /* Original page remains fully usable if the optional glossary cannot load. */ });
 
   function init(entries) {

@@ -661,6 +661,222 @@ window.UkiwaContents = [
     ]
   },
   {
+    "path": "cubicle-3d.html",
+    "title": "キュービクル全体を動かす（360°・停電操作）",
+    "category": "機器・動作",
+    "description": "CB形の受電設備を360°回し、停電・復電の順番と、どこまで充電中かを確かめる。引込ケーブル・母線・変圧器の事故や雷で、どの機器が切れるかも。",
+    "tags": "キュービクル 高圧受電設備 CB形 停電 復電 年次点検 操作順 充電部 保護協調 短絡接地 検電 波及事故 PAS VCT DS VCB LBS PC 3D",
+    "related": [
+      "zukan.html",
+      "single-line-lab.html",
+      "lightning-town.html"
+    ]
+  },
+  {
+    "path": "vmc-3d.html",
+    "title": "VMC単体をさわって動かす（360°・分解）",
+    "category": "機器・動作",
+    "description": "真空電磁接触器（固定形）の投入コイル・保持コイル・真空バルブを見て、制御電源の瞬断・低電圧・短絡・真空抜けを試す。",
+    "tags": "VMC 真空電磁接触器 電磁接触器 保持コイル 投入コイル 常時励磁 LS1 真空バルブ 電動機 3D 分解 部品名",
+    "related": [
+      "vcs-3d.html",
+      "motor-protection-relays.html",
+      "zukan.html"
+    ]
+  },
+  {
+    "path": "pc-3d.html",
+    "title": "高圧カットアウト（PC）をさわって動かす（360°・分解）",
+    "category": "機器・動作",
+    "description": "磁器の箱のふたをフック棒で1相ずつ開閉し、過負荷で1本だけ切れたとき、短絡したときの違いをヒューズの種類ごとに確かめる。",
+    "tags": "PC 高圧カットアウト プライマリカットアウト テンションヒューズ 限流ヒューズ 素通し 欠相 フック棒 300kVA 50kvar 3D 分解 部品名",
+    "related": [
+      "lbs-pf-3d.html",
+      "tr-3d.html",
+      "zukan.html"
+    ]
+  },
+  {
+    "path": "uas-3d.html",
+    "title": "UAS・UGSをさわって動かす（360°・分解）",
+    "category": "機器・動作",
+    "description": "高圧キャビネットの中の地中線用SOG開閉器を見て、構内の地絡・短絡、ガス漏れの減圧ロック、湿気のトラッキングを試す。",
+    "tags": "UAS UGS 地中線 高圧キャビネット ピラーボックス 減圧ロック SOG GR SO 第3回路 波及事故 トラッキング 3D 分解 部品名",
+    "related": [
+      "pas-vtla-3d.html",
+      "lightning-town.html",
+      "zukan.html"
+    ]
+  },
+  {
+    "path": "cable-3d.html",
+    "title": "高圧ケーブルと端末をさわって確かめる（360°・分解）",
+    "category": "機器・動作",
+    "description": "CVTケーブルの7つの層と端末の電界緩和を見て、遮へい層の接地線とZCT、水トリー、残留電荷、絶縁抵抗のガード端子を試す。",
+    "tags": "CVT CV 高圧ケーブル ケーブルヘッド CH 端末 ストレスコーン 遮へい層 接地線 ZCT 水トリー 残留電荷 絶縁抵抗 ガード G端子 3D 分解 部品名",
+    "related": [
+      "cable-termination-guide.html",
+      "insulation-resistance-principle.html",
+      "zct-3d.html"
+    ]
+  },
+  {
+    "path": "vct-3d.html",
+    "title": "VCT（MOF）と電力量計をさわって確かめる（360°・分解）",
+    "category": "機器・動作",
+    "description": "電気料金を測るVCTの中のVT2台・CT2台を見て、負荷と力率で計器の数字がどう変わるか、断路器を開いても充電中なことを確かめる。",
+    "tags": "VCT MOF 電力需給用計器用変成器 電力量計 二電力計法 力率 合成変成比 封印 CT二次開放 充電部 3D 分解 部品名",
+    "related": [
+      "vt-withstand-3d.html",
+      "ct-3d.html",
+      "three-phase-sqrt3.html"
+    ]
+  },
+  {
+    "path": "zpd-3d.html",
+    "title": "ZPDをさわって確かめる（360°・分解）",
+    "category": "機器・動作",
+    "description": "零相電圧検出装置のしくみを見て、地絡の強さと出力、構内と構外、1相の断線、Y1・Y2の逆接続、ランク違いを試す。",
+    "tags": "ZPD ZVT 零相電圧 V0 地絡方向継電器 DGR 7.6V 190V 5% 極性 残留電圧 ランク VOC-1MS2 K3P-M 3D 分解 部品名",
+    "related": [
+      "zct-3d.html",
+      "evt-3d.html",
+      "relay-basics.html"
+    ]
+  },
+  {
+    "path": "mold-tr-3d.html",
+    "title": "モールド変圧器をさわって確かめる（360°・分解）",
+    "category": "機器・動作",
+    "description": "樹脂で固めた変圧器の中を見て、風をふさいだとき・過負荷の温度、タップの差替え、混触防止板のある・なしを試す。",
+    "tags": "モールド変圧器 乾式 冷却 温度計 115℃ タップ 混触防止板 B種接地 トラッキング シート巻線 3D 分解 部品名",
+    "related": [
+      "tr-3d.html",
+      "scott-3d.html",
+      "zukan.html"
+    ]
+  },
+  {
+    "path": "ds-3d.html",
+    "title": "断路器（DS）をさわって動かす（360°・分解）",
+    "category": "機器・動作",
+    "description": "フック棒で開閉し、電流が流れたまま開くと何が起きるか、正しい順番、ラッチの外れを確かめる。",
+    "tags": "DS 断路器 ブレード ラッチ フック棒 アーク インターロック 3D 分解 部品名",
+    "related": [
+      "zukan.html",
+      "cubicle-3d.html",
+      "vcb-3d.html"
+    ]
+  },
+  {
+    "path": "lbs-pf-3d.html",
+    "title": "PF付きLBSをさわって動かす（360°・分解）",
+    "category": "機器・動作",
+    "description": "主ブレードと補助ブレード、限流ヒューズ、ストライカによる3相の引外しを確かめる。",
+    "tags": "LBS PF 負荷開閉器 限流ヒューズ ストライカ 欠相 3D 分解 部品名",
+    "related": [
+      "zukan.html",
+      "cubicle-3d.html",
+      "tr-3d.html"
+    ]
+  },
+  {
+    "path": "vcs-3d.html",
+    "title": "VCSをさわって動かす（360°・分解）",
+    "category": "機器・動作",
+    "description": "VMCに電力ヒューズを組み合わせたコンビネーションスイッチ。ラッチ式と常時励磁式、LS1・LS2の故障を試す。",
+    "tags": "VCS VMC 真空電磁接触器 コンビネーションスイッチ 電力ヒューズ ラッチ 3D 分解 部品名",
+    "related": [
+      "zukan.html",
+      "cubicle-3d.html",
+      "vmc-3d.html"
+    ]
+  },
+  {
+    "path": "ct-3d.html",
+    "title": "CTをさわって確かめる（360°・分解）",
+    "category": "機器・動作",
+    "description": "貫通した一次側と二次巻線を見て、二次側を開いたとき・試験用端子の扱いを確かめる。",
+    "tags": "CT 変流器 二次開放 短絡 K L k l 3D 分解 部品名",
+    "related": [
+      "zukan.html",
+      "cubicle-3d.html",
+      "ct-calculator.html"
+    ]
+  },
+  {
+    "path": "zct-3d.html",
+    "title": "ZCTをさわって確かめる（360°・分解）",
+    "category": "機器・動作",
+    "description": "3本の電流の合計を見るしくみと、よその地絡・電線の通し間違いを確かめる。",
+    "tags": "ZCT 零相変流器 零相電流 地絡 もらい動作 3D 分解 部品名",
+    "related": [
+      "zukan.html",
+      "cubicle-3d.html",
+      "zpd-3d.html"
+    ]
+  },
+  {
+    "path": "tr-3d.html",
+    "title": "油入変圧器をさわって確かめる（360°・分解）",
+    "category": "機器・動作",
+    "description": "鉄心・巻線・油・タップを見て、タップの切換え、油漏れ、逆昇圧を試す。",
+    "tags": "変圧器 油入変圧器 タップ 絶縁油 逆昇圧 3D 分解 部品名",
+    "related": [
+      "zukan.html",
+      "cubicle-3d.html",
+      "mold-tr-3d.html"
+    ]
+  },
+  {
+    "path": "sc-3d.html",
+    "title": "進相コンデンサ（SC）をさわって確かめる（360°・分解）",
+    "category": "機器・動作",
+    "description": "中の素子と放電抵抗を見て、切った直後の電荷、膨らみ、突入電流を試す。",
+    "tags": "SC 進相コンデンサ 放電抵抗 残留電荷 力率 3D 分解 部品名",
+    "related": [
+      "zukan.html",
+      "cubicle-3d.html",
+      "sr-3d.html"
+    ]
+  },
+  {
+    "path": "sr-3d.html",
+    "title": "直列リアクトル（SR）をさわって確かめる（360°・分解）",
+    "category": "機器・動作",
+    "description": "ギャップ付き鉄心を見て、高調波による過熱と、温度センサの働きを試す。",
+    "tags": "SR 直列リアクトル 高調波 突入電流 過熱 3D 分解 部品名",
+    "related": [
+      "zukan.html",
+      "cubicle-3d.html",
+      "sc-3d.html"
+    ]
+  },
+  {
+    "path": "scott-3d.html",
+    "title": "スコット結線変圧器をさわって確かめる（360°・分解）",
+    "category": "機器・動作",
+    "description": "M座とT座の巻線を見て、三相から単相2回路を取り出すしくみと、負荷の片寄りを確かめる。",
+    "tags": "スコット結線 M座 T座 単相 不平衡 3D 分解 部品名",
+    "related": [
+      "zukan.html",
+      "cubicle-3d.html",
+      "scott-transformer.html"
+    ]
+  },
+  {
+    "path": "la-3d.html",
+    "title": "避雷器（LA）をさわって確かめる（360°・分解）",
+    "category": "機器・動作",
+    "description": "直列ギャップと特性要素を見て、雷のときの働きと、接地外れ・劣化を試す。",
+    "tags": "LA 避雷器 アレスタ サージ 続流 特性要素 接地 3D 分解 部品名",
+    "related": [
+      "zukan.html",
+      "cubicle-3d.html",
+      "pas-vtla-3d.html"
+    ]
+  },
+  {
     "path": "evt-3d.html",
     "title": "EVTをさわって確かめる（360°・分解）",
     "category": "機器・動作",

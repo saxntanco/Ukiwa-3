@@ -1,0 +1,50 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="高圧カットアウト（PC・箱形）を360°回して見る。ふたとヒューズ筒、上下の接触子、溶断表示。フック棒で1相ずつ開閉、ヒューズが1本切れて欠相、短絡したときのテンションヒューズと限流ヒューズと素通しのちがい。"><title>高圧カットアウト（PC）を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
+<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261226d">
+</head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="zukan.html#models3d">360°で見る高圧機器</a></nav></header><main>
+<section class="hero"><span class="eyebrow">3Dモデル / PC・高圧カットアウト</span><h1>高圧カットアウト（PC）を、3Dで見る。<br>ふたを開ければ、切れる</h1><p class="lead">小さな変圧器やコンデンサの手前に付く、磁器の箱の開閉器です。1相ずつ別々に開けること、中に入れるヒューズで守れる範囲が変わることを確かめます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav></section>
+
+<section class="sheet" id="model"><h2>3Dモデル</h2>
+<p class="caption">箱形・<b>7.2kV 30A</b>の例です。特定の1機種の寸法ではありません。</p>
+<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、<b>その部分だけが光って大きく映り</b>、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。「おまかせ案内」は、部品を順番に回って説明します（🔊で読み上げ）。<b>いじれること</b>：1相ずつの開閉、過負荷のまま開く、1本だけ溶断、短絡（テンションヒューズ・限流ヒューズ・素通し）、ヒューズ交換。</p>
+<div id="hvRoot"></div>
+<template id="pcWire"><svg viewBox="0 0 420 250" style="font-size:15px" role="img" aria-label="高圧カットアウトの結線図。U・V・Wの3相に1台ずつ、開閉部とヒューズ、変圧器へ"><g data-part="lid"><line x1="70" y1="20" x2="70" y2="60" stroke="#203b50" stroke-width="3" fill="none"/><path id="pc-U" d="M70 60 V120" stroke="#203b50" stroke-width="3" fill="none"/><circle cx="70" cy="60" r="4" fill="#203b50"/><circle cx="70" cy="120" r="4" fill="#203b50"/><line x1="70" y1="120" x2="70" y2="176" stroke="#203b50" stroke-width="3" fill="none"/><text x="70" y="16" text-anchor="middle" fill="#203b50">U</text></g><g data-part="elem"><rect x="62" y="134" width="16" height="26" rx="3" fill="#fff" stroke="#203b50" stroke-width="2"/></g><g data-part="lid"><line x1="160" y1="20" x2="160" y2="60" stroke="#203b50" stroke-width="3" fill="none"/><path id="pc-V" d="M160 60 V120" stroke="#203b50" stroke-width="3" fill="none"/><circle cx="160" cy="60" r="4" fill="#203b50"/><circle cx="160" cy="120" r="4" fill="#203b50"/><line x1="160" y1="120" x2="160" y2="176" stroke="#203b50" stroke-width="3" fill="none"/><text x="160" y="16" text-anchor="middle" fill="#203b50">V</text></g><g data-part="elem"><rect x="152" y="134" width="16" height="26" rx="3" fill="#fff" stroke="#203b50" stroke-width="2"/></g><g data-part="lid"><line x1="250" y1="20" x2="250" y2="60" stroke="#203b50" stroke-width="3" fill="none"/><path id="pc-W" d="M250 60 V120" stroke="#203b50" stroke-width="3" fill="none"/><circle cx="250" cy="60" r="4" fill="#203b50"/><circle cx="250" cy="120" r="4" fill="#203b50"/><line x1="250" y1="120" x2="250" y2="176" stroke="#203b50" stroke-width="3" fill="none"/><text x="250" y="16" text-anchor="middle" fill="#203b50">W</text></g><g data-part="elem"><rect x="242" y="134" width="16" height="26" rx="3" fill="#fff" stroke="#203b50" stroke-width="2"/></g><g id="pc-bl" style="display:none"><path d="M150 136 l20 22 M170 136 l-20 22" stroke="#b83a2b" stroke-width="3"/></g><g data-part="tr"><circle cx="160" cy="196" r="20" fill="none" stroke="#203b50" stroke-width="2.5"/><circle cx="160" cy="220" r="20" fill="none" stroke="#203b50" stroke-width="2.5"/><path d="M70 176 H250" stroke="#203b50" stroke-width="3" fill="none"/><text x="190" y="214" fill="#203b50" font-size="13">変圧器（300kVA以下）</text></g><text x="300" y="86" fill="#4b6475" font-size="12">1相ずつ</text><text x="300" y="104" fill="#4b6475" font-size="12">別々に開閉</text><text x="300" y="150" fill="#4b6475" font-size="12">ヒューズ</text></svg></template>
+</section>
+
+<section class="sheet" id="points"><h2>見るポイント</h2>
+<ul>
+<li><b>1相ずつ別々。</b>3台で1組ですが、つながって動くしくみはありません。開け閉めの途中や、ヒューズが1本切れたときは「欠相」になります。</li>
+<li><b>切れる電流は小さい。</b>30A用なら負荷電流30Aまで。先に低圧側の負荷を切ってから、フック棒で開きます。</li>
+<li><b>中身で性格が変わる。</b>テンションヒューズ（非限流形）は過負荷向き、限流ヒューズは短絡向き、素通し線は保護なし。</li>
+<li><b>使える範囲が決まっている。</b>変圧器は300kVA以下、進相コンデンサは50kvar以下。</li>
+<li><b>開けても、上は充電部。</b>上部接触子には電気が来ています。検電してから触ります。</li>
+</ul>
+</section>
+
+<section class="sheet" id="evidence"><h2>根拠と未確認</h2>
+<details open><summary>資料で確認できたこと・簡略化したこと・未確認のこと</summary>
+<div class="table-wrap"><table class="hv-evtab">
+<tr><th>表したもの</th><th>扱い</th><th>根拠・理由</th></tr>
+<tr><td>高圧配電路や変圧器一次側の開閉器。変圧器300kVA・進相コンデンサ50kvarまで</td><td><span class="hv-ev doc">資料で確認</span></td><td>パナソニック TERASU辞書「高圧カットアウト」</td></tr>
+<tr><td>箱形は磁器のケースに収めたもの。限流ヒューズと非限流形のヒューズがある</td><td><span class="hv-ev doc">資料で確認</span></td><td>同上</td></tr>
+<tr><td>7.2kV 30A、開閉容量 負荷電流30A・コンデンサ電流15A、テンションヒューズ1〜30A、限流ヒューズ7〜15A、素通し線</td><td><span class="hv-ev doc">資料で確認</span></td><td>エナジーサポート PC-6形の仕様（販売店の掲載）</td></tr>
+<tr><td>ふたを開くとヒューズ筒がいっしょに出る。筒はふたから抜いて交換する。開けすぎると抜き差ししにくい形がある</td><td><span class="hv-ev doc">資料で確認</span></td><td>実用新案 JP2510353Y2 の説明</td></tr>
+<tr><td>箱・ふた・接触子の寸法と形、筒とヒューズの中、溶断表示の出方</td><td><span class="hv-ev unk">未確認</span></td><td>外形図・構造図を確認できていない。一般的な形で描いた模式</td></tr>
+<tr><td>負荷15A・45A、V相だけが切れる場面</td><td><span class="hv-ev simp">簡略化</span></td><td>しくみを示すための例</td></tr>
+</table></div>
+<p class="caption">動きは順番を示すためのもので、時間や電流・電圧の大きさは表していません（計算で示した値は、そのつど式や条件を書いています）。実際の操作・試験は、取扱説明書・社内手順・作業責任者の指示に従います。</p>
+</details>
+</section>
+
+<section class="sheet" id="sources"><h2>出典</h2>
+<ul class="caption">
+<li><a href="https://www2.panasonic.biz/jp/terasu/skill/dictionary/Highpressurecutout.html" target="_blank" rel="noopener">パナソニック TERASU辞書「高圧カットアウト」</a>：2026年12月26日閲覧。</li>
+<li><a href="https://www.ipros.com/product/detail/2000396171/" target="_blank" rel="noopener">エナジーサポート カットアウト PC-6形（イプロス掲載の仕様）</a>：2026年12月26日閲覧。</li>
+<li><a href="https://patents.google.com/patent/JP2510353Y2/ja" target="_blank" rel="noopener">実用新案登録 第2510353号「箱形カットアウト」</a>：ふたとヒューズ筒の関係。2026年12月26日閲覧。</li>
+</ul>
+</section>
+<section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="cubicle-3d.html">キュービクル全体を3Dで見る</a><a href="lbs-pf-3d.html">PF付きLBSを3Dで見る</a><a href="tr-3d.html">油入変圧器を3Dで見る</a></div></section>
+</main><footer>うきわメモ / 2026年12月26日作成 / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261226d"></script><script src="hv-kit.js?v=20261226d"></script><script src="pc-3d.js?v=20261226d"></script>
+<script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.pc);</script>
+<script src="menu-layout.js?v=20260930"></script>
+</body></html>

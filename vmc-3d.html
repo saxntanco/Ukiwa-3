@@ -1,0 +1,51 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="高圧真空電磁接触器（VMC）の単体を360°回して見る。投入コイルと保持コイル、LS1、真空バルブ、開路ばね。制御電源が一瞬切れたら、電圧が低かったら、短絡したら、真空が抜けていたらどうなるか。参考：三菱電機 VZ-E 固定形。"><title>VMC（真空電磁接触器・単体）を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
+<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261226d">
+</head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="zukan.html#models3d">360°で見る高圧機器</a></nav></header><main>
+<section class="hero"><span class="eyebrow">3Dモデル / VMC・真空電磁接触器</span><h1>VMCを、3Dで見る。<br>何度でも入・切するスイッチ</h1><p class="lead">電動機やコンデンサを、1日に何度も入・切するためのスイッチです。短絡電流は切れません。2つのコイルの役割分担と、ヒューズとの組み合わせを確かめます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav></section>
+
+<section class="sheet" id="model"><h2>3Dモデル</h2>
+<p class="caption">参考型式：<b>三菱電機 VZ-Eシリーズ 固定形（P形）・常時励磁式</b>（3.3/6.6kV・200A）。ヒューズと一体になった形は<a href="vcs-3d.html">VCS（コンビネーション）のページ</a>で見られます。</p>
+<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、<b>その部分だけが光って大きく映り</b>、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。「おまかせ案内」は、部品を順番に回って説明します（🔊で読み上げ）。<b>いじれること</b>：入・切の指令、制御電源の一瞬の停電、制御電圧の低下、短絡、ヒューズの代わりに銅線、真空抜け、LS1の故障、真空チェック、寸動。</p>
+<div id="hvRoot"></div>
+<template id="vmcWire"><svg viewBox="0 0 420 250" style="font-size:15px" role="img" aria-label="VMCの結線図。母線、電力ヒューズ、真空接触器の接点、電動機。操作回路に投入コイル、保持コイル、LS1"><line x1="90" y1="14" x2="90" y2="40" stroke="#203b50" stroke-width="3" fill="none"/><text x="102" y="28" fill="#203b50" font-size="13">母線</text><g data-part="pf"><rect x="80" y="40" width="20" height="40" rx="3" fill="#fff" stroke="#203b50" stroke-width="2"/><text x="110" y="64" fill="#203b50" font-size="13">PF</text></g><line x1="90" y1="80" x2="90" y2="110" stroke="#203b50" stroke-width="3" fill="none"/><g data-part="vi"><path id="vm-sw" d="M90 150 L70 114" stroke="#203b50" stroke-width="3" fill="none"/><circle cx="90" cy="110" r="3.5" fill="#203b50"/><circle cx="90" cy="150" r="3.5" fill="#203b50"/><text x="110" y="136" fill="#203b50" font-size="13">VMC</text></g><line x1="90" y1="150" x2="90" y2="184" stroke="#203b50" stroke-width="3" fill="none"/><g data-part="mtr"><circle cx="90" cy="206" r="22" fill="#fff" stroke="#203b50" stroke-width="2.5"/><text x="90" y="212" text-anchor="middle" fill="#203b50">M</text></g><g data-part="btn"><text x="200" y="34" fill="#203b50" font-size="13">制御電源（入の指令）</text><path d="M200 50 V96 H250" stroke="#203b50" stroke-width="3" fill="none"/></g><g data-part="ls1"><path id="vm-ls" d="M250 96 L292 72" stroke="#b45f00" stroke-width="3" fill="none"/><circle cx="250" cy="96" r="4" fill="#b45f00"/><circle cx="296" cy="70" r="4" fill="#203b50"/><circle cx="296" cy="126" r="4" fill="#203b50"/><text x="222" y="126" fill="#203b50" font-size="13">LS1</text></g><g data-part="cc"><path d="M296 70 H320" stroke="#203b50" stroke-width="3" fill="none"/><rect id="vm-cc" x="320" y="54" width="86" height="32" rx="6" fill="#fff" stroke="#203b50" stroke-width="2"/><text x="363" y="75" text-anchor="middle" fill="#203b50" font-size="13">CC 投入</text></g><g data-part="hc"><path d="M296 126 H320" stroke="#203b50" stroke-width="3" fill="none"/><rect id="vm-hc" x="320" y="110" width="86" height="32" rx="6" fill="#fff" stroke="#203b50" stroke-width="2"/><text x="363" y="131" text-anchor="middle" fill="#203b50" font-size="13">HC 保持</text></g><text x="200" y="180" fill="#4b6475" font-size="12">入れるとき：CC に大きな電流</text><text x="200" y="200" fill="#4b6475" font-size="12">閉じたあと：LS1 で HC に切替え</text><text x="200" y="220" fill="#4b6475" font-size="12">切るとき：HC の電流を切る</text></svg></template>
+</section>
+
+<section class="sheet" id="points"><h2>見るポイント</h2>
+<ul>
+<li><b>入れるコイルと、保つコイルが別。</b>吸い付くまでは大きな力がいるので投入コイル（CC）、吸い付いたあとは小さな力で足りるので保持コイル（HC）。LS1 が途中で切り替えます。</li>
+<li><b>常時励磁式は、電気がなくなると開く。</b>16msほどの停電でも開きます。勝手に再始動しないので、電動機に向きます。止まっては困る設備では、磁石で保持する<b>ラッチ式</b>を使います。</li>
+<li><b>短絡電流は切れない。</b>短絡は電力ヒューズ（PF）が受け持ちます。単体の VMC には、ヒューズの溶断を知って開くしくみがありません。</li>
+<li><b>真空は、見ただけではわからない。</b>接点を開いて電圧をかける「耐電圧法」か、真空チェッカで確かめます。</li>
+<li><b>回数で寿命を見る。</b>カタログでは、機械的に25万回、電気的には電動機・変圧器で25万回、コンデンサで10万回。15年以内の更新がすすめられています。</li>
+</ul>
+</section>
+
+<section class="sheet" id="evidence"><h2>根拠と未確認</h2>
+<details open><summary>資料で確認できたこと・簡略化したこと・未確認のこと</summary>
+<div class="table-wrap"><table class="hv-evtab">
+<tr><th>表したもの</th><th>扱い</th><th>根拠・理由</th></tr>
+<tr><td>VMC は真空電磁接触器の呼び名</td><td><span class="hv-ev doc">資料で確認</span></td><td>三菱電機の製品ページ・カタログ</td></tr>
+<tr><td>固定形の部品名（動作回数計・二次プラグ・入切表示・銘板・保護カバー・補助スイッチ・端子保護管・主回路端子・真空バルブ）</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログの外形図（Figure 3.2〜3.4）</td></tr>
+<tr><td>取付穴 342×170mm、4か所</td><td><span class="hv-ev doc">資料で確認</span></td><td>同上。ほかの寸法は、文字の読み取りでは図の位置と対応づけられなかった</td></tr>
+<tr><td>常時励磁式：CC で閉じ、LS1 が切り替わって HC に保持電流。引外しは保持電流を切る。16msの停電でも開く</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログの動作説明</td></tr>
+<tr><td>操作電圧の範囲 およそ75〜110%、機械的耐久25万回、電気的耐久 電動機・変圧器25万回／コンデンサ10万回、15年以内の更新</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ</td></tr>
+<tr><td>電動機のサージ対策は原則不要、寸動が多い場合・古い電動機では推奨。真空の確認は耐電圧法か真空チェッカ</td><td><span class="hv-ev doc">資料で確認</span></td><td>カタログ</td></tr>
+<tr><td>絶縁フレーム・電磁石・ばね・リンク・真空バルブの中の形と位置</td><td><span class="hv-ev unk">未確認</span></td><td>構造図がない。一般的な形で描いた模式</td></tr>
+<tr><td>短絡で V・W 相のヒューズが切れる場面、制御電圧65%で入らない場面</td><td><span class="hv-ev simp">簡略化</span></td><td>動作の意味を示すための例。実際の値は機種で違う</td></tr>
+</table></div>
+<p class="caption">動きは順番を示すためのもので、時間や電流・電圧の大きさは表していません（計算で示した値は、そのつど式や条件を書いています）。実際の操作・試験は、取扱説明書・社内手順・作業責任者の指示に従います。</p>
+</details>
+</section>
+
+<section class="sheet" id="sources"><h2>出典</h2>
+<ul class="caption">
+<li><a href="https://www.mitsubishielectric.com/eig/energysystems/products/switchgear/pdf/CB86.pdf" target="_blank" rel="noopener">三菱電機「VZ-E Series High-voltage Vacuum Electromagnetic Contactors and Combination Units」カタログ（G-199-1-C8651-E）</a>：固定形（P形）の外形図の部品名、常時励磁式の動作、サージ対策、点検の項。2026年12月26日閲覧。</li>
+<li><a href="https://www.mitsubishielectric.co.jp/fa/products/mvd/vcbvmc/pmerit/vmc/index.html" target="_blank" rel="noopener">三菱電機「真空電磁接触器（VMC）」製品ページ</a>：2026年12月26日閲覧。</li>
+</ul>
+</section>
+<section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="cubicle-3d.html">キュービクル全体を3Dで見る</a><a href="vcs-3d.html">VCS（ヒューズ付き）を3Dで見る</a><a href="vcb-3d.html">VCBを3Dで見る</a><a href="sc-3d.html">進相コンデンサを3Dで見る</a></div></section>
+</main><footer>うきわメモ / 2026年12月26日作成 / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261226d"></script><script src="hv-kit.js?v=20261226d"></script><script src="vmc-3d.js?v=20261226d"></script>
+<script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.vmc);</script>
+<script src="menu-layout.js?v=20260930"></script>
+</body></html>

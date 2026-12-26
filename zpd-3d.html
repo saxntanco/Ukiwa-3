@@ -1,0 +1,50 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ZPD（零相電圧検出装置・コンデンサ形）を360°回して見る。検出コンデンサ、変換器K3P-M、Y1・Y2。5%・30%・完全地絡の出力、1相の断線、極性の間違い、ランク違いの残留電圧。参考：オムロン VOC-1MS2。"><title>ZPD（零相電圧検出装置）を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
+<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261226d">
+</head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="zukan.html#models3d">360°で見る高圧機器</a></nav></header><main>
+<section class="hero"><span class="eyebrow">3Dモデル / ZPD・ZVT</span><h1>ZPDを、3Dで見る。<br>3相を足して、0かどうか</h1><p class="lead">地絡方向継電器（DGR）に「零相電圧」を教える装置です。6600Vの母線からわずかな電流を取り出し、3相を足し算して、バランスがくずれた分だけを電圧に変えます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav></section>
+
+<section class="sheet" id="model"><h2>3Dモデル</h2>
+<p class="caption">参考型式：<b>オムロン VOC-1MS2</b>（コンデンサ VOC-1M を3個と、変換器 K3P-M）。受電設備では、各相に1個ずつ付きます。</p>
+<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、<b>その部分だけが光って大きく映り</b>、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。「おまかせ案内」は、部品を順番に回って説明します（🔊で読み上げ）。<b>いじれること</b>：地絡の強さと相、構内・構外、1相の断線、Y1・Y2の逆接続、ランク違い。</p>
+<div id="hvRoot"></div>
+<template id="zpdWire"><svg viewBox="0 0 430 260" style="font-size:15px" role="img" aria-label="ZPDの接続図。3相のコンデンサをN線でまとめ、変換器を通して継電器へ"><g data-part="hv"><text x="60" y="16" text-anchor="middle" fill="#203b50">U</text><path d="M60 22 V62" stroke="#203b50" stroke-width="3" fill="none"/></g><g data-part="cap"><path d="M46 62 H74 M46 72 H74" stroke="#203b50" stroke-width="4"/><path d="M60 72 V120" stroke="#203b50" stroke-width="3" fill="none"/></g><g data-part="hv"><text x="130" y="16" text-anchor="middle" fill="#203b50">V</text><path d="M130 22 V62" stroke="#203b50" stroke-width="3" fill="none"/></g><g data-part="cap"><path d="M116 62 H144 M116 72 H144" stroke="#203b50" stroke-width="4"/><path d="M130 72 V120" stroke="#203b50" stroke-width="3" fill="none"/></g><g data-part="hv"><text x="200" y="16" text-anchor="middle" fill="#203b50">W</text><path d="M200 22 V62" stroke="#203b50" stroke-width="3" fill="none"/></g><g data-part="cap"><path d="M186 62 H214 M186 72 H214" stroke="#203b50" stroke-width="4"/><path d="M200 72 V120" stroke="#203b50" stroke-width="3" fill="none"/></g><g data-part="nw"><path d="M60 120 H200 M130 120 V150" fill="none" stroke="#2f6fb5" stroke-width="3"/><circle cx="130" cy="120" r="4" fill="#2f6fb5"/><text x="210" y="124" fill="#203b50" font-size="13">N（ここで足し算）</text></g><g id="zp-off" style="display:none"><path d="M50 32 l20 20 M70 32 l-20 20" stroke="#b83a2b" stroke-width="3"/></g><g data-part="conv"><rect x="80" y="150" width="100" height="44" rx="6" fill="#fff" stroke="#203b50" stroke-width="2.5"/><text x="130" y="177" text-anchor="middle" fill="#203b50" font-size="13">K3P-M</text></g><g data-part="e"><path d="M80 182 H40 V214 M28 214 H52 M33 220 H47 M37 226 H43" stroke="#203b50" stroke-width="3" fill="none"/><text x="14" y="206" fill="#203b50" font-size="13">E</text></g><g data-part="term"><path d="M180 164 H270 M180 182 H270" stroke="#203b50" stroke-width="3" fill="none"/><text x="190" y="158" fill="#203b50" font-size="13">Y1</text><text x="190" y="200" fill="#203b50" font-size="13">Y2</text></g><g data-part="dgr"><rect x="270" y="146" width="130" height="56" rx="6" fill="#fff" stroke="#203b50" stroke-width="2.5"/><text x="335" y="166" text-anchor="middle" fill="#203b50" font-size="13">地絡方向継電器</text><text id="zp-v" x="335" y="190" text-anchor="middle" font-size="17" font-weight="700" fill="#b45f00">0.0V</text></g></svg></template>
+</section>
+
+<section class="sheet" id="points"><h2>見るポイント</h2>
+<ul>
+<li><b>やっているのは足し算。</b>3相がそろっていれば合計は 0。地絡でくずれた分が「零相電圧」です。</li>
+<li><b>完全地絡で 7.6V が 100%。</b>継電器の整定「5%」は、この変換器なら約 0.38V にあたります（計算）。</li>
+<li><b>V₀ は、どこで地絡しても出る。</b>構内か構外かは、ZCT の零相電流の向きで見分けます。</li>
+<li><b>1相外れると、約33%が出続ける。</b>V₀ の表示がつきっぱなしなら、配線を疑います。</li>
+<li><b>極性の間違いは、ふだん気づけない。</b>Y1・Y2 が逆だと、構内の事故で動かず、よその事故で動きます。</li>
+<li><b>コンデンサはランクをそろえる。</b>1個だけ交換するときも同じランクにします。</li>
+</ul>
+</section>
+
+<section class="sheet" id="evidence"><h2>根拠と未確認</h2>
+<details open><summary>資料で確認できたこと・簡略化したこと・未確認のこと</summary>
+<div class="table-wrap"><table class="hv-evtab">
+<tr><th>表したもの</th><th>扱い</th><th>根拠・理由</th></tr>
+<tr><td>コンデンサ 250pF・各相に1個、高圧端子と取付端子のあいだ AC22kV 1分、低圧端子 AC2kV、DC1000Vメガで1000MΩ以上、6600V系専用・屋内用、ランク A〜K</td><td><span class="hv-ev doc">資料で確認</span></td><td>オムロン VOC-1M の仕様（販売店の掲載）</td></tr>
+<tr><td>変換器 K3P-M：完全地絡時 AC7.6V、50/60Hz は短絡板で切替え、一次と二次は絶縁、シールドケーブル1m</td><td><span class="hv-ev doc">資料で確認</span></td><td>同上</td></tr>
+<tr><td>U・V・W → N → K3P-M → Y1・Y2 → 継電器、E は接地</td><td><span class="hv-ev doc">資料で確認</span></td><td>オムロン K2DG の接続図</td></tr>
+<tr><td>5%≒0.38V、1相断線≒2.5V、各相の対地電圧（3.8・6.6kV など）</td><td><span class="hv-ev calc">計算</span></td><td>3相の電圧の足し算。地絡抵抗と対地静電容量による位相のずれは省略</td></tr>
+<tr><td>ランク違いで8%ずれる例</td><td><span class="hv-ev simp">簡略化</span></td><td>残留電圧のしくみを示すための数字</td></tr>
+<tr><td>コンデンサ・変換器の形、寸法、中の構造</td><td><span class="hv-ev unk">未確認</span></td><td>外形図・構造図を確認できていない。模式</td></tr>
+</table></div>
+<p class="caption">動きは順番を示すためのもので、時間や電流・電圧の大きさは表していません（計算で示した値は、そのつど式や条件を書いています）。実際の操作・試験は、取扱説明書・社内手順・作業責任者の指示に従います。</p>
+</details>
+</section>
+
+<section class="sheet" id="sources"><h2>出典</h2>
+<ul class="caption">
+<li><a href="https://jp.misumi-ec.com/vona2/detail/222005035885/" target="_blank" rel="noopener">オムロン 零相電圧検出装置 VOC-1MS2（ミスミ掲載の仕様）</a>：2026年12月26日閲覧。</li>
+<li><a href="https://www.fa.omron.co.jp/data_pdf/cat/k2dg_ds_j_1_20.pdf" target="_blank" rel="noopener">オムロン K2DG 地絡方向継電器 データシート</a>：接続図。2026年12月26日閲覧。</li>
+</ul>
+</section>
+<section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="cubicle-3d.html">キュービクル全体を3Dで見る</a><a href="zct-3d.html">ZCTを3Dで見る</a><a href="evt-3d.html">EVTを3Dで見る</a><a href="relay-basics.html">保護継電器の基礎</a></div></section>
+</main><footer>うきわメモ / 2026年12月26日作成 / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261226d"></script><script src="hv-kit.js?v=20261226d"></script><script src="zpd-3d.js?v=20261226d"></script>
+<script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.zpd);</script>
+<script src="menu-layout.js?v=20260930"></script>
+</body></html>

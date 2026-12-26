@@ -43,7 +43,7 @@
 .rtab th{font-weight:800}
 .steps{padding-left:1.4em}.steps li{margin:5px 0}
 </style>
-<link rel="stylesheet" href="hv-studio.css?v=20261226c">
+<link rel="stylesheet" href="hv-studio.css?v=20261226d">
 </head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="zukan.html#models3d">360°で見る高圧機器</a></nav></header><main>
 <section class="hero"><span class="eyebrow">3Dモデル / VCB（真空遮断器）</span><h1>VCBをさわって動かす。<br>52aはどこにある？</h1><p class="lead">部品の名前を見て、ばらして、レバーや67を動かして、何が起きるかを確かめるページです。引外しコイル（TC）の電流を切る52aは、VCBの中の「補助スイッチ」にある接点。わざと故障させて、TCが焼ける順番も見られます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#order">引外しの順番</a><a href="#where52a">52aを探す</a><a href="#note">資料の範囲</a></nav><p class="caption">参考型式は<b>三菱電機 VF-8D（引出形・電動ばね操作）</b>です。外観の部品名（真空バルブ・上部/下部接触子・開閉表示器・ばね蓄勢表示器・動作回数計・制御回路プラグ・車輪）と補助スイッチの接点数（電動ばね操作 5a5b）はカタログで確かめました。<b>操作機構と真空バルブの中は、公開カタログに構造図がなく模式</b>です。手元のVCBは、銘板の形式で取扱説明書を確認してください。</p></section>
 
@@ -96,9 +96,9 @@
 <p class="caption" style="font-size:12px">出典：<a href="https://dl.mitsubishielectric.co.jp/dl/fa/document/catalog/vcbvmc/k-k06-5-c7085/K-K06-5-C7085-R.pdf" target="_blank" rel="noopener">三菱高圧真空遮断器 VF-8D/13Dシリーズ（K-K06-5-C7085-R）</a>、<a href="https://www.global.toshiba/content/dam/toshiba/jp/products-solutions/industrial/switchgear/download/pdf/CKSL-0103.pdf" target="_blank" rel="noopener">東芝真空遮断器 V4C/V6C・V4D/V6D形シリーズ</a>、<a href="https://www.global.toshiba/content/dam/toshiba/migration/infrasolution/www/infrastructure/industrial/assets/pdf/CKSL-0102.pdf" target="_blank" rel="noopener">同 CKSL-0102（引出形のインタロック）</a>、<a href="https://www.meidensha.co.jp/catalog/gb/GB48-3208.pdf" target="_blank" rel="noopener">明電舎 真空遮断器カタログ GB48-3208（真空バルブの部品名）</a>、<a href="https://denkikannri.com/?p=2127" target="_blank" rel="noopener">VCBの「52a」についての備忘録</a>（2026年10月26〜27日・12月22日閲覧。カタログの発行年月は本文から読み取れず未確認。モデルの部品名・接点数は三菱電機の資料だけを使い、東芝の資料は原理の確認にだけ使った）</p>
 </section>
 
-<section class="sheet"><h2>つながる教材</h2><div class="related"><a href="pukapuka-diary.html#tc-burn-67-20261025">67の試験でトリップコイルが焼けた日誌</a><a href="pukapuka-diary.html#voltage-trip-fuse-clip-20261020">ヒューズクリップでT1-T2をつなぐと、なぜ遮断器が動くのか</a><a href="vcb-inspection-guide.html">VCB点検</a><a href="pas-vtla-3d.html">VT・LA内蔵PASを3Dで見る</a></div></section>
+<section class="sheet"><h2>つながる教材</h2><div class="related"><a href="cubicle-3d.html">キュービクル全体を3Dで見る</a><a href="pukapuka-diary.html#tc-burn-67-20261025">67の試験でトリップコイルが焼けた日誌</a><a href="pukapuka-diary.html#voltage-trip-fuse-clip-20261020">ヒューズクリップでT1-T2をつなぐと、なぜ遮断器が動くのか</a><a href="vcb-inspection-guide.html">VCB点検</a><a href="pas-vtla-3d.html">VT・LA内蔵PASを3Dで見る</a></div></section>
 </main><footer>うきわメモ / 2026年10月26日作成・12月22日作り直し / モデルは原理説明用で、実機の構造図ではありません。</footer>
-<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261226c"></script><script src="vcb-model.js?v=20261222"></script>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261226d"></script><script src="vcb-model.js?v=20261222"></script>
 <script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.vcb);</script>
 <script src="menu-layout.js?v=20260930"></script>
 </body></html>

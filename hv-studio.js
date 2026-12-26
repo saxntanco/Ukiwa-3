@@ -182,7 +182,7 @@
   B.fix = function (key, fn) {
     var c = this.fixed[key], self = this;
     if (!c) {
-      var g = new Builder(this.R, this.fixed), by = {}; fn(g); c = this.fixed[key] = [];
+      var g = new Builder(this.R, this.fixed), by = {}; g.q = this.q; fn(g); c = this.fixed[key] = [];
       g.items.forEach(function (it) {
         if (it.make) it.g = it.make();
         if (it.m.decal) { c.push({ g: it.g, c: it.c, m: it.m, mx: it.mx, key: it.key }); return; }
@@ -200,9 +200,28 @@
     c.forEach(function (e) { self.items.push({ key: e.key, g: e.g, mx: e.mx ? self.top.clone().multiply(e.mx) : self.top.clone(), c: e.c, m: e.m }); });
     return this;
   };
+  /* ほかの機器のモデルを、1つの部品としてまるごと並べる（キュービクル全体の図で使う）。外から見える形だけを取り込む */
+  B.embed = function (key, model, part, st, x, y, z, o) {
+    var self = this, k0 = 'E' + key, c = this.fixed[k0];
+    if (!c) {
+      var S0 = Object.assign({}, JSON.parse(JSON.stringify(model.initial || {})), st || {}), bb = new T.Box3(), pass = function (R) { var g = new Builder(R, {}); g.q = o && o.q || 0; model.build(g, S0, o && o.mode || 'ext'); return g.items.filter(function (it) { return it.m.layer !== 'int' && !(it.m.modes && it.m.modes.indexOf('ext') < 0) && !(o && o.skip && o.skip.indexOf(it.m.part) >= 0) && !(o && o.only && o.only.indexOf(it.m.part) < 0); }); };
+      pass(1).forEach(function (it) { var g = it.g || it.make(); bb.union(g.boundingBox.clone().applyMatrix4(it.mx)); }); var R1 = bb.getSize(new T.Vector3()).length() / 2; c = [];
+      var by = {}; pass(R1 * (o && o.lod || 1)).forEach(function (it) {
+        var m = { part: part, mat: matName(it) }; if (o && o.cond) m.cond = o.cond; if (o && o.lay) m.layer = o.lay; if (it.m.alpha) m.alpha = it.m.alpha; if (it.m.ds) m.ds = true; if (it.m.emit) m.emit = it.m.emit; if (it.m.decal) { m = Object.assign({}, it.m, { part: part }); delete m.layer; if (o && o.lay) m.layer = o.lay; } var g = it.g || it.make();
+        if (it.m.decal) { c.push({ g: g, c: it.c, m: m, mx: it.mx, key: k0 + it.key }); return; }
+        var k = it.c + '|' + JSON.stringify(m), b = by[k] || (by[k] = { raw: new Raw(), c: it.c, m: m }), P = g.attributes.position, N = g.attributes.normal, I = g.index, off = b.raw.p.length / 3, v = new T.Vector3(), n3 = new T.Matrix3().getNormalMatrix(it.mx), i;
+        for (i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(it.mx); b.raw.p.push(v.x, v.y, v.z); v.fromBufferAttribute(N, i).applyMatrix3(n3).normalize(); b.raw.n.push(v.x, v.y, v.z); }
+        if (I) for (i = 0; i < I.count; i++) b.raw.i.push(I.getX(i) + off); else for (i = 0; i < P.count; i++) b.raw.i.push(i + off);
+      });
+      Object.keys(by).forEach(function (k, i) { c.push({ g: toBG(by[k].raw), c: by[k].c, m: by[k].m, key: k0 + '#' + i }); }); this.fixed[k0] = c; c.bb = bb;
+    }
+    o = o || {}; var q = c.bb.getCenter(new T.Vector3()), s = o.s || 1;
+    /* 底の中心を (x,y,z) に合わせて置く（raw なら、もとの原点を合わせる） */
+    this.at(x, y, z, function () { self.at(o.raw ? 0 : -q.x, o.raw ? 0 : -c.bb.min.y, o.raw ? 0 : -q.z, function () { c.forEach(function (e) { self.items.push({ key: e.key, g: e.g, mx: e.mx ? self.top.clone().multiply(e.mx) : self.top.clone(), c: e.c, m: e.m }); }); }); }, { s: s, ry: o.ry, rx: o.rx, rz: o.rz }); return this;
+  };
   B.box = function (w, h, d, x, y, z, col, m, r) {
     var mn = Math.min(w, h, d); r = Math.min(mn * 0.49, r === undefined ? Math.min(mn * 0.16, this.R * 0.02) : r);
-    var sg = r > this.R * 0.03 ? 3 : 1, k = 'B' + [w, h, d, r].map(r4) + ',' + sg;
+    if (this.q && mn < this.R * 0.03) r = 1e-4; var sg = r > this.R * 0.03 && !this.q ? 3 : 1, k = 'B' + [w, h, d, r].map(r4) + ',' + sg;
     return this.put(k, geo(k, function () { return rbox(w, h, d, r, sg); }), [x, y, z], null, col, m);
   };
   /* 板厚 t の空洞の箱（切り開くと板の断面が見える） */
@@ -211,13 +230,13 @@
     return this.put(k, geo(k, function () { var A = rbox(w, h, d, r, 2), C = rbox(w - 2 * t, h - 2 * t, d - 2 * t, Math.max(1e-3, r - t * 0.5), 2), o = A.p.length / 3, i; A.p = A.p.concat(C.p); A.n = A.n.concat(C.n.map(function (v) { return -v; })); for (i = 0; i < C.i.length; i += 3) A.i.push(C.i[i] + o, C.i[i + 2] + o, C.i[i + 1] + o); return A; }), [x, y, z], null, col, m);
   };
   B.cyl = function (r, L, x, y, z, col, axis, m, o) {
-    o = o || {}; var r2 = o.r2 === undefined ? r : o.r2, hex = o.seg && o.seg <= 6, seg = hex ? o.seg : r > this.R * 0.12 ? 44 : r > this.R * 0.03 ? 28 : 16;
+    o = o || {}; var r2 = o.r2 === undefined ? r : o.r2, hex = o.seg && o.seg <= 6, seg = hex ? o.seg : r > this.R * 0.12 ? 44 : r > this.R * 0.03 ? 28 : 16; if (this.q && !hex) seg = Math.max(8, Math.round(seg * this.q));
     var k = 'C' + [r, r2, L].map(r4) + ',' + seg + (o.open ? 'o' : '') + (hex ? 'h' : '');
     return this.put(k, geo(k, function () { return lathe(cylProf(r, r2, L, o.open), seg, hex); }), [x, y, z], axis === 'x' ? QX : axis === 'z' ? QZ : null, col, m);
   };
   /* 回転体（軸は y。o.axis で x/z へ） */
   B.lathe = function (prof, x, y, z, col, m, o) {
-    o = o || {}; var seg = o.seg || 40, k = 'L' + prof.map(function (p) { return r4(p[0]) + ' ' + r4(p[1]); }).join() + ',' + seg + (o.a0 !== undefined ? '/' + r4(o.a0) + '/' + r4(o.a1) : '');
+    o = o || {}; var seg = this.q ? Math.max(o.seg <= 8 ? o.seg : 9, Math.round((o.seg || 40) * this.q)) : o.seg || 40, k = 'L' + prof.map(function (p) { return r4(p[0]) + ' ' + r4(p[1]); }).join() + ',' + seg + (o.a0 !== undefined ? '/' + r4(o.a0) + '/' + r4(o.a1) : '');
     if (o.dyn) { var n = this.items.length; this.put(k, null, [x, y, z], o.axis === 'x' ? QX : o.axis === 'z' ? QZ : null, col, m, true); this.items[n].make = function () { return toBG(lathe(prof, seg, o.flat)); }; return this; }
     return this.put(k, geo(k, function () { return lathe(prof, seg, o.flat, o.a0, o.a1); }), [x, y, z], o.axis === 'x' ? QX : o.axis === 'z' ? QZ : null, col, m);
   };
@@ -237,7 +256,7 @@
     var d = sub(b, a), L = len(d); if (L < 1e-5) return this;
     var q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(d[0] / L, d[1] / L, d[2] / L)), c = mul(add(a, b), 0.5), k, st = this.R * 0.01, Lq = Math.max(st, Math.round(L / st) * st), mx = new T.Matrix4().compose(new T.Vector3(c[0], c[1], c[2]), q, new T.Vector3(1, L / Lq, 1)).premultiply(this.top), g;
     if (sides === 4) { k = 'B' + [r * 1.5, Lq, r * 1.5, r * 0.2].map(r4) + ',1'; g = geo(k, function () { return rbox(r * 1.5, Lq, r * 1.5, r * 0.2, 1); }); }
-    else { var seg = r > this.R * 0.05 ? 28 : 14; r2 = r2 === undefined ? r : r2; k = 'C' + [r, r2, Lq].map(r4) + ',' + seg; g = geo(k, function () { return lathe(cylProf(r, r2, Lq), seg); }); }
+    else { var seg = this.q ? 8 : r > this.R * 0.05 ? 28 : 14; r2 = r2 === undefined ? r : r2; k = 'C' + [r, r2, Lq].map(r4) + ',' + seg; g = geo(k, function () { return lathe(cylProf(r, r2, Lq), seg); }); }
     this.items.push({ key: k, g: g, mx: mx, c: col, m: m || {} }); return this;
   };
   B.plate = function (out, holes, depth, x, y, z, col, m, o) {
@@ -245,15 +264,15 @@
     return this.put(k, geo(k, function () { return plate(out, holes, depth, o.bv); }), [x, y, z], o.axis === 'x' ? [0, Math.SQRT1_2, 0, Math.SQRT1_2] : o.axis === 'y' ? [-Math.SQRT1_2, 0, 0, Math.SQRT1_2] : null, col, m);
   };
   B.bolt = function (r, h, x, y, z, axis, m, col) {              /* 六角ボルトの頭＋座金 */
-    var s = axis === '-x' || axis === '-y' || axis === '-z' ? -1 : 1, ax = axis.replace('-', ''), v = ax === 'x' ? [1, 0, 0] : ax === 'y' ? [0, 1, 0] : [0, 0, 1], c = col || 0xb8bcc0;
+    var s = axis === '-x' || axis === '-y' || axis === '-z' ? -1 : 1, ax = axis.replace('-', ''), v = ax === 'x' ? [1, 0, 0] : ax === 'y' ? [0, 1, 0] : [0, 0, 1], c = col || 0xb8bcc0; if (this.q) return this.cyl(r * 1.2, h, x + v[0] * s * h * 0.5, y + v[1] * s * h * 0.5, z + v[2] * s * h * 0.5, c, ax, m, { seg: 6 });
     this.cyl(r * 1.5, h * 0.25, x + v[0] * s * h * 0.12, y + v[1] * s * h * 0.12, z + v[2] * s * h * 0.12, c, ax, m);
     return this.cyl(r, h * 0.75, x + v[0] * s * h * 0.6, y + v[1] * s * h * 0.6, z + v[2] * s * h * 0.6, c, ax, m, { seg: 6 });
   };
   /* 太さ r の管（線は直線のまま、o.smooth で曲線） */
   B.tube = function (pts, r, col, m, o) {
-    o = o || {}; var self = this, p = o.smooth === false ? pts : curve(pts, o.n || 8, !!o.closed); p = p.map(function (q) { return self.pt(q); });
-    var k = 'T' + r4(r) + (o.closed ? 'c' : '') + (o.sides || '') + ';' + p.map(function (q) { return (q[0] * 1e3 | 0) + ',' + (q[1] * 1e3 | 0) + ',' + (q[2] * 1e3 | 0); }).join(' ');
-    this.items.push({ key: k, make: function () { return toBG(tube(p, r, o.sides || 8, o.closed, o.rf)); }, mx: new T.Matrix4(), c: col, m: m || {}, own: true, wire: true, ctr: p[p.length >> 1] });
+    o = o || {}; var self = this, p = o.smooth === false ? pts : curve(pts, this.q ? 4 : o.n || 8, !!o.closed), sd = this.q ? Math.max(5, Math.round((o.sides || 8) * 0.6)) : o.sides || 8; p = p.map(function (q) { return self.pt(q); });
+    var k = 'T' + r4(r) + (o.closed ? 'c' : '') + (this.q ? 'q' + sd : o.sides || '') + ';' + p.map(function (q) { return (q[0] * 1e3 | 0) + ',' + (q[1] * 1e3 | 0) + ',' + (q[2] * 1e3 | 0); }).join(' ');
+    this.items.push({ key: k, make: function () { return toBG(tube(p, r, sd, o.closed, o.rf)); }, mx: new T.Matrix4(), c: col, m: m || {}, own: true, wire: true, ctr: p[p.length >> 1] });
     return this;
   };
   B.pt = function (q) { tp.set(q[0], q[1], q[2]).applyMatrix4(this.top); return [tp.x, tp.y, tp.z]; };
@@ -261,7 +280,7 @@
   B.wire = function (pts, col, w, m, smooth) { if (NAME[col] === 'arc') w *= 0.5; return this.tube(pts, Math.max(1.2, w) * this.R * 0.0036, col, m, { smooth: smooth, sides: w > 4 ? 10 : 7 }); };
   /* ばね：2点の間。端の座も描く */
   B.spring = function (a, b, r, turns, wr, col, m) {
-    var d = sub(b, a), L = len(d), u = mul(d, 1 / (L || 1)), t = Math.abs(u[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0], p = norm(cross(u, t)), q = cross(u, p), n = Math.round(turns * 16), pts = [];
+    var d = sub(b, a), L = len(d), u = mul(d, 1 / (L || 1)), t = Math.abs(u[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0], p = norm(cross(u, t)), q = cross(u, p), n = Math.round(turns * (this.q ? 8 : 16)), pts = [];
     for (var i = 0; i <= n; i++) { var k = i / n, e = clamp((k * turns - 0.8) / (turns - 1.6), 0, 1), an = k * turns * Math.PI * 2, s = wr + (L - 2 * wr) * e; pts.push(add(add(add(a, mul(u, s)), mul(p, Math.cos(an) * r)), mul(q, Math.sin(an) * r))); }
     return this.tube(pts, wr, col, m, { smooth: false, sides: 7 });
   };
@@ -281,7 +300,7 @@
   };
   /* 電流の粒：pts は流れる向きに並べる */
   B.flow = function (pts, o) { o = o || {}; var self = this, p = curve(pts.map(function (q) { return self.pt(q); }), 6, !!o.closed); this.flows.push({ a: arc(p, o.closed), n: o.n, sp: o.speed || 0.5, bad: o.col === 'bad', ac: !!o.ac, m: o.m || {} }); return this; };
-  B.flux = function (pts, o) { o = o || {}; var self = this, p = curve(pts.map(function (q) { return self.pt(q); }), 6, true); this.fluxes.push({ p: p, a: arc(p, true), sp: o.speed || 0.6, w: o.w || 2.2, rev: o.rev, m: o.m || {} }); return this; };
+  B.flux = function (pts, o) { o = o || {}; var self = this, p = curve(pts.map(function (q) { return self.pt(q); }), 6, !o.open); this.fluxes.push({ p: p, open: !!o.open, a: arc(p, !o.open), sp: o.speed || 0.6, w: o.w || 2.2, rev: o.rev, m: o.m || {} }); return this; };
 
   /* ================= 材質 ================= */
   var TABLE = {
@@ -512,7 +531,7 @@
       fl.forEach(function (f, i) {
         var M = fluxM[i]; if (!M) { M = fluxM[i] = { mesh: new T.Mesh(new T.BufferGeometry(), mats.flux.clone()) }; M.mesh.material.uniforms.hvB = mats.un.hvB; M.mesh.frustumCulled = false; M.mesh.renderOrder = 6; fx.add(M.mesh); }
         var k = f.w.toFixed(2) + f.p.map(function (p) { return p.map(r4).join(); }).join(' ');
-        if (M.k !== k) { M.k = k; var raw = tube(f.p, f.w * R0 * 0.0042, 6, true), a = [], ns = raw.p.length / 3, seg = f.p.length, rep = Math.max(3, Math.round(f.a.L / (R0 * 0.13))); for (var j = 0; j < ns; j++) a.push(Math.floor(j / 7) / seg * rep); M.mesh.geometry.dispose(); M.mesh.geometry = toBG(raw); M.mesh.geometry.setAttribute('s', new T.BufferAttribute(new Float32Array(a), 1)); M.rep = rep; }
+        if (M.k !== k) { M.k = k; var raw = tube(f.p, f.w * R0 * 0.0042, 6, !f.open), a = [], ns = raw.p.length / 3, seg = f.p.length, rep = Math.max(3, Math.round(f.a.L / (R0 * 0.13))); for (var j = 0; j < ns; j++) a.push(Math.floor(j / 7) / seg * rep); M.mesh.geometry.dispose(); M.mesh.geometry = toBG(raw); M.mesh.geometry.setAttribute('s', new T.BufferAttribute(new Float32Array(a), 1)); M.rep = rep; }
         M.f = f; M.mesh.visible = true;
       });
       for (i = fl.length; i < fluxM.length; i++) fluxM[i].mesh.visible = false;
@@ -606,7 +625,7 @@
       if (na) { var a = self.arcs[0].ctr; arcL.position.set(a[0], a[1], a[2]); arcL.intensity = 1.6 * fl; arcL.distance = R0 * 2.4; mats.arcs.forEach(function (M) { M.opacity = 0.75 + 0.25 * fl; }); } else arcL.intensity = 0;
       for (; gi < na && gi < 6; gi++) { var sp = glows[gi]; if (!sp) { sp = glows[gi] = new T.Sprite(glow.material); sp.renderOrder = 7; scene.add(sp); } var bs = self.arcs[gi].mesh.geometry.boundingSphere, c0 = self.arcs[gi].ctr, sc = Math.max(R0 * 0.16, bs.radius * 1.5) * (0.85 + 0.3 * fl); sp.position.set(c0[0], c0[1], c0[2]); sp.scale.set(sc, sc, 1); sp.visible = true; }
       for (; gi < glows.length; gi++) glows[gi].visible = false;
-      over.visible = false; renderer.render(scene, cam); if (foc.ao && self.n) foc.occlude(F.solid, R0 * 0.085, F.ver);
+      over.visible = false; renderer.render(scene, cam); if (foc.ao && self.n) foc.occlude(F.solid, R0 * 0.085 * (model.ao || 1), F.ver);
       var id = S.hi || S.sel || S.hov, bx = id ? self.partBox(id) : null; self.sb = bx ? self.screenBox(bx) : null; self.sbc = bx ? bx.getCenter(new T.Vector3()) : null;
       foc.spot(S.fo, F.link.length > 0, S.solo); if (id && self.sb) { var sw = S.reduce ? -1 : (S.lock * 0.62) % 1.7 - 0.35; foc.outline(F.main, self.sb, S.sel || S.hi ? Math.max(0.35, Math.min(1, S.fo * 1.6)) : 0.75, sw, dark); }
       if (pip) drawPip();
@@ -811,7 +830,7 @@
       if (quiz && id) return; if (tour && from !== 'tour') stopTour(true);
       if (id && !parts[id]) id = null; var same = id && id === S.sel, had = S.sel;
       if (id && playing) flush();
-      if (id && stage && S.mode !== 'wire' && !stage.has(id)) { S.sel = null; if (S.mode !== 'op') setMode(S.mode === 'ext' ? 'int' : 'op'); if (!stage.has(id) && S.mode !== 'op' && O) setMode('op'); if (!stage.has(id) && S.mode === 'op' && SC.length && sub_ === 'free') { setSub('scen'); stage.rebuild(); if (!stage.has(id)) { setSub('free'); stage.rebuild(); } stage.setBounds(); need = false; } }
+      if (id && stage && S.mode !== 'wire' && !stage.has(id)) { S.sel = null; if (S.mode !== 'op') setMode(S.mode === 'ext' ? 'int' : stage.partsIn('ext')[id] ? 'ext' : 'op'); else if (!SC.length && stage.partsIn('ext')[id]) setMode('ext'); if (!stage.has(id) && S.mode !== 'op' && O) setMode('op'); if (!stage.has(id) && S.mode === 'op' && SC.length && sub_ === 'free') { setSub('scen'); stage.rebuild(); if (!stage.has(id)) { setSub('free'); stage.rebuild(); } stage.setBounds(); need = false; } }
       S.miss = !!id && !!stage && S.mode !== 'wire' && !stage.has(id);
       if (id && !had && stage && !same) back = { yaw: S.yaw, pitch: S.pitch, dist: S.dist, target: S.target.slice(), mode: S.mode };
       S.sel = id || null; S.hov = null; S.links = id ? (parts[id].links || []).filter(function (q) { return parts[q]; }) : []; if (!id) S.solo = false; if (!same) S.lock = 0; S.dirty = true;
@@ -822,10 +841,13 @@
       card(id); if (stage && S.mode !== 'wire') { if (S.miss) home(); else if (from !== 'stay') aim(id); if (from === 'list') { var q = cwrap.getBoundingClientRect(); if (q.top < -40 || q.top > innerHeight * 0.45) hv.scrollIntoView({ behavior: S.reduce ? 'auto' : 'smooth', block: 'start' }); } }
       if (voice && from !== 'tour') speak(id);
     }
+    /* 名前を指でおさえた直後の「クリック」が、出てきたカードのボタンに当たらないようにする */
+    var shown = 0; ['pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, function () { shown = 0; }, true); }); info.addEventListener('click', function (e) { if (performance.now() - shown < 1500) { e.stopPropagation(); e.preventDefault(); } }, true);
     function card(id) {
+      if (info.hidden) shown = performance.now() + 1;
       var P = parts[id], k = order.indexOf(id), ops = opsFor(id), T0 = [['role', '役割', P.role], ['touch', 'さわると', P.touch], ['trouble', 'こわれると', P.trouble], ['ev', '根拠', '<span class="hv-ev ' + (P.ev || 'unk') + '">' + EVN[P.ev || 'unk'] + '</span>' + (P.note || '')]].filter(function (t) { return t[2]; });
       info.className = 'hv-info card'; if (!T0.some(function (t) { return t[0] === tab_; }) || tab_ === 'ev') tab_ = 'role';
-      info.innerHTML = '<div class="hd"><button type="button" class="nv" data-go="-1" aria-label="前の部品">◀</button><span class="no">' + (k + 1) + ' / ' + order.length + '</span><button type="button" class="nv" data-go="1" aria-label="次の部品">▶</button>' + (tour ? '<button type="button" class="nv tr" data-tour="p">' + (tour.pause ? '▶ 続ける' : '❚❚ 止める') + '</button>' : S.mode === 'wire' ? '' : '<button type="button" class="nv solo" aria-pressed="' + S.solo + '">これだけ見る</button>') + '<button type="button" class="nv vo" aria-pressed="' + voice + '" aria-label="読み上げ">' + (voice ? '🔊' : '🔈') + '</button><button type="button" class="x" aria-label="説明を閉じる">×</button></div>' + (tour ? '<i class="tbar"><i></i></i>' : '') + '<h3></h3><div class="tb" role="group">' + T0.map(function (t) { return '<button type="button" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div><p class="role" aria-live="polite"></p>' + (S.miss ? '<p class="miss">操作や試験の途中でだけ使う道具です。いまの場面には出ていません。「いじる」で使うと、ここに現れます。</p>' : '') + (ops.length && !tour ? '<div class="hv-do"></div>' : '') + (S.mode === 'wire' && S.links.length ? '<p class="lk">つながる相手</p><div class="hv-links"></div>' : '');
+      info.innerHTML = '<div class="hd"><button type="button" class="nv" data-go="-1" aria-label="前の部品">◀</button><span class="no">' + (k + 1) + ' / ' + order.length + '</span><button type="button" class="nv" data-go="1" aria-label="次の部品">▶</button>' + (tour ? '<button type="button" class="nv tr" data-tour="p">' + (tour.pause ? '▶ 続ける' : '❚❚ 止める') + '</button>' : S.mode === 'wire' ? '' : '<button type="button" class="nv solo" aria-pressed="' + S.solo + '">これだけ見る</button>') + '<button type="button" class="nv vo" aria-pressed="' + voice + '" aria-label="読み上げ">' + (voice ? '🔊' : '🔈') + '</button><button type="button" class="x" aria-label="説明を閉じる">×</button></div>' + (tour ? '<i class="tbar"><i></i></i>' : '') + '<h3></h3><div class="tb" role="group">' + T0.map(function (t) { return '<button type="button" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div><p class="role" aria-live="polite"></p>' + (S.miss ? '<p class="miss">操作や試験の途中でだけ使う道具です。いまの場面には出ていません。「いじる」で使うと、ここに現れます。</p>' : '') + (ops.length && !tour ? '<div class="hv-do"></div>' : '') + (P.url ? '<a class="hv-go" href="' + P.url + '">' + (P.urlt || 'この機器だけの3Dを見る') + ' →</a>' : '') + (S.mode === 'wire' && S.links.length ? '<p class="lk">つながる相手</p><div class="hv-links"></div>' : '');
       info.querySelector('h3').textContent = P.name;
       function show(t) { tab_ = t; T0.forEach(function (q) { if (q[0] === t) info.querySelector('.role').innerHTML = q[2]; }); info.querySelector('.role').scrollTop = 0; Array.prototype.forEach.call(info.querySelectorAll('[data-tab]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tab') === t)); }); }
       show(tab_); Array.prototype.forEach.call(info.querySelectorAll('[data-tab]'), function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-tab')); if (tour) tour.w += 4; }); });
@@ -841,8 +863,8 @@
     /* その部品が、カードにかくれず、いちばん見やすくなる向きと距離へ */
     function aim(id, instant) {
       var v = stage.bestView(id); if (!v) return; var wh = stage.size(), W = wh[0], H = wh[1], sm = W < 640, ch = info.hidden ? 0 : info.offsetHeight + 12, cw = info.hidden || sm ? 0 : info.offsetWidth + 14; if (sm) cw = 0; else ch = 0;
-      var hd = stage.fitDist(v.yaw, v.pitch, 0.93, 0.84, null, stage.ctr), rn = Math.max(0.3, (H - ch) / H), rw = (W - cw) / W, d = stage.fitDist(v.yaw, v.pitch, (S.solo ? 0.74 : 0.56) * rw, (S.solo ? 0.7 : 0.52) * rn, v.box, v.target); d = clamp(d, hd * (S.solo ? 0.12 : 0.36), hd * 1.25);
-      if (stage.ang(v.box) < 0.6 && !S.solo) d = Math.max(d, hd * 0.42); fly({ yaw: v.yaw, pitch: v.pitch, target: v.target, dist: d, lx: cw / 2, ly: ch / 2 }, instant);
+      var hd = stage.fitDist(v.yaw, v.pitch, 0.93, 0.84, null, stage.ctr), rn = Math.max(0.3, (H - ch) / H), rw = (W - cw) / W, d = stage.fitDist(v.yaw, v.pitch, (S.solo ? 0.74 : 0.56) * rw, (S.solo ? 0.7 : 0.52) * rn, v.box, v.target); d = clamp(d, hd * (S.solo ? 0.12 : model.near || 0.36), hd * 1.25);
+      if (stage.ang(v.box) < 0.6 && !S.solo && !model.near) d = Math.max(d, hd * 0.42); fly({ yaw: v.yaw, pitch: v.pitch, target: v.target, dist: d, lx: cw / 2, ly: ch / 2 }, instant);
     }
     function focus(id) { if (id === S.sel) aim(id); else select(id); }
 
@@ -895,7 +917,7 @@
     var bQuiz = tbtn('名前テスト', function () { quiz ? endQuiz() : startQuiz(); }, false);
     var bFull = tbtn('全画面', function () { var f = hv.classList.toggle('full'); bFull.textContent = f ? '全画面を終わる' : '全画面'; document.documentElement.classList.toggle('hv-lock', f); setTimeout(function () { if (stage && stage.resize()) home(true); }, 30); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hv.classList.contains('full')) bFull.click(); });
-    mapEl.addEventListener('click', function () { select(null); });
+    mapEl.addEventListener('click', function () { if (performance.now() - shown >= 1500) select(null); });
     function stopAuto() { S.auto = false; bAuto.setAttribute('aria-pressed', 'false'); }
 
     /* ---------- 名前テスト ---------- */
