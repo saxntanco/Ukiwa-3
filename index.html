@@ -1,216 +1,73 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eef8ff">
 <title>うきわメモ｜電気保安の「わからない」を探す</title>
 <meta name="description" content="保護継電器、試験・測定、充電電流、非常用発電機、リレーシーケンス、測定原理を横断して探せる電気保安フィールドノート。">
-<style>
-:root{
- --navy:#eaf6ff;--navy2:#dff1ff;--panel:#ffffff;--panel2:#f1f8fd;--line:#b8d7ea;
- --text:#12324a;--muted:#66869c;--blue:#197fc9;--blue2:#5db5ed;--gold:#c99525;--green:#4f9d67;
- --purple:#8b62c3;--orange:#df7a35;--shadow:0 14px 36px rgba(54,100,130,.15);--max:1440px;
- --page-bg:#eef8ff;--top-bg:rgba(248,252,255,.92);--card-bg:linear-gradient(180deg,rgba(255,255,255,.96),rgba(241,249,255,.97));
- --soft-bg:#f7fbfe;--soft-bg-2:#edf7fd;--nav-text:#315c78;--hero-overlay:rgba(255,255,255,.56);
-}
-html[data-theme="dark"]{
- --navy:#031326;--navy2:#061b34;--panel:#081f3b;--panel2:#0b294a;--line:#28577c;
- --text:#f7fbff;--muted:#a8c7dc;--blue:#2c91e8;--blue2:#65bfff;--gold:#e9bb5d;--green:#91d39b;
- --purple:#bf91f4;--orange:#ff9d58;--shadow:0 18px 48px rgba(0,0,0,.38);
- --page-bg:#031326;--top-bg:rgba(2,12,25,.88);--card-bg:linear-gradient(180deg,rgba(9,36,64,.94),rgba(6,26,49,.96));
- --soft-bg:#071d35;--soft-bg-2:#0a2340;--nav-text:#d9edfb;--hero-overlay:rgba(2,10,20,.35);
-}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);background:var(--page-bg);font-family:"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;line-height:1.55;overflow-x:hidden;transition:background .35s ease,color .35s ease}a{color:inherit;text-decoration:none}button,input{font:inherit}img{display:block;max-width:100%}:focus-visible{outline:3px solid #e8b83e;outline-offset:3px}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-3;background:linear-gradient(180deg,rgba(247,252,255,.35),rgba(231,247,255,.52) 48%,rgba(222,242,252,.74)),url('ukiwa-fantasy-bg.webp') center top/cover no-repeat;transition:background .45s ease;filter:saturate(1.04)}
-html[data-theme="dark"] body:before{background:linear-gradient(180deg,rgba(2,11,24,.44),rgba(3,20,39,.64) 48%,rgba(3,19,38,.82)),url('ukiwa-fantasy-bg.webp') center top/cover no-repeat;filter:saturate(.92) brightness(.78)}
-.top{position:sticky;top:0;z-index:70;background:var(--top-bg);backdrop-filter:blur(18px);border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);transition:background .3s ease,border-color .3s ease}
-.topin{max-width:var(--max);height:64px;margin:auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:1000}.brand img{width:38px;height:38px;border-radius:12px}.brand span{font-size:21px;letter-spacing:.03em}.brand b{color:#ff6f88}.topActions{display:flex;align-items:center;gap:8px}.nav{display:flex;align-items:center;gap:4px}.nav a{padding:9px 11px;border-radius:999px;color:var(--nav-text);font-size:12px;font-weight:900}.nav a:hover{background:color-mix(in srgb,var(--blue) 10%,transparent)}.themeToggle{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:1000;font-size:11px;cursor:pointer;box-shadow:0 6px 18px rgba(50,90,120,.10)}.themeToggle:hover{border-color:var(--blue)}
-.hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid rgba(80,150,204,.24)}
-.hero:before{content:"";position:absolute;inset:0;z-index:-5;background:linear-gradient(90deg,rgba(246,252,255,.42) 0%,rgba(246,252,255,.18) 42%,rgba(246,252,255,.02) 72%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(219,241,252,.14));transition:background .45s ease}
-html[data-theme="dark"] .hero:before{background:linear-gradient(90deg,rgba(2,10,20,.42) 0%,rgba(2,10,20,.24) 44%,rgba(2,10,20,.04) 74%),linear-gradient(180deg,rgba(2,10,20,.05),rgba(2,13,28,.20))}
-.hero:after{content:"";position:absolute;inset:0;z-index:-4;opacity:.22;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.55),transparent 30%),linear-gradient(180deg,transparent 68%,rgba(224,245,255,.22));transition:opacity .4s ease}
-html[data-theme="dark"] .hero:after{opacity:.24;background:radial-gradient(circle at 20% 15%,rgba(105,197,255,.22),transparent 30%),linear-gradient(180deg,transparent 66%,rgba(2,10,20,.26))}
-.stars{position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:0;background-image:radial-gradient(circle at 10% 12%,rgba(255,255,255,.9) 0 1px,transparent 1.5px),radial-gradient(circle at 28% 7%,rgba(255,255,255,.7) 0 1px,transparent 1.6px),radial-gradient(circle at 59% 10%,rgba(255,255,255,.8) 0 1px,transparent 1.5px),radial-gradient(circle at 84% 17%,rgba(255,255,255,.85) 0 1px,transparent 1.5px);background-size:220px 180px,260px 190px,310px 210px,280px 200px;transition:opacity .45s ease}
-html[data-theme="dark"] .stars{opacity:1;animation:starDrift 22s linear infinite}@keyframes starDrift{to{background-position:25px 9px,-18px 13px,14px -11px,-22px -8px}}
-.heroInner{max-width:var(--max);margin:auto;padding:34px 22px 28px;display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-areas:"character core" "cards cards";gap:10px 26px;align-items:end}
-.characterWrap{grid-area:character;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;min-height:420px;position:relative}
-.characterGlow{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(49,149,232,.22),rgba(31,102,170,.06) 55%,transparent 72%);filter:blur(6px)}
-.characterFrame{position:relative;width:min(330px,100%);height:430px;overflow:hidden;border-radius:42% 42% 24px 24px;background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(215,240,252,.22));border:1px solid rgba(83,154,196,.22);box-shadow:0 24px 60px rgba(52,98,130,.16)}
-.characterFrame img{position:absolute;width:500px;max-width:none;left:50%;top:47%;transform:translate(-50%,-50%);filter:saturate(.96) contrast(1.02)}
-.characterFrame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(233,247,254,.03) 68%,rgba(221,240,250,.88) 100%)}
-.core{grid-area:core;align-self:center;padding:18px 0 6px;min-width:0;text-align:left}
-.kicker{display:inline-flex;padding:7px 12px;border:1px solid rgba(89,164,221,.32);border-radius:999px;color:var(--blue);font-size:11px;font-weight:1000;letter-spacing:.09em;background:color-mix(in srgb,var(--panel) 78%,transparent)}
-.title{font-size:clamp(48px,6vw,82px);line-height:1;margin:18px 0 8px;letter-spacing:.04em}.title b{color:#ff8095}.lead{margin:0;color:var(--text);font-size:clamp(15px,1.6vw,20px);font-weight:900}.work{display:block;margin:22px 0 8px;color:var(--blue);font-size:11px;font-weight:1000;letter-spacing:.14em}
-.search{display:grid;grid-template-columns:minmax(0,1fr) 78px;border-radius:18px;overflow:hidden;background:white;box-shadow:0 16px 38px rgba(0,0,0,.34);max-width:820px}
-.search input{border:0;outline:0;padding:17px 20px;color:#183a56;font-size:17px;min-width:0}.search button{border:0;color:#fff;background:linear-gradient(180deg,#228ee5,#0c5cab);font-size:27px;cursor:pointer}
-.quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;max-width:850px}.quick button{border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 90%,transparent);color:var(--text);border-radius:999px;padding:7px 12px;font-size:11px;font-weight:1000;cursor:pointer}.quick button:hover{background:var(--soft-bg-2);border-color:var(--blue)}
-.cards{grid-area:cards;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
-.card{min-height:184px;padding:15px 16px;border:1px solid var(--line);border-radius:17px;background:var(--card-bg);box-shadow:0 12px 28px rgba(52,98,130,.14);display:flex;flex-direction:column;transition:.18s ease}.card:hover{transform:translateY(-3px);border-color:#5ba2d4}.row{display:flex;align-items:center;gap:10px}.n{font-size:11px;color:#7faece;font-weight:1000}.ico{font-size:34px}.card h2{font-size:18px;margin:6px 0 3px}.card p{margin:0;color:var(--muted);font-size:11px}.examples{margin:7px 0 11px;font-size:10px;color:var(--text);font-weight:900}.go{margin-top:auto;border-top:1px solid var(--line);padding-top:8px;display:flex;justify-content:space-between;font-size:11px;font-weight:1000}.card:nth-child(1){border-color:#6d5c27}.card:nth-child(1) .ico,.card:nth-child(1) .go{color:#f3c651}.card:nth-child(2){border-color:#35654c}.card:nth-child(2) .ico,.card:nth-child(2) .go{color:#92d495}.card:nth-child(3){border-color:#674584}.card:nth-child(3) .ico,.card:nth-child(3) .go{color:#c69bf0}.card:nth-child(4){border-color:#7c482c}.card:nth-child(4) .ico,.card:nth-child(4) .go{color:#ff9b58}.card:nth-child(5){border-color:#315f83}.card:nth-child(5) .ico,.card:nth-child(5) .go{color:#69c5ff}.card:nth-child(6){border-color:#6a6e37}.card:nth-child(6) .ico,.card:nth-child(6) .go{color:#d8df79}
-.card:nth-child(7){border-color:#356a78}.card:nth-child(7) .ico,.card:nth-child(7) .go{color:#5bc7d8}
-
-/* Fantasy background + glass UI */
-.hero .card{background:rgba(255,255,255,.72);backdrop-filter:blur(14px) saturate(1.12);-webkit-backdrop-filter:blur(14px) saturate(1.12);box-shadow:0 14px 34px rgba(34,88,120,.18)}
-html[data-theme="dark"] .hero .card{background:rgba(6,29,53,.72);box-shadow:0 16px 38px rgba(0,0,0,.28)}
-.core .title,.core .lead,.core .work{text-shadow:0 2px 18px rgba(255,255,255,.62)}
-html[data-theme="dark"] .core .title,html[data-theme="dark"] .core .lead,html[data-theme="dark"] .core .work{text-shadow:0 2px 18px rgba(0,0,0,.68)}
-.panel,.fieldNotes,.zukan,.aboutLink,.notice{background:rgba(255,255,255,.70)!important;backdrop-filter:blur(16px) saturate(1.10);-webkit-backdrop-filter:blur(16px) saturate(1.10);box-shadow:0 14px 38px rgba(40,93,126,.14)}
-html[data-theme="dark"] .panel,html[data-theme="dark"] .fieldNotes,html[data-theme="dark"] .zukan,html[data-theme="dark"] .aboutLink,html[data-theme="dark"] .notice{background:rgba(5,27,51,.74)!important;box-shadow:0 16px 42px rgba(0,0,0,.26)}
-.shortcuts a,.fieldItem{background:rgba(242,249,253,.72)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-html[data-theme="dark"] .shortcuts a,html[data-theme="dark"] .fieldItem{background:rgba(8,35,64,.70)!important}
-@media(max-width:680px){body:before{background-position:62% top;background-size:auto 100vh}html[data-theme="dark"] body:before{background-position:62% top;background-size:auto 100vh}.hero .card{background:rgba(255,255,255,.78)}html[data-theme="dark"] .hero .card{background:rgba(6,29,53,.78)}}
-html[data-theme="dark"] .characterFrame{background:linear-gradient(180deg,rgba(41,128,200,.13),rgba(7,31,57,.1));border-color:rgba(139,203,245,.14);box-shadow:0 24px 60px rgba(0,0,0,.18)}html[data-theme="dark"] .characterFrame:after{background:linear-gradient(180deg,transparent 54%,rgba(3,19,38,.03) 66%,#04162b 100%)}html[data-theme="dark"] .quick button{border-color:#2b618a;background:rgba(7,30,55,.86);color:#d9effc}html[data-theme="dark"] .quick button:hover{background:#0d3155;border-color:#60b6ed}html[data-theme="dark"] .card{box-shadow:0 12px 28px rgba(0,0,0,.20)}
-.main{max-width:var(--max);margin:auto;padding:26px 22px 72px}.contentSection{display:block}.side{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.panel{padding:18px 20px;border:1px solid var(--line);border-radius:22px;background:var(--panel);overflow:hidden;box-shadow:var(--shadow)}.panel h2{font-size:18px;margin:0 0 9px}.updates a{display:grid;grid-template-columns:82px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px}.updates time{color:var(--muted)}.shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.shortcuts a{padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:var(--soft-bg-2);font-size:10px;font-weight:1000}.zukan{display:flex;justify-content:space-between;align-items:center;padding:14px 15px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(90deg,var(--soft-bg),var(--soft-bg-2))}.zukan small{display:block;color:var(--muted)}.notice{margin-top:22px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--soft-bg-2);color:var(--muted);font-size:10px;font-weight:800}.footer{border-top:1px solid var(--line);padding:22px 18px;text-align:center;color:var(--muted);font-size:10px}.footer a{margin:0 7px}.mobileNav{display:none}.aboutLink{margin-top:14px;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(90deg,var(--soft-bg),var(--soft-bg-2));font-size:11px;font-weight:900}.aboutLink small{display:block;color:var(--muted);margin-top:3px;font-weight:700}.aboutLink strong{font-size:18px}
-@media(max-width:1020px){.heroInner{grid-template-columns:260px 1fr;padding-top:24px}.characterWrap{min-height:330px}.characterFrame{height:340px}.characterFrame img{width:390px}.cards{grid-template-columns:1fr 1fr}.side{grid-template-columns:1fr 1fr}}
-@media(max-width:680px){body{padding-bottom:68px}.topin{height:58px;padding:0 13px}.brand img{width:32px;height:32px}.brand span{font-size:18px}.nav{display:none}.themeToggle{min-height:36px;padding:7px 10px}.themeToggle .themeText{display:none}.heroInner{padding:18px 13px 20px;display:block}.characterWrap{min-height:0;height:170px;justify-content:flex-end;margin-bottom:-26px;pointer-events:none}.characterGlow{width:180px;height:180px;right:-10px}.characterFrame{width:180px;height:180px;border-radius:50%;margin-right:-12px}.characterFrame img{width:245px;top:49%;left:49%}.core{position:relative;z-index:2;margin-top:-128px;padding-top:0;padding-right:104px;min-height:180px}.kicker{display:none}.title{font-size:42px;margin:0 0 7px}.lead{font-size:13px;max-width:260px}.work{margin-top:58px}.search{grid-template-columns:1fr 58px;border-radius:14px}.search input{font-size:14px;padding:14px 13px}.search button{font-size:22px}.quick{gap:6px}.quick button{font-size:9px;padding:6px 8px}.cards{margin-top:16px;grid-template-columns:1fr 1fr;gap:8px}.card{min-height:148px;padding:12px 11px}.ico{font-size:28px}.card h2{font-size:14px}.card p{display:none}.examples{font-size:8px}.go{font-size:9px}.main{padding:16px 12px 34px}.side{grid-template-columns:1fr;gap:14px}.panel{padding:15px}.shortcuts{grid-template-columns:1fr 1fr}.updates a{grid-template-columns:66px 1fr}.mobileNav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:80;background:color-mix(in srgb,var(--panel) 96%,transparent);border-top:1px solid var(--line);padding:7px 5px calc(7px + env(safe-area-inset-bottom))}.mobileNav a{display:grid;place-items:center;gap:2px;color:var(--text);font-size:8px;font-weight:1000}.mobileNav span{font-size:18px}.footer{display:none}}
-@media(max-width:420px){.core{padding-right:86px}.characterFrame{width:150px;height:150px}.characterFrame img{width:215px}.title{font-size:36px}.lead{font-size:12px}.work{margin-top:50px}.card{min-height:142px}.mapTitle h3{font-size:23px}}
-
-.fieldNotes{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--panel),var(--soft-bg))}.fieldNotesHead{display:flex;justify-content:space-between;gap:18px;align-items:end;margin-bottom:14px}.fieldNotesHead h2{margin:0;font-size:22px}.fieldNotesHead p{margin:4px 0 0;color:var(--muted);font-size:11px}.fieldGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.fieldItem{display:block;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--soft-bg-2);min-height:110px}.fieldItem:hover{border-color:var(--blue);transform:translateY(-1px)}.fieldItem .fieldIcon{font-size:24px;display:block;margin-bottom:8px}.fieldItem b{display:block;font-size:14px}.fieldItem small{display:block;color:var(--muted);margin-top:5px;line-height:1.6}.construction{display:inline-block;margin-top:9px;padding:3px 8px;border-radius:999px;border:1px solid #8ccfeb;background:#eaf8ff;color:#25647f;font-size:9px;font-weight:1000}@media(max-width:760px){.fieldNotes{margin-top:14px;padding:15px}.fieldNotesHead{display:block}.fieldGrid{grid-template-columns:1fr 1fr}.fieldItem{min-height:116px;padding:13px}}
-html[data-theme="dark"] .construction{border-color:#2d6683;background:#0a2a42;color:#9fddf5}
-@media(prefers-reduced-motion:reduce){html[data-theme="dark"] .stars{animation:none}*{scroll-behavior:auto!important;transition:none!important}}
-
-/* 2026-08-24: トップのうきわちゃんを「浮き輪そのもの」のマスコットへ変更 */
-.characterFrame{
-  width:min(360px,100%);
-  height:390px;
-  overflow:visible;
-  border:0;
-  border-radius:0;
-  background:transparent;
-  box-shadow:none;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-.characterFrame img{
-  position:static;
-  width:350px;
-  max-width:100%;
-  max-height:100%;
-  height:auto;
-  object-fit:contain;
-  transform:none;
-  filter:drop-shadow(0 18px 28px rgba(31,98,145,.22));
-}
-.characterFrame:after{display:none}
-html[data-theme="dark"] .characterFrame{background:transparent;border:0;box-shadow:none}
-html[data-theme="dark"] .characterFrame img{filter:drop-shadow(0 18px 30px rgba(0,0,0,.34))}
-@media(max-width:1020px){
-  .characterFrame{width:270px;height:305px}
-  .characterFrame img{width:265px;max-height:300px}
-}
-@media(max-width:680px){
-  .characterFrame{width:172px;height:172px;margin-right:-8px}
-  .characterFrame img{width:168px;max-height:168px}
-}
-@media(max-width:420px){
-  .characterFrame{width:148px;height:148px;margin-right:-6px}
-  .characterFrame img{width:144px;max-height:144px}
-}
-
-
-@media(max-width:680px){.cards .card:nth-child(7){grid-column:1/-1}}
-
-/* 電線の太さ相談への入口 */
-.card:nth-child(9){border-color:#7bb5cf}.card:nth-child(9) .ico,.card:nth-child(9) .go{color:var(--blue)}
-@media(max-width:680px){.cards .card:nth-child(7){grid-column:auto}.cards .card:nth-child(9){grid-column:1/-1}}
-#updates{grid-column:1 / -1}
-</style>
-
-
-
-
-<style id="ukiwa-island-scenery">
-body{isolation:isolate;background:var(--page-bg)}
-body:before{background:linear-gradient(180deg,rgba(240,250,255,.08),rgba(235,249,255,.16)),url('ukiwa-island-day.webp') center center/cover no-repeat;filter:none}
-html[data-theme="dark"] body:before{background:linear-gradient(180deg,rgba(9,16,43,.08),rgba(9,16,43,.18)),url('ukiwa-island-night.webp') center center/cover no-repeat;filter:none}
-.hero:before,.hero:after,html[data-theme="dark"] .hero:before,html[data-theme="dark"] .hero:after{background:none}
-.hero .card{background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}
-html[data-theme="dark"] .hero .card{background:rgba(12,25,52,.95);border-color:#455d83}
-.panel,.fieldNotes,.zukan,.aboutLink,.notice{background:rgba(255,255,255,.95)!important}
-html[data-theme="dark"] .panel,html[data-theme="dark"] .fieldNotes,html[data-theme="dark"] .zukan,html[data-theme="dark"] .aboutLink,html[data-theme="dark"] .notice{background:rgba(12,25,52,.96)!important;border-color:#455d83}
-.core .title,.core .lead,.core .work{text-shadow:0 2px 12px #fff,0 0 28px #fff}
-html[data-theme="dark"] .core .title,html[data-theme="dark"] .core .lead,html[data-theme="dark"] .core .work{text-shadow:0 2px 14px #071025,0 0 28px #071025}
-html[data-theme="dark"] .footer{background:rgba(7,16,37,.88)}
-.footer{background:rgba(247,252,255,.88)}
-html:not([data-theme="dark"]) .card .go{color:#22566e}
-html:not([data-theme="dark"]) .card p,html:not([data-theme="dark"]) .n{color:#4c6878}
-html[data-theme="dark"] .kicker,html[data-theme="dark"] .work{color:#9bd7ff}
-@media(max-width:680px){body:before,html[data-theme="dark"] body:before{background-position:68% center;background-size:cover}}
-</style>
-<style id="ukiwa-sunset-motion">
-.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.scenePicker select{font:inherit;font-size:12px;font-weight:800;border:1px solid var(--line);border-radius:24px;padding:10px;background:var(--panel);color:var(--text);cursor:pointer}
-#motionToggle{font-size:12px;min-width:66px}#motionToggle:disabled{opacity:.65;cursor:default}
-html[data-theme="sunset"]{--page-bg:#fff1df;--text:#493a48;--muted:#765970;--line:#dbb7ab;--top-bg:rgba(255,244,228,.95);--blue:#a34e39;--panel:#fff8ec;--nav-text:#674050}
-html[data-theme="sunset"] body:before{background:linear-gradient(180deg,rgba(255,241,220,.06),rgba(255,241,220,.12)),url('ukiwa-island-sunset.webp') center center/cover no-repeat}
-html[data-theme="sunset"] .hero .card,html[data-theme="sunset"] .panel,html[data-theme="sunset"] .fieldNotes,html[data-theme="sunset"] .notice{background:rgba(255,248,236,.95)!important}
-body:before{inset:-18px;animation:islandSway 22s ease-in-out infinite;transform-origin:center;will-change:transform}
-.characterFrame img{animation:ringFloat 6.5s ease-in-out infinite;will-change:transform}
-@keyframes islandSway{0%,100%{transform:translate3d(-5px,5px,0) scale(1.015)}50%{transform:translate3d(5px,-5px,0) scale(1.025)}}
-@keyframes ringFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
-html[data-motion="paused"] body:before,html[data-motion="paused"] .characterFrame img,html[data-motion="paused"] .stars{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){body:before,.characterFrame img,.stars{animation:none!important;will-change:auto}}
-@media(max-width:680px){.topin{gap:8px}.topActions{gap:5px}.scenePicker select{max-width:110px;padding:8px;font-size:11px}#motionToggle{min-width:34px;padding:8px}#motionToggle span{display:none}.brand span{font-size:16px}.brand{gap:6px}html[data-theme="sunset"] body:before{background-position:68% center}}
-</style>
-
-<style id="ukiwa-menu-palette">
-:root{--island-surface:linear-gradient(145deg,rgba(246,254,255,.98),rgba(215,241,247,.98));--island-inset:#e7f6fa;--island-border:#8cbcca;--island-ink:#163c50;--island-muted:#3e6474;--island-accent:#12627f;--island-shadow:0 10px 26px rgba(23,91,121,.16)}
-html[data-theme="sunset"]{--island-surface:linear-gradient(145deg,rgba(255,247,228,.98),rgba(250,218,211,.98));--island-inset:#fce5d9;--island-border:#c89483;--island-ink:#523446;--island-muted:#755267;--island-accent:#984a32;--island-shadow:0 10px 26px rgba(129,66,74,.18)}
-html[data-theme="dark"]{--island-surface:linear-gradient(145deg,rgba(18,36,66,.98),rgba(42,30,67,.98));--island-inset:#243551;--island-border:#69739d;--island-ink:#f4f3ff;--island-muted:#c3cce5;--island-accent:#a7dfff;--island-shadow:0 12px 30px rgba(3,6,25,.32)}
-html[data-theme] body .hero .card,html[data-theme] body .panel,html[data-theme] body .fieldNotes,html[data-theme] body .zukan,html[data-theme] body .aboutLink,html[data-theme] body .notice{background:var(--island-surface)!important;border-color:var(--island-border)!important;color:var(--island-ink);box-shadow:var(--island-shadow)}
-html[data-theme] body .shortcuts a,html[data-theme] body .fieldItem,html[data-theme] body .quick button,html[data-theme] body .construction{background:var(--island-inset)!important;border-color:var(--island-border)!important;color:var(--island-ink)!important}
-html[data-theme] body .card h2,html[data-theme] body .fieldItem b,html[data-theme] body .panel h2{color:var(--island-ink)}
-html[data-theme] body .card p,html[data-theme] body .card .n,html[data-theme] body .examples,html[data-theme] body .fieldItem small,html[data-theme] body .fieldNotesHead p,html[data-theme] body .aboutLink small,html[data-theme] body .zukan small,html[data-theme] body .updates time{color:var(--island-muted)!important}
-html[data-theme] body .card .go,html[data-theme] body .card .ico{color:var(--island-accent)!important}
-html[data-theme] body .go,html[data-theme] body .updates a{border-color:var(--island-border)}
-html[data-theme] body .themeToggle,html[data-theme] body .scenePicker select{background:var(--island-inset);border-color:var(--island-border);color:var(--island-ink)}
-html[data-theme] body .search{background:var(--island-inset);border:1px solid var(--island-border)}
-html[data-theme] body .search input{background:var(--island-inset);color:var(--island-ink)}
-html[data-theme] body .search input::placeholder{color:var(--island-muted)}
-html[data-theme] body .search button{background:var(--island-accent);color:#fff}
-html[data-theme="dark"] body .search button{background:#42618a;color:#fff}
-html[data-theme] body .card:hover,html[data-theme] body .fieldItem:hover,html[data-theme] body .shortcuts a:hover{border-color:var(--island-accent)!important}
-html[data-theme] body .mobileNav{background:var(--island-inset);border-color:var(--island-border)}
-html[data-theme] body .mobileNav a{color:var(--island-ink)}
-</style>
-<style>@media(max-width:680px){#bgmToggle{padding:8px;min-width:34px}#bgmToggle span{display:none}}</style><link rel="stylesheet" href="island-secret.css?v=1"><script src="ukiwa-analytics.js?v=footer-2" defer></script><script src="island-pages.js?v=20260930-content"></script><style>@media(max-width:680px){.topin{height:auto;min-height:58px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;gap:6px}.topActions{flex-wrap:wrap;justify-content:flex-end;gap:5px}.islandTimeControls{font-size:11px!important}.scenePicker select{max-width:130px}}</style><link rel="stylesheet" href="home-readability.css?v=1"><style id="purpose-menu">.menu-group-heading{grid-column:1/-1;padding:14px 18px;margin-top:16px;border-radius:14px;background:var(--card-bg);border:1px solid var(--line)}.menu-group-heading:first-child{padding-top:10px}.menu-group-heading h2{font-size:23px;line-height:1.4;margin:0;color:var(--text)}.menu-group-heading p{font-size:13px;margin:5px 0 0;color:var(--text)}.cards .priority-card{border-top:4px solid var(--blue);min-height:190px}.cards .card:nth-child(7){grid-column:auto}@media(max-width:680px){.menu-group-heading{padding-top:20px}.menu-group-heading h2{font-size:21px}.cards .priority-card{min-height:150px}.cards .priority-card:first-of-type{grid-column:1/-1;min-height:145px}.cards .priority-card:first-of-type h2{font-size:21px}.cards .priority-card:first-of-type .examples{font-size:12px}.cards .priority-card:first-of-type .go{font-size:0}}</style><link rel="stylesheet" href="visual-learning.css?v=1">
-<style id="zukan-menu-style">.cards .zukan-feature{grid-column:span 2;position:relative;overflow:hidden;padding-right:46%}.zukan-feature img{position:absolute;right:0;top:0;width:44%;height:100%;object-fit:cover}@media(max-width:680px){.cards .zukan-feature{grid-column:auto;grid-template-columns:46px minmax(0,1fr) 36px;padding:0 0 16px}.zukan-feature img{position:static;grid-column:1/-1;grid-row:1;width:100%;height:auto;aspect-ratio:2/1;margin-bottom:10px}.cards .zukan-feature .row{grid-row:2/4;padding-left:16px}.cards .zukan-feature h2{grid-row:2}.cards .zukan-feature .examples{grid-row:3}.cards .zukan-feature .go{grid-row:2/4;padding-right:16px}}</style>
+<link rel="preload" href="assets/fonts/zenmaru-home-900.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<script src="island-pages.js?v=20260930-content"></script>
+<link rel="stylesheet" href="island-secret.css?v=2"><link rel="stylesheet" href="home-island.css?v=1"><link rel="stylesheet" href="visual-learning.css?v=1">
+<script src="ukiwa-analytics.js?v=footer-2" defer></script>
 </head>
 <body>
-<header class="top"><div class="topin"><a class="brand" href="index.html"><img src="icon-192.png" alt=""><span>うきわ<b>メモ</b></span></a><div class="topActions"><nav class="nav"><a href="#search">🔎 検索</a><a href="#categories">カテゴリ</a><a href="#field-notes">📝 メモ</a><a href="zukan.html">📖 図鑑</a><a href="#updates">更新情報</a></nav><label class="scenePicker"><span class="srOnly">島の景色</span><select id="sceneSelect" aria-label="島の景色"><option value="light">☀️ 昼の島</option><option value="sunset">🌅 夕焼け</option><option value="dark">🌙 月夜</option></select></label><button class="themeToggle" id="bgmToggle" type="button" aria-pressed="false" aria-label="島のBGMを再生">♫ <span>BGM</span></button><button class="themeToggle" id="motionToggle" type="button" aria-label="ぷかぷかする動きを止める" aria-pressed="false">⏸ <span>動き</span></button></div></div></header>
-<section class="hero" id="search"><div class="stars"></div><div class="heroInner">
-<div class="characterWrap" aria-label="うきわメモの浮き輪マスコット"><span class="characterGlow"></span><div class="characterFrame"><img src="ukiwa-ring-hero.webp" alt="うきわメモの浮き輪マスコット"></div></div>
-<div class="core"><span class="kicker">OCEAN FIELD NOTE</span><h1 class="title">うきわ<b>メモ</b></h1><p class="lead">電気保安の「わからない」を、ここから探す。</p><span class="work">WORK MODE｜すぐ調べる</span><div class="search"><input id="siteSearch" type="search" autocomplete="off" placeholder="型式・メーカー・試験・機器を検索…" aria-label="サイト内検索"><button id="searchBtn" type="button" aria-label="検索">⌕</button></div><div class="quick"><button data-q="MDG-A3">MDG-A3</button><button data-q="DGR">DGR</button><button data-q="IP-1110">IP-1110</button><button data-q="DI-05N">DI-05N</button><button data-q="OCR">OCR</button><button data-q="OVGR">OVGR</button><button data-q="RPR">RPR</button><button data-q="耐圧試験">耐圧試験</button><button data-q="IR4052">IR4052</button><button data-q="CT比">CT比</button><button data-q="電線の太さ">電線の太さ</button></div></div>
-<section class="cards" id="categories" aria-label="目的別の21メニュー"><div class="menu-group-heading" id="quick-menu"><h2>すぐ使う</h2><p>充電電流の計算、型式検索、試験方法、判定範囲、リレーのアンチョコ一覧へ。</p></div>
-<a class="card priority-card" href="ac-withstand-test-simulator.html"><div class="row"><span class="n">01</span><span class="ico">⚠</span></div><h2>充電電流計算</h2><p>ケーブルの静電容量・長さ・周波数・印加電圧から充電電流を計算する。</p><div class="examples">ケーブルの充電電流・リアクトル比較</div><span class="go">一覧を見る <b>→</b></span></a>
-<a class="card priority-card" href="protective-relay.html"><div class="row"><span class="n">02</span><span class="ico">⚡</span></div><h2>保護継電器・絶縁監視</h2><p>保護継電器・ELR・絶縁監視をメーカー・型式から探す。</p><div class="examples">OCR・DGR・OVGRなどを型式で探す</div><span class="go">一覧を見る <b>→</b></span></a>
-<a class="card priority-card" href="test-measurement.html"><div class="row"><span class="n">03</span><span class="ico">🔧</span></div><h2>試験方法・測定器具</h2><p>継電器試験・絶縁監視・耐圧と、使用する測定器具を探す。</p><div class="examples">試験の手順と使用する測定器</div><span class="go">一覧を見る <b>→</b></span></a>
-<a class="card priority-card" href="relay-judge-range.html"><div class="row"><span class="n">04</span><span class="ico">⏱</span></div><h2>継電器 判定範囲</h2><p>OCR・DGR・OVGR・RPR・電圧・周波数・3Eなど13種類。整定値から試験の入力と良否の範囲を計算し、測定値もその場で判定。</p><div class="examples">何を加えて、何〜何なら良か</div><span class="go">計算する <b>→</b></span></a>
-<a class="card priority-card" href="relay-anchoko.html"><div class="row"><span class="n">05</span><span class="ico">📋</span></div><h2>リレー試験アンチョコ一覧</h2><p>これまで作ったリレーのアンチョコ・試験シートを、種類別に1ページで探す。</p><div class="examples">OVGR・RPR・K2・DUT・3E・系統連系</div><span class="go">一覧を見る <b>→</b></span></a>
-<div class="menu-group-heading" id="zukan-menu"><h2>図鑑で見る</h2><p>機器の中身と、略語・用語の意味を調べる。</p></div>
-<a class="card zukan-feature" href="zukan.html#models3d"><img src="assets/zukan/cubicle-3d.webp?v=20261226" alt="" width="1100" height="650" loading="lazy" decoding="async"><div class="row"><span class="n">06</span><span class="ico">🧊</span></div><h2>360°で見る高圧機器</h2><p>回す・切り開く・分解する・いじる。部品をタップすると、名前と役割が出る。</p><div class="examples">VCB・PASなど21台とキュービクル全体を、回す・分解する</div><span class="go">図鑑を開く <b>→</b></span></a>
-<a class="card" href="glossary.html"><div class="row"><span class="n">07</span><span class="ico">📖</span></div><h2>用語・機器図鑑</h2><p>略語・英語・日本語・読みで450語以上を引ける。全語にくわしい解説つき。</p><div class="examples">PASは何の略？ 450語以上をくわしく解説</div><span class="go">用語を引く <b>→</b></span></a>
-<div class="menu-group-heading" id="work-menu"><h2>計算・点検</h2><p>条件から計算する、点検の準備をする。</p></div>
-<a class="card" href="ocr-tap-calculator.html"><div class="row"><span class="n">08</span><span class="ico">🧮</span></div><h2>OCRタップ計算</h2><p>限時タップ・瞬時タップ・ダイヤルの決め方を、1枚のグラフと計算式・根拠で。そのまま候補計算へ。</p><div class="examples">3つのつまみを計算で理解</div><span class="go">計算する <b>→</b></span></a>
-<a class="card" href="ct-calculator.html"><div class="row"><span class="n">09</span><span class="ico">🛟</span></div><h2>変圧器容量からCT選定</h2><p>受電電圧と単相・三相の容量から、相別電流とCT比の候補を計算。</p><div class="examples">変圧器容量からCT比の候補を計算</div><span class="go">計算する <b>→</b></span></a>
-<a class="card" href="cable-size-simulator.html"><div class="row"><span class="n">10</span><span class="ico">📏</span></div><h2>電線の太さ相談</h2><p>電流・距離・敷設方法から、許容電流と電圧降下をサイズ別に比較。</p><div class="examples">許容電流と電圧降下から比較</div><span class="go">比較する <b>→</b></span></a>
-<a class="card" href="generator-rescue-island.html"><div class="row"><span class="n">11</span><span class="ico">⚙</span></div><h2>非常用発電機 試験・シーケンス</h2><p>自動始動・停止と、保護装置連動試験の流れを学ぶ。</p><div class="examples">自動始動・停止と保護装置の試験</div><span class="go">一覧を見る <b>→</b></span></a>
-<a class="card" href="vcb-inspection-guide.html"><div class="row"><span class="n">12</span><span class="ico">⚙</span></div><h2>遮断器点検（VCB）</h2><p>絶縁・真空度・主回路抵抗・動作を図で整理。</p><div class="examples">測る場所と、結果が意味すること</div><span class="go">図解で学ぶ <b>→</b></span></a>
-<a class="card" href="instrument-calibration-guide.html"><div class="row"><span class="n">13</span><span class="ico">◎</span></div><h2>計器校正</h2><p>標準との比較、誤差、不確かさを学ぶ。</p><div class="examples">誤差計算・盤面計器・記録例</div><span class="go">図解で学ぶ <b>→</b></span></a>
-<a class="card" href="ppe-withstand-guide.html"><div class="row"><span class="n">14</span><span class="ico">🧤</span></div><h2>防具耐圧試験</h2><p>保護具・防具の違いから、電極・判定・記録へ。</p><div class="examples">絶縁の壁を確かめる</div><span class="go">図解で学ぶ <b>→</b></span></a>
-<div class="menu-group-heading" id="learn-menu"><h2>仕組みを学ぶ</h2><p>図で理解して、現場の疑問を解く。</p></div>
-<a class="card" href="measurement-principles.html"><div class="row"><span class="n">15</span><span class="ico">🧭</span></div><h2>測定器の原理</h2><p>絶縁抵抗・接地抵抗を「何を測っているか」から理解する。</p><div class="examples">絶縁抵抗・接地抵抗の仕組み</div><span class="go">学ぶ <b>→</b></span></a>
-<a class="card" href="sequence-basics.html"><div class="row"><span class="n">16</span><span class="ico">🔁</span></div><h2>リレーシーケンス</h2><p>22教材で、接点・自己保持・タイマ・交互運転を触って理解する。</p><div class="examples">接点・自己保持・インターロック</div><span class="go">学ぶ <b>→</b></span></a>
-<a class="card" href="equipment-map.html"><div class="row"><span class="n">17</span><span class="ico">▦</span></div><h2>機器の図から探す</h2><p>キュービクルの絵を押して、機器の役割と点検の入り口へ。</p><div class="examples">GIS・PAS・接地用コンデンサなど21項目</div><span class="go">図を開く <b>→</b></span></a>
-<a class="card" href="single-line-lab.html"><div class="row"><span class="n">18</span><span class="ico">↯</span></div><h2>動く単線結線図</h2><p>負荷と力率を変えて、変圧器の前後・CT二次の電流を比べる。</p><div class="examples">PAS・VCB・変圧器・CTをつなげて理解</div><span class="go">動かして学ぶ <b>→</b></span></a>
-<a class="card" href="scott-transformer.html"><div class="row"><span class="n">19</span><span class="ico">⊤</span></div><h2>非常用発電機とスコット</h2><p>単相変圧器1台・2台・逆V結線・スコット・3台で、発電機の逆相電流を比べる。</p><div class="examples">逆相電流・M座とT座・逆V結線</div><span class="go">動かして比べる <b>→</b></span></a>
-<a class="card" href="v-connection-60.html"><div class="row"><span class="n">20</span><span class="ico">△</span></div><h2>V結線60°のしくみ</h2><p>電圧2相の試験器で三相がそろう理由を、矢印を動かして確かめる。</p><div class="examples">V1・COM・V2・相順・RX47022の設定</div><span class="go">動かして学ぶ <b>→</b></span></a>
-<a class="card" href="lightning-town.html"><div class="row"><span class="n">21</span><span class="ico">⚡</span></div><h2>雷と停電の街</h2><p>変電所と街を立体で再現。雷を落として、どこまで停電するかを確かめる。</p><div class="examples">保護協調・再送電・波及事故・もらい動作</div><span class="go">雷を落とす <b>→</b></span></a></section></div></section>
+<!-- トップ「島めぐり」：札と行き先は home-island.js の PLACES、見た目は home-island.css。
+     新しいページは「ぜんぶのメニュー」と PLACES に足し、更新は #updatesList と BASE_UPDATES の両方に足す。
+     丸い書体は使う文字だけに絞ってある（assets/fonts/zenmaru-home-chars.txt）。ない文字は端末の書体で出る。 -->
+<header class="top"><div class="topin"><h1 class="brandH"><a class="brand" href="index.html"><img src="icon-192.png" alt="" width="38" height="38"><span>うきわメモ</span></a></h1><div class="topActions"><nav class="nav" aria-label="ページ内の案内"><a href="#search">検索</a><a href="#categories">メニュー</a><a href="zukan.html">図鑑</a><a href="#updates">更新</a><a href="#field-notes">メモ</a></nav>
+<div class="skies" role="group" aria-label="島の景色"><button type="button" data-sky="light" aria-label="昼の島">昼</button><button type="button" data-sky="sunset" aria-label="夕焼けの島">夕</button><button type="button" data-sky="dark" aria-label="月夜の島">夜</button></div>
+<button class="themeToggle" id="bgmToggle" type="button" aria-pressed="false" aria-label="島のBGMを再生">♫ <span>BGM</span></button>
+<details class="homeSettings"><summary>設定</summary><div class="homeSettingsPanel"><label class="scenePicker" aria-hidden="true">島の景色<select id="sceneSelect" tabindex="-1"><option value="light">昼の島</option><option value="sunset">夕焼け</option><option value="dark">月夜</option></select></label><button class="themeToggle" id="motionToggle" type="button" aria-pressed="false">⏸ 動きを止める</button></div></details></div></div></header>
 
-<main class="main"><section class="contentSection"><div class="side"><section class="panel" id="updates"><h2>📣 更新・おすすめ</h2>
-<div class="updates" id="updatesList"><a href="relay-judge-range.html"><time datetime="2026-12-26">2026/12/26</time><b>継電器の判定範囲電卓に、10種類を追加。OCR・GR・DGRに加えて、OVGR・OVR・UVR・RPR・UPR・UFR・OFR・DSR・3E・ELRも、型式と整定値を入れると「何を加えて、何〜何なら良か」が出る。タップごとの早見表と、ここにない型式や社内の管理値を計算できる「手入力」つき。値はオムロン・三菱・富士の資料で照合。</b></a>
+<section class="isle" id="search" aria-label="島めぐり">
+<div class="stage"><div class="view" id="isleView" tabindex="0" role="group" aria-label="島の景色と行き先の札。横に動かせます"><div class="land">
+<div class="sky d"></div><div class="sky s"></div><div class="sky n"></div><div class="spot" aria-hidden="true"></div>
+<span class="paintRing" data-secret-ring aria-hidden="true" style="left:9.2%;top:69.4%"></span><span class="paintRing" data-secret-ring aria-hidden="true" style="left:82.9%;top:86.9%"></span>
+<div class="float characterWrap"><div class="bob"><div class="characterFrame"><img src="ukiwa-ring-hero.webp" alt="うきわメモの浮き輪マスコット" width="640" height="632" draggable="false"></div></div></div>
+</div></div>
+<div class="skyChip" hidden></div>
+<button type="button" class="cross" id="crossIsle">右の島へ →</button>
+<svg class="shore" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C180 6 330 10 520 40s360 34 540 6 260-34 380-10v54H0z"/></svg>
+</div>
+<div class="sheet core">
+<div class="search" role="search"><input id="siteSearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="型式・試験・機器" aria-label="サイト内検索"><button id="searchBtn" type="button" aria-label="検索"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500 21 21"/></svg></button></div>
+<div class="quick" role="group" aria-label="よく調べる言葉"><button type="button" class="leave" id="leaveFind">← 島へ</button><button type="button" data-q="MDG-A3">MDG-A3</button><button type="button" data-q="DGR">DGR</button><button type="button" data-q="IP-1110">IP-1110</button><button type="button" data-q="DI-05N">DI-05N</button><button type="button" data-q="OCR">OCR</button><button type="button" data-q="OVGR">OVGR</button><button type="button" data-q="RPR">RPR</button><button type="button" data-q="耐圧試験">耐圧試験</button><button type="button" data-q="IR4052">IR4052</button><button type="button" data-q="CT比">CT比</button><button type="button" data-q="電線の太さ">電線の太さ</button></div>
+<nav class="places" aria-label="行き先"></nav>
+<div class="placeBody" id="placeBody" data-no-term-help aria-live="polite"><noscript><h2>どこへ行く？</h2><p class="note">下の「ぜんぶのメニュー」から選べます。</p></noscript></div>
+</div>
+</section>
+
+<main class="main">
+<div class="menus" id="categories"><div class="menusHead"><h2>ぜんぶのメニュー</h2><p>目的ごとにならべた21個の入口。</p></div>
+<div class="col"><section class="menu" id="quick-menu"><h3>すぐ使う</h3><div>
+<a href="ac-withstand-test-simulator.html"><span><b>充電電流計算</b><small>ケーブルの充電電流・リアクトル比較</small></span></a>
+<a href="protective-relay.html"><span><b>保護継電器・絶縁監視</b><small>OCR・DGR・OVGRなどを型式で探す</small></span></a>
+<a href="test-measurement.html"><span><b>試験方法・測定器具</b><small>試験の手順と使用する測定器</small></span></a>
+<a href="relay-judge-range.html"><span><b>継電器 判定範囲</b><small>何を加えて、何〜何なら良か</small></span></a>
+<a href="relay-anchoko.html"><span><b>リレー試験アンチョコ一覧</b><small>OVGR・RPR・K2・DUT・3E・系統連系</small></span></a></div></section><section class="menu" id="zukan-menu"><h3>図鑑で見る</h3><div>
+<a href="zukan.html#models3d"><span><b>360°で見る高圧機器</b><small>21台とキュービクル全体を、回す・分解する</small></span></a>
+<a href="glossary.html"><span><b>用語・機器図鑑</b><small>PASは何の略？ 450語以上をくわしく解説</small></span></a></div></section></div>
+<div class="col"><section class="menu" id="work-menu"><h3>計算・点検</h3><div>
+<a href="ocr-tap-calculator.html"><span><b>OCRタップ計算</b><small>3つのつまみを計算で理解</small></span></a>
+<a href="ct-calculator.html"><span><b>変圧器容量からCT選定</b><small>変圧器容量からCT比の候補を計算</small></span></a>
+<a href="cable-size-simulator.html"><span><b>電線の太さ相談</b><small>許容電流と電圧降下から比較</small></span></a>
+<a href="generator-rescue-island.html"><span><b>非常用発電機 試験・シーケンス</b><small>自動始動・停止と保護装置の試験</small></span></a>
+<a href="vcb-inspection-guide.html"><span><b>遮断器点検（VCB）</b><small>測る場所と、結果が意味すること</small></span></a>
+<a href="instrument-calibration-guide.html"><span><b>計器校正</b><small>誤差計算・盤面計器・記録例</small></span></a>
+<a href="ppe-withstand-guide.html"><span><b>防具耐圧試験</b><small>絶縁の壁を確かめる</small></span></a></div></section></div>
+<div class="col"><section class="menu" id="learn-menu"><h3>仕組みを学ぶ</h3><div>
+<a href="measurement-principles.html"><span><b>測定器の原理</b><small>絶縁抵抗・接地抵抗の仕組み</small></span></a>
+<a href="sequence-basics.html"><span><b>リレーシーケンス</b><small>接点・自己保持・インターロック</small></span></a>
+<a href="equipment-map.html"><span><b>機器の図から探す</b><small>GIS・PAS・接地用コンデンサなど21項目</small></span></a>
+<a href="single-line-lab.html"><span><b>動く単線結線図</b><small>PAS・VCB・変圧器・CTをつなげて理解</small></span></a>
+<a href="scott-transformer.html"><span><b>非常用発電機とスコット</b><small>逆相電流・M座とT座・逆V結線</small></span></a>
+<a href="v-connection-60.html"><span><b>V結線60°のしくみ</b><small>V1・COM・V2・相順・RX47022の設定</small></span></a>
+<a href="lightning-town.html"><span><b>雷と停電の街</b><small>保護協調・再送電・波及事故・もらい動作</small></span></a></div></section></div></div>
+
+<div class="lower"><section id="updates"><h2>更新・おすすめ</h2>
+<div class="updates" id="updatesList"><a href="index.html#search"><time datetime="2026-12-26">2026/12/26</time><b>トップページを「島めぐり」に作り直し。島の絵に立てた9枚の札を押すと、日誌・試験・計算・耐圧・測定器・雷と停電・学ぶ・継電器・図鑑の行き先が出る。検索は打ちながら候補が並び、昼・夕・夜はボタンで切り替え。海にはこれまでの浮き輪がぷかぷか浮かんでいる。</b></a>
+<a href="relay-judge-range.html"><time datetime="2026-12-26">2026/12/26</time><b>継電器の判定範囲電卓に、10種類を追加。OCR・GR・DGRに加えて、OVGR・OVR・UVR・RPR・UPR・UFR・OFR・DSR・3E・ELRも、型式と整定値を入れると「何を加えて、何〜何なら良か」が出る。タップごとの早見表と、ここにない型式や社内の管理値を計算できる「手入力」つき。値はオムロン・三菱・富士の資料で照合。</b></a>
 <a href="cubicle-3d.html"><time datetime="2026-12-26">2026/12/26</time><b>360°図鑑に「キュービクル全体」と新しい機器7台を追加。VMC・高圧カットアウト（PC）・UAS／UGS・高圧ケーブルと端末・VCT・ZPD・モールド変圧器を、部品の名前つきで回す・分解する・いじる。キュービクル全体では、17種類の機器を1つの受電設備につなぎ、停電と復電の順番、VCBを切っても残る充電部、どこで事故が起きるとどの機器が切れるかを、色で確かめられる（並びと寸法は模式）。</b></a>
 <a href="zukan.html#models3d"><time datetime="2026-12-26">2026/12/26</time><b>360°図鑑に「光って教える」表示を追加。部品や名前をタップすると、カメラが寄ってその部分だけが光り、まわりは薄くなる。つながる相手も線で示し、「これだけ見る」で部品だけを回せる。部品を順番に回って説明する「おまかせ案内」（読み上げつき）も。スマホのPC版表示でも、立体と文字が大きく見える。</b></a>
 <a href="zukan.html#models3d"><time datetime="2026-12-26">2026/12/26</time><b>360°図鑑の残り13台も作り直し。PAS・DS・LBS・VCS・VT・CT・ZCT・EVT・変圧器・コンデンサ・リアクトル・スコット・避雷器を、部品の名前と役割つきで回す・切り開く・分解する。「いじる」では、構内の短絡でSOGがいつ開くか、CTの計器をいきなり外したら、停電中のVTに110Vを入れたら、コンデンサを切ってすぐ触ったら、など操作と故障の結果を試せる（中の形で資料にないところは模式）。</b></a>
@@ -239,15 +96,16 @@ html[data-theme] body .mobileNav a{color:var(--island-ink)}
   <a href="protective-relay.html"><time>2026/08/09</time><b>保護継電器 メーカー・型式DB</b></a>
   <a href="test-measurement.html"><time>2026/08/09</time><b>試験方法・測定器具DB</b></a>
   <a href="generator-rescue-island.html"><time>2026/08/09</time><b>非常用発電機 自動起動・自動停止教材</b></a>
-</div>
-</section><a class="aboutLink" href="about.html"><div><b>🌊 うきわメモについて</b><small>なぜ、このサイトを作ったのか</small></div><strong>→</strong></a></div></section><section class="fieldNotes" id="field-notes"><div class="fieldNotesHead"><div><h2>📝 ぷかぷかフィールドノート</h2><p>現場の準備、失敗から学んだこと、ふと浮かんだ疑問、そして日々の記録。</p></div></div><div class="fieldGrid">
-<a class="fieldItem" href="pukapuka-diary.html"><span class="fieldIcon">🌊</span><b>ぷかぷか日誌</b><small>仕事・勉強・サイトづくりなど、日々の記録。</small><span class="construction">記事を読む →</span></a>
-<a class="fieldItem" href="field-essentials.html"><span class="fieldIcon">🧰</span><b>現場に必要なもの</b><small>普段の持ち物・機器用工具・あると便利な候補を整理。</small><span class="construction">📝 持ち物メモを読む（暫定版） →</span></a>
-<a class="fieldItem" href="near-miss.html"><span class="fieldIcon">⚠️</span><b>やらかし・ヒヤリメモ</b><small>絶縁監視装置の離線・PASの最終状態・CTDの接続を振り返る。</small><span class="construction">📝 3件の記録を読む →</span></a>
-<a class="fieldItem" href="why-today.html"><span class="fieldIcon">❓</span><b>今日の「なんで？」</b><small>現場で生まれた疑問を、とりあえずここへ。</small><span class="construction">記事を読む →</span></a>
-</div></section><div class="notice">ℹ️ このサイトは電気保安の学習・業務支援用です。実設備の停復電・試験結線・整定変更・トリップ確認では、現場責任者、社内手順書、操作票、系統状態、無電圧確認、誤投入防止措置、最新メーカー資料を優先してください。</div></main>
+</div></section>
+<section id="field-notes"><h2>ぷかぷかフィールドノート</h2><div class="fieldGrid">
+<a class="fieldItem" href="pukapuka-diary.html"><span><b>ぷかぷか日誌</b><small>仕事・勉強・サイトづくりなど、日々の記録。</small></span></a>
+<a class="fieldItem" href="field-essentials.html"><span><b>現場に必要なもの</b><small>普段の持ち物・機器用工具・あると便利な候補を整理。</small></span></a>
+<a class="fieldItem" href="near-miss.html"><span><b>やらかし・ヒヤリメモ</b><small>絶縁監視装置の離線・PASの最終状態・CTDの接続を振り返る。</small></span></a>
+<a class="fieldItem" href="why-today.html"><span><b>今日の「なんで？」</b><small>現場で生まれた疑問を、とりあえずここへ。</small></span></a>
+<a class="aboutLink" href="about.html"><span><b>うきわメモについて</b><small>なぜ、このサイトを作ったのか</small></span></a></div></section></div>
+<p class="notice" data-no-term-help>このサイトは電気保安の学習・業務支援用です。実設備の停復電・試験結線・整定変更・トリップ確認では、現場責任者、社内手順書、操作票、系統状態、無電圧確認、誤投入防止措置、最新メーカー資料を優先してください。</p></main>
 <footer class="footer">© 2026 うきわメモ <a href="protective-relay.html">保護継電器・絶縁監視</a><a href="test-measurement.html">試験方法・測定器具</a><a href="ac-withstand-test-simulator.html">充電電流</a><a href="generator-rescue-island.html">発電機 試験・シーケンス</a><a href="sequence-basics.html">シーケンス</a><a href="measurement-principles.html">測定原理</a><a href="zukan.html">図鑑</a><a href="about.html">うきわメモについて</a></footer>
-<nav class="mobileNav"><a href="index.html"><span>⌂</span>ホーム</a><a href="#search"><span>⌕</span>検索</a><a href="zukan.html"><span>📖</span>図鑑</a><a href="#field-notes"><span>📝</span>メモ</a><a href="#updates"><span>☰</span>更新</a></nav>
+<nav class="mobileNav" aria-label="下の案内"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>ホーム</a><a href="#search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>検索</a><a href="zukan.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-8-1.500V18c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500C17 4 14 4.500 12 6zM12 6v13.500"/></svg>図鑑</a><a href="#field-notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.500 4.500a1.800 1.800 0 0 1 3 3L9 18zM4 21h16"/></svg>メモ</a><a href="#updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/></svg>更新</a></nav>
 
 <script>
 (function(){
@@ -256,6 +114,7 @@ html[data-theme] body .mobileNav a{color:var(--island-ink)}
   // 固定でトップに残しておきたい更新。
   // 「今日のなんで？」と「ぷかぷか日誌」は各ページから自動取得します。
   const BASE_UPDATES = [
+{date:'2026-12-26',title:'トップページを「島めぐり」に作り直し。島の絵に立てた9枚の札を押すと、日誌・試験・計算・耐圧・測定器・雷と停電・学ぶ・継電器・図鑑の行き先が出る。検索は打ちながら候補が並び、昼・夕・夜はボタンで切り替え。海にはこれまでの浮き輪がぷかぷか浮かんでいる。',href:'index.html#search'},
 {date:'2026-12-26',title:'継電器の判定範囲電卓に、10種類を追加。OCR・GR・DGRに加えて、OVGR・OVR・UVR・RPR・UPR・UFR・OFR・DSR・3E・ELRも、型式と整定値を入れると「何を加えて、何〜何なら良か」が出る。タップごとの早見表と、ここにない型式や社内の管理値を計算できる「手入力」つき。値はオムロン・三菱・富士の資料で照合。',href:'relay-judge-range.html'},
 {date:'2026-12-26',title:'360°図鑑に「キュービクル全体」と新しい機器7台を追加。VMC・高圧カットアウト（PC）・UAS／UGS・高圧ケーブルと端末・VCT・ZPD・モールド変圧器を、部品の名前つきで回す・分解する・いじる。キュービクル全体では、17種類の機器を1つの受電設備につなぎ、停電と復電の順番、VCBを切っても残る充電部、どこで事故が起きるとどの機器が切れるかを、色で確かめられる（並びと寸法は模式）。',href:'cubicle-3d.html'},
 {date:'2026-12-26',title:'360°図鑑に「光って教える」表示を追加。部品や名前をタップすると、カメラが寄ってその部分だけが光り、まわりは薄くなる。つながる相手も線で示し、「これだけ見る」で部品だけを回せる。部品を順番に回って説明する「おまかせ案内」（読み上げつき）も。スマホのPC版表示でも、立体と文字が大きく見える。',href:'zukan.html#models3d'},
@@ -449,69 +308,7 @@ html[data-theme] body .mobileNav a{color:var(--island-ink)}
 })();
 
 </script>
-
-<script>
-(function(){
- const root=document.documentElement;
- const meta=document.querySelector('meta[name="theme-color"]');
- const picker=document.getElementById('sceneSelect');
- const motion=document.getElementById('motionToggle');
- const read=(key)=>{try{return localStorage.getItem(key)}catch{return null}};
- const save=(key,value)=>{try{localStorage.setItem(key,value)}catch{}};
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let paused=read('ukiwa-motion')==='paused';
- function applyMotion(){
-   const stopped=paused||reduced.matches;root.dataset.motion=stopped?'paused':'running';
-   motion.setAttribute('aria-pressed',String(stopped));
-   motion.setAttribute('aria-label',reduced.matches?'端末の設定により動きを停止中':stopped?'ぷかぷかする動きを再開する':'ぷかぷかする動きを止める');
-   motion.innerHTML=(stopped?'▶':'⏸')+' <span>動き</span>';motion.disabled=reduced.matches;
- }
- motion.addEventListener('click',()=>{paused=!paused;save('ukiwa-motion',paused?'paused':'running');applyMotion()});
- reduced.addEventListener('change',applyMotion);applyMotion();
-})();
-</script>
-<script>
-const input=document.getElementById('siteSearch');
-function jump(raw){const q=(raw||'').trim();if(!q)return;const n=q.normalize('NFKC').toLowerCase();
- if(/ocr.*(?:タップ|整定|ダイヤル|レバー|計算)|(?:限時|瞬時).*タップ|ダイヤル計算/.test(n)){(window.ukiwaNavigate||((u)=>location.href=u))('ocr-tap-calculator.html');return;}
- if(/電圧降下|電線.*(?:太さ|サイズ)|ケーブル.*(?:太さ|サイズ|選定)|許容電流/.test(n)){(window.ukiwaNavigate||((u)=>location.href=u))('cable-size-simulator.html');return;}
- if(/(?:^|[^a-z])ct(?:$|[^a-z])|変流比|変流器.*(?:比|換算|計算|選定)|変圧器.*電流/.test(n)&&!/(?:zct|vct|零相)/.test(n)){(window.ukiwaNavigate||((u)=>location.href=u))('ct-calculator.html');return;}
- const directInstruments=[
-  {keys:['ip-1110','ip1110'],model:'IP-1110'},
-  {keys:['di-05n','di05n','di-05','di05'],model:'DI-05N'},
-  {keys:['di-11n','di11n','di-11','di11'],model:'DI-11N'},
-  {keys:['ir4052'],model:'IR4052-11'},
-  {keys:['et-5','et5'],model:'ET-5'},
-  {keys:['kew 4300','kew4300'],model:'KEW 4300'},
-  {keys:['ip-r2000','ipr2000'],model:'IP-R2000'},
-  {keys:['wps-22','wps22'],model:'WPS-22'},
-  {keys:['i2v2','rx47022'],model:'RX47022'},
-  {keys:['bt3554'],model:'BT3554-11'}
- ];
- const direct=directInstruments.find(item=>item.keys.some(key=>n.includes(key)));
- const measurement=['di-05','di05','di-11','di11','ir4052','et-5','et5','kew','4300','bt3554','ip-r2000','ipr2000','gcr','測定器','試験器','接地抵抗','絶縁抵抗','バッテリ'];
- const withstand=['充電電流','リアクトル','r-1220k','dr-1220mh','dr-1250mh'];
- const sequence=['シーケンス','自己保持','インターロック','a接点','b接点'];
- const principles=['測定原理','絶縁抵抗の原理','大地間','3極法','2極法','補助極','交流電位差計'];
- const scott=['スコット','scott','t座','m座','逆相電流','逆v結線','単相負荷の不平衡','三相単相変換'];
- const generator=['非常用発電機','発電機','自動起動','自動停止','復電','タイムチャート','同期','並列運転'];
- const motorStart=['リアクトル始動','コンドルファ','始動方式','始動法'];
- const relay=['mdg','moc','mgr','k2','ocr','dgr','gr','ovgr','rpr','逆電力','uvr','ovr','ufr','ofr','地絡','過電流','不足電圧','過電圧','周波数'];
- if(direct)(window.ukiwaNavigate||((u)=>location.href=u))('measuring-instruments.html?model='+encodeURIComponent(direct.model));
- else if(scott.some(k=>n.includes(k)))(window.ukiwaNavigate||((u)=>location.href=u))('scott-transformer.html');
- else if(motorStart.some(k=>n.includes(k)))(window.ukiwaNavigate||((u)=>location.href=u))('motor-starting-insulation.html');
- else if(sequence.some(k=>n.includes(k)))(window.ukiwaNavigate||((u)=>location.href=u))('sequence-basics.html');
- else if(principles.some(k=>n.includes(k)))(window.ukiwaNavigate||((u)=>location.href=u))('measurement-principles.html');
- else if(generator.some(k=>n.includes(k)))(window.ukiwaNavigate||((u)=>location.href=u))('generator-rescue-island.html');
- else if(withstand.some(k=>n.includes(k)))(window.ukiwaNavigate||((u)=>location.href=u))('ac-withstand-test-simulator.html');
- else if(measurement.some(k=>n.includes(k)))(window.ukiwaNavigate||((u)=>location.href=u))('test-measurement.html?q='+encodeURIComponent(q));
- else if(relay.some(k=>n.includes(k)))(window.ukiwaNavigate||((u)=>location.href=u))('protective-relay.html?q='+encodeURIComponent(q));
- else if(window.ukiwaOpenContentSearch) window.ukiwaOpenContentSearch(q);
- else { window.ukiwaPendingContentQuery=q; document.querySelector('.uc-entry')?.click(); }
-}
-document.getElementById('searchBtn').addEventListener('click',()=>jump(input.value));input.addEventListener('keydown',e=>{if(e.key==='Enter')jump(input.value)});document.querySelectorAll('.quick button').forEach(b=>b.addEventListener('click',()=>jump(b.dataset.q)));
-</script>
+<script src="home-island.js?v=1"></script>
 <script src="ukiwa-lab-entry.js"></script>
-<script src="island-bgm.js?v=persistent-2"></script><script src="island-secret.js?v=tap-3"></script><script src="home-readability.js?v=1"></script><script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=1"></script>
+<script src="island-bgm.js?v=persistent-2"></script><script src="island-secret.js?v=tap-4"></script><script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=1"></script>
 </body></html>
-
