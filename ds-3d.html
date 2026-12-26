@@ -1,10 +1,11 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="断路器（DS）を360°回して見る。V字形のエポキシ碍子、固定接触子、ブレード、ラッチ、開極ストッパー。無負荷で開く順番と、電流が流れたまま開くとどうなるかを段階表示。参考：三菱電機 DV-1。"><title>断路器（DS）を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
-<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv3d.css?v=20261027">
+<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261226">
 </head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="zukan.html#models3d">360°で見る高圧機器</a></nav></header><main>
 <section class="hero"><span class="eyebrow">3Dモデル / DS・断路器</span><h1>断路器を、3Dで見る。<br>見える切れ目をつくる</h1><p class="lead">断路器は電流を切る機器ではなく、電路を目に見える形で切り離す機器です。ブレードが開く動きと、使ってよい場面・いけない場面を確かめます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav></section>
 
 <section class="sheet" id="model"><h2>3Dモデル</h2>
-<p class="caption">参考型式：<b>三菱電機 DV形・形番1（DV-1）</b>（単極単投・F–F接続・フック棒操作、7.2kV 200・400A）。「外観」「内部」「動作」「結線」で切り替えます。部品をタップすると、名前・役割・つながる相手と、資料で確かめた範囲が出ます。</p>
+<p class="caption">参考型式：<b>三菱電機 DV形・形番1（DV-1）</b>（単極単投・F–F接続・フック棒操作、7.2kV 200・400A）。</p>
+<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。<b>いじれること</b>：フック棒で開く・閉じる、電流が流れたまま開く、ラッチの掛け忘れ、負荷がつながったまま閉じる。</p>
 <div id="hvRoot"></div>
 <template id="dsWire"><svg viewBox="0 0 360 300" style="font-size:15px" role="img" aria-label="断路器の単線図。上側端子から固定接触子、ブレード、支点を通って下側端子へ">
 <text x="20" y="40" fill="#203b50">電源側（上側端子）</text><text x="20" y="290" fill="#203b50">負荷側（下側端子）</text>
@@ -49,8 +50,8 @@
 </ul>
 </section>
 <section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="lbs-pf-3d.html">PF付きLBSを3Dで見る</a><a href="vcb-3d.html">VCBを3Dで見る</a></div></section>
-</main><footer>うきわメモ / 2026年10月27日作成 / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
-<script src="hv3d.js?v=20261027"></script><script src="ds-3d.js?v=20261112"></script>
+</main><footer>うきわメモ / 2026年10月27日作成・12月26日作り直し / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261226"></script><script src="ds-3d.js?v=20261226"></script>
 <script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.ds);</script>
 <script src="menu-layout.js?v=20260930"></script>
 </body></html>

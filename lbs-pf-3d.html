@@ -1,10 +1,11 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="PF付き高圧交流負荷開閉器（LBS）を360°回して見る。主ブレードと速切り補助ブレード、樹脂製アークシュート、限流ヒューズの中のエレメントとけい砂、ストライカで3相が開くまでを順番に表示。参考：三菱電機 SCL-EHS2R。"><title>PF付きLBSを3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
-<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv3d.css?v=20261027">
+<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261226">
 </head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="zukan.html#models3d">360°で見る高圧機器</a></nav></header><main>
 <section class="hero"><span class="eyebrow">3Dモデル / LBS・PF</span><h1>PF付きLBSを、<br>3Dで見る</h1><p class="lead">負荷電流は負荷開閉器が切り、短絡電流は限流ヒューズが切る。ヒューズが切れたら、ストライカが3相をまとめて開く。その順番を、回して・透かして・段階ごとに確かめます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav></section>
 
 <section class="sheet" id="model"><h2>3Dモデル</h2>
-<p class="caption">参考型式：<b>三菱電機 SCL-EHS2R</b>（屋内用・限流ヒューズ付・フック棒操作・ストライカ引外し付・ハンドル右）。「外観」「内部」「動作」「結線」で切り替えます。部品をタップすると、名前・役割・つながる相手が出ます。</p>
+<p class="caption">参考型式：<b>三菱電機 SCL-EHS2R</b>（屋内用・限流ヒューズ付・フック棒操作・ストライカ引外し付・ハンドル右）。</p>
+<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。<b>いじれること</b>：ハンドルで入・切、短絡でヒューズ溶断、引外し機構の固着、補助ブレードのばね切れ、ヒューズ交換。</p>
 <div id="hvRoot"></div>
 <template id="lbsWire"><svg viewBox="0 0 520 330" style="font-size:15px" role="img" aria-label="PF付きLBSの結線図。3相それぞれ、電源側端子から開閉器、限流ヒューズを通って負荷側端子へ。ストライカは引外し機構を通して3相の開閉器をまとめて開く">
 <g font-size="16" fill="#203b50" text-anchor="middle"><text x="120" y="20">U</text><text x="260" y="20">V</text><text x="400" y="20">W</text><text x="40" y="44" text-anchor="start">電源側</text><text x="40" y="314" text-anchor="start">負荷側</text></g>
@@ -57,8 +58,8 @@
 </ul>
 </section>
 <section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="vcb-3d.html">VCBを3Dで見る</a><a href="equipment-map.html">図から探す受変電機器</a></div></section>
-</main><footer>うきわメモ / 2026年10月27日作成 / モデルは原理説明用で、実機の構造図・操作手順ではありません。</footer>
-<script src="hv3d.js?v=20261027"></script><script src="lbs-pf-3d.js?v=20261112"></script>
+</main><footer>うきわメモ / 2026年10月27日作成・12月26日作り直し / モデルは原理説明用で、実機の構造図・操作手順ではありません。</footer>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261226"></script><script src="lbs-pf-3d.js?v=20261226"></script>
 <script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.lbs);</script>
 <script src="menu-layout.js?v=20260930"></script>
 </body></html>

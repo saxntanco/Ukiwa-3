@@ -168,6 +168,16 @@
     tq.setFromEuler(new T.Euler(o.rx || 0, o.ry || 0, o.rz || 0, o.order || 'XYZ')); var s = o.s || 1;
     this.top = old.clone().multiply(tm.compose(tp.set(x, y, z), tq, ts.set(s, s, s))); fn(this); this.top = old; return this;
   };
+  /* a から b の向きを y 軸にして並べる（原点は a） */
+  B.along = function (a, b, fn) {
+    var d = sub(b, a), L = len(d) || 1, old = this.top, q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(d[0] / L, d[1] / L, d[2] / L));
+    this.top = old.clone().multiply(new T.Matrix4().compose(new T.Vector3(a[0], a[1], a[2]), q, new T.Vector3(1, 1, 1))); fn(this, L); this.top = old; return this;
+  };
+  /* 名前を書いた箱（場面の説明用） */
+  B.tagbox = function (w, h, d, x, y, z, lines, part, col, o) {
+    o = o || {}; this.box(w, h, d, x, y, z, col || 0xdfe6ea, { part: part, mat: 'paint' }, Math.min(w, h, d) * 0.12);
+    var ry = o.ry || 0; return this.decal(w * 0.9, h * 0.8, x + Math.sin(ry) * (d / 2 + 0.002 * this.R), y, z + (Math.cos(ry) || 0) * (d / 2 + 0.002 * this.R), { lines: lines, fg: o.fg || '#1a2a3a', px: 130, fs: o.fs || 0.7 }, { part: part }, { ry: ry });
+  };
   /* 動かない部分を部品・材質ごとに1つへまとめる（key が同じなら前回の形を使う） */
   B.fix = function (key, fn) {
     var c = this.fixed[key], self = this;
@@ -195,6 +205,11 @@
     var sg = r > this.R * 0.03 ? 3 : 1, k = 'B' + [w, h, d, r].map(r4) + ',' + sg;
     return this.put(k, geo(k, function () { return rbox(w, h, d, r, sg); }), [x, y, z], null, col, m);
   };
+  /* 板厚 t の空洞の箱（切り開くと板の断面が見える） */
+  B.can = function (w, h, d, t, x, y, z, col, m, r) {
+    r = r === undefined ? Math.min(w, h, d) * 0.04 : r; var k = 'K' + [w, h, d, t, r].map(r4);
+    return this.put(k, geo(k, function () { var A = rbox(w, h, d, r, 2), C = rbox(w - 2 * t, h - 2 * t, d - 2 * t, Math.max(1e-3, r - t * 0.5), 2), o = A.p.length / 3, i; A.p = A.p.concat(C.p); A.n = A.n.concat(C.n.map(function (v) { return -v; })); for (i = 0; i < C.i.length; i += 3) A.i.push(C.i[i] + o, C.i[i + 2] + o, C.i[i + 1] + o); return A; }), [x, y, z], null, col, m);
+  };
   B.cyl = function (r, L, x, y, z, col, axis, m, o) {
     o = o || {}; var r2 = o.r2 === undefined ? r : o.r2, hex = o.seg && o.seg <= 6, seg = hex ? o.seg : r > this.R * 0.12 ? 44 : r > this.R * 0.03 ? 28 : 16;
     var k = 'C' + [r, r2, L].map(r4) + ',' + seg + (o.open ? 'o' : '') + (hex ? 'h' : '');
@@ -214,6 +229,7 @@
       p.push([r, b - pit * 0.1], [r + (q - r) * 0.25, b], [q - tp, b + pit * 0.02], [q - tp * 0.25, b + tp * 0.4], [q, b + tp], [q - tp * 0.3, b + tp * 1.7], [q - tp, b + tp * 2.1], [r + (q - r) * 0.35, b + pit * 0.42], [r, b + pit * 0.55]);
     }
     p.push([r, L / 2 - r * 0.05], [r * 0.96, L / 2], [0, L / 2]);
+    if (o.bore) { p[0] = [o.bore, -L / 2]; p[p.length - 1] = [o.bore, L / 2]; p.push([o.bore, -L / 2]); }
     return this.lathe(p, x, y, z, col, m, { axis: o.axis, seg: o.seg || 40 });
   };
   /* 2点を結ぶ棒。sides 4 は角棒 */
@@ -242,7 +258,7 @@
   };
   B.pt = function (q) { tp.set(q[0], q[1], q[2]).applyMatrix4(this.top); return [tp.x, tp.y, tp.z]; };
   /* 電線：w は見た目の太さ（1〜6） */
-  B.wire = function (pts, col, w, m, smooth) { return this.tube(pts, Math.max(1.2, w) * this.R * 0.0036, col, m, { smooth: smooth, sides: w > 4 ? 10 : 7 }); };
+  B.wire = function (pts, col, w, m, smooth) { if (NAME[col] === 'arc') w *= 0.5; return this.tube(pts, Math.max(1.2, w) * this.R * 0.0036, col, m, { smooth: smooth, sides: w > 4 ? 10 : 7 }); };
   /* ばね：2点の間。端の座も描く */
   B.spring = function (a, b, r, turns, wr, col, m) {
     var d = sub(b, a), L = len(d), u = mul(d, 1 / (L || 1)), t = Math.abs(u[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0], p = norm(cross(u, t)), q = cross(u, p), n = Math.round(turns * 16), pts = [];
@@ -299,7 +315,8 @@
     var t = new T.CanvasTexture(cv); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t;
   }
   function Mats(plane) {
-    var pool = {}, self = this; this.pulse = []; this.un = { hvB: { value: 0.1 }, hvP: { value: 11 } };
+    var pool = {}, self = this; this.arcs = []; this.dark = false;
+    this.arcTheme = function () { self.arcs.forEach(function (M) { M.color.set(self.dark ? 0xd9ccff : 0x6a35ff); M.color.convertSRGBToLinear(); if (self.dark) M.color.multiplyScalar(2.2); M.blending = self.dark ? T.AdditiveBlending : T.NormalBlending; M.needsUpdate = true; }); }; this.un = { hvB: { value: 0.1 }, hvP: { value: 11 } };
     function lin(c, k) { var o = new T.Color(c); o.convertSRGBToLinear(); if (k) o.multiplyScalar(k); return o; }
     function patch(m, tag, defs, un, vert) {
       m.defines = Object.assign(m.defines || {}, defs || {});
@@ -320,9 +337,9 @@
     this.get = function (it, how, tint, lam) {
       var n = matName(it), m = it.m, key = n + it.c + how + (m.alpha || '') + (how === 'xray' ? m.shellAlpha || '' : '') + (tint ? tint.c + '/' + tint.k : '') + (m.decal || '') + (m.emit || '') + (m.solid ? 's' : '') + (m.ds ? 'd' : ''), M = pool[key];
       if (M) return M;
-      if (n === 'arc') { M = new T.MeshBasicMaterial({ color: lin(m.arcCol || 0xcfc4ff, 2.2), transparent: true, opacity: 0.95, blending: T.AdditiveBlending, depthWrite: false }); patch(M, 'arc', null, { hvB: self.un.hvB }, true); M.toneMapped = false; return pool[key] = M; }
+      if (n === 'arc') { M = new T.MeshBasicMaterial({ color: lin(0xffffff), transparent: true, opacity: 0.95, depthWrite: false }); patch(M, 'arc', null, { hvB: self.un.hvB }, true); M.toneMapped = false; self.arcs.push(M); self.arcTheme(); return pool[key] = M; }
       if (n === 'glow') { M = new T.MeshBasicMaterial({ color: lin(it.c, m.emit || 1.6) }); return pool[key] = M; }
-      if (m.decal) { M = new T.MeshStandardMaterial({ map: decalTexture(m.dd, m.da), roughness: 0.6, metalness: 0, envMapIntensity: 0.6, transparent: !m.dd.bg, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); if (m.dd.glow) { M.emissive = new T.Color(1, 1, 1); M.emissiveMap = M.map; M.emissiveIntensity = m.dd.glow; } return pool[key] = M; }
+      if (m.decal) { M = new T.MeshStandardMaterial({ map: decalTexture(m.dd, m.da), roughness: 0.6, metalness: 0, envMapIntensity: 0.6, transparent: !m.dd.bg, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); if (how === 'cut') M.clippingPlanes = [plane]; if (m.dd.glow) { M.emissive = new T.Color(1, 1, 1); M.emissiveMap = M.map; M.emissiveIntensity = m.dd.glow; } return pool[key] = M; }
       var P = PBR[n] || PBR.plastic, c = lin(it.c, P[3]);
       M = new T.MeshStandardMaterial({ color: c, metalness: P[0], roughness: P[1], envMapIntensity: P[2], side: m.ds ? T.DoubleSide : T.FrontSide });
       if (tint) { var volt = tint.c[0] === 240 && tint.c[1] === 153, tc = lin(volt ? 0xff7426 : (tint.c[0] << 16) | (tint.c[1] << 8) | tint.c[2]); M.color.lerp(tc, tint.k * (volt ? 0.85 : 1)); M.emissive.copy(tc).multiplyScalar(tint.k * 0.5); M.metalness *= 1 - tint.k * 0.6; }
@@ -330,7 +347,7 @@
       var defs = {}, un = {}, tag = '', vb = false;
       if (n === 'core' || lam) { defs.HV_LAM = m.lam === 'x' ? 1 : m.lam === 'y' ? 2 : 3; un.hvN = { value: m.lamN || self.lamN || 30 }; tag += 'L' + defs.HV_LAM; }
       if (how === 'xray') { M.transparent = true; M.depthWrite = false; defs.HV_XRAY = 1; un.hvA = { value: (m.shellAlpha || 0.12) * 0.55 }; un.hvE = { value: 0.5 }; tag += 'X'; M.side = T.FrontSide; }
-      else if (how === 'cut') { M.side = T.DoubleSide; M.clippingPlanes = [plane]; if (m.solid) { defs.HV_CAP = 1; un.hvC = { value: lin(it.c).lerp(new T.Color(1, 1, 1), 0.28) }; un.hvP = self.un.hvP; tag += 'C'; } }
+      else if (how === 'cut') { if (m.shell) M.side = T.DoubleSide; M.clippingPlanes = [plane]; if (m.solid) { defs.HV_CAP = 1; un.hvC = { value: lin(it.c).lerp(new T.Color(1, 1, 1), 0.28) }; un.hvP = self.un.hvP; tag += 'C'; } }
       else if (m.alpha) { M.transparent = true; M.opacity = m.alpha; M.depthWrite = false; }
       patch(M, tag || 'n', defs, un, vb);
       return pool[key] = M;
@@ -373,6 +390,9 @@
     /* 床のぼんやりした影 */
     var bc = document.createElement('canvas'); bc.width = bc.height = 128; var bx = bc.getContext('2d'), gr = bx.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(8,18,30,.62)'); gr.addColorStop(0.45, 'rgba(8,18,30,.3)'); gr.addColorStop(1, 'rgba(8,18,30,0)'); bx.fillStyle = gr; bx.fillRect(0, 0, 128, 128);
     var blob = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: new T.CanvasTexture(bc), transparent: true, depthWrite: false })); blob.rotation.x = -Math.PI / 2; blob.renderOrder = -2; floor.renderOrder = -1; scene.add(blob);
+    /* アークのまわりの光 */
+    var gc = document.createElement('canvas'); gc.width = gc.height = 64; var gx = gc.getContext('2d'), gg = gx.createRadialGradient(32, 32, 2, 32, 32, 32); gg.addColorStop(0, 'rgba(255,255,255,.95)'); gg.addColorStop(0.25, 'rgba(255,255,255,.5)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); gx.fillStyle = gg; gx.fillRect(0, 0, 64, 64);
+    var glow = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(gc), transparent: true, depthWrite: false, depthTest: false, opacity: 0.8 })), glows = [glow]; glow.renderOrder = 7; glow.visible = false; scene.add(glow);
     /* 粒 */
     var MAXD = 700, dotG = new T.SphereBufferGeometry(1, 10, 8), coneG = new T.ConeBufferGeometry(1, 2.3, 12);
     function inst(g, m) { var o = new T.InstancedMesh(g, m, MAXD); o.instanceMatrix.setUsage(T.DynamicDrawUsage); o.frustumCulled = false; o.count = 0; fx.add(o); return o; }
@@ -418,8 +438,8 @@
         s.it = it; s.mesh.matrix.copy(it.mx);
         if (it.ctr) s.ctr = it.ctr; else { s.mesh.geometry.boundingBox.getCenter(v).applyMatrix4(it.mx); s.ctr = [v.x, v.y, v.z]; }
         if (S.mode === 'exp' && S.ex > 0) { var o = exOf(it, s.ctr); if (!o) { n--; s.mesh.visible = false; return; } s.off = mul(o, ease(S.ex)); s.mesh.matrix.premultiply(m4.makeTranslation(s.off[0], s.off[1], s.off[2])); s.ctr = add(s.ctr, s.off); } else s.off = null;
-        var how = m.shell && (S.mode === 'int' || S.mode === 'op' || S.mode === 'wire') ? (S.cut && S.mode === 'int' ? 'cut' : 'xray') : 'solid';
-        var tn = model.tint ? model.tint(m, S.vis || S.st, bm[S.mode]) : null;
+        var how = m.shell && (S.mode === 'int' || S.mode === 'op' || S.mode === 'wire') ? (S.cut && S.mode === 'int' ? 'cut' : 'xray') : S.cut && S.mode === 'int' && m.layer === 'ext-only' ? 'cut' : 'solid';
+        var tn = model.tint && S.mode !== 'exp' ? model.tint(m, S.vis || S.st, bm[S.mode]) : null;
         s.mesh.material = mats.get(it, how, tn); s.how = how;
         s.arc = matName(it) === 'arc'; if (s.arc) arcs.push(s);
         s.mesh.castShadow = how !== 'xray' && !s.arc && !m.alpha && !m.decal; s.mesh.receiveShadow = !s.arc && how !== 'xray';
@@ -487,7 +507,7 @@
     };
     self.theme = function (d) {
       if (d === dark) return; dark = d; var k = d ? 'd' : 'l'; scene.environment = envs[k] || (envs[k] = studioEnv(renderer, d));
-      key.intensity = d ? 1.25 : 1.55; rim.intensity = d ? 1.1 : 0.5; floor.material.opacity = d ? 0.5 : 0.26; blob.material.opacity = d ? 0.9 : 0.55; renderer.toneMappingExposure = d ? 0.98 : 1.0; S.dirty = true;
+      key.intensity = d ? 1.25 : 1.55; rim.intensity = d ? 1.1 : 0.5; floor.material.opacity = d ? 0.5 : 0.26; blob.material.opacity = d ? 0.9 : 0.55; renderer.toneMappingExposure = d ? 0.98 : 1.0; mats.dark = d; mats.arcTheme(); glow.material.color.set(d ? 0xb9a2ff : 0x9b6bff); glow.material.blending = d ? T.AdditiveBlending : T.NormalBlending; glow.material.needsUpdate = true; S.dirty = true;
     };
     var lastT = 0;
     self.particles = function (t, dd) {
@@ -503,7 +523,10 @@
     self.moving = function () { return !!((self.flows && self.flows.length) || self.nfx || (self.arcs && self.arcs.length) || S.hi || S.sel); };
     self.render = function (t) {
       place(); lastT = S.reduce ? t * 0.35 : t; self.particles(lastT);
-      if (self.arcs && self.arcs.length) { var a = self.arcs[0].ctr, f = 0.7 + 0.3 * Math.sin(t * 47) * Math.sin(t * 31); arcL.position.set(a[0], a[1], a[2]); arcL.intensity = 1.6 * f; arcL.distance = R0 * 2.4; self.arcs.forEach(function (s) { s.mesh.material.opacity = 0.75 + 0.25 * f; }); } else arcL.intensity = 0;
+      var na = self.arcs ? self.arcs.length : 0, fl = 0.7 + 0.3 * Math.sin(t * 47) * Math.sin(t * 31), gi = 0;
+      if (na) { var a = self.arcs[0].ctr; arcL.position.set(a[0], a[1], a[2]); arcL.intensity = 1.6 * fl; arcL.distance = R0 * 2.4; mats.arcs.forEach(function (M) { M.opacity = 0.75 + 0.25 * fl; }); } else arcL.intensity = 0;
+      for (; gi < na && gi < 6; gi++) { var sp = glows[gi]; if (!sp) { sp = glows[gi] = new T.Sprite(glow.material); sp.renderOrder = 7; scene.add(sp); } var bs = self.arcs[gi].mesh.geometry.boundingSphere, c0 = self.arcs[gi].ctr, sc = Math.max(R0 * 0.16, bs.radius * 1.5) * (0.85 + 0.3 * fl); sp.position.set(c0[0], c0[1], c0[2]); sp.scale.set(sc, sc, 1); sp.visible = true; }
+      for (; gi < glows.length; gi++) glows[gi].visible = false;
       mats.over.opacity = 0.18 + 0.1 * Math.sin(t * 4);
       renderer.render(scene, cam); if (pip) drawPip();
     };
@@ -717,7 +740,7 @@
     var quiz = null;
     function startQuiz() {
       if (S.mode === 'op' || S.mode === 'wire') setMode('int');
-      select(null); var pool = order.filter(function (id) { return stage && stage.has(id); }); if (pool.length < 4) return;
+      select(null); function seen() { return order.filter(function (id) { return stage && stage.has(id); }); } var pool = seen(); if (pool.length < 4 && S.mode !== 'int') { setMode('int'); pool = seen(); } if (pool.length < 4) return;
       for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
       quiz = { q: pool.slice(0, Math.min(8, pool.length)), all: pool, i: 0, ok: 0 }; bQuiz.setAttribute('aria-pressed', 'true'); ask();
     }
