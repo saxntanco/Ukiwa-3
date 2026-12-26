@@ -9,8 +9,8 @@
 .hv .hv-tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
 .hv.dark .hv-tabs button[aria-pressed=true]{color:#062029}
 .hv-stage{border:1px solid var(--l);border-radius:18px;overflow:hidden;background:var(--pan)}
-.hv-canvas{position:relative;width:100%;height:min(600px,122vw);touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;cursor:grab;background:radial-gradient(120% 90% at 50% 34%,#fff 0,#eef3f7 42%,#ccd8e1 100%)}
-.hv[data-mode=op] .hv-canvas{height:min(600px,108vw)}
+.hv-canvas{position:relative;width:100%;height:min(620px,134vw,78vh);touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;cursor:grab;background:radial-gradient(120% 90% at 50% 34%,#fff 0,#eef3f7 42%,#ccd8e1 100%)}
+.hv[data-mode=op] .hv-canvas{height:min(600px,114vw,70vh)}
 .hv-canvas:active{cursor:grabbing}
 .hv.dark .hv-canvas{background:radial-gradient(120% 90% at 50% 36%,#2c405c 0,#172740 48%,#0a1424 100%)}
 .hv-canvas>canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
@@ -133,5 +133,34 @@ html.hv-lock,html.hv-lock body{overflow:hidden!important}
 .hv-evtab{width:100%;border-collapse:collapse;font-size:14px}
 .hv-evtab th,.hv-evtab td{padding:8px;border-bottom:1px solid var(--island-line-cbdbe4-100,#cbdce5);text-align:left;vertical-align:top}
 .hv-evtab th{font-weight:800}
-@media(max-width:560px){.hv .hv-tabs button{font-size:14px;padding:8px 0}.hv .hv-lb{font-size:11px;padding:1px 6px;border-radius:6px;max-width:62%}.hv .hv-lb.op{font-size:12px;padding:5px 9px}.hv-banner span{font-size:10px}.hv-cap{font-size:14px;padding:8px 12px}.hv-acts div{grid-template-columns:1fr 1fr}.hv-parts{grid-template-columns:1fr 1fr}}
-@media(min-width:1000px){.hv{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);gap:0 16px;align-items:start}.hv-tabs{grid-column:1/-1}.hv-main{position:sticky;top:10px}.hv-side{margin-top:0;max-height:none}.hv-parts{grid-template-columns:1fr 1fr}.hv.full{grid-template-rows:auto 1fr;padding:12px}.hv.full .hv-canvas{height:calc(100vh - 150px)}}
+.hv.sm .hv-tabs button{font-size:14px;padding:8px 0}.hv.sm .hv-lb{font-size:11px;padding:1px 6px;border-radius:6px;max-width:62%}.hv.sm .hv-lb.op{font-size:12px;padding:5px 9px}.hv.sm .hv-banner span{font-size:10px}.hv.sm .hv-cap{font-size:14px;padding:8px 12px}.hv.sm .hv-acts div{grid-template-columns:1fr 1fr}.hv.sm .hv-parts{grid-template-columns:1fr 1fr}
+.hv.two{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);gap:0 16px;align-items:start}.hv.two .hv-tabs{grid-column:1/-1}.hv.two .hv-main{position:sticky;top:10px}.hv.two .hv-side{margin-top:0;max-height:none}.hv.two .hv-parts{grid-template-columns:1fr 1fr}.hv.two.full{grid-template-rows:auto 1fr;padding:12px}.hv.two.full .hv-canvas{height:calc(100vh - 150px)}
+.hv.big .hv-canvas{height:575px}.hv.big[data-mode=op] .hv-canvas{height:510px}.hv.big.full .hv-canvas{height:600px}
+/* 触った部品の説明：立体の上に重ねるカード */
+.hv-canvas{transition:background-color .3s}
+.hv.focus .hv-banner,.hv.focus .hv-hint{opacity:0}.hv-banner{transition:opacity .25s}
+.hv-canvas .hv-info{position:absolute;left:8px;right:8px;bottom:8px;margin:0;padding:8px 12px 10px;border:1px solid var(--acc);border-radius:16px;background:rgba(255,255,255,.93);box-shadow:0 10px 30px rgba(16,40,60,.25);cursor:auto;touch-action:pan-y;user-select:text;-webkit-user-select:text;animation:hvup .32s cubic-bezier(.2,.8,.3,1)}
+.hv.dark .hv-canvas .hv-info{background:rgba(13,25,43,.93);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@supports (backdrop-filter:blur(8px)){.hv-canvas .hv-info{background:rgba(255,255,255,.84);backdrop-filter:blur(10px)}.hv.dark .hv-canvas .hv-info{background:rgba(13,25,43,.82)}}
+@keyframes hvup{from{transform:translateY(18px);opacity:0}}
+.hv-info.card .hd{margin:0 -4px 4px;gap:5px}
+.hv-info.card .no{white-space:nowrap}.hv .hv-info.card .nv{white-space:nowrap;padding:4px 10px;min-height:34px;font-size:12.5px;font-weight:700}
+.hv .hv-info.card .nv[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.hv.dark .hv-info.card .nv[aria-pressed=true]{color:#062029}
+.hv-info.card h3{font-size:18px;margin:0 0 5px}
+.hv-info.card .tb{display:flex;gap:5px;margin:0 0 6px}
+.hv .hv-info.card .tb button{border:0;border-radius:999px;background:var(--soft);color:var(--sub);font-size:12.5px;font-weight:800;padding:4px 11px;min-height:30px}
+.hv .hv-info.card .tb button[aria-pressed=true]{background:var(--acc);color:#fff}.hv.dark .hv-info.card .tb button[aria-pressed=true]{color:#062029}
+.hv .hv-info.card .tb button[data-tab=touch][aria-pressed=true]{background:var(--op);color:#fff}.hv .hv-info.card .tb button[data-tab=trouble][aria-pressed=true]{background:var(--ngb);color:#fff}.hv.dark .hv-info.card .tb button[data-tab=touch][aria-pressed=true]{color:#231600}
+.hv-info.card .role{margin:0;font-size:14.5px;line-height:1.7;min-height:3.4em;max-height:8.5em;overflow-y:auto}
+.hv-info.card .hv-do{margin:7px 0 0}.hv.sm[data-mode=op] .hv-info.card .role{min-height:0;max-height:6.8em}.hv.sm[data-mode=op] .hv-info.card .hv-do{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.hv.sm[data-mode=op] .hv-info.card .hv-do button{flex:0 0 auto}
+.hv-info.card.quiz .role{min-height:0}
+.hv-info .tbar{display:block;height:3px;border-radius:3px;background:var(--soft);margin:0 0 6px;overflow:hidden}.hv-info .tbar i{display:block;height:100%;width:0;background:var(--acc)}
+.hv:not(.nar) .hv-canvas .hv-info{left:auto;right:10px;top:10px;bottom:auto;width:min(320px,42%)}.hv:not(.nar) .hv-info.card .role{max-height:none}
+.hv .hv-map{position:absolute;box-sizing:border-box;border:2px solid var(--acc);border-radius:12px;background:transparent;padding:0;box-shadow:0 0 0 4px var(--pan),0 6px 16px rgba(10,30,50,.28);pointer-events:auto}
+.hv-map span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:5px;white-space:nowrap;background:var(--acc);color:#fff;font-size:11px;font-weight:800;line-height:1.4;padding:1px 8px;border-radius:999px}.hv.dark .hv-map span{color:#062029}
+.hv .hv-lb.lnk{border:1.5px dashed var(--acc);color:var(--acc);font-weight:700;background:var(--lbg)}
+.hv .hv-lb.hov{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.hv.focus .hv-lb.sel{font-size:14px;padding:4px 11px;border-radius:10px;box-shadow:0 4px 14px rgba(0,120,140,.35)}
+.hv .hv-tools button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:800}.hv.dark .hv-tools button.pri{color:#062029}
+@media(prefers-reduced-motion:reduce){.hv-canvas .hv-info{animation:none}}
+.hv .hv-info.card .x{padding:6px 5px}.hv.sm .hv-info.card .hd{gap:4px}.hv.sm .hv-info.card .nv{padding:4px 9px}

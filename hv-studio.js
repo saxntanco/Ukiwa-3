@@ -371,6 +371,64 @@
     p(3, 1.5, 9.6, 5, 5, 0.1, dark ? 1.4 : 1.7); p(-4, 0, -9.6, 2, 8, 0.1, 2.4, 0xeaf3ff); p(5, 3, -9.6, 3, 2, 0.1, 2);
     var pm = new T.PMREMGenerator(renderer), rt = pm.fromScene(s, 0.035); pm.dispose(); return rt.texture;
   }
+  /* ================= 注目の表現 =================
+     まわりを薄くし、選んだ部品だけを手前に描き直して、縁を光らせる。くぼみの影（AO）もここで重ねる */
+  var FS_V = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
+  function Focus(renderer, scene, cam, mats, plane) {
+    var fsc = new T.Scene(), fcam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new T.Mesh(new T.PlaneBufferGeometry(2, 2)), rtM = null, rtN = null, rtA = null, rtB = null, W = 1, H = 1, D = 1, aoKey = '', self = this;
+    quad.frustumCulled = false; fsc.add(quad); this.ao = true;
+    function mat(frag, un, bl) { return new T.ShaderMaterial(Object.assign({ vertexShader: FS_V, fragmentShader: frag, uniforms: un, depthTest: false, depthWrite: false, transparent: true, blending: T.NoBlending }, bl || {})); }
+    function full(m, rt) { quad.material = m; renderer.setRenderTarget(rt || null); renderer.render(fsc, fcam); }
+    var fade = mat('uniform float a;void main(){gl_FragColor=vec4(0.,0.,0.,a);}', { a: { value: 0 } }, { blending: T.CustomBlending, blendSrc: T.ZeroFactor, blendDst: T.OneMinusSrcAlphaFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneMinusSrcAlphaFactor });
+    var glow = mat('uniform sampler2D t;uniform vec2 px;uniform float k,sw,gl;uniform vec3 c,c2;uniform vec4 bb;varying vec2 u;void main(){float m=texture2D(t,u).r,a=0.,g=0.,e=0.;' +
+      'for(int i=0;i<16;i++){float q=float(i)*.3926991;vec2 d=vec2(cos(q),sin(q))*px;a=max(a,texture2D(t,u+d*2.3).r);e+=texture2D(t,u-d*2.).r;g+=texture2D(t,u+d*6.).r*.5+texture2D(t,u+d*12.).r*.32+texture2D(t,u+d*20.).r*.18;}' +
+      'g/=16.;e=1.-e/16.;float li=a*(1.-m),x=dot((u-bb.xy)/max(bb.zw,vec2(1e-3)),vec2(.5))-sw,s=exp(-x*x*150.)*m;' +
+      'float al=clamp(li*.98+g*(1.-m)*gl+m*e*.3+s*.34,0.,1.)*k;vec3 cc=mix(c,c2,clamp(s*1.6+m*e*.4,0.,.9));gl_FragColor=vec4(cc*al,al);}',
+      { t: { value: null }, px: { value: new T.Vector2() }, k: { value: 1 }, sw: { value: -1 }, gl: { value: 0.7 }, c: { value: new T.Color() }, c2: { value: new T.Color(1, 1, 1) }, bb: { value: new T.Vector4(0, 0, 1, 1) } }, { blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, blendSrcAlpha: T.OneFactor, blendDstAlpha: T.OneMinusSrcAlphaFactor });
+    var aoM = mat('uniform sampler2D n,d;uniform mat4 pi;uniform float rad,f,asp,st;varying vec2 u;vec3 P(vec2 q){vec4 p=pi*vec4(q*2.-1.,texture2D(d,q).r*2.-1.,1.);return p.xyz/p.w;}' +
+      'void main(){if(texture2D(d,u).r>=.99999){gl_FragColor=vec4(1.);return;}vec3 p=P(u),nn=normalize(texture2D(n,u).xyz*2.-1.);float an=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)*6.2832,pr=min(rad*f/max(.001,-p.z),.22),s=0.;' +
+      'for(int i=0;i<14;i++){float a=(float(i)+.5)/14.,th=an+a*21.;vec3 v=(P(u+vec2(cos(th)/asp,sin(th))*a*pr)-p)/rad;float vv=dot(v,v),q=max(1.-vv,0.);s+=q*q*q*max((dot(v,nn)-.03)/(vv+.02),0.);}' +
+      'gl_FragColor=vec4(vec3(clamp(1.-s/14.*st,0.,1.)),1.);}', { n: { value: null }, d: { value: null }, pi: { value: new T.Matrix4() }, rad: { value: 1 }, f: { value: 1 }, asp: { value: 1 }, st: { value: 2.5 } });
+    var blur = mat('uniform sampler2D t,d;uniform vec2 px;uniform float nr,fr;varying vec2 u;float Z(vec2 q){float z=texture2D(d,q).r*2.-1.;return 2.*nr*fr/(fr+nr-z*(fr-nr));}' +
+      'void main(){float z=Z(u),s=texture2D(t,u).r,w=1.;for(int i=1;i<5;i++){vec2 o=px*float(i);float k=exp(-float(i*i)*.09);vec2 a=u+o,b=u-o;float wa=k*step(abs(Z(a)-z),z*.012),wb=k*step(abs(Z(b)-z),z*.012);s+=texture2D(t,a).r*wa+texture2D(t,b).r*wb;w+=wa+wb;}gl_FragColor=vec4(vec3(s/w),1.);}', { t: { value: null }, d: { value: null }, px: { value: new T.Vector2() }, nr: { value: 1 }, fr: { value: 10 } });
+    var aoC = mat('uniform sampler2D t;varying vec2 u;void main(){float a=texture2D(t,u).r;gl_FragColor=vec4(mix(vec3(.16,.2,.27),vec3(1.),a),1.);}', { t: { value: null } }, { blending: T.CustomBlending, blendSrc: T.ZeroFactor, blendDst: T.SrcColorFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor });
+    var white = new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide, toneMapped: false }), whiteC = new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide, toneMapped: false, clippingPlanes: [plane] }), nrm = new T.MeshNormalMaterial(), nrmC = new T.MeshNormalMaterial({ side: T.DoubleSide, clippingPlanes: [plane] });
+    function tgt(w, h, depth, tex) { var r = new T.WebGLRenderTarget(w, h, { minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: !!depth, stencilBuffer: false }); if (tex) { r.depthTexture = new T.DepthTexture(w, h); r.depthTexture.type = T.UnsignedIntType; } return r; }
+    this.size = function (w, h, dpr) {
+      W = w; H = h; D = dpr; [rtM, rtN, rtA, rtB].forEach(function (r) { if (r) { if (r.depthTexture) r.depthTexture.dispose(); r.dispose(); } });
+      var mw = Math.max(2, Math.round(w * Math.min(dpr, 1.6))), mh = Math.max(2, Math.round(h * Math.min(dpr, 1.6))), aw = Math.max(2, Math.round(w * dpr * 0.6)), ah = Math.max(2, Math.round(h * dpr * 0.6));
+      rtM = tgt(mw, mh, false); aoKey = ''; if (self.ao && renderer.capabilities.isWebGL2) { rtN = tgt(aw, ah, true, true); rtA = tgt(aw, ah); rtB = tgt(aw, ah); } else rtN = rtA = rtB = null;
+      glow.uniforms.px.value.set(1 / w, 1 / h);
+    };
+    function swap(list, a, b, layer, rt) {
+      var old = list.map(function (s) { var m = s.mesh.material; s.mesh.material = s.how === 'cut' ? b : a; return m; }), lm = cam.layers.mask; cam.layers.set(layer); renderer.setRenderTarget(rt); renderer.clear(true, true, false); renderer.render(scene, cam); renderer.setRenderTarget(null); cam.layers.mask = lm; list.forEach(function (s, i) { s.mesh.material = old[i]; });
+    }
+    /* くぼみの影：視点か形が変わったときだけ計算し直す */
+    this.occlude = function (list, rad, ver) {
+      if (!rtN) return; var k = ver + ':' + cam.matrixWorld.elements.concat(cam.projectionMatrix.elements).map(function (x) { return x.toFixed(4); }).join();
+      renderer.autoClear = false;
+      if (k !== aoKey) {
+        aoKey = k; swap(list, nrm, nrmC, 3, rtN); var U = aoM.uniforms; U.n.value = rtN.texture; U.d.value = rtN.depthTexture; U.pi.value.copy(cam.projectionMatrixInverse); U.rad.value = rad; U.f.value = cam.projectionMatrix.elements[5] * 0.5; U.asp.value = W / H; full(aoM, rtA);
+        var B = blur.uniforms; B.d.value = rtN.depthTexture; B.nr.value = cam.near; B.fr.value = cam.far; B.t.value = rtA.texture; B.px.value.set(1 / rtN.width, 0); full(blur, rtB); B.t.value = rtB.texture; B.px.value.set(0, 1 / rtN.height); full(blur, rtA);
+        if (!self.okd) { self.okd = 1; var px4 = new Uint8Array(4); try { renderer.readRenderTargetPixels(rtA, 0, 0, 1, 1, px4); } catch (e) { px4[0] = 0; } if (px4[0] < 24) { self.ao = false; self.bad = true; rtN = null; renderer.autoClear = true; return; } }
+      }
+      aoC.uniforms.t.value = rtA.texture; full(aoC); renderer.autoClear = true;
+    };
+    /* 1段目＝まわり、2段目＝つながる相手、3段目＝選んだ部品 */
+    this.spot = function (k, hasLink, solo) {
+      if (k < 0.01) return; renderer.autoClear = false; var lm = cam.layers.mask;
+      fade.uniforms.a.value = solo ? k : k * (hasLink ? 0.74 : 0.86); full(fade);
+      if (hasLink && !solo) { renderer.clearDepth(); cam.layers.set(2); renderer.render(scene, cam); fade.uniforms.a.value = k * 0.52; full(fade); }
+      renderer.clearDepth(); cam.layers.set(1); renderer.render(scene, cam); cam.layers.mask = lm; renderer.autoClear = true;
+    };
+    this.outline = function (list, box, k, sweep, dark) {
+      if (k < 0.01 || !list.length || !box) return; var U = glow.uniforms; renderer.autoClear = false; swap(list, white, whiteC, 1, rtM);
+      U.t.value = rtM.texture; U.k.value = k; U.sw.value = sweep; U.gl.value = dark ? 0.95 : 0.62; U.c.value.set(dark ? 0x35e6ff : 0x00a7c4); U.bb.value.set(box[0] / W, 1 - (box[1] + box[3]) / H, box[2] / W, box[3] / H);
+      var x = Math.max(0, box[0] - 24), y = Math.max(0, box[1] - 24), x1 = Math.min(W, box[0] + box[2] + 24), y1 = Math.min(H, box[1] + box[3] + 24); if (x1 > x && y1 > y) { renderer.setScissorTest(true); renderer.setScissor(x, H - y1, x1 - x, y1 - y); full(glow); renderer.setScissorTest(false); }
+      renderer.autoClear = true;
+    };
+  }
+
 
   /* ================= 立体の舞台 ================= */
   var FOV = 26;
@@ -398,6 +456,7 @@
     function inst(g, m) { var o = new T.InstancedMesh(g, m, MAXD); o.instanceMatrix.setUsage(T.DynamicDrawUsage); o.frustumCulled = false; o.count = 0; fx.add(o); return o; }
     var iDot = inst(dotG, mats.dot), iDotB = inst(dotG, mats.bad), iCone = inst(coneG, mats.dot), iConeB = inst(coneG, mats.bad), iFx = inst(coneG, mats.cone), fluxM = [];
 
+    var foc = new Focus(renderer, scene, cam, mats, plane), F = { main: [], link: [], solid: [], ver: 0 }; [key, rim, amb, arcL].forEach(function (l) { l.layers.enableAll(); }); over.visible = false;
     var slots = [], overs = [], fixed = {}, G = null, R0 = 1, bounds = new T.Box3(), box0 = new T.Box3(), v = new T.Vector3(), v2 = new T.Vector3(), m4 = new T.Matrix4(), q4 = new T.Quaternion(), up = new T.Vector3(0, 1, 0), one = new T.Vector3();
     self.cv = cv; self.cam = cam; self.S = S; self.mats = mats; self.renderer = renderer;
 
@@ -461,15 +520,35 @@
       if (S.mode === 'op' && !(self.flows.length || self.nfx)) self.particles(0);
       self.hi(); renderer.shadowMap.needsUpdate = true; S.dirty = true;
     };
-    /* 選んだ部品を縁どる */
+    /* 選んだ部品（とつながる相手）を集める */
     self.hi = function () {
-      var k = 0, id = S.hi || S.sel;
-      if (id) for (var i = 0; i < self.n; i++) {
-        var s = slots[i]; if (!s.m || s.m.part !== id || s.arc) continue;
-        [mats.over, mats.line].forEach(function (mt) { var o = overs[k]; if (!o) { o = overs[k] = new T.Mesh(); o.matrixAutoUpdate = false; over.add(o); } k++; o.geometry = s.mesh.geometry; o.matrix.copy(s.mesh.matrix); o.matrixWorldNeedsUpdate = true; o.material = mt; o.renderOrder = mt === mats.over ? 20 : 19; o.visible = !(mt === mats.line && (s.how === 'cut' || s.m.decal)); });
+      var k = 0, id = S.hi || S.sel || S.hov, lk = S.sel && !S.hi ? S.links || [] : []; F.main = []; F.link = []; F.solid = []; F.ver++;
+      for (var i = 0; i < self.n; i++) {
+        var s = slots[i], ma = 1; if (!s.m) continue;
+        if (!s.arc && s.how !== 'xray' && !s.m.alpha && !s.m.decal) { ma |= 8; F.solid.push(s); }
+        if (id && s.m.part === id && !s.arc) { ma |= 2; F.main.push(s); } else if (s.m.part && lk.indexOf(s.m.part) >= 0 && !s.arc) { ma |= 4; F.link.push(s); }
+        s.mesh.layers.mask = ma;
+        if (ma & 2) [mats.over, mats.line].forEach(function (mt) { var o = overs[k]; if (!o) { o = overs[k] = new T.Mesh(); o.matrixAutoUpdate = false; over.add(o); } k++; o.geometry = s.mesh.geometry; o.matrix.copy(s.mesh.matrix); o.matrixWorldNeedsUpdate = true; o.material = mt; o.renderOrder = mt === mats.over ? 20 : 19; o.visible = !(mt === mats.line && (s.how === 'cut' || s.m.decal)); });
       }
       for (; k < overs.length; k++) overs[k].visible = false; S.dirty = true;
     };
+    /* 部品のかたまりの大きさ */
+    self.partBox = function (id) {
+      var b = new T.Box3(), all = new T.Box3(), i, s;
+      for (i = 0; i < self.n; i++) { s = slots[i]; if (!s.m || s.m.part !== id || s.arc) continue; var g = s.mesh.geometry.boundingBox.clone().applyMatrix4(s.mesh.matrix); all.union(g); if (!s.m.nofit && !s.m.nolabel) b.union(g); }
+      if (b.isEmpty()) b = all; return b.isEmpty() ? null : b;
+    };
+    self.screenBox = function (b) { var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (var i = 0; i < 8; i++) { var p = self.project([i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z]); x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } return [x0, y0, x1 - x0, y1 - y0]; };
+    self.ang = function (b) { return b.getSize(v).length() / (2 * self.r); };
+    /* その部品がいちばん見やすい向きを選ぶ：広く見える・外側から見る・いまの向きから近い */
+    self.bestView = function (id) {
+      var b = self.partBox(id); if (!b) return null; var c = b.getCenter(new T.Vector3()), z = b.getSize(new T.Vector3()), o = [c.x - self.ctr[0], 0, c.z - self.ctr[2]], ol = len(o) / self.r, od = norm(o), best = null, mx = 1e-9, L = [];
+      for (var i = 0; i < 16; i++) [0.12, 0.34, 0.62].forEach(function (p) { var y = S.yaw + (i - 8) * Math.PI / 8, d = [-Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p)], a = Math.abs(d[0]) * z.y * z.z + Math.abs(d[1]) * z.x * z.z + Math.abs(d[2]) * z.x * z.y; mx = Math.max(mx, a); L.push({ y: y, p: p, a: a, o: dot(d, od) * Math.min(1, ol * 2.2), t: Math.abs(i - 8) / 8 }); });
+      L.forEach(function (q) { q.v = q.a / mx * 0.8 + q.o * 0.75 - q.t * 0.62 - Math.abs(q.p - 0.26) * 0.55; if (!best || q.v > best.v) best = q; });
+      return { yaw: best.y, pitch: best.p, target: [c.x, c.y, c.z], box: b };
+    };
+    /* その見かたで出てくる部品 */
+    self.partsIn = function (mode) { var g = new Builder(R0, fixed), o = {}; model.build(g, S.st, mode); g.items.forEach(function (it) { var m = it.m; if (!m.part || m.nolabel || (mode === 'ext' && m.layer === 'int') || (mode !== 'ext' && m.layer === 'ext-only') || (m.modes && m.modes.indexOf(mode) < 0)) return; o[m.part] = 1; }); return o; };
     self.setBounds = function () {
       bounds.makeEmpty();
       for (var i = 0; i < self.n; i++) { var s = slots[i]; if (s.arc || s.m.nofit) continue; bounds.union(s.mesh.geometry.boundingBox.clone().applyMatrix4(s.mesh.matrix)); }
@@ -481,9 +560,9 @@
       renderer.shadowMap.needsUpdate = true;
     };
     /* この向きで全体が入る距離 */
-    self.fitDist = function (yaw, pitch, fx0, fy0) {
-      var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), ty = Math.tan(FOV * Math.PI / 360), tx = ty * W / H, d = 0, b = bounds;
-      for (var i = 0; i < 8; i++) { var x = (i & 1 ? b.max.x : b.min.x) - S.target[0], y = (i & 2 ? b.max.y : b.min.y) - S.target[1], z = (i & 4 ? b.max.z : b.min.z) - S.target[2], x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp; d = Math.max(d, z2 + Math.abs(x1) / (tx * fx0), z2 + Math.abs(y1) / (ty * fy0)); }
+    self.fitDist = function (yaw, pitch, fx0, fy0, bx, tg, as) {
+      var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), ty = Math.tan(FOV * Math.PI / 360), tx = ty * (as || W / H), d = 0, b = bx || bounds, q = tg || S.target;
+      for (var i = 0; i < 8; i++) { var x = (i & 1 ? b.max.x : b.min.x) - q[0], y = (i & 2 ? b.max.y : b.min.y) - q[1], z = (i & 4 ? b.max.z : b.min.z) - q[2], x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp; d = Math.max(d, z2 + Math.abs(x1) / (tx * fx0), z2 + Math.abs(y1) / (ty * fy0)); }
       return Math.max(d, R0 * 0.4);
     };
     var right = [1, 0, 0], upv = [0, 1, 0], fwd = [0, 0, 1];
@@ -492,7 +571,7 @@
       right = [cy, 0, sy]; fwd = [-sy * cp, sp, cy * cp]; upv = [sy * sp, cp, -cy * sp];
       var c = add(S.target, mul(fwd, S.dist));
       cam.position.set(c[0], c[1], c[2]); cam.up.set(upv[0], upv[1], upv[2]); cam.lookAt(S.target[0], S.target[1], S.target[2]);
-      cam.near = Math.max(R0 * 0.02, S.dist - (self.r || R0) * 4); cam.far = S.dist + (self.r || R0) * 8; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+      cam.near = Math.max(R0 * 0.02, S.dist - (self.r || R0) * 4); cam.far = S.dist + (self.r || R0) * 8; if (S.lx || S.ly) cam.setViewOffset(W, H, S.lx, S.ly, W, H); else { if (cam.view) cam.clearViewOffset(); cam.updateProjectionMatrix(); } cam.updateMatrixWorld();
       if (S.cut) { var n = [sy, 0, -cy], o = S.cutPos * R0; plane.normal.set(n[0], 0, n[2]); var cr = S.cutRef || [(box0.min.x + box0.max.x) / 2, 0, (box0.min.z + box0.max.z) / 2]; plane.constant = -(n[0] * cr[0] + n[2] * cr[2]) + o; }
     }
     self.pan = function (dx, dy) { var k = 2 * S.dist * Math.tan(FOV * Math.PI / 360) / H; S.target = add(S.target, add(mul(right, -dx * k), mul(upv, dy * k))); };
@@ -502,8 +581,8 @@
     self.lowres = false;
     self.resize = function () {
       var w = cwrap.clientWidth, h = cwrap.clientHeight; if (!w || !h) return false;
-      W = w; H = h; var dpr = Math.min(window.devicePixelRatio || 1, 2); if (self.lowres) dpr = Math.min(dpr, 1.15);
-      renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); cam.aspect = W / H; mats.outline.value.set(3.4 / W, 3.4 / H); mats.un.hvP.value = 7 * dpr; S.dirty = true; return true;
+      W = w; H = h; var dpr = S.dpr || Math.min(window.devicePixelRatio || 1, 2); if (self.lowres) dpr = Math.min(dpr, S.dpr ? 1.4 : 1.15);
+      renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); cam.aspect = W / H; mats.outline.value.set(3.4 / W, 3.4 / H); mats.un.hvP.value = 7 * dpr; foc.ao = !self.lowres && !window.__hvnoao && !foc.bad; foc.size(W, H, dpr); S.dirty = true; return true;
     };
     self.theme = function (d) {
       if (d === dark) return; dark = d; var k = d ? 'd' : 'l'; scene.environment = envs[k] || (envs[k] = studioEnv(renderer, d));
@@ -520,15 +599,17 @@
       for (var j = 0; j < self.nfx; j++) { var M = fluxM[j], f = M.f, dir = f.rev ? -1 : 1, o = t * f.sp * R0 * 0.5 / f.a.L; M.mesh.material.uniforms.t.value = dir * o * M.rep; for (var k = 0; k < 4; k++) { var u = (((k / 4 + dir * o) % 1) + 1) % 1, p = f.a.at(u), q = f.a.at((u + eps) % 1); nf = put(iFx, nf, p, mul(norm(sub(q, p)), dir), sz * (0.9 + f.w * 0.22)); } }
       [[iDot, nd[0]], [iDotB, nd[1]], [iCone, nc[0]], [iConeB, nc[1]], [iFx, nf]].forEach(function (a) { a[0].count = a[1]; a[0].instanceMatrix.needsUpdate = true; });
     };
-    self.moving = function () { return !!((self.flows && self.flows.length) || self.nfx || (self.arcs && self.arcs.length) || S.hi || S.sel); };
+    self.moving = function () { return !!((self.flows && self.flows.length) || self.nfx || (self.arcs && self.arcs.length) || S.hi || (S.sel && (S.lock < 6 || S.solo))); };
     self.render = function (t) {
       place(); lastT = S.reduce ? t * 0.35 : t; self.particles(lastT);
       var na = self.arcs ? self.arcs.length : 0, fl = 0.7 + 0.3 * Math.sin(t * 47) * Math.sin(t * 31), gi = 0;
       if (na) { var a = self.arcs[0].ctr; arcL.position.set(a[0], a[1], a[2]); arcL.intensity = 1.6 * fl; arcL.distance = R0 * 2.4; mats.arcs.forEach(function (M) { M.opacity = 0.75 + 0.25 * fl; }); } else arcL.intensity = 0;
       for (; gi < na && gi < 6; gi++) { var sp = glows[gi]; if (!sp) { sp = glows[gi] = new T.Sprite(glow.material); sp.renderOrder = 7; scene.add(sp); } var bs = self.arcs[gi].mesh.geometry.boundingSphere, c0 = self.arcs[gi].ctr, sc = Math.max(R0 * 0.16, bs.radius * 1.5) * (0.85 + 0.3 * fl); sp.position.set(c0[0], c0[1], c0[2]); sp.scale.set(sc, sc, 1); sp.visible = true; }
       for (; gi < glows.length; gi++) glows[gi].visible = false;
-      mats.over.opacity = 0.18 + 0.1 * Math.sin(t * 4);
-      renderer.render(scene, cam); if (pip) drawPip();
+      over.visible = false; renderer.render(scene, cam); if (foc.ao && self.n) foc.occlude(F.solid, R0 * 0.085, F.ver);
+      var id = S.hi || S.sel || S.hov, bx = id ? self.partBox(id) : null; self.sb = bx ? self.screenBox(bx) : null; self.sbc = bx ? bx.getCenter(new T.Vector3()) : null;
+      foc.spot(S.fo, F.link.length > 0, S.solo); if (id && self.sb) { var sw = S.reduce ? -1 : (S.lock * 0.62) % 1.7 - 0.35; foc.outline(F.main, self.sb, S.sel || S.hi ? Math.max(0.35, Math.min(1, S.fo * 1.6)) : 0.75, sw, dark); }
+      if (pip) drawPip();
     };
     /* 手元カメラ：いま動いている部品を、右上の小窓に大きく映す */
     var cam2 = new T.PerspectiveCamera(FOV, 1, 0.1, 100), pip = null;
@@ -540,16 +621,17 @@
       for (i = 0; i < self.n; i++) { s = slots[i]; if (s.m && s.m.part === part && s.m.ph === a.m.ph && !s.m.nolabel && !s.m.nofit && !s.arc) bb.union(s.mesh.geometry.boundingBox.clone().applyMatrix4(s.mesh.matrix)); }
       if (bb.isEmpty()) { pip = null; return; }
       bb.getCenter(v); var t = [v.x, v.y, v.z], r = clamp(bb.getSize(v).length() / 2, R0 * 0.1, R0 * 0.5), d = r * 5.2;
-      if (pip && !S.reduce) { t = add(mul(pip.t, 0.72), mul(t, 0.28)); d = pip.d * 0.72 + d * 0.28; } pip = { t: t, d: d, b: box, r: r };
+      if (pip && !pip.map && !S.reduce) { t = add(mul(pip.t, 0.72), mul(t, 0.28)); d = pip.d * 0.72 + d * 0.28; } pip = { t: t, d: d, b: box, r: r };
     };
+    self.map = function (box) { var y = S.target; S.target = self.ctr; var d = self.fitDist(S.yaw, S.pitch, 0.95, 0.9, null, self.ctr, box[2] / box[3]); S.target = y; pip = { t: self.ctr, d: d, b: box, r: self.r * 3, map: 1 }; };
     function drawPip() {
-      var b = pip.b, c = add(pip.t, mul(fwd, pip.d)); cam2.position.set(c[0], c[1], c[2]); cam2.up.copy(cam.up); cam2.lookAt(pip.t[0], pip.t[1], pip.t[2]); cam2.aspect = b[2] / b[3]; cam2.near = Math.max(pip.d * 0.1, pip.d - pip.r * 1.25); cam2.far = pip.d * 8; cam2.updateProjectionMatrix(); cam2.updateMatrixWorld();
-      renderer.setScissorTest(true); renderer.setScissor(b[0], H - b[1] - b[3], b[2], b[3]); renderer.setViewport(b[0], H - b[1] - b[3], b[2], b[3]); renderer.setClearColor(dark ? 0x1a2a42 : 0xf7fafc, 1); renderer.autoClear = true; var old = floor.visible; floor.visible = blob.visible = false; self.particles(lastT, pip.d * 1.15); renderer.render(scene, cam2); floor.visible = blob.visible = old;
+      var b = pip.b, c = add(pip.t, mul(fwd, pip.d)); cam2.position.set(c[0], c[1], c[2]); cam2.up.copy(cam.up); cam2.lookAt(pip.t[0], pip.t[1], pip.t[2]); cam2.aspect = b[2] / b[3]; cam2.near = Math.max(pip.d * 0.1, pip.d - pip.r * 1.25); cam2.far = pip.d * 8; cam2.updateProjectionMatrix(); cam2.updateMatrixWorld(); self.mapPt = null; if (pip.map && self.sbc) { v.copy(self.sbc).project(cam2); self.mapPt = [b[0] + (v.x + 1) * b[2] / 2, b[1] + (1 - v.y) * b[3] / 2]; }
+      renderer.setScissorTest(true); renderer.setScissor(b[0], H - b[1] - b[3], b[2], b[3]); renderer.setViewport(b[0], H - b[1] - b[3], b[2], b[3]); renderer.setClearColor(dark ? 0x1a2a42 : 0xf7fafc, 1); renderer.autoClear = true; var old = floor.visible; floor.visible = blob.visible = false; over.visible = true; mats.over.opacity = pip.map ? 0.85 : 0.16; var fv = fx.visible; if (pip.map) { fx.visible = false; mats.outline.value.set(3.2 / b[2], 3.2 / b[3]); } self.particles(lastT, pip.d * 1.15); renderer.render(scene, cam2); floor.visible = blob.visible = old; over.visible = false; fx.visible = fv; mats.outline.value.set(3.4 / W, 3.4 / H);
       renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); renderer.setClearColor(0, 0);
     }
     var ray = new T.Raycaster();
-    self.pick = function (x, y) {
-      var best = null, tries = [[0, 0], [7, 0], [-7, 0], [0, 7], [0, -7], [5, 5], [-5, -5]];
+    self.pick = function (x, y, one) {
+      var best = null, tries = one ? [[0, 0]] : [[0, 0], [7, 0], [-7, 0], [0, 7], [0, -7], [5, 5], [-5, -5]];
       for (var k = 0; k < tries.length && !best; k++) {
         ray.setFromCamera({ x: (x + tries[k][0]) / W * 2 - 1, y: 1 - (y + tries[k][1]) / H * 2 }, cam);
         var L = []; for (var i = 0; i < self.n; i++) { var s = slots[i]; if (!s.m || !s.m.part || s.m.nopick || s.arc || s.how === 'xray' || (s.m.alpha && s.m.alpha < 0.3)) continue; L.push(s.mesh); s.mesh.userData.s = s; }
@@ -558,14 +640,29 @@
       }
       return best;
     };
+    /* 名前の線の先が、部品の形の上に来るように直す（輪の穴や、離れた2つのあいだを指さない） */
+    var tm = new T.Mesh(undefined, new T.MeshBasicMaterial({ side: T.DoubleSide })), AX = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+    function onBody(s) {
+      var g = s.mesh.geometry, u = g.userData; if (u.hvAt === undefined) {
+        var c = g.boundingBox.getCenter(new T.Vector3()); u.hvAt = null; tm.geometry = g; var ok = AX.every(function (a) { return [1, -1].every(function (k) { ray.set(c, v.set(a[0] * k, a[1] * k, a[2] * k)); return ray.intersectObject(tm, false).length > 0; }); });
+        if (!ok) { var P = g.attributes.position, bi = 0, bd = 1e18; for (var i = 0; i < P.count; i++) { var x = P.getX(i) - c.x, y = P.getY(i) - c.y, z = P.getZ(i) - c.z, d = x * x + y * y + z * z; if (d < bd) { bd = d; bi = i; } } u.hvAt = [P.getX(bi), P.getY(bi), P.getZ(bi)]; }
+      }
+      if (!u.hvAt) return s.ctr; v.set(u.hvAt[0], u.hvAt[1], u.hvAt[2]).applyMatrix4(s.mesh.matrix); return [v.x, v.y, v.z];
+    }
     /* 部品の代表点：名前の線を結ぶ先 */
     self.anchor = function (part, near) {
       var best = null, bd = 1e9, ex = S.mode === 'exp', mo = 0; if (ex) for (var j = 0; j < self.n; j++) if (slots[j].m && slots[j].m.part === part && slots[j].off) mo = Math.max(mo, len(slots[j].off));
       for (var i = 0; i < self.n; i++) { var s = slots[i]; if (!s.m || s.m.part !== part || s.arc || s.m.nolabel || (mo > 0 && len(s.off || [0, 0, 0]) < mo * 0.98)) continue; var c = s.off ? sub(s.ctr, s.off) : s.ctr, d = near ? len(sub(c, near)) : -s.mesh.geometry.boundingSphere.radius; if (d < bd) { bd = d; best = s; } }
-      return best ? best.ctr : null;
+      return best ? onBody(best) : null;
+    };
+    /* 部品が決まっていない名前（U相など）は、指している場所にいちばん近い部品を選ぶ */
+    self.near = function (p) { var best = null, bd = 1e9; v2.set(p[0], p[1], p[2]); for (var i = 0; i < self.n; i++) { var s = slots[i]; if (!s.m || !s.m.part || s.arc || s.m.nopick) continue; var b = s.mesh.geometry.boundingBox.clone().applyMatrix4(s.mesh.matrix), d = b.distanceToPoint(v2) + b.getSize(v).length() * 0.02; if (d < bd) { bd = d; best = s.m.part; } } return best; };
+    self.snap = function (p, part) {
+      var b = null, bd = 1e18, inv = new T.Matrix4(); for (var i = 0; i < self.n; i++) { var s = slots[i]; if (!s.m || s.m.part !== part || s.arc) continue; var P = s.mesh.geometry.attributes.position; inv.copy(s.mesh.matrix).invert(); v.set(p[0], p[1], p[2]).applyMatrix4(inv); for (var j = 0, st = P.count > 6000 ? 3 : 1; j < P.count; j += st) { var x = P.getX(j) - v.x, y = P.getY(j) - v.y, z = P.getZ(j) - v.z, d = x * x + y * y + z * z; if (d < bd) { bd = d; b = [P.getX(j), P.getY(j), P.getZ(j), s]; } } }
+      if (!b) return p; v.set(b[0], b[1], b[2]).applyMatrix4(b[3].mesh.matrix); return [v.x, v.y, v.z];
     };
     self.has = function (part) { for (var i = 0; i < self.n; i++) if (slots[i].m && slots[i].m.part === part) return true; return false; };
-    self.count = function () { return { mesh: self.n, tri: renderer.info.render.triangles, calls: renderer.info.render.calls }; };
+    self.count = function () { return { ao: foc.ao, mesh: self.n, tri: renderer.info.render.triangles, calls: renderer.info.render.calls }; };
     cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); ui.lost(); });
   }
 
@@ -575,26 +672,35 @@
   function short(n) { return n.replace(/（.*$/, ''); }
 
   function mount(root, model) {
-    var S = { mode: 'ext', yaw: model.view ? model.view.yaw : -0.6, pitch: model.view ? model.view.pitch : 0.3, dist: 5, zoom: 1, target: [0, 0, 0], auto: false, sel: null, hi: null, ex: 1, cut: false, cutPos: 0, cutRef: null, names: 1, st: JSON.parse(JSON.stringify(model.initial || {})), dirty: true, t: 0,
+    var S = { mode: 'ext', yaw: model.view ? model.view.yaw : -0.6, pitch: model.view ? model.view.pitch : 0.3, dist: 5, zoom: 1, target: [0, 0, 0], auto: false, sel: null, hi: null, ex: 1, cut: false, cutPos: 0, cutRef: null, names: 1, fo: 0, lock: 9, links: [], hov: null, solo: false, lx: 0, ly: 0, st: JSON.parse(JSON.stringify(model.initial || {})), dirty: true, t: 0,
       reduce: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) };
     var O = model.ops, SC = model.scenarios || [], parts = model.parts, order = model.partOrder || Object.keys(parts);
     var hv = el('div', { class: 'hv', 'data-mode': 'ext', 'data-no-term-help': '' }), tabs = el('div', { class: 'hv-tabs', role: 'group', 'aria-label': '見かたの切り替え' });
     MODES.forEach(function (m) { tabs.appendChild(el('button', { type: 'button', 'data-mode': m[0], 'aria-pressed': 'false' }, m[1])); });
     var stageBox = el('div', { class: 'hv-stage' }), cwrap = el('div', { class: 'hv-canvas' }), lead = el('canvas', { class: 'hv-lead', 'aria-hidden': 'true' }), lbls = el('div', { class: 'hv-lbls' }), banner = el('div', { class: 'hv-banner' }), cap = el('div', { class: 'hv-cap', hidden: '' }), pipEl = el('div', { class: 'hv-pip', hidden: '' }, '<span></span>'), msg = el('div', { class: 'hv-msg' }, 'この端末では立体表示を使えませんでした。「結線」と、下の部品の説明で同じ内容を確認できます。');
-    var hint = el('div', { class: 'hv-hint' }, 'なぞって回す・2本指で拡大・名前をタップ');
-    [lead, lbls, banner, hint, pipEl, cap, msg].forEach(function (e) { cwrap.appendChild(e); });
+    var hint = el('div', { class: 'hv-hint' }, 'なぞって回す・2本指で拡大・部品か名前をタップで光る');
+    var mapEl = el('button', { type: 'button', class: 'hv-map', hidden: '', 'aria-label': '全体にもどる' }, '<span>全体のここ</span>');
+    [lead, lbls, banner, hint, pipEl, mapEl, cap, msg].forEach(function (e) { cwrap.appendChild(e); });
     var wire = el('div', { class: 'hv-wire' }), tools = el('div', { class: 'hv-tools' }), dock = el('div', { class: 'hv-dock' }), info = el('div', { class: 'hv-info', hidden: '', 'aria-live': 'polite' }), list = el('div', { class: 'hv-parts', 'aria-label': '部品の一覧' });
     var legend = el('div', { class: 'hv-legend' }, '<span><i class="volt"></i>電圧がかかっている</span><span><i class="cur"></i>電流（向き）</span><span><i class="bad"></i>異常な電流</span><span><i class="flux"></i>磁束</span><span><i class="gnd"></i>接地</span>');
     var side = el('div', { class: 'hv-side' }), main = el('div', { class: 'hv-main' });
     stageBox.appendChild(cwrap); stageBox.appendChild(wire); stageBox.appendChild(tools);
     main.appendChild(stageBox); var listD = el('details', { class: 'hv-list' }, '<summary>部品の一覧から選ぶ（' + order.length + '）</summary>'); listD.appendChild(list); if (window.innerWidth > 980) listD.open = true;
-    [dock, info, legend, listD].forEach(function (e) { side.appendChild(e); });
+    [dock, legend, listD].forEach(function (e) { side.appendChild(e); }); cwrap.appendChild(info);
     hv.appendChild(tabs); hv.appendChild(main); hv.appendChild(side); root.innerHTML = ''; root.appendChild(hv);
     var svgSrc = model.svg && document.querySelector(model.svg), svg = svgSrc ? (svgSrc.content ? svgSrc.content.firstElementChild.cloneNode(true) : svgSrc) : null;
     if (svg) wire.appendChild(svg);
 
     var ui = { lost: function () { msg.style.display = 'flex'; dead = true; } }, dead = false, stage = null;
     try { if (!T) throw new Error('three'); stage = new Stage(cwrap, model, S, ui); } catch (e) { if (window.console) console.warn(e); ui.lost(); }
+    /* スマホで「PC版サイト」表示のときは、全体が小さくなるので、立体の部分だけ大きく組み直す */
+    function fitPhone() {
+      var sw = Math.min(window.screen ? screen.width : 9999, window.screen ? screen.height : 9999), vv = window.visualViewport, touch = window.matchMedia && window.matchMedia('(pointer:coarse)').matches, big = window.innerWidth >= 700 && ((touch && sw < 600) || (vv && vv.scale < 0.72));
+      var k = big ? clamp(window.innerWidth / 440, 1.4, 2.4) : 1; S.dpr = big ? 2.1 : 0; hv.classList.toggle('big', big); hv.style.zoom = big ? k.toFixed(2) : ''; hv.classList.toggle('two', !big && window.innerWidth >= 1000); fitCls(); return k;
+    }
+    function fitCls() { var w = cwrap.clientWidth || root.clientWidth; hv.classList.toggle('sm', w < 560); hv.classList.toggle('nar', w < 640); }
+    fitPhone(); window.addEventListener('resize', fitPhone);
+    function local(e) { var q = cwrap.getBoundingClientRect(), k = cwrap.clientWidth ? q.width / cwrap.clientWidth : 1; return [(e.clientX - q.left) / k, (e.clientY - q.top) / k, k]; }
     function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
     function theme() { hv.classList.toggle('dark', isDark()); if (stage) stage.theme(isDark()); }
     new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); theme();
@@ -604,6 +710,11 @@
     function labelSet() {
       var out = [], seen = {}, all = S.names === 1, bmode = { ext: 'ext', int: 'int', exp: 'int', op: 'op', wire: 'op' }[S.mode], st = S.vis || S.st;
       if (quiz) return out;
+      if (S.sel && !playing) {
+        var m0 = stage.anchor(S.sel); if (m0) out.push({ id: 'p' + S.sel, t: short(parts[S.sel].name), part: S.sel, p: m0, pr: 9 });
+        if (!S.solo) S.links.forEach(function (q) { var a = stage.has(q) && stage.anchor(q, m0); if (a) out.push({ id: 'p' + q, t: short(parts[q].name), part: q, lnk: 1, p: a, pr: 5 }); });
+        return out;
+      }
       if (S.mode === 'op' && O && sub_ === 'free' && !playing) O.list.forEach(function (o) { if (!o.at || (o.show && !o.show(L))) return; out.push({ id: 'op:' + o.id, t: o.tag || opText(o), op: o, p: typeof o.at === 'function' ? o.at(st) : o.at, pr: 3 }); });
       if (S.names === 2 && S.mode !== 'op') return out;
       (model.labels || []).forEach(function (o, i) {
@@ -612,7 +723,7 @@
         if (S.mode === 'op' && sub_ === 'free' && !o.hot && !o.always) return;
         if (S.mode === 'exp' && !o.part) return;
         if (o.part && !stage.has(o.part)) return;
-        var a = o.part && !o.a ? stage.anchor(o.part, o.p) : o.a || o.p; if (!a) return;
+        var a = o.part && !o.a ? stage.anchor(o.part, o.p) : o.a || o.p; if (!a) return; if (!o.part && !o.a && !o.hot && !o.when) { o.sn = o.sn || {}; if (!o.sn[S.mode]) { var np = stage.near(o.p); o.sn[S.mode] = np ? stage.snap(o.p, np) : o.p; } a = o.sn[S.mode]; }
         out.push({ id: 'l' + i, t: o.t, part: o.part, hot: o.hot, p: a, pr: o.hot ? 4 : 2 }); if (o.part) seen[o.part] = 1;
       });
       if (S.mode === 'op') return out;
@@ -621,15 +732,15 @@
       return out;
     }
     function layLabels(snap) {
-      var wh = stage.size(), W = wh[0], H = wh[1], dpr = Math.min(window.devicePixelRatio || 1, 2), i;
+      var wh = stage.size(), W = wh[0], H = wh[1], dpr = S.dpr || Math.min(window.devicePixelRatio || 1, 2), i;
       if (lead.width !== Math.round(W * dpr) || lead.height !== Math.round(H * dpr)) { lead.width = Math.round(W * dpr); lead.height = Math.round(H * dpr); }
       lctx.setTransform(dpr, 0, 0, dpr, 0, 0); lctx.clearRect(0, 0, W, H);
-      var set = S.mode === 'wire' ? [] : labelSet(), keep = {}, cx = stage.project(stage.ctr || S.target)[0], small = W < 640, gap = small ? 3 : 5, top = banner.offsetHeight + 12, bot = H - (cap.hidden ? 26 : cap.offsetHeight + 14), move = false;
+      var set = S.mode === 'wire' ? [] : labelSet(), keep = {}, cx = stage.project(stage.ctr || S.target)[0], small = W < 640, gap = small ? 3 : 5, foc = !!S.sel && !playing, mw = mapEl.hidden ? 0 : mapEl.offsetWidth + 8, top = foc ? 9 : banner.offsetHeight + 12, bot = H - (!info.hidden && small ? info.offsetHeight + 16 : cap.hidden ? 26 : cap.offsetHeight + 14), RW = !info.hidden && !small ? W - info.offsetWidth - 14 : W, move = false;
       set.forEach(function (o) {
         var e = LB[o.id];
         if (!e) { e = LB[o.id] = { e: el(o.op ? 'button' : 'div', { class: 'hv-lb' }) }; if (o.op) e.e.type = 'button'; e.e.setAttribute('tabindex', '-1'); lbls.appendChild(e.e); }
         if (e.t !== o.t) { e.e.textContent = o.t; e.t = o.t; e.w = 0; }
-        var cls = 'hv-lb' + (o.op ? ' op' : '') + (o.hot ? ' hot' : '') + (o.part && o.part === (S.hi || S.sel) ? ' sel' : ''); if (e.cls !== cls) { e.e.className = e.cls = cls; e.w = 0; }
+        var cls = 'hv-lb' + (o.op ? ' op' : '') + (o.lnk ? ' lnk' : '') + (o.hot ? ' hot' : '') + (S.hov && o.part === S.hov ? ' hov' : '') + (o.part && o.part === (S.hi || S.sel) ? ' sel' : ''); if (e.cls !== cls) { e.e.className = e.cls = cls; e.w = 0; }
         e.e.style.display = 'block'; if (!e.w) { e.w = e.e.offsetWidth; e.h = e.e.offsetHeight; }
         e.o = o; keep[o.id] = 1; var s = stage.project(o.p); e.ax = s[0]; e.ay = s[1]; e.z = stage.depth(o.p);
         var sd = e.sd; if (!sd || Math.abs(e.ax - cx) > W * 0.07) sd = e.ax < cx ? -1 : 1; e.sd = sd; e.hide = e.ax < -40 || e.ax > W + 40 || e.ay < -40 || e.ay > H + 40;
@@ -637,6 +748,7 @@
       for (i in LB) if (!keep[i] || LB[i].hide) { LB[i].e.style.display = 'none'; LB[i].x = undefined; if (!keep[i]) LB[i].sd = 0; }
       var act = set.map(function (o) { return LB[o.id]; }).filter(function (e) { return !e.hide; }), lh = act.length ? Math.max.apply(null, act.map(function (e) { return e.h; })) + gap : 20, capn = Math.max(1, Math.floor((bot - top) / lh));
       used = [];
+      if (foc) reticle(set);
       function ink(e) { var o = e.o, sel = o.part && o.part === (S.hi || S.sel); return { sel: sel, col: o.op ? (dk() ? '#ffb84d' : '#c26a00') : o.hot ? '#d8412f' : sel ? '#0fa3b3' : dk() ? 'rgba(214,230,246,.72)' : 'rgba(40,66,86,.62)' }; }
       function put(e, tx, ty, line) {
         if (e.x === undefined || snap || S.reduce) { e.x = tx; e.y = ty; } else { e.x += (tx - e.x) * 0.3; e.y += (ty - e.y) * 0.3; if (Math.abs(tx - e.x) + Math.abs(ty - e.y) > 0.6) move = true; }
@@ -649,11 +761,11 @@
       if (small) {
         /* せまい画面：名前を上と下の帯に並べ、機器は横いっぱいに見せる */
         var cyy = stage.project(stage.ctr || S.target)[1], room = Math.max(1, Math.floor((bot - top) * (S.mode === 'op' ? 0.7 : 0.44) / lh / 2)), tot = 0; act.sort(function (p, q) { return q.o.pr - p.o.pr; });
-        act = act.filter(function (e) { tot += e.w + gap; if (tot > (W - 12) * room * 2 * 0.92) { e.e.style.display = 'none'; e.x = undefined; return false; } return true; });
+        act = act.filter(function (e) { tot += e.w + gap; if (!foc && tot > (W - 12) * room * 2 * 0.92) { e.e.style.display = 'none'; e.x = undefined; return false; } return true; });
         act.sort(function (p, q) { return p.ay - q.ay; }); var half = 0, all = act.reduce(function (s, e) { return s + e.w + gap; }, 0), up = [], dn = [];
         act.forEach(function (e) { var t = !playing && half < all * 0.5 && (e.ay < cyy + H * 0.12 || half < all * 0.34); half += e.w + gap; (t && !dn.length ? up : dn).push(e); });
         [up, dn].forEach(function (C, ci) {
-          if (!C.length) return; var tw = C.reduce(function (s, e) { return s + e.w + gap; }, 0), rn = Math.max(1, Math.ceil(tw / (W - 12) + 0.12)), rows = [], i; C.sort(function (p, q) { return p.ax - q.ax; });
+          if (!C.length) return; var W = ci ? wh[0] : wh[0] - mw, tw = C.reduce(function (s, e) { return s + e.w + gap; }, 0), rn = Math.max(1, Math.ceil(tw / (W - 12) + 0.12)), rows = [], i; C.sort(function (p, q) { return p.ax - q.ax; });
           for (;;) { rows = []; for (i = 0; i < rn; i++) rows.push([]); C.forEach(function (e, j) { rows[j % rn].push(e); }); if (rn > 9 || rows.every(function (r) { return r.reduce(function (s, e) { return s + e.w + gap; }, 0) <= W - 8; })) break; rn++; }
           rows.forEach(function (r, ri) {
             var y = ci ? bot - lh * (rn - ri) + gap : top + lh * ri, x = 6; r.forEach(function (e) { e.tx = Math.max(x, e.ax - e.w / 2); x = e.tx + e.w + gap; }); var lim = W - 6; for (var j = r.length - 1; j >= 0; j--) { if (r[j].tx + r[j].w > lim) r[j].tx = lim - r[j].w; lim = r[j].tx - gap; }
@@ -672,11 +784,21 @@
         var y = top; C.forEach(function (e) { e.ty = Math.max(y, e.ay - e.h / 2); y = e.ty + e.h + gap; });
         var lim = bot; for (var k = C.length - 1; k >= 0; k--) { if (C[k].ty + C[k].h > lim) C[k].ty = lim - C[k].h; lim = C[k].ty - gap; }
         C.forEach(function (e) {
-          var tx = ci ? Math.min(W - e.w - 7, Math.max(cx + W * 0.3, W - e.w - W * 0.08)) : Math.max(7, Math.min(cx - W * 0.3 - e.w, W * 0.08));
+          var tx = ci ? Math.min(RW - e.w - 7, Math.max(cx + W * (foc ? 0.2 : 0.3), RW - e.w - W * 0.08)) : Math.max(7, Math.min(cx - W * (foc ? 0.2 : 0.3) - e.w, W * 0.08));
           put(e, tx, e.ty, function (e) { var x0 = ci ? e.x : e.x + e.w, y0 = e.y + e.h / 2; lctx.moveTo(x0, y0); lctx.lineTo(ci ? Math.max(e.ax + 2, x0 - 12) : Math.min(e.ax - 2, x0 + 12), y0); });
         });
       });
       return move;
+    }
+    /* 選んだ部品をかぎかっこで囲み、つながる相手へ線をのばす */
+    function reticle(set) {
+      var b = stage.sb; if (!b || !set.length) return; var t = S.reduce ? 1 : clamp(S.lock / 0.55, 0, 1), k = 1 - Math.pow(1 - t, 3), pad = 9 + (1 - k) * 90, x0 = b[0] - pad, y0 = b[1] - pad, x1 = b[0] + b[2] + pad, y1 = b[1] + b[3] + pad, q = clamp(Math.min(x1 - x0, y1 - y0) * 0.22, 8, 22), col = dk() ? '#35e6ff' : '#0097b2';
+      lctx.lineCap = 'round'; lctx.lineJoin = 'round';
+      [[5, dk() ? 'rgba(8,18,34,.55)' : 'rgba(255,255,255,.85)'], [2.4, col]].forEach(function (z) { lctx.lineWidth = z[0]; lctx.strokeStyle = z[1]; lctx.globalAlpha = k; lctx.beginPath(); [[x0, y0, 1, 1], [x1, y0, -1, 1], [x1, y1, -1, -1], [x0, y1, 1, -1]].forEach(function (c) { lctx.moveTo(c[0] + c[2] * q, c[1]); lctx.lineTo(c[0], c[1]); lctx.lineTo(c[0], c[1] + c[3] * q); }); lctx.stroke(); });
+      if (t < 1) { var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rr = Math.max(b[2], b[3]) * 0.5 + 10 + 70 * t; lctx.globalAlpha = (1 - t) * 0.7; lctx.lineWidth = 3; lctx.strokeStyle = col; lctx.beginPath(); lctx.arc(cx, cy, rr, 0, 7); lctx.stroke(); }
+      lctx.globalAlpha = 1; var a = stage.project(set[0].p);
+      if (S.lock > 0.35) set.slice(1).forEach(function (o) { var p = stage.project(o.p), dx = p[0] - a[0], dy = p[1] - a[1], L = Math.hypot(dx, dy) || 1, g = clamp((S.lock - 0.35) / 0.5, 0, 1); lctx.setLineDash([5, 6]); lctx.lineDashOffset = -S.t * 16; lctx.lineWidth = 1.8; lctx.strokeStyle = dk() ? 'rgba(120,235,255,.8)' : 'rgba(0,130,155,.75)'; lctx.globalAlpha = g; lctx.beginPath(); lctx.moveTo(a[0], a[1]); lctx.quadraticCurveTo((a[0] + p[0]) / 2 - dy / L * L * 0.16, (a[1] + p[1]) / 2 + dx / L * L * 0.16, p[0], p[1]); lctx.stroke(); lctx.setLineDash([]); lctx.globalAlpha = 1; });
+      lctx.lineCap = 'butt'; var mp = !mapEl.hidden && stage.mapPt; if (mp) { var pu = S.reduce ? 0.5 : (S.t * 0.8) % 1; [[3, 1, '#e0452f'], [4 + pu * 13, 1 - pu, '#e0452f']].forEach(function (c, i) { lctx.globalAlpha = c[1]; lctx.beginPath(); lctx.arc(mp[0], mp[1], c[0], 0, 7); if (i) { lctx.lineWidth = 2; lctx.strokeStyle = c[2]; lctx.stroke(); } else { lctx.fillStyle = c[2]; lctx.fill(); lctx.lineWidth = 1.5; lctx.strokeStyle = '#fff'; lctx.stroke(); } }); lctx.globalAlpha = 1; }
     }
     function dk() { return hv.classList.contains('dark'); }
 
@@ -684,56 +806,95 @@
     function setBanner() { var b = model.banner || {}, k = S.mode === 'exp' ? 'int' : S.mode, t = b[k] || []; banner.innerHTML = t.map(function (x) { return '<span class="' + (x[0] === '!' ? 'schem' : '') + '">' + x.replace(/^!/, '') + '</span>'; }).join(''); }
     order.forEach(function (id, i) { list.appendChild(el('button', { type: 'button', 'data-part': id, 'aria-pressed': 'false' }, '<i>' + (i + 1) + '</i>' + short(parts[id].name))); });
     function opsFor(id) { return O ? O.list.filter(function (o) { return o.part === id && (!o.show || o.show(L)); }) : []; }
+    var back = null, tab_ = 'role';
     function select(id, from) {
-      if (quiz && id) return;
-      if (id && !parts[id]) id = null;
-      S.sel = id || null; S.dirty = true;
-      if (id && stage && !stage.has(id)) { if (S.mode === 'ext' || S.mode === 'exp') setMode(S.mode === 'ext' ? 'int' : 'op'); if (!stage.has(id) && S.mode !== 'op' && O) setMode('op'); }
+      if (quiz && id) return; if (tour && from !== 'tour') stopTour(true);
+      if (id && !parts[id]) id = null; var same = id && id === S.sel, had = S.sel;
+      if (id && playing) flush();
+      if (id && stage && S.mode !== 'wire' && !stage.has(id)) { S.sel = null; if (S.mode !== 'op') setMode(S.mode === 'ext' ? 'int' : 'op'); if (!stage.has(id) && S.mode !== 'op' && O) setMode('op'); }
+      if (id && !had && stage && !same) back = { yaw: S.yaw, pitch: S.pitch, dist: S.dist, target: S.target.slice(), mode: S.mode };
+      S.sel = id || null; S.hov = null; S.links = id ? (parts[id].links || []).filter(function (q) { return parts[q]; }) : []; if (!id) S.solo = false; if (!same) S.lock = 0; S.dirty = true;
       Array.prototype.forEach.call(list.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-part') === S.sel)); });
       if (svg) Array.prototype.forEach.call(svg.querySelectorAll('[data-part]'), function (n) { n.classList.toggle('hv-sel', n.getAttribute('data-part') === S.sel); });
-      if (stage) stage.hi();
-      if (!id) { info.hidden = true; return; }
-      var P = parts[id], k = order.indexOf(id), links = (P.links || []).filter(function (q) { return parts[q]; }), ops = opsFor(id);
-      info.className = 'hv-info';
-      info.innerHTML = '<div class="hd"><button type="button" class="nv" data-go="-1" aria-label="前の部品">◀</button><span class="no">' + (k + 1) + ' / ' + order.length + '</span><button type="button" class="nv" data-go="1" aria-label="次の部品">▶</button><button type="button" class="nv zoom">寄って見る</button><button type="button" class="x" aria-label="説明を閉じる">×</button></div><h3></h3><p class="role"></p>' + (P.touch ? '<p class="touch"><b>さわると</b><span></span></p>' : '') + (P.trouble ? '<p class="touch bad"><b>こわれると</b><span></span></p>' : '') + (ops.length ? '<div class="hv-do"></div>' : '') + (links.length ? '<p class="lk">つながる相手</p><div class="hv-links"></div>' : '') + '<p class="ev"><span class="hv-ev ' + (P.ev || 'unk') + '">' + EVN[P.ev || 'unk'] + '</span><span class="note"></span></p>';
-      info.querySelector('h3').textContent = P.name; info.querySelector('.role').textContent = P.role; info.querySelector('.note').textContent = P.note || '';
-      var tt = info.querySelectorAll('.touch span'), ti = 0; if (P.touch) tt[ti++].textContent = P.touch; if (P.trouble) tt[ti].textContent = P.trouble;
-      var lk = info.querySelector('.hv-links'); links.forEach(function (q) { var b = el('button', { type: 'button' }); b.textContent = short(parts[q].name); b.addEventListener('click', function () { select(q); }); lk.appendChild(b); });
-      var dq = info.querySelector('.hv-do'); ops.forEach(function (o) { var b = el('button', { type: 'button' }); b.textContent = '▶ ' + opText(o); b.addEventListener('click', function () { setMode('op'); setSub('free'); select(null); run(o); }); dq.appendChild(b); });
-      Array.prototype.forEach.call(info.querySelectorAll('[data-go]'), function (b) { b.addEventListener('click', function () { select(order[(k + (+b.getAttribute('data-go')) + order.length) % order.length]); }); });
-      info.querySelector('.zoom').addEventListener('click', function () { focus(id); }); info.querySelector('.x').addEventListener('click', function () { select(null); });
+      hv.classList.toggle('focus', !!id && S.mode !== 'wire'); if (stage) stage.hi();
+      if (!id) { info.hidden = true; hush(); if (had && stage && S.mode !== 'wire' && from !== 'keep') { if (back && back.mode === S.mode) fly({ yaw: back.yaw, pitch: back.pitch, dist: back.dist, target: back.target, lx: 0, ly: 0 }); else home(); } back = null; return; }
+      card(id); if (stage && S.mode !== 'wire') { if (from !== 'stay') aim(id); if (from === 'list') { var q = cwrap.getBoundingClientRect(); if (q.top < -40 || q.top > innerHeight * 0.45) hv.scrollIntoView({ behavior: S.reduce ? 'auto' : 'smooth', block: 'start' }); } }
+      if (voice && from !== 'tour') speak(id);
+    }
+    function card(id) {
+      var P = parts[id], k = order.indexOf(id), ops = opsFor(id), T0 = [['role', '役割', P.role], ['touch', 'さわると', P.touch], ['trouble', 'こわれると', P.trouble], ['ev', '根拠', '<span class="hv-ev ' + (P.ev || 'unk') + '">' + EVN[P.ev || 'unk'] + '</span>' + (P.note || '')]].filter(function (t) { return t[2]; });
+      info.className = 'hv-info card'; if (!T0.some(function (t) { return t[0] === tab_; }) || tab_ === 'ev') tab_ = 'role';
+      info.innerHTML = '<div class="hd"><button type="button" class="nv" data-go="-1" aria-label="前の部品">◀</button><span class="no">' + (k + 1) + ' / ' + order.length + '</span><button type="button" class="nv" data-go="1" aria-label="次の部品">▶</button>' + (tour ? '<button type="button" class="nv tr" data-tour="p">' + (tour.pause ? '▶ 続ける' : '❚❚ 止める') + '</button>' : S.mode === 'wire' ? '' : '<button type="button" class="nv solo" aria-pressed="' + S.solo + '">これだけ見る</button>') + '<button type="button" class="nv vo" aria-pressed="' + voice + '" aria-label="読み上げ">' + (voice ? '🔊' : '🔈') + '</button><button type="button" class="x" aria-label="説明を閉じる">×</button></div>' + (tour ? '<i class="tbar"><i></i></i>' : '') + '<h3></h3><div class="tb" role="group">' + T0.map(function (t) { return '<button type="button" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div><p class="role" aria-live="polite"></p>' + (ops.length && !tour ? '<div class="hv-do"></div>' : '') + (S.mode === 'wire' && S.links.length ? '<p class="lk">つながる相手</p><div class="hv-links"></div>' : '');
+      info.querySelector('h3').textContent = P.name;
+      function show(t) { tab_ = t; T0.forEach(function (q) { if (q[0] === t) info.querySelector('.role').innerHTML = q[2]; }); info.querySelector('.role').scrollTop = 0; Array.prototype.forEach.call(info.querySelectorAll('[data-tab]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tab') === t)); }); }
+      show(tab_); Array.prototype.forEach.call(info.querySelectorAll('[data-tab]'), function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-tab')); if (tour) tour.w += 4; }); });
+      var lk = info.querySelector('.hv-links'); if (lk) S.links.forEach(function (q) { var b = el('button', { type: 'button' }); b.textContent = short(parts[q].name); b.addEventListener('click', function () { select(q); }); lk.appendChild(b); });
+      var dq = info.querySelector('.hv-do'); if (dq) ops.slice(0, 3).forEach(function (o) { var b = el('button', { type: 'button' }); b.textContent = '▶ ' + opText(o); b.addEventListener('click', function () { select(null); setMode('op'); setSub('free'); run(o); }); dq.appendChild(b); });
+      Array.prototype.forEach.call(info.querySelectorAll('[data-go]'), function (b) { b.addEventListener('click', function () { var d = +b.getAttribute('data-go'); if (tour) tourGo(tour.i + d); else select(order[(k + d + order.length) % order.length]); }); });
+      var so = info.querySelector('.solo'); if (so) so.addEventListener('click', function () { S.solo = !S.solo; S.spin = S.solo; so.setAttribute('aria-pressed', String(S.solo)); S.lock = 0.6; aim(id); S.dirty = true; });
+      var tp = info.querySelector('.tr'); if (tp) tp.addEventListener('click', function () { tour.pause = !tour.pause; tp.textContent = tour.pause ? '▶ 続ける' : '❚❚ 止める'; if (tour.pause) hush(); else if (voice) speak(id); });
+      info.querySelector('.vo').addEventListener('click', function (e) { voice = !voice; try { localStorage.setItem('hv-voice', voice ? '1' : '0'); } catch (x) { /* 保存できなくても動く */ } e.currentTarget.setAttribute('aria-pressed', String(voice)); e.currentTarget.textContent = voice ? '🔊' : '🔈'; if (voice) speak(id); else hush(); });
+      info.querySelector('.x').addEventListener('click', function () { select(null); });
       info.hidden = false;
     }
-    function focus(id) { var a = stage && stage.anchor(id); if (a) fly({ target: a, dist: Math.max(stage.R * 1.1, homeDist() * 0.42) }); }
-    list.addEventListener('click', function (e) { var b = e.target.closest('[data-part]'); if (b) { var id = b.getAttribute('data-part'); select(id === S.sel ? null : id); } });
+    /* その部品が、カードにかくれず、いちばん見やすくなる向きと距離へ */
+    function aim(id, instant) {
+      var v = stage.bestView(id); if (!v) return; var wh = stage.size(), W = wh[0], H = wh[1], sm = W < 640, ch = info.hidden ? 0 : info.offsetHeight + 12, cw = info.hidden || sm ? 0 : info.offsetWidth + 14; if (sm) cw = 0; else ch = 0;
+      var hd = stage.fitDist(v.yaw, v.pitch, 0.93, 0.84, null, stage.ctr), rn = Math.max(0.3, (H - ch) / H), rw = (W - cw) / W, d = stage.fitDist(v.yaw, v.pitch, (S.solo ? 0.74 : 0.56) * rw, (S.solo ? 0.7 : 0.52) * rn, v.box, v.target); d = clamp(d, hd * (S.solo ? 0.12 : 0.36), hd * 1.25);
+      if (stage.ang(v.box) < 0.6 && !S.solo) d = Math.max(d, hd * 0.42); fly({ yaw: v.yaw, pitch: v.pitch, target: v.target, dist: d, lx: cw / 2, ly: ch / 2 }, instant);
+    }
+    function focus(id) { if (id === S.sel) aim(id); else select(id); }
+
+    /* ---------- 読み上げ・おまかせ案内 ---------- */
+    var voice = false, tour = null, say_ = null; try { voice = localStorage.getItem('hv-voice') === '1' && 'speechSynthesis' in window; } catch (e) { /* 使えないときは音なし */ }
+    function yomi(t) { return String(t).replace(/<[^>]*>/g, '').replace(/（[^）]*）/g, '').replace(/→/g, '、').replace(/[・／]/g, '、').replace(/([0-9]),([0-9]{3})/g, '$1$2'); }
+    function hush() { if ('speechSynthesis' in window) { say_ = null; try { speechSynthesis.cancel(); } catch (e) { /* 何もしない */ } } }
+    function speak(id, cb) { if (!('speechSynthesis' in window)) return false; hush(); var P = parts[id], u = new SpeechSynthesisUtterance(yomi(short(P.name)) + '。' + yomi(P.role)); u.lang = 'ja-JP'; u.rate = 1.08; say_ = u; u.onend = u.onerror = function () { if (say_ === u) { say_ = null; if (cb) cb(); } }; try { speechSynthesis.speak(u); } catch (e) { return false; } return true; }
+    function startTour() {
+      if (quiz) endQuiz(); if (S.sel) select(null); var A = stage.partsIn('ext'), B = stage.partsIn('int'), q = [];
+      order.forEach(function (id) { if (A[id]) q.push(['ext', id]); }); order.forEach(function (id) { if (!A[id] && B[id]) q.push(['int', id]); });
+      tour = { q: q, i: -1, w: 0, d: 1, pause: false }; bTour.setAttribute('aria-pressed', 'true'); tourGo(0);
+    }
+    function tourGo(i) {
+      if (!tour) return; if (i < 0) i = 0; if (i >= tour.q.length) return endTour(); tour.i = i; var m = tour.q[i][0], id = tour.q[i][1], P = parts[id];
+      if (S.mode !== m) { S.sel = null; if (m === 'int') setCut(false); setMode(m); } S.solo = false; select(id, 'tour'); tour.d = tour.w = 2.6 + yomi(P.name + P.role).length * 0.088; tour.wait = false; if (voice && !tour.pause) { tour.wait = speak(id, function () { if (tour) { tour.wait = false; tour.w = Math.min(tour.w, 0.7); } }); }
+    }
+    function stopTour(keep) { tour = null; bTour.setAttribute('aria-pressed', 'false'); hush(); if (!keep) select(null); }
+    function endTour() {
+      var n = tour.q.length; stopTour(false); info.className = 'hv-info card'; info.innerHTML = '<div class="hd"><button type="button" class="x" aria-label="閉じる">×</button></div><h3>案内はここまで（' + n + '部品）</h3><p class="role">次は、動かして確かめるか、名前を覚えたか試せます。</p><div class="hv-do"><button type="button">▶ いじる</button><button type="button">名前テスト</button></div>'; info.hidden = false;
+      info.querySelector('.x').addEventListener('click', function () { info.hidden = true; }); var b = info.querySelectorAll('.hv-do button'); b[0].addEventListener('click', function () { info.hidden = true; setMode('op'); }); b[1].addEventListener('click', function () { info.hidden = true; startQuiz(); });
+    }
+    list.addEventListener('click', function (e) { var b = e.target.closest('[data-part]'); if (b) { var id = b.getAttribute('data-part'); select(id === S.sel ? null : id, 'list'); } });
     if (svg) svg.addEventListener('click', function (e) { var n = e.target.closest('[data-part]'); select(n ? n.getAttribute('data-part') : null); });
 
     /* ---------- 視点 ---------- */
     var flying = null;
     function homeDist(yaw, pitch) {
-      var wh = stage.size(), sm = wh[0] < 640, y = yaw === undefined ? S.yaw : yaw, p = pitch === undefined ? S.pitch : pitch, n = quiz ? 0 : labelSet().length;
+      var wh = stage.size(), sm = wh[0] < 640, y = yaw === undefined ? S.yaw : yaw, p = pitch === undefined ? S.pitch : pitch, n = quiz || S.sel ? 0 : labelSet().length;
       if (!sm) return stage.fitDist(y, p, n ? 0.66 : 0.88, 0.84);
       var rows = Math.ceil(n * (S.mode === 'op' ? 108 : 90) / (wh[0] - 12) / 2 + 0.2), fr = 1 - 2 * (rows * (S.mode === 'op' ? 34 : 22) + 20) / wh[1]; return stage.fitDist(y, p, 0.93, clamp(fr, 0.4, 0.82));
     }
     function fly(to, instant) {
       if (S.reduce || instant) { for (var k in to) S[k] = k === 'target' ? to[k].slice() : to[k]; flying = null; S.dirty = true; return; }
       if (to.yaw !== undefined) { while (to.yaw - S.yaw > Math.PI) S.yaw += Math.PI * 2; while (S.yaw - to.yaw > Math.PI) S.yaw -= Math.PI * 2; }
-      flying = { a: { yaw: S.yaw, pitch: S.pitch, dist: S.dist, target: S.target.slice() }, b: to, t: 0 };
+      flying = { a: { yaw: S.yaw, pitch: S.pitch, dist: S.dist, target: S.target.slice(), lx: S.lx, ly: S.ly }, b: to, t: 0 };
     }
     function home(instant, vw) {
       if (!stage) return; stage.setBounds(); vw = vw || (model.modeView && model.modeView[S.mode === 'exp' ? 'exp' : S.mode]) || {};
       var yaw = vw.yaw === undefined ? S.yaw : vw.yaw, pitch = vw.pitch === undefined ? S.pitch : vw.pitch, tg = vw.target && vw.zoom > 1 ? vw.target : stage.ctr, old = S.target; S.target = tg.slice(); var d = homeDist(yaw, pitch); S.target = old;
-      fly({ yaw: yaw, pitch: pitch, target: tg.slice(), dist: vw.target && vw.zoom > 1 ? d / vw.zoom : d }, instant);
+      fly({ yaw: yaw, pitch: pitch, target: tg.slice(), dist: vw.target && vw.zoom > 1 ? d / vw.zoom : d, lx: 0, ly: 0 }, instant);
     }
     function tbtn(t, fn, on) { var b = el('button', { type: 'button' }); b.textContent = t; if (on !== undefined) b.setAttribute('aria-pressed', String(on)); b.addEventListener('click', function () { fn(b); }); tools.appendChild(b); return b; }
     var views = model.views || {};
-    tbtn('全体', function () { stopAuto(); S.cutRef = null; home(false, model.view ? { yaw: model.view.yaw, pitch: model.view.pitch } : {}); });
-    Object.keys(views).forEach(function (k) { tbtn(views[k].label, function () { stopAuto(); var vk = views[k]; if (vk.mode && S.mode !== vk.mode) setMode(vk.mode); if (vk.cut) { S.cutRef = vk.target; ci.value = 0; S.cutPos = 0; setCut(true); stage.rebuild(); need = false; } home(false, vk); }); });
+    var bTour = tbtn('▶ おまかせ案内', function () { tour ? stopTour() : startTour(); }, false); bTour.className = 'pri';
+    tbtn('全体', function () { stopAuto(); if (S.sel) { back = null; select(null, 'keep'); } S.cutRef = null; home(false, model.view ? { yaw: model.view.yaw, pitch: model.view.pitch } : {}); });
+    Object.keys(views).forEach(function (k) { tbtn(views[k].label, function () { stopAuto(); if (S.sel) select(null, 'keep'); var vk = views[k]; if (vk.mode && S.mode !== vk.mode) setMode(vk.mode); if (vk.cut) { S.cutRef = vk.target; ci.value = 0; S.cutPos = 0; setCut(true); stage.rebuild(); need = false; } home(false, vk); }); });
     var bAuto = tbtn('自動回転', function () { S.auto = !S.auto; bAuto.setAttribute('aria-pressed', String(S.auto)); }, false);
     var NM = ['主な名前', '名前すべて', '名前なし'], bNames = tbtn(NM[1], function () { S.names = (S.names + 1) % 3; bNames.textContent = NM[S.names]; S.dirty = true; });
     var bQuiz = tbtn('名前テスト', function () { quiz ? endQuiz() : startQuiz(); }, false);
     var bFull = tbtn('全画面', function () { var f = hv.classList.toggle('full'); bFull.textContent = f ? '全画面を終わる' : '全画面'; document.documentElement.classList.toggle('hv-lock', f); setTimeout(function () { if (stage && stage.resize()) home(true); }, 30); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hv.classList.contains('full')) bFull.click(); });
+    mapEl.addEventListener('click', function () { select(null); });
     function stopAuto() { S.auto = false; bAuto.setAttribute('aria-pressed', 'false'); }
 
     /* ---------- 名前テスト ---------- */
@@ -747,12 +908,12 @@
     function ask() {
       if (quiz.i >= quiz.q.length) { info.innerHTML = '<div class="hd"><button type="button" class="x" aria-label="閉じる">×</button></div><h3>' + quiz.q.length + '問中 ' + quiz.ok + '問 正解</h3><p class="role">' + (quiz.ok === quiz.q.length ? '全部正解。「いじる」で、動かすとどうなるかも確かめてください。' : 'まちがえた部品は、下の一覧から役割を見直せます。') + '</p><div class="hv-do"><button type="button">もう一度</button></div>'; info.querySelector('.x').addEventListener('click', endQuiz); info.querySelector('.hv-do button').addEventListener('click', function () { endQuiz(); startQuiz(); }); S.hi = null; stage.hi(); return; }
       var id = quiz.q[quiz.i], opt = [id], others = quiz.all.filter(function (x) { return short(parts[x].name) !== short(parts[id].name); }); while (opt.length < 4 && others.length) opt.push(others.splice(Math.floor(Math.random() * others.length), 1)[0]); opt.sort(function (a, b) { return short(parts[a].name) < short(parts[b].name) ? -1 : 1; });
-      S.hi = id; stage.hi(); info.hidden = false; info.className = 'hv-info quiz';
+      S.hi = id; S.lock = 0; S.links = []; stage.hi(); info.hidden = false; info.className = 'hv-info card quiz';
       info.innerHTML = '<div class="hd"><span class="no">名前テスト ' + (quiz.i + 1) + ' / ' + quiz.q.length + '</span><button type="button" class="x" aria-label="テストをやめる">×</button></div><h3>光っている部品の名前は？</h3><div class="hv-quiz"></div><p class="role" hidden></p>';
       info.querySelector('.x').addEventListener('click', endQuiz); var box = info.querySelector('.hv-quiz');
-      opt.forEach(function (o) { var b = el('button', { type: 'button' }); b.textContent = short(parts[o].name); b.addEventListener('click', function () { if (quiz.done === quiz.i) return; quiz.done = quiz.i; var ok = o === id; if (ok) quiz.ok++; b.classList.add(ok ? 'ok' : 'ng'); if (!ok) Array.prototype.forEach.call(box.children, function (c) { if (c.textContent === short(parts[id].name)) c.classList.add('ok'); }); var r = info.querySelector('.role'); r.hidden = false; r.textContent = (ok ? '正解。' : '正解は「' + short(parts[id].name) + '」。') + parts[id].role; var n = el('button', { type: 'button', class: 'next' }, quiz.i + 1 < quiz.q.length ? '次へ ▶' : '結果を見る'); n.addEventListener('click', function () { quiz.i++; ask(); }); info.appendChild(n); }); box.appendChild(b); });
+      opt.forEach(function (o) { var b = el('button', { type: 'button' }); b.textContent = short(parts[o].name); b.addEventListener('click', function () { if (quiz.done === quiz.i) return; quiz.done = quiz.i; var ok = o === id; if (ok) quiz.ok++; b.classList.add(ok ? 'ok' : 'ng'); if (!ok) Array.prototype.forEach.call(box.children, function (c) { if (c.textContent === short(parts[id].name)) c.classList.add('ok'); }); var r = info.querySelector('.role'); r.hidden = false; r.textContent = (ok ? '正解。' : '正解は「' + short(parts[id].name) + '」。') + parts[id].role; var n = el('button', { type: 'button', class: 'next' }, quiz.i + 1 < quiz.q.length ? '次へ ▶' : '結果を見る'); n.addEventListener('click', function () { quiz.i++; ask(); }); info.appendChild(n); }); box.appendChild(b); }); aim(id);
     }
-    function endQuiz() { quiz = null; S.hi = null; if (stage) stage.hi(); info.hidden = true; bQuiz.setAttribute('aria-pressed', 'false'); S.dirty = true; }
+    function endQuiz() { quiz = null; S.hi = null; if (stage && S.mode !== 'wire') home(); if (stage) stage.hi(); info.hidden = true; bQuiz.setAttribute('aria-pressed', 'false'); S.dirty = true; }
 
     /* ---------- 状態の動き ---------- */
     var anims = [], L = O ? JSON.parse(JSON.stringify(Object.assign({}, model.initial || {}, O.init || {}))) : {}, sub_ = O ? 'free' : 'scen', playing = null, queue = [], readT = 0;
@@ -846,7 +1007,7 @@
     var exT = null;
     function setMode(m) {
       if (quiz && (m === 'op' || m === 'wire')) endQuiz(); if (playing) flush();
-      var was = S.mode; S.mode = m; hv.setAttribute('data-mode', m); cap.hidden = true;
+      var was = S.mode, keepSel = S.sel; if (tour && !(m === 'ext' || m === 'int')) stopTour(true); S.hov = null; if (keepSel && (m === 'wire' || was === 'wire')) { S.sel = null; info.hidden = true; } back = null; S.mode = m; if (m === 'wire') side.insertBefore(info, legend); else if (info.parentNode !== cwrap) cwrap.appendChild(info); hv.setAttribute('data-mode', m); cap.hidden = true;
       Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === m)); });
       dock.innerHTML = ''; [exBox, cutBox, subs, free, scenBox].forEach(function (e) { if (e.parentNode) e.parentNode.removeChild(e); });
       if (m === 'int') dock.appendChild(cutBox); if (m === 'exp') dock.appendChild(exBox);
@@ -856,29 +1017,38 @@
       legend.style.display = m === 'op' ? '' : 'none'; setBanner(); S.dirty = true; if (stage) stage.rebuild(); need = false;
       if (stage && m !== 'wire') { if (m === 'exp') { S.ex = 1; stage.rebuild(); home(); S.ex = 0; exIn.value = 0; exT = S.reduce ? null : 0; if (S.reduce) { S.ex = 1; exIn.value = 100; } stage.rebuild(); } else home(was === 'wire'); }
       for (var i in LB) LB[i].x = undefined; updSvg();
+      if (S.sel) { if (stage && stage.has(S.sel)) { stage.hi(); aim(S.sel); } else { S.sel = null; S.solo = false; info.hidden = true; if (stage) stage.hi(); } } hv.classList.toggle('focus', !!S.sel);
     }
-    tabs.addEventListener('click', function (e) { var b = e.target.closest('[data-mode]'); if (b) setMode(b.getAttribute('data-mode')); });
+    tabs.addEventListener('click', function (e) { var b = e.target.closest('[data-mode]'); if (!b) return; var m = b.getAttribute('data-mode'); if (S.sel && m === 'op') select(null, 'keep'); setMode(m); });
 
     /* ---------- 指とマウス ---------- */
     var ptr = {}, last = null, pin = null, moved = 0, downT = null;
     function pts() { return Object.keys(ptr).map(function (k) { return ptr[k]; }); }
-    cwrap.addEventListener('pointerdown', function (e) { if (dead || e.target.closest('.hv-cap')) return; ptr[e.pointerId] = [e.clientX, e.clientY]; if (e.target === stage.cv || e.pointerType !== 'mouse') try { cwrap.setPointerCapture(e.pointerId); } catch (x) { /* 取れなくても動く */ } var p = pts(); last = [e.clientX, e.clientY]; if (p.length === 1) { moved = 0; downT = e.target; } else { moved = 99; pin = null; } flying = null; hint.style.opacity = 0; });
+    cwrap.addEventListener('pointerdown', function (e) { if (dead || e.target.closest('.hv-cap,.hv-info,.hv-map')) return; S.spin = false; if (S.hov) { S.hov = null; stage.hi(); } ptr[e.pointerId] = [e.clientX, e.clientY]; if (e.target === stage.cv || e.pointerType !== 'mouse') try { cwrap.setPointerCapture(e.pointerId); } catch (x) { /* 取れなくても動く */ } var p = pts(); last = [e.clientX, e.clientY]; if (p.length === 1) { moved = 0; downT = e.target; } else { moved = 99; pin = null; } flying = null; hint.style.opacity = 0; });
     cwrap.addEventListener('pointermove', function (e) {
-      if (!ptr[e.pointerId]) return; ptr[e.pointerId] = [e.clientX, e.clientY]; var p = pts();
-      if (p.length >= 2) { var c = [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2], d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); if (pin) { S.dist = clamp(S.dist * pin.d / d, stage.R * 0.5, stage.R * 24); stage.pan(c[0] - pin.c[0], c[1] - pin.c[1]); } pin = { c: c, d: d }; }
-      else { moved += Math.abs(e.clientX - last[0]) + Math.abs(e.clientY - last[1]); if (moved > 8) { stopAuto(); if (e.shiftKey || e.buttons === 2) stage.pan(e.clientX - last[0], e.clientY - last[1]); else { S.yaw += (e.clientX - last[0]) * 0.0095; S.pitch = clamp(S.pitch + (e.clientY - last[1]) * 0.0085, -1.45, 1.5); } } last = [e.clientX, e.clientY]; }
+      if (!ptr[e.pointerId]) { if (e.pointerType === 'mouse') hover(e); return; } ptr[e.pointerId] = [e.clientX, e.clientY]; var p = pts(), zk = local(e)[2];
+      if (p.length >= 2) { var c = [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2], d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); if (pin) { S.dist = clamp(S.dist * pin.d / d, stage.R * 0.5, stage.R * 24); stage.pan((c[0] - pin.c[0]) / zk, (c[1] - pin.c[1]) / zk); } pin = { c: c, d: d }; }
+      else { moved += Math.abs(e.clientX - last[0]) + Math.abs(e.clientY - last[1]); if (moved > 8) { stopAuto(); if (e.shiftKey || e.buttons === 2) stage.pan((e.clientX - last[0]) / zk, (e.clientY - last[1]) / zk); else { S.yaw += (e.clientX - last[0]) / zk * 0.0095; S.pitch = clamp(S.pitch + (e.clientY - last[1]) / zk * 0.0085, -1.45, 1.5); } } last = [e.clientX, e.clientY]; }
       S.dirty = true; S.busy = 1;
     });
     function up(e) {
       if (!ptr[e.pointerId]) return; delete ptr[e.pointerId]; pin = null; var p = pts(); last = p.length ? p[0].slice() : null;
       if (e.type === 'pointerup' && !p.length && moved <= 8) {
-        var lb = downT && downT.closest ? downT.closest('.hv-lb') : null, r = cwrap.getBoundingClientRect();
-        if (lb) { for (var i in LB) if (LB[i].e === lb) { var o = LB[i].o; if (o.op) run(o.op); else if (o.part) select(o.part === S.sel ? null : o.part); } }
-        else { var id = stage.pick(e.clientX - r.left, e.clientY - r.top); if (S.mode === 'op' && sub_ === 'free' && id) { var os = opsFor(id); if (os.length === 1) { run(os[0]); return; } } select(id); }
+        var lb = downT && downT.closest ? downT.closest('.hv-lb') : null, r = local(e);
+        if (lb) { for (var i in LB) if (LB[i].e === lb) { var o = LB[i].o; if (o.op) run(o.op); else { var tp = o.part || stage.near(o.p); if (tp) select(tp === S.sel ? null : tp); } } }
+        else { var id = stage.pick(r[0], r[1]); if (S.mode === 'op' && sub_ === 'free' && id) { var os = opsFor(id); if (os.length === 1 && !S.sel) { run(os[0]); return; } } select(id === S.sel ? null : id); }
       }
     }
+    /* マウスを重ねた部品の縁を光らせる */
+    var hovT = 0;
+    function hover(e) {
+      if (S.sel || playing || quiz || dead || S.mode === 'wire') return; var t = performance.now(); if (t - hovT < 70) return; hovT = t; var lb = e.target.closest && e.target.closest('.hv-lb'), id = null;
+      if (lb) { for (var i in LB) if (LB[i].e === lb) id = LB[i].o.part || null; } else if (e.target.closest('.hv-cap,.hv-info,.hv-map')) id = null; else { var q = local(e); id = stage.pick(q[0], q[1], true); }
+      if (id !== S.hov) { S.hov = id; S.lock = 0; stage.hi(); cwrap.style.cursor = id ? 'pointer' : ''; }
+    }
+    cwrap.addEventListener('pointerleave', function () { if (S.hov) { S.hov = null; stage.hi(); cwrap.style.cursor = ''; } });
     cwrap.addEventListener('pointerup', up); cwrap.addEventListener('pointercancel', up); cwrap.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    cwrap.addEventListener('wheel', function (e) { if (dead) return; e.preventDefault(); flying = null; S.dist = clamp(S.dist * (e.deltaY > 0 ? 1.09 : 0.92), stage.R * 0.5, stage.R * 24); S.dirty = true; }, { passive: false });
+    cwrap.addEventListener('wheel', function (e) { if (dead || e.target.closest('.hv-info')) return; e.preventDefault(); flying = null; S.dist = clamp(S.dist * (e.deltaY > 0 ? 1.09 : 0.92), stage.R * 0.5, stage.R * 24); S.dirty = true; }, { passive: false });
 
     /* ---------- 時間 ---------- */
     var seen = true, slow = 0, idle = 0, moveL = false;
@@ -889,12 +1059,18 @@
       if (playing) { playing.w -= dt; if (playing.w <= 0) next(); }
       if (O && S.mode === 'op' && sub_ === 'free' && O.tick) { var ev = O.tick(L, S.vis, dt, !!playing); if (ev === true) need = true; else if (ev && !playing) play(ev, false); }
       if ((readT -= dt) < 0 && O && S.mode === 'op' && sub_ === 'free') { readT = 0.15; drawReads(); }
-      if (S.auto) { S.yaw += dt * 0.35; S.dirty = true; }
-      if (flying) { flying.t = Math.min(1, flying.t + dt / 0.75); var k = ease(flying.t), A = flying.a, Z = flying.b; ['yaw', 'pitch', 'dist'].forEach(function (q) { if (Z[q] !== undefined) S[q] = A[q] + (Z[q] - A[q]) * k; }); if (Z.target) S.target = [0, 1, 2].map(function (j) { return A.target[j] + (Z.target[j] - A.target[j]) * k; }); if (flying.t >= 1) flying = null; S.dirty = true; }
+      if (S.auto) { S.yaw += dt * 0.35; S.dirty = true; } if (S.solo && S.spin && !flying && !S.reduce) { S.yaw += dt * 0.5; S.dirty = true; }
+      if (S.lock < 9) { if (S.lock < 1.2) S.dirty = true; S.lock += dt; }
+      var ft = playing ? (S.hi ? 0.4 : 0) : quiz && S.hi ? 0.85 : S.sel ? 1 : 0; if (S.fo !== ft) { S.fo += (ft - S.fo) * (S.reduce ? 1 : 1 - Math.exp(-dt * 8)); if (Math.abs(S.fo - ft) < 0.004) S.fo = ft; S.dirty = true; }
+      if (tour && !tour.pause) { if (!tour.wait) tour.w -= dt; else tour.w = Math.max(tour.w - dt * 0.8, 0.8); var tb = info.querySelector('.tbar i'); if (tb) tb.style.width = Math.round((tour.i + 1 - clamp(tour.w / tour.d, 0, 1)) / tour.q.length * 100) + '%'; if (tour.w <= 0) tourGo(tour.i + 1); }
+      if (flying) { flying.t = Math.min(1, flying.t + dt / 0.75); var k = ease(flying.t), A = flying.a, Z = flying.b; ['yaw', 'pitch', 'dist', 'lx', 'ly'].forEach(function (q) { if (Z[q] !== undefined) S[q] = A[q] + (Z[q] - A[q]) * k; }); if (Z.target) S.target = [0, 1, 2].map(function (j) { return A.target[j] + (Z.target[j] - A.target[j]) * k; }); if (flying.t >= 1) flying = null; S.dirty = true; }
       if (need && stage) { stage.rebuild(); need = false; }
     }
     function setPip() {
-      var on = playing && S.hi && S.mode === 'op'; if (!on) { if (!pipEl.hidden) { pipEl.hidden = true; } stage.pip(null); return; }
+      var on = playing && S.hi && S.mode === 'op'; if (!on) {
+        if (!pipEl.hidden) { pipEl.hidden = true; } stage.pip(null); var W0 = stage.size()[0], mz = Math.round(clamp(W0 * 0.27, 92, 170)), mo = S.sel && !S.solo && !stage.lowres; if (mo) { var y0 = S.target; S.target = stage.ctr; mo = S.dist < stage.fitDist(S.yaw, S.pitch, 0.93, 0.84) * 0.72; S.target = y0; }
+        mapEl.hidden = !mo; if (mo) { var mh = Math.round(mz * 0.8), rx = info.hidden || W0 < 640 ? 8 : info.offsetWidth + 18; mapEl.style.cssText = 'width:' + mz + 'px;height:' + mh + 'px;top:8px;right:' + rx + 'px'; stage.map([W0 - mz - rx, 8, mz, mh]); } return;
+      } mapEl.hidden = true;
       var W = stage.size()[0], w = Math.min(230, Math.round(W * 0.44)), h = Math.round(w * 0.86), y = banner.offsetHeight + 14; pipEl.hidden = false; pipEl.style.cssText = 'width:' + w + 'px;height:' + h + 'px;top:' + y + 'px;right:8px'; var n = parts[S.hi] ? short(parts[S.hi].name) : ''; if (pipEl.n !== n) { pipEl.firstChild.textContent = n; pipEl.n = n; }
       stage.pip(S.hi, [W - w - 8, y, w, h]);
     }
@@ -909,11 +1085,11 @@
     if (stage) {
       if (window.IntersectionObserver) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }, { rootMargin: '80px' }).observe(stageBox);
       stage.resize(); goStep(0, true); S.st = SC.length ? stepState(0, 0) : S.st; settle(S.st); setMode('ext'); step(0); home(true, model.view); frame(true);
-      if (window.ResizeObserver) new ResizeObserver(function () { var w = stage.size()[0], h = stage.size()[1]; if (cwrap.clientWidth && (cwrap.clientWidth !== w || cwrap.clientHeight !== h) && stage.resize()) { home(true); frame(true); } }).observe(cwrap);
+      if (window.ResizeObserver) new ResizeObserver(function () { var w = stage.size()[0], h = stage.size()[1]; if (cwrap.clientWidth && (cwrap.clientWidth !== w || cwrap.clientHeight !== h) && stage.resize()) { fitCls(); if (S.sel || (quiz && S.hi)) aim(S.sel || S.hi, true); else home(true); frame(true); } }).observe(cwrap);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { for (var i in LB) LB[i].w = 0; S.dirty = true; });
       if (!window.__hvstop) requestAnimationFrame(loop);
     } else { setMode('wire'); goStep(0, true); }
-    var api = { S: S, L: L, stage: stage, model: model, select: select, setMode: setMode, setSub: setSub, setCut: setCut, run: run, reset: function (s) { reset(s); }, flush: flush, goStep: goStep, setScen: function (i) { S.scen = i; goStep(0, true); }, home: home, focus: focus, quiz: startQuiz, step: step, frame: frame, playing: function () { return !!playing; }, queue: function () { return queue.length + (pend ? 1 : 0); }, labels: function () { return used.length; }, view: function (y, p, z, t) { flying = null; S.yaw = y; S.pitch = p; if (t) S.target = t; S.dist = homeDist() / (z || 1); S.dirty = true; } };
+    var api = { S: S, L: L, stage: stage, model: model, select: select, setMode: setMode, setSub: setSub, setCut: setCut, run: run, reset: function (s) { reset(s); }, flush: flush, goStep: goStep, setScen: function (i) { S.scen = i; goStep(0, true); }, home: home, focus: focus, tour: startTour, tourAt: function () { return tour && tour.i; }, quiz: startQuiz, step: step, frame: frame, playing: function () { return !!playing; }, queue: function () { return queue.length + (pend ? 1 : 0); }, labels: function () { return used.length; }, view: function (y, p, z, t) { flying = null; S.yaw = y; S.pitch = p; if (t) S.target = t; S.dist = homeDist() / (z || 1); S.dirty = true; } };
     root.hv = api; return api;
   }
   window.HV3D = { mount: mount };

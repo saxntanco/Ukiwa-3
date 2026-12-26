@@ -1,11 +1,11 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="直列リアクトル（SR）を360°回して見る。油入のタンク、ギャップ付き鉄心とコイル、温度センサ。6%の意味（第5高調波で誘導性になる）と、高調波で過熱したときの保護を段階表示。参考：日新電機 HM-LN3。"><title>直列リアクトルを3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
-<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261226">
+<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261226b">
 </head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="zukan.html#models3d">360°で見る高圧機器</a></nav></header><main>
 <section class="hero"><span class="eyebrow">3Dモデル / SR・直列リアクトル</span><h1>直列リアクトルを、3Dで見る。<br>6%の意味</h1><p class="lead">進相コンデンサと直列に入れるリアクトル。なぜ6%なのか、高調波が多いと何が起きるのかを確かめます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav></section>
 
 <section class="sheet" id="model"><h2>3Dモデル</h2>
 <p class="caption">参考型式：<b>日新電機 HM-LN3</b>（油入自冷・空気密封式、6%、6.6kV 31.9kvar相当）。外形と端子の位置は、カタログの外形図（幅530・奥行340・タンク高さ520・全高750mm、端子6本）に合わせています。</p>
-<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。<b>いじれること</b>：高調波を増やす、温度センサの線外れ。</p>
+<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、<b>その部分だけが光って大きく映り</b>、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。「おまかせ案内」は、部品を順番に回って説明します（🔊で読み上げ）。<b>いじれること</b>：高調波を増やす、温度センサの線外れ。</p>
 <div id="hvRoot"></div>
 <template id="srWire"><svg viewBox="0 0 420 240" style="font-size:15px" role="img" aria-label="直列リアクトルとコンデンサの直列回路">
 <line x1="20" y1="80" x2="100" y2="80" stroke="#203b50" stroke-width="3"/><text x="20" y="60" fill="#203b50">電源</text>
@@ -50,7 +50,7 @@
 </section>
 <section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="sc-3d.html">進相コンデンサを3Dで見る</a><a href="vcs-3d.html">VCSを3Dで見る</a></div></section>
 </main><footer>うきわメモ / 2026年10月27日作成・12月26日作り直し / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
-<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261226"></script><script src="sr-3d.js?v=20261226"></script>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261226b"></script><script src="sr-3d.js?v=20261226"></script>
 <script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.sr);</script>
 <script src="menu-layout.js?v=20260930"></script>
 </body></html>

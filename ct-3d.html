@@ -1,11 +1,11 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="高圧変流器（CT）を360°回して見る。一次端子K・L、二次端子k・l、ふだんの電流と磁束、二次を開放すると何が起きるか、耐圧試験の結線までを段階表示。参考：三菱電機 CD-25ENB 75/5A。"><title>CTを3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
-<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261226">
+<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261226b">
 </head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="zukan.html#models3d">360°で見る高圧機器</a></nav></header><main>
 <section class="hero"><span class="eyebrow">3Dモデル / CT・変流器</span><h1>CTを、3Dで見る。<br>二次を開けてはいけない理由</h1><p class="lead">一次電流は負荷で決まり、二次電流はそれを打ち消すように流れる。だから二次を開けると、打ち消す相手がいなくなる。外観は実機、内部は原理の模式で確かめます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav></section>
 
 <section class="sheet" id="model"><h2>3Dモデル</h2>
 <p class="caption">参考型式：<b>三菱電機 CD-25ENB</b>（変流比 75/5A、確度階級 1.0・1PS10、定格負担 25VA、耐電圧 6.9/22/60kV）。外観は、うきわメモの利用者が撮った実機写真をもとにしています。</p>
-<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。<b>いじれること</b>：一次電流を変える、計器を外す、先に二次を短絡する、停電中に外す。</p>
+<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、<b>その部分だけが光って大きく映り</b>、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。「おまかせ案内」は、部品を順番に回って説明します（🔊で読み上げ）。<b>いじれること</b>：一次電流を変える、計器を外す、先に二次を短絡する、停電中に外す。</p>
 <div id="hvRoot"></div>
 <template id="ctWire"><svg viewBox="0 0 420 300" role="img" aria-label="CTの結線図。一次はKからLへ主回路の電流が流れ、二次はkから計器を通ってlへ戻る。耐圧試験ではK–Lを短絡して試験電圧をかけ、k–lは短絡して接地する" style="font-size:15px">
 <g id="ct-normal">
@@ -62,7 +62,7 @@
 </section>
 <section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="vt-withstand-3d.html">VTを3Dで見る</a><a href="ct-calculator.html">CT比の計算</a></div></section>
 </main><footer>うきわメモ / 2026年10月27日作成・12月26日作り直し / 内部は原理説明用の模式で、実機の構造図ではありません。</footer>
-<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261226"></script><script src="ct-3d.js?v=20261226"></script>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261226b"></script><script src="ct-3d.js?v=20261226"></script>
 <script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.ct);</script>
 <script src="menu-layout.js?v=20260930"></script>
 </body></html>
