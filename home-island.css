@@ -1,6 +1,6 @@
 /* トップページ「島めぐり」。書体は Zen Maru Gothic（OFL）を、トップで使う文字だけに小さくしたもの */
-@font-face{font-family:"Ukiwa Maru";src:url("assets/fonts/zenmaru-home-500.woff2?v=1") format("woff2");font-weight:100 600;font-display:swap}
-@font-face{font-family:"Ukiwa Maru";src:url("assets/fonts/zenmaru-home-900.woff2?v=1") format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"Ukiwa Maru";src:url("assets/fonts/zenmaru-home-500.woff2?v=2") format("woff2");font-weight:100 600;font-display:swap}
+@font-face{font-family:"Ukiwa Maru";src:url("assets/fonts/zenmaru-home-900.woff2?v=2") format("woff2");font-weight:700 900;font-display:swap}
 :root{
   --bg:#eef7fb;--ink:#0d3550;--sub:#45677d;--rule:#d2e2eb;--sheet:rgba(255,255,255,.96);--field:#ffffff;--fieldRule:#b9d3e2;
   --accent:#0a66a8;--onAccent:#ffffff;--pill:#ffffff;--picked:#ffd658;--veil:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,0));--bar:#f7fcff;--topInk:#0a2f49;
