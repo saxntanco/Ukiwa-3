@@ -796,7 +796,7 @@ function show(i){tab=i;[0,1,2,3].forEach(k=>$('p'+k).hidden=k!==i);document.quer
 document.querySelectorAll('#tabs button').forEach((b,i)=>b.onclick=()=>{autoTab=false;show(i)});
 let dn=0;
 function draw(all){const w=wide();if(all||grid.busy||++dn%6===0){if(w||tab===0)drawSLD($('cs'),grid,T);if(w||tab===1)drawWave($('cw'),grid,rt<0?9:rt);if(w||tab===2)drawTCC($('ct'),grid,sel,rt)}}
-$('cs').onclick=e=>{const b=$('cs').getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let q=null,d=26;for(const h of SLDhit){const v=Math.hypot(h.x-x,h.y-y);if(v<d){d=v;q=h}}
+$('cs').onclick=e=>{const b=$('cs').getBoundingClientRect(),z=window.UkiwaZoom||1,x=(e.clientX-b.left)/z,y=(e.clientY-b.top)/z;let q=null,d=26;for(const h of SLDhit){const v=Math.hypot(h.x-x,h.y-y);if(v<d){d=v;q=h}}
   if(!q)return say('系統図の四角は開閉器です。<b>赤が入、緑が切</b>。タップで入切できます。');if(grid.flt||van)return;skipIntro();
   if(q.id[0]==='c'){const k=+q.id[1];if(grid.c[k].bad)return say(SITES[k].name+'は修理前です。<b>復旧</b>を押すと作業車が向かいます。')}
   ctx={type:'manual'};grid.toggle(q.id);draw(true)};

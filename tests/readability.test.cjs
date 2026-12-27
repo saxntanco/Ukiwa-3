@@ -126,3 +126,12 @@ test('防具の耐圧試験：品目を選ぶと、電圧・電極・周期が�
   for (const v of ['AC 1,500 V以上・1分', 'AC 6,000 V以上・1分', 'AC 10,000 V以上・1分']) assert.ok(s.includes(v), v);
   assert.match(s, /告示第66号/); assert.match(s, /基発第990号/); assert.match(s, /資料確認 2026年9月20日・10月9日・12月27日/);
 });
+
+test('スマホのPC版サイト表示：トップ以外の公開ページが、大きくする仕組みを読み込む', () => {
+  const js = read('pc-view.js');
+  assert.match(js, /pointer:coarse/); assert.match(js, /mediaText/); assert.match(js, /ukiwa-pc-size/); assert.match(js, /字を小さく/);
+  const skip = /^(index|google)|\(1\)|standalone|水タンス/;
+  const pages = fs.readdirSync(root).filter(f => f.endsWith('.html') && !skip.test(f)); assert.ok(pages.length > 100);
+  for (const f of pages) { const s = read(f), i = s.indexOf('<script src="pc-view.js?v='); assert.ok(i > 0 && i < s.indexOf('</head>'), f); assert.equal(s.split('<script src="pc-view.js').length, 2, f); }
+  assert.match(read('hv-studio.js'), /window\.UkiwaZoom \|\| 1/); assert.match(read('term-help.js'), /innerWidth \/ \(window\.UkiwaZoom \|\| 1\) <= 600/);
+});

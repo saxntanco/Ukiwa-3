@@ -118,7 +118,7 @@ async function paint(side,serial){
   if(inlineOpen&&!answerDialog.querySelector('.context-originals canvas'))copyProblemContext();
  }else view.replaceChildren(rendered[0].canvas);
  const first=rendered[0].canvas;view.scrollTop=pos.y*first.clientHeight;view.scrollLeft=pos.x*first.clientWidth;
- if(side==='q'){if(restoreFocusKey){view.querySelector(`[data-blank="${restoreFocusKey}"]`)?.focus({preventScroll:true});restoreFocusKey=null;}updateQuestionPosition();if(focusBlank&&activeBlank){focusBlank=false;const b=view.querySelector(`[data-blank="${activeBlank}"]`);if(b){view.scrollTop+=b.getBoundingClientRect().top-view.getBoundingClientRect().top-view.clientHeight/2;view.scrollLeft+=b.getBoundingClientRect().left-view.getBoundingClientRect().left-view.clientWidth/2;}}}
+ if(side==='q'){if(restoreFocusKey){view.querySelector(`[data-blank="${restoreFocusKey}"]`)?.focus({preventScroll:true});restoreFocusKey=null;}updateQuestionPosition();if(focusBlank&&activeBlank){focusBlank=false;const b=view.querySelector(`[data-blank="${activeBlank}"]`);if(b){const z=window.UkiwaZoom||1;view.scrollTop+=(b.getBoundingClientRect().top-view.getBoundingClientRect().top)/z-view.clientHeight/2;view.scrollLeft+=(b.getBoundingClientRect().left-view.getBoundingClientRect().left)/z-view.clientWidth/2;}}}
 }
 function decorateBlanks(part,seg,id){
  for(const [key,spots] of Object.entries(blankPositions[id]||{}))for(const spot of spots){
@@ -136,7 +136,7 @@ function updateQuestionPosition(){
 }
 function jumpQuestionPart(delta){
  const view=$('qview'),parts=view.querySelectorAll('.question-part'),next=Math.max(0,Math.min(parts.length-1,qpos+delta)),part=parts[next];if(!part)return;
- view.scrollTop+=part.getBoundingClientRect().top-view.getBoundingClientRect().top-5;updateQuestionPosition();
+ view.scrollTop+=(part.getBoundingClientRect().top-view.getBoundingClientRect().top)/(window.UkiwaZoom||1)-5;updateQuestionPosition();
 }
 $('qview').addEventListener('scroll',updateQuestionPosition,{passive:true});
 

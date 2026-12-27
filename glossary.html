@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0878b8"><title>用語を引く｜うきわメモ</title><meta name="description" content="PAS（Pole Air Switch）、VCB、OCR、ZCT、等電位ボンディングなど、電気保安のことばを英語の正式名・読み・ひとこと・くわしい解説つきで。サイト本文の用語ポップアップと同じ解説の本体。"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227o"></script><link rel="stylesheet" href="site-bar.css?v=20261227n"><link rel="stylesheet" href="finder.css?v=20261227n"></head><body class="finder"><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="zukan.html">図鑑</a></nav>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0878b8"><title>用語を引く｜うきわメモ</title><meta name="description" content="PAS（Pole Air Switch）、VCB、OCR、ZCT、等電位ボンディングなど、電気保安のことばを英語の正式名・読み・ひとこと・くわしい解説つきで。サイト本文の用語ポップアップと同じ解説の本体。"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227u"></script><link rel="stylesheet" href="site-bar.css?v=20261227u"><link rel="stylesheet" href="finder.css?v=20261227n"><script src="pc-view.js?v=20261227u"></script></head><body class="finder"><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="zukan.html">図鑑</a></nav>
 <main id="glossary-top">
 <header class="head in"><h1>用語を引く</h1><p>電気保安のことば<span id="total"></span>。略語・ひらがな・英語でも引けます。押すと意味が開き、「くわしい解説」で仕組みや数字の例まで読めます。</p></header>
 <section class="ask in" aria-label="用語をさがす">
@@ -21,7 +21,7 @@
 (()=>{
 const D=window.UkiwaGlossary,C=window.UkiwaGlossaryCats,catName=Object.fromEntries(C);
 const rich=new Map(((window.UkiwaTermData||{}).entries||[]).map(e=>[e.id,e]));
-const $=id=>document.getElementById(id),list=$('grid'),q=$('q'),cats=$('cats'),count=$('count'),empty=$('empty'),siteTop=()=>document.querySelector('.siteBar').offsetHeight+12;
+const $=id=>document.getElementById(id),list=$('grid'),q=$('q'),cats=$('cats'),count=$('count'),empty=$('empty'),siteTop=()=>document.querySelector('.siteBar').getBoundingClientRect().height+12;
 const PAGE=20;let limit=PAGE,lastKey='';
 let cat='all';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

@@ -26,7 +26,7 @@ window.UkiwaStudyReader={setup({paper,pane,q,spec,lesson,onReveal,onDetail,getMo
   const reader=paper.querySelector('.page-reader'),svg=reader?.querySelector('svg');if(!reader||!svg)return;
   const box=svg.viewBox.baseVal;if(!box.width||!box.height)return;
   shortcut.hidden=false;
-  const old=reader.getBoundingClientRect().width||1;
+  const old=reader.getBoundingClientRect().width/(window.UkiwaZoom||1)||1;
   const cx=(paper.scrollLeft+paper.clientWidth/2)/old,cy=(paper.scrollTop+paper.clientHeight/2)/old;
   const base=matchMedia('(max-width:680px)').matches?Math.max(620,paper.clientWidth-2):paper.clientWidth-2;
   const width=zoom.value==='fit'?Math.min(paper.clientWidth-2,(paper.clientHeight-2)*box.width/box.height):base*(parseFloat(zoom.value)||100)/100;
@@ -131,7 +131,7 @@ window.UkiwaStudyReader={setup({paper,pane,q,spec,lesson,onReveal,onDetail,getMo
   const r=getRecord(slot);if(r.lastOutcome)head.firstChild.textContent+=` · ${{unaided:'自力正解',assisted:'解説を使って正解',reproduced:'再現できた',retry:'要復習'}[r.lastOutcome]||''}`;
   popover.querySelector('button').focus({preventScroll:true});
   const selectedContext=original.querySelector('.context-blank');
-  if(selectedContext){const a=selectedContext.getBoundingClientRect(),v=original.getBoundingClientRect();original.scrollTop+=a.top-v.top-120;original.scrollLeft+=a.left-v.left-original.clientWidth/2;}
+  if(selectedContext){const a=selectedContext.getBoundingClientRect(),v=original.getBoundingClientRect();const z=window.UkiwaZoom||1;original.scrollTop+=(a.top-v.top)/z-120;original.scrollLeft+=(a.left-v.left)/z-original.clientWidth/2;}
  }
  const shortcut=document.createElement('nav');shortcut.className='blank-shortcuts';shortcut.setAttribute('aria-label','問題を見ながら答えを確認');
  if(spec){const label=document.createElement('span');label.textContent='空欄を選ぶ';shortcut.append(label);spec.slice(0,5).forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.textContent=`(${i+1})`;b.dataset.blank=i;b.setAttribute('aria-label',`空欄 ${i+1} の答えをその場で見る`);b.setAttribute('aria-expanded','false');b.onclick=()=>peek(i,b);shortcut.append(b)});bar.after(shortcut)}

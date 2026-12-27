@@ -48,7 +48,7 @@
       return context ? { ...entry, ...context } : entry;
     }
     function position() {
-      if (!dialog.open || innerWidth <= 600) return;
+      if (!dialog.open || innerWidth / (window.UkiwaZoom || 1) <= 600 || document.documentElement.classList.contains('big')) return; // PC版表示で拡大中は、下から出る形
       const size = dialog.getBoundingClientRect();
       const rect = opener?.isConnected ? opener.getBoundingClientRect() : null;
       const w = size.width || 392, h = size.height || 300;

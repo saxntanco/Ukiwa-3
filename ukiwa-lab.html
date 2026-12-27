@@ -9,7 +9,7 @@
 <meta name="description" content="既存の個人用実験機能の入口。">
 <link rel="preload" href="assets/fonts/zenmaru-home-900.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="ukiwa-lab.css?v=1">
-</head>
+<script src="pc-view.js?v=20261227u"></script></head>
 <body data-state="wait" data-view="list">
 <header class="top"><a href="index.html">← うきわメモ</a></header>
 
@@ -100,6 +100,6 @@ function labOffline(){if(document.body.dataset.state!=='wait')return;document.ge
 (function(){var t=document.querySelector('.tools');function s(){['.uc-entry','.ut-entry'].forEach(function(q){var b=document.querySelector(q);if(b&&b.parentElement!==t)t.append(b)})}new MutationObserver(s).observe(document.querySelector('header'),{childList:true,subtree:true})})();
 </script>
 <script type="module" src="ukiwa-lab.js?v=20261227" onerror="labOffline()"></script>
-<script src="content-guide.js?v=20261227p" defer></script>
+<script src="content-guide.js?v=20261227u" defer></script>
 </body>
 </html>

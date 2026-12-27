@@ -13,7 +13,7 @@
 .ev .jp-no{color:var(--warn);font-size:12.5px;font-weight:700}
 .ev li[hidden],.month[hidden]{display:none}
 @media(max-width:600px){.ev li{grid-template-columns:1fr;gap:2px}}
-</style></head><body><div class="room-view slim"><img src="assets/hideout/eye-lib.webp?v=1" alt="" width="1760" height="820" fetchpriority="high" decoding="async"><a class="room-plate" href="library.html">うきわ図書室</a><svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52C160 18 330 12 520 40s350 36 540 8 250-32 380-8v50H0z"/></svg></div><main>
+</style><script src="pc-view.js?v=20261227u"></script></head><body><div class="room-view slim"><img src="assets/hideout/eye-lib.webp?v=1" alt="" width="1760" height="820" fetchpriority="high" decoding="async"><a class="room-plate" href="library.html">うきわ図書室</a><svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52C160 18 330 12 520 40s350 36 540 8 250-32 380-8v50H0z"/></svg></div><main>
 <header class="top"><a href="library.html">← うきわ図書室</a><span>UKIWA LIBRARY</span></header>
 <h1>科学カレンダー</h1>
 <p class="lead">流星群、日食、探査機の打ち上げ、賞の発表。分野ごとにバラバラに発表される「科学の予定」を、1本の年表にまとめました。星空の時刻は日本時間です。</p>
@@ -112,4 +112,4 @@
 <script>
 (()=>{const bs=[...document.querySelectorAll('.filters button')];bs.forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.ev li').forEach(li=>{li.hidden=!(f==='all'||li.dataset.k===f)});document.querySelectorAll('.month').forEach(m=>{m.hidden=![...m.querySelectorAll('.ev li')].some(li=>!li.hidden)})}))})();
 </script>
-<script src="hideout-nav.js?v=20261227d" defer></script></body></html>
+<script src="hideout-nav.js?v=20261227u" defer></script></body></html>

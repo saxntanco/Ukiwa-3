@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="耐圧試験の3相一括で、柱の上でケーブル上端はつかまなくてもいいのに、PASのU・V・Wはつかまないとだめな理由。つかんでいない点に残る道が、芯線（太い道）か、VTの巻線（細い道）かを図で比べる。"><title>ケーブルはよくて、PASがだめな理由｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227o"></script>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="耐圧試験の3相一括で、柱の上でケーブル上端はつかまなくてもいいのに、PASのU・V・Wはつかまないとだめな理由。つかんでいない点に残る道が、芯線（太い道）か、VTの巻線（細い道）かを図で比べる。"><title>ケーブルはよくて、PASがだめな理由｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227u"></script>
 <link rel="stylesheet" href="menu-layout.css?v=20260930">
 <style>
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 14px}
@@ -12,7 +12,7 @@
 @media (prefers-reduced-motion:no-preference){@keyframes run{to{stroke-dashoffset:-24}}.flow{animation:run .9s linear infinite}}
 @media(max-width:700px){.figs{grid-template-columns:1fr}}
 </style>
-<style id="eye-fix">html[data-theme="dark"] .figcard :is(p,b){color:#173749}html[data-theme="dark"] .figcard .ut-term{color:#0c6874!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"></head><body data-guide="pas-vt"><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="pas-vt-withstand-simulator.html">VT内蔵PASの耐圧</a></nav><main>
+<style id="eye-fix">html[data-theme="dark"] .figcard :is(p,b){color:#173749}html[data-theme="dark"] .figcard .ut-term{color:#0c6874!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227u"><script src="pc-view.js?v=20261227u"></script></head><body data-guide="pas-vt"><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="pas-vt-withstand-simulator.html">VT内蔵PASの耐圧</a></nav><main>
 <section class="hero"><span class="eyebrow">図で見る / PAS・VT内蔵</span><h1>ケーブルはよくて、PASがだめな理由</h1><p class="lead">柱の上で、ケーブルはつかまなくていいのに、PASはなぜだめ？ 耐圧試験の3相一括。柱の上でクリップをつけていない点があるのは、どちらも同じ。ちがうのは、<b>つかんでいない点に残っている道が「太い道」か「細い道」か</b>です。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#figs">2つの形を比べる</a><a href="#why">なぜ細い道がだめ？</a><a href="#amps">電流と焼損限界</a><a href="#water">水でたとえると</a><a href="#note">確かめたこと</a></nav></section>
 
 <section class="sheet" id="figs"><h2>2つの形を比べる</h2>
@@ -26,12 +26,12 @@
 
 <section class="sheet" id="why"><h2>なぜ「細い道」だとだめ？</h2>
 <p>PASのUにも、大地とのあいだに静電容量（コンデンサ）があります。交流なので、1秒に50回（60Hzなら60回）、充電と放電をくり返します。そのための電流は、どこかの道を通ってUに出入りしなければなりません。</p>
-<table class="maptab">
+<div style="overflow-x:auto"><table class="maptab">
 <tr><th>Uにつながる道</th><th>どうなるか</th></tr>
 <tr><td>クリップ（太い道）</td><td>電流はクリップを通る。UとVは同じ電圧で、巻線の両端は0V ○</td></tr>
 <tr><td><b>VTの巻線だけ（細い道）</b></td><td>電流が全部巻線を通る。巻線は電流を通しにくいので、両端に電圧が生まれる。それがVTにかかる ✕</td></tr>
 <tr><td>何もつながっていない</td><td>電流の通り道がない。その相が試験されないだけ（VTのない相のつかみ忘れ）</td></tr>
-</table>
+</table></div>
 <p>ケーブルの芯線は、ただの太い銅線です。電流が通っても電圧はほとんど下がらないので、上端も下端も同じ10,350Vになります。VTの巻線は、何千回も巻いたコイルで、もともと<b>両端に電圧をかけて使う部品</b>です。ここに試験の充電電流を通すと、巻線に電圧がかかってしまいます。</p>
 </section>
 
@@ -66,14 +66,14 @@
 </section>
 
 <section class="sheet" id="water"><h2>水でたとえると</h2>
-<table class="maptab">
+<div style="overflow-x:auto"><table class="maptab">
 <tr><th>電気</th><th>水</th></tr>
 <tr><td>試験器</td><td>ポンプ</td></tr>
 <tr><td>電圧</td><td>水圧</td></tr>
 <tr><td>芯線・クリップ</td><td>太い水道管（水圧が下がらない）</td></tr>
 <tr><td>VTの巻線</td><td>細くて長いホース（水が通りにくく、流すと出口の水圧が下がる）</td></tr>
 <tr><td>対地静電容量</td><td>水を出し入れするタンク</td></tr>
-</table>
+</table></div>
 <p>ケーブル上端は、太い水道管で下とつながったタンク。ポンプの水圧がそのまま届きます。PASのUは、細いホースだけでつながったタンク。タンクに水を出し入れするたびにホースで水圧が下がり、<b>ホースの入口と出口に水圧の差</b>ができます。この差が、VTにかかる電圧です。</p>
 </section>
 

@@ -7,8 +7,8 @@
 <title>うきわメモ｜電気保安の「わからない」を探す</title>
 <meta name="description" content="保護継電器、試験・測定、充電電流、非常用発電機、リレーシーケンス、測定原理を横断して探せる電気保安フィールドノート。">
 <link rel="preload" href="assets/fonts/zenmaru-home-900.woff2?v=3" as="font" type="font/woff2" crossorigin>
-<script src="island-pages.js?v=20261227o"></script>
-<link rel="stylesheet" href="island-secret.css?v=3"><link rel="stylesheet" href="home-island.css?v=20261227n"><link rel="stylesheet" href="visual-learning.css?v=1">
+<script src="island-pages.js?v=20261227u"></script>
+<link rel="stylesheet" href="island-secret.css?v=3"><link rel="stylesheet" href="home-island.css?v=20261227u"><link rel="stylesheet" href="visual-learning.css?v=1">
 <script src="ukiwa-analytics.js?v=20261227e" defer></script>
 </head>
 <body>
@@ -68,7 +68,8 @@
 <a href="lightning-town.html"><span><b>雷と停電の街</b><small>保護協調・再送電・波及事故・もらい動作</small></span></a></div></section></div></div>
 
 <div class="lower"><section id="updates"><h2>更新・おすすめ</h2>
-<div class="updates" id="updatesList"><a href="pas-vt-withstand-simulator.html"><time datetime="2026-12-27">2026/12/27</time><b>「VT内蔵PAS 耐圧試験シミュレーター」の計算と資料を照合。計算は別の方法で解いた値と一致。制御線の処置はメーカーで違い、二次側を「開放」にするか「短絡」にするかの差だとわかる説明を追加。VTの耐電圧が22kVなのに10,350Vで焼ける理由も足した。</b></a>
+<div class="updates" id="updatesList"><a href="about.html"><time datetime="2026-12-27">2026/12/27</time><b>スマホで「PC版サイト」を表示していても、全ページの字とボタンが大きく出るように。段組みもスマホ向けに切り替わる。大きすぎるときは、上の「字を小さく」で戻せる。</b></a>
+<a href="pas-vt-withstand-simulator.html"><time datetime="2026-12-27">2026/12/27</time><b>「VT内蔵PAS 耐圧試験シミュレーター」の計算と資料を照合。計算は別の方法で解いた値と一致。制御線の処置はメーカーで違い、二次側を「開放」にするか「短絡」にするかの差だとわかる説明を追加。VTの耐電圧が22kVなのに10,350Vで焼ける理由も足した。</b></a>
 <a href="withstand-connections.html"><time datetime="2026-12-27">2026/12/27</time><b>「耐圧試験のつなぎ方」を、結線図つきで作り直し。PAS・ケーブル・VT・EVT・変圧器など11の機器を押すと、図と「切り離す・短絡・接地・電圧」の手順が同じ番号と色で出る。内容も資料で照合し、EVTは一次側を切り離す、ZPDはY1–Y2を短絡する例がある、PASの制御線の処置はメーカーで違う、の3点を直した。</b></a>
 <a href="ppe-withstand-guide.html"><time datetime="2026-12-27">2026/12/27</time><b>長い読みものを、見出しを押した所だけ開く形に。「防具の耐圧試験」「絶縁抵抗測定の原理」など18ページ。防具は、手袋やヘルメットなどの品目を押すと、試験電圧・電極・見る所・周期が開く。防具の内容も資料で照合し直し、ヘルメットの規格の根拠、定期の試験電圧（10,000 V「以上」）、フック棒の仕様の説明を直した。</b></a>
 <a href="ac-withstand-test-simulator.html"><time datetime="2026-12-27">2026/12/27</time><b>計算の答えが、すぐ見えるように。「耐圧の充電電流を計算」は、ボタンを押すと3つの方式の電流とリアクトルの台数が1画面に並ぶ。「リレーの良否を計算」は、種類を押すと入力欄と判定範囲が続けて出る。ページの題名・ブラウザのタブ・検索の名前もそろえた。</b></a>
@@ -122,6 +123,7 @@
   // 固定でトップに残しておきたい更新。
   // 「今日のなんで？」と「ぷかぷか日誌」は各ページから自動取得します。
   const BASE_UPDATES = [
+{date:'2026-12-27',title:'スマホで「PC版サイト」を表示していても、全ページの字とボタンが大きく出るように。段組みもスマホ向けに切り替わる。大きすぎるときは、上の「字を小さく」で戻せる。',href:'about.html'},
 {date:'2026-12-27',title:'「VT内蔵PAS 耐圧試験シミュレーター」の計算と資料を照合。計算は別の方法で解いた値と一致。制御線の処置はメーカーで違い、二次側を「開放」にするか「短絡」にするかの差だとわかる説明を追加。VTの耐電圧が22kVなのに10,350Vで焼ける理由も足した。',href:'pas-vt-withstand-simulator.html'},
 {date:'2026-12-27',title:'「耐圧試験のつなぎ方」を、結線図つきで作り直し。PAS・ケーブル・VT・EVT・変圧器など11の機器を押すと、図と「切り離す・短絡・接地・電圧」の手順が同じ番号と色で出る。内容も資料で照合し、EVTは一次側を切り離す、ZPDはY1–Y2を短絡する例がある、PASの制御線の処置はメーカーで違う、の3点を直した。',href:'withstand-connections.html'},
 {date:'2026-12-27',title:'長い読みものを、見出しを押した所だけ開く形に。「防具の耐圧試験」「絶縁抵抗測定の原理」など18ページ。防具は、手袋やヘルメットなどの品目を押すと、試験電圧・電極・見る所・周期が開く。防具の内容も資料で照合し直し、ヘルメットの規格の根拠、定期の試験電圧（10,000 V「以上」）、フック棒の仕様の説明を直した。',href:'ppe-withstand-guide.html'},

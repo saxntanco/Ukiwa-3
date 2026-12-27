@@ -204,3 +204,7 @@ html[data-motion="paused"] .sign,html[data-motion="paused"] .bob,html[data-motio
 @media print{.stage,.top,.mobileNav,.places,.search,.uc-home-search{display:none!important}}
 
 .homeSettingsPanel select{font-size:16px!important}
+/* PC版サイト表示のスマホ：「探す」「用語」の窓も大きくする（vw・dvhはzoomの分だけ割る） */
+html.big dialog.uc-dialog{zoom:1.75;width:calc((100vw - 32px)/1.75);max-width:none;max-height:calc((100dvh - 32px)/1.75);padding:16px}
+html.big .uc-dialog .uc-results{grid-template-columns:1fr}
+html.big dialog.ut-dialog,html.big dialog.ut-dialog:has(.ut-detail[open]){zoom:1.75;left:12px!important;right:12px!important;top:auto!important;bottom:12px!important;width:auto;max-width:none;max-height:calc(76dvh/1.75);border-radius:19px}
