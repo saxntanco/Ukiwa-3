@@ -41,3 +41,18 @@ test('どの型式・どの入力でも、おかしな表示が出ない', () =>
   const h = fs.readFileSync(path.join(__dirname, '..', 'relay-judge-range.html'), 'utf8'); assert.match(h, /relay-judge-core\.js/);
   for (const m of (fs.readFileSync(path.join(__dirname, '..', 'relay-judge-core.js'), 'utf8') + h).matchAll(/href="([^"#:]+\.html)"/g)) assert.ok(fs.existsSync(path.join(__dirname, '..', decodeURIComponent(m[1]))), m[1]);
 });
+test('中心 ± 幅：c がある項目は、範囲のちょうど真ん中', () => {
+  let n = 0;
+  for (const T of J.TABS) for (const o of T.fields.filter(q => q.opts).reduce((a, q) => a.flatMap(x => q.opts.map(p => Object.assign({}, x, { [q.id]: p[0] }))), [{}])) T.calc(Object.assign(J.defaults(T.id), o)).rows.forEach(r => { if (r.c === undefined) return; n++; assert.ok(r.lo > 0, T.id + r.key); near(r.hi - r.c, r.c - r.lo, r.c * 1e-6); });
+  assert.ok(n > 60); assert.equal(row('motor', { model: 'k2cm' }, 'oc').c, undefined, '105〜125%は±の決まりではない'); assert.equal(row('elr', { type: 'a' }, 'eT').c, undefined); assert.equal(row('volt', { time: 1 }, 'ovTime').c, 1); assert.equal(row('volt', { time: 0.05 }, 'ovTime').c, undefined);
+});
+test('OCR：タップ5・レバー3・瞬時30の判定値と、瞬時ロックの注意', () => {
+  const h = fs.readFileSync(path.join(__dirname, '..', 'relay-judge-range.html'), 'utf8'), js = h.slice(h.lastIndexOf('<script>') + 8, h.lastIndexOf('</script>'));
+  const run = (tap, lever, inst) => {
+    const el = {}, val = { ocrTap: tap, ocrLever: lever, ocrInst: inst, ocrCurve: 'EI' }; const src = js.slice(js.indexOf('const $='), js.indexOf('// 時限整定を入れたとき')).replace(/document\.addEventListener\('input'[^\n]*\n/, '\n'); let got;
+    const doc = { getElementById: id => el[id] || (el[id] = { value: String(val[id] ?? ''), set innerHTML(v) { if (id === 'ocrRows') got = v; }, querySelectorAll: () => [] }) };
+    const all = js.slice(js.indexOf('const curves='), js.indexOf('const all=()=>')); new Function('document', src + (src.includes('const curves=') ? '' : all) + ';ocr();')(doc); return got.split('class="row"').slice(1).map(s => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
+  };
+  const r = run(5, 3, 30); assert.match(r[0], /4\.5 〜 5\.5 A 5 A ±0\.5 A/); assert.match(r[1], /1\.3 〜 4\.7 s 3 s ±1\.7 s/); assert.match(r[1], /2\.49 〜 3\.51 s/); assert.ok(!/ロック/.test(r[1])); assert.match(r[2], /0\.3 〜 0\.7 s 0\.5 s ±0\.2 s/); assert.match(r[2], /35 A は、瞬時の整定 30 A より大きい.*ロック/); assert.match(r[3], /25\.5 〜 34\.5 A 30 A ±4\.5 A/);
+  assert.ok(!/先に動く/.test(run(4, 5, 40).join())); assert.match(run(4, 10, 30)[2], /30 A に近いので/); assert.ok(!/±1\.7 s<\/b>/.test(run(5, 1, 30)[1]));
+});

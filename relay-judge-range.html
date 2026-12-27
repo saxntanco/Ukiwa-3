@@ -35,7 +35,7 @@ input[type=number],.panel select{width:100%;font:inherit;padding:11px;border:1px
 </style><style id="near">/* 入力と答えを、1つの画面に近づける */
 main .intro{padding:10px 0 0;margin:0}main .intro h1{margin:0!important}main .intro p{margin:4px 0 0}
 [id^="tab-"]{scroll-margin-top:70px}
-.rowTop{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 14px}.rowTop h3{margin:0}.rowTop .range{margin:0;margin-left:auto;min-width:0;overflow-wrap:anywhere}.rows{grid-template-columns:minmax(0,1fr)}
+.rowTop{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 14px}.rowTop h3{margin:0}.rowTop .rb{margin-left:auto;min-width:0;text-align:right}.rowTop .range{margin:0;overflow-wrap:anywhere}.rowTop .pm{margin:0 0 4px;font-size:17px;font-variant-numeric:tabular-nums;color:var(--island-fg-07577e-100,#07577e)}.row .warn{margin:8px 0;padding:8px 12px;font-size:14px;font-weight:700;line-height:1.6}.rows{grid-template-columns:minmax(0,1fr)}
 @media(max-width:600px){
   .tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}.tabs button{min-height:46px;padding:4px 2px;font-size:15px;line-height:1.25;border-radius:12px}.tabs button small{font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;letter-spacing:-.03em}
   main .panel{margin-top:12px;padding:14px 14px 16px}main .panel h2{margin:0;font-size:19px}
@@ -141,7 +141,7 @@ main .intro{padding:10px 0 0;margin:0}main .intro h1{margin:0!important}main .in
 <footer><a href="relay-test-reference.html">型式別 試験早見表</a> · <a href="relay-quickref.html">試験方法アンチョコ</a> · <a href="ocr-tap-calculator.html">OCR整定計算</a></footer>
 </main>
 
-<script src="relay-judge-core.js?v=20261226"></script>
+<script src="relay-judge-core.js?v=20261227w"></script>
 <script>
 (()=>{
 'use strict';
@@ -155,13 +155,19 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const measured={};
 document.addEventListener('input',e=>{if(e.target.dataset.meas){measured[e.target.dataset.meas]=e.target.value;updateVerdict(e.target);}});
 
+// 中心と幅で決まる項目は「中心 ±幅」も出す（c：中心。幅は上限との差）
+function pm(r){
+  if(!ok(r.c)||!ok(r.hi)||!(r.lo>0)||Math.abs((r.hi-r.c)-(r.c-r.lo))>r.c*1e-6) return '';
+  const u=esc(r.unit);
+  return `<p class="pm">${f(r.c,r.dp)} ${u} <b>±${f(r.hi-r.c,r.dp)} ${u}</b></p>`;
+}
 function rowHTML(r){
   const key=r.key;
   const val=measured[key]??'';
   const rangeTxt=r.range?r.range:'—';
   const meas=r.lo!==undefined||r.hi!==undefined
     ?`<div class="meas"><label for="m-${key}">測定値</label><input id="m-${key}" type="number" step="any" inputmode="decimal" data-meas="${key}" data-lo="${r.lo??''}" data-hi="${r.hi??''}" value="${esc(val)}" placeholder="${esc(r.unit)}"><span>${esc(r.unit)}</span><span class="verdict na" aria-live="polite">未入力</span></div>`:'';
-  return `<div class="row"><div class="rowTop"><h3>${esc(r.title)}</h3><p class="range">${rangeTxt}</p></div><p class="cond">${r.cond}</p>${r.sub?`<p class="sub">${r.sub}</p>`:''}${r.note?`<p class="cond">${r.note}</p>`:''}${meas}</div>`;
+  return `<div class="row"><div class="rowTop"><h3>${esc(r.title)}</h3><div class="rb"><p class="range">${rangeTxt}</p>${pm(r)}</div></div><p class="cond">${r.cond}</p>${r.warn?`<p class="warn">${r.warn}</p>`:''}${r.sub?`<p class="sub">${r.sub}</p>`:''}${r.note?`<p class="cond">${r.note}</p>`:''}${meas}</div>`;
 }
 function updateVerdict(inp){
   const span=inp.parentElement.querySelector('.verdict');
@@ -196,34 +202,36 @@ function ocr(){
   $('ocrManualBox').hidden=!manual;
   $('ocrCurveNote').textContent=manual
     ?'銘板・取扱説明書・カタログにある「レバー10」での公称値を入れてください。'
-    :'値はJISなどの特性式から計算。型式の取説と一致するか確認してください。';
+    :'値はJISなどの特性式から計算。型式の取説と一致するか確認してください。'+(ok(N)&&N!==10?'基準がレバー10での試験だけを決めているときは、レバー10に戻して試験します。':'');
   const rows=[];
   const tapOk=ok(tap);
   rows.push({key:'ocrPick',title:'限時 最小動作電流',unit:'A',
     cond:'電流を徐々に上げて動作した値を読む。判定：整定値の±10%',
     range:tapOk?`${f(tap*0.9)} 〜 ${f(tap*1.1)} A`:'限時整定を入力',
-    lo:tapOk?tap*0.9:undefined,hi:tapOk?tap*1.1:undefined});
+    lo:tapOk?tap*0.9:undefined,hi:tapOk?tap*1.1:undefined,c:tapOk?tap:undefined});
+  // 限時の試験電流が瞬時の動作範囲（整定の85%〜）に届くと、瞬時が先に動いて時間を測れない
+  const instWarn=I=>!tapOk||!ok(inst)||I<inst*0.85?'':`${f(I)} A は、瞬時の整定 ${f(inst)} A ${I>inst*1.15?'より大きいので、瞬時が先に動く':'に近いので、瞬時が先に動くことがある'}。瞬時をロック（できない型式は最大に）してから試験し、終わったら ${f(inst)} A に戻す。`;
   const leverOk=ok(N);
   for(const [M,tol] of [[3,0.17],[7,0.12]]){
     const T=nominal10(M);
     const okT=tapOk&&leverOk&&ok(T);
     const center=okT?T*N/10:NaN, lo=okT?center-tol*T:NaN, hi=okT?center+tol*T:NaN;
     let note='';
-    if(okT&&N!==10) note=`レバー${f(N)}の中心値 ${f(center)} s ＝ レバー10公称 ${f(T)} s × ${f(N)}/10。許容幅 ±${f(tol*T)} s はレバー10公称値の±${tol*100}%で計算（JISの考え方）。団体・会社の基準がレバー10での試験のみを定めている場合は、レバー10に戻して試験するのが確実です。`;
-    else if(okT) note=`公称 ${f(T)} s の±${tol*100}%`;
+    if(okT&&N!==10) note=`中心は ${f(T)} s（レバー10）× ${f(N)}/10。幅は、レバーを変えても ${f(T)} s の${tol*100}%のまま。<br>そのレバーの時間の±${tol*100}%で決まる型式（三菱 MOC-A3 など）は <b>${f(center*(1-tol))} 〜 ${f(center*(1+tol))} s</b>。`;
+    else if(okT) note=`公称 ${f(T)} s の ±${tol*100}%`;
     if(M===7&&manual&&!ok(T)) note='700%の公称値が未入力のため計算していません。';
     const loBad=okT&&lo<=0;
-    if(loBad) note=`このレバーでは下限が0秒以下（${f(lo)} s）になり、瞬時に近い誤動作も「範囲内」に入ってしまうため判定しません。レバー10に戻して試験するか、型式の取説の判定基準で確認してください。`;
+    if(loBad) note=`中心 ${f(center)} s ±${f(tol*T)} s では、下限が0秒以下になり、瞬時に近い誤動作も「範囲内」に入ってしまうため判定しません。レバー10に戻して試験するか、型式の取説の判定基準で確認してください。`;
     rows.push({key:'ocrT'+M,title:`限時 動作時間（${M*100}%）`,unit:'s',
       cond:tapOk?`試験電流 <b>${f(tap*M)} A</b>（整定 ${f(tap)} A × ${M*100}%）・レバー ${leverOk?f(N):'—'}`:'限時整定を入力',
       range:okT?(loBad?'判定しません（下限が0秒以下）':`${f(lo)} 〜 ${f(hi)} s`):(leverOk?'公称動作時間を入力':'レバーを入力'),
-      note, lo:okT&&!loBad?lo:undefined, hi:okT&&!loBad?hi:undefined});
+      note, warn:instWarn(tap*M), lo:okT&&!loBad?lo:undefined, hi:okT&&!loBad?hi:undefined, c:okT&&!loBad?center:undefined});
   }
   const instOk=ok(inst);
   rows.push({key:'ocrIPick',title:'瞬時 最小動作電流',unit:'A',
     cond:'判定：整定値の±15%',
     range:instOk?`${f(inst*0.85)} 〜 ${f(inst*1.15)} A`:'瞬時整定なし（ロック）',
-    lo:instOk?inst*0.85:undefined,hi:instOk?inst*1.15:undefined});
+    lo:instOk?inst*0.85:undefined,hi:instOk?inst*1.15:undefined,c:instOk?inst:undefined});
   rows.push({key:'ocrIT',title:'瞬時 動作時間',unit:'s',
     cond:instOk?`試験電流 <b>${f(inst*2)} A</b>（瞬時整定 ${f(inst)} A × 200%）`:'瞬時整定なし（ロック）',
     range:instOk?'0.05 s 以下':'—',
@@ -236,7 +244,7 @@ function delayRange(id,pct){
   const d=num(id);
   if(!ok(d)) return pct===130?{range:'0.1 〜 0.3 s',lo:0.1,hi:0.3,note:''}:{range:'0.1 〜 0.2 s',lo:0.1,hi:0.2,note:''};
   const tol=Math.max(d*(pct===130?0.2:0.1),0.05);
-  return {range:`${f(d-tol)} 〜 ${f(d+tol)} s`,lo:d-tol,hi:d+tol,note:`時限整定 ${f(d)} s ±${f(tol)} s（${pct===130?'±20%':'±10%'}、最小±0.05 s）。型式の取説に許容差があればそちらを優先してください。`};
+  return {range:`${f(d-tol)} 〜 ${f(d+tol)} s`,lo:d-tol,hi:d+tol,c:d,note:`時限整定の ${pct===130?'±20%':'±10%'}（最小±0.05 s）。型式の取説に許容差があればそちらを優先してください。`};
 }
 // ---------- GR ----------
 function gr(){
@@ -244,11 +252,11 @@ function gr(){
   const g130=delayRange('grDelay',130),g400=delayRange('grDelay',400);
   render('grRows',[
     {key:'grPick',title:'最小動作電流',unit:'mA',cond:'判定：整定値の±10%',
-      range:o?`${f(io*0.9)} 〜 ${f(io*1.1)} mA`:'整定を入力',lo:o?io*0.9:undefined,hi:o?io*1.1:undefined},
+      range:o?`${f(io*0.9)} 〜 ${f(io*1.1)} mA`:'整定を入力',lo:o?io*0.9:undefined,hi:o?io*1.1:undefined,c:o?io:undefined},
     {key:'grT130',title:'動作時間（130%）',unit:'s',cond:o?`試験電流 <b>${f(io*1.3)} mA</b>`:'整定を入力',
-      range:g130.range,lo:g130.lo,hi:g130.hi,note:g130.note},
+      range:g130.range,lo:g130.lo,hi:g130.hi,c:g130.c,note:g130.note},
     {key:'grT400',title:'動作時間（400%）',unit:'s',cond:o?`試験電流 <b>${f(io*4)} mA</b>`:'整定を入力',
-      range:g400.range,lo:g400.lo,hi:g400.hi,note:g400.note}
+      range:g400.range,lo:g400.lo,hi:g400.hi,c:g400.c,note:g400.note}
   ]);
 }
 
@@ -264,12 +272,12 @@ function dgr(){
   const d130=delayRange('dgrDelay',130),d400=delayRange('dgrDelay',400);
   render('dgrRows',[
     {key:'dgrPick',title:'最小動作電流',unit:'mA',cond:`${vo150} を加えて電流を上げる。判定：整定値の±10%`,
-      range:oi?`${f(io*0.9)} 〜 ${f(io*1.1)} mA`:'整定を入力',lo:oi?io*0.9:undefined,hi:oi?io*1.1:undefined},
+      range:oi?`${f(io*0.9)} 〜 ${f(io*1.1)} mA`:'整定を入力',lo:oi?io*0.9:undefined,hi:oi?io*1.1:undefined,c:oi?io:undefined},
     {key:'dgrVpick',title:'最小動作電圧',unit:'%',cond:`${oi?`Io <b>${f(io*1.5)} mA</b>（150%）`:'Io 150%'} を流して電圧を上げる。判定：整定値の±25%`,
-      range:vRange,lo:ov?vo*0.75:undefined,hi:ov?vo*1.25:undefined,
+      range:vRange,lo:ov?vo*0.75:undefined,hi:ov?vo*1.25:undefined,c:ov?vo:undefined,
       note:'測定値は%で入力（Vで読んだ場合は上の換算値と比べてください）'},
-    {key:'dgrT130',title:'動作時間（Io 130%）',unit:'s',cond:`${vo150}・${oi?`Io <b>${f(io*1.3)} mA</b>`:'Io 130%'}`,range:d130.range,lo:d130.lo,hi:d130.hi,note:d130.note},
-    {key:'dgrT400',title:'動作時間（Io 400%）',unit:'s',cond:`${vo150}・${oi?`Io <b>${f(io*4)} mA</b>`:'Io 400%'}`,range:d400.range,lo:d400.lo,hi:d400.hi,note:d400.note},
+    {key:'dgrT130',title:'動作時間（Io 130%）',unit:'s',cond:`${vo150}・${oi?`Io <b>${f(io*1.3)} mA</b>`:'Io 130%'}`,range:d130.range,lo:d130.lo,hi:d130.hi,c:d130.c,note:d130.note},
+    {key:'dgrT400',title:'動作時間（Io 400%）',unit:'s',cond:`${vo150}・${oi?`Io <b>${f(io*4)} mA</b>`:'Io 400%'}`,range:d400.range,lo:d400.lo,hi:d400.hi,c:d400.c,note:d400.note},
     {key:'dgrNo',title:'不動作試験',unit:'',cond:`${vo150}・${oi?`Io <b>${f(io*10)} mA</b>（1000%）`:'Io 1000%'}・位相差 180°`,range:'動作しないこと'},
     {key:'dgrPhase',title:'位相特性',unit:'',cond:`${vo150}・${oi?`Io <b>${f(io*10)} mA</b>（1000%）`:'Io 1000%'}で位相を回して動作範囲を見る`,range:'メーカーが示す範囲内',note:'型式ごとに範囲が違います（例：進み45°中心で遅れ45°〜進み135°など）。<a href="relay-test-reference.html">型式別 試験早見表</a>で確認。'}
   ]);
@@ -294,7 +302,7 @@ for(const T of J.TABS){
   const draw=()=>{
     const v=read();
     T.fields.forEach(q=>{const el=box.querySelector(`[data-f="${q.id}"]`);el.hidden=!!q.show&&!q.show(v);const sm=typeof q.small==='function'?q.small(v):q.small;el.querySelector('small').textContent=sm||'';});
-    const r=T.calc(v);render(T.id+'Rows',r.rows.map(x=>Object.assign({},x,{key:T.id+'-'+x.key})));
+    const r=T.calc(v);render(T.id+'Rows',r.rows.map(x=>Object.assign({dp:4},x,{key:T.id+'-'+x.key})));
     $(T.id+'Note').innerHTML='根拠：'+r.src+(r.note?'<br>'+r.note:'');
     const Q=$(T.id+'Quick'),now=ok(v.set)?J.fmt(v.set):ok(v.i)?J.fmt(v.i):'',h=(r.table?tbl(r.table,now):'')+(r.times?tbl(J.timeTable(r.times),ok(v.time)?J.fmt(v.time):''):'');
     Q.hidden=!h;Q.lastElementChild.innerHTML=h;
