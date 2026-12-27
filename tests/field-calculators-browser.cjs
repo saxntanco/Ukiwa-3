@@ -64,7 +64,19 @@ const server = http.createServer((req, res) => {
     console.log('PASS CT snapshot, stale/zero/unsupported conditions, custom 1A, range exhaustion and copy fallback');
 
     await goto('ocr-tap-calculator.html');
-    assert.equal(await page.locator('#ctP').inputValue(),'');assert.equal(await page.locator('#knownLoad').isVisible(),true);
+    assert.equal(await page.locator('#ctP').inputValue(),'');assert.equal(await page.locator('#kw').isVisible(),true);
+    const need=async k=>[await page.locator(`#need${k}Out`).innerText(),(await page.locator(`#need${k} .todo`).allInnerTexts()).map(t=>t.replace(/^＋\s*/,''))];
+    assert.deepEqual(await need('Tap'),['—',['CT比','契約電力']]);assert.match(await page.locator('#sumTapMeaning').innerText(),/あと「CT比」と「契約電力」/);assert.equal(await page.locator('#tapAlert').isVisible(),false);
+    await page.locator('#needTap .todo').first().click();assert.equal(await page.evaluate(()=>document.activeElement.id),'ctP');
+    await page.locator('#ctP').fill('50');await page.locator('#kw').fill('200');assert.deepEqual(await need('Tap'),['3A',[]]);
+    assert.deepEqual(await need('Inst'),['目安 20〜25A',['動かしたくない電流','必ず動かしたい電流','2段か3段か']]);
+    await page.locator('#avoidA').fill('200');await page.locator('#pickupA').fill('500');await page.locator('#instCharacteristic').selectOption('2stage');assert.deepEqual(await need('Inst'),['25・30・40・50A',[]]);
+    await page.locator('#lowerRows .pA').fill('90');await page.locator('#lowerRows .pT').fill('0.5');await page.locator('#marginSec').fill('0.2');assert.equal((await need('Time'))[0],'D1以上');
+    await page.locator('#upperRows .pA').fill('90');await page.locator('#upperRows .pT').fill('3');await page.locator('#dialVcbSec').fill('0.06');assert.deepEqual(await need('Time'),['D1〜2.5',[]]);
+    await page.locator('#ctP').fill('');assert.deepEqual(await need('Tap'),['—',['CT比']]);
+    console.log('PASS OCR guide: missing inputs, jump to field, and answers for tap, instantaneous and dial');
+    await goto('ocr-tap-calculator.html');
+    await page.locator('[data-m="known"]').click();assert.equal(await page.locator('#knownLoad').isVisible(),true);
     assert.equal(await page.locator('#ocr-learning').getAttribute('open'),null);
     assert.ok(await page.locator('#commonPanel').evaluate(e=>e.compareDocumentPosition(document.querySelector('#ocr-learning')) & Node.DOCUMENT_POSITION_FOLLOWING));
     record=await copy('#copyRecord');assert.match(record,/実CT定格：未入力 \/ 5 A/);assert.match(record,/ダイヤル：判定不可/);
@@ -72,7 +84,7 @@ const server = http.createServer((req, res) => {
     assert.match(await page.locator('#tapSecA').innerText(),/2(?:\.0+)? A/);assert.equal(await page.locator('#selectedTap').inputValue(),'3');
     record=await copy('#copyRecord');assert.match(record,/限時の選択値：3 A（二次）／一次換算 30(?:\.0+)? A/);
     assert.match(record,/既知の最大負荷：20 A（CT一次側）/);assert.match(record,/CSM_K2OC_DS_J_2_4/);assert.doesNotMatch(record,/undefined|NaN/);
-    await page.locator('#tapOrigin').selectOption('existing');await page.locator('#knownLoad').fill('25');
+    await page.locator('#tapChoice>summary').click();await page.locator('#tapOrigin').selectOption('existing');await page.locator('#knownLoad').fill('25');
     record=await copy('#copyRecord');assert.match(record,/条件変更後の再確認が必要/);assert.match(record,/既設の承認済み値（利用者入力）/);
     await page.locator('#ctS').selectOption('1');assert.match(await page.locator('#dialOut').innerText(),/判定不可/);
     assert.match(await copy('#copyRecord'),/CT二次定格とK2OC入力の組合せを確認/);
