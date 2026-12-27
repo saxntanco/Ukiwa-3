@@ -130,8 +130,10 @@
   const F = window.UkiwaFind; let diary = null, asked = false, missed = false;
   function stock() { // 用語と日誌は、検索欄にさわったときに読む
     if (asked) return; asked = true; const again = () => { if (input.value.trim() && isle.classList.contains('asking')) find(); };
-    if (!window.UkiwaGlossary) { const s = el('script'); s.src = 'glossary-data.js?v=20261226'; s.onload = again; document.head.append(s); }
-    fetch('pukapuka-diary.html').then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => { diary = F.readDiary(new DOMParser().parseFromString(t, 'text/html')); missed = false; again(); }).catch(() => { diary = []; missed = true; again(); asked = false; }); // 読めなかったら、次に打ったときにもう一度
+    const help = window.UkiwaTermHelp; // 用語のデータは term-help.js が読む。まだ無いときだけ、ここで読む
+    if (help && help.need) help.need().then(again, () => {});
+    else if (!window.UkiwaGlossary) { const s = el('script'); s.src = 'glossary-data.js?v=20261226'; s.onload = again; document.head.append(s); }
+    F.diaryPage().then(doc => { diary = F.readDiary(doc); missed = false; again(); }).catch(() => { diary = []; missed = true; again(); asked = false; }); // 読めなかったら、次に打ったときにもう一度
   }
   const look = q => F.search(q, { pages: window.UkiwaContents, glossary: window.UkiwaGlossary, extra: (window.UkiwaTermData || {}).entries, diary });
   function group(name, list, few) {

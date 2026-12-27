@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" data-theme="light">
+<html lang="ja" data-theme="light" data-late-terms>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -8,14 +8,14 @@
 <meta name="description" content="保護継電器、試験・測定、充電電流、非常用発電機、リレーシーケンス、測定原理を横断して探せる電気保安フィールドノート。">
 <link rel="preload" href="assets/fonts/zenmaru-home-900.woff2?v=3" as="font" type="font/woff2" crossorigin>
 <script src="island-pages.js?v=20261227u"></script>
-<link rel="stylesheet" href="island-secret.css?v=3"><link rel="stylesheet" href="home-island.css?v=20261228b"><link rel="stylesheet" href="visual-learning.css?v=1">
+<link rel="stylesheet" href="island-secret.css?v=3"><link rel="stylesheet" href="home-island.css?v=20261228c"><link rel="stylesheet" href="visual-learning.css?v=1">
 <script src="ukiwa-analytics.js?v=20261227f" defer></script>
 </head>
 <body>
 <!-- トップ「島めぐり」：札と行き先は home-island.js の PLACES、見た目は home-island.css。
      新しいページは「ぜんぶのメニュー」と PLACES に足し（アイテム絵は home-island.js の ICON と assets/home/menu/ に足す）、更新は #updatesList と BASE_UPDATES の両方に足す。
      丸い書体は使う文字だけに絞ってある（assets/fonts/zenmaru-home-chars.txt）。ない文字は端末の書体で出る。 -->
-<header class="top"><div class="topin"><h1 class="brandH"><a class="brand" href="index.html"><img src="icon-192.png" alt="" width="38" height="38"><span>うきわメモ</span></a></h1><div class="topActions"><nav class="nav" aria-label="ページ内の案内"><a href="#search">検索</a><a href="#categories">メニュー</a><a href="zukan.html">図鑑</a><a href="#updates">更新</a><a href="#field-notes">メモ</a></nav>
+<header class="top"><div class="topin"><h1 class="brandH"><a class="brand" href="index.html"><img src="assets/home/logo.webp" alt="" width="38" height="38"><span>うきわメモ</span></a></h1><div class="topActions"><nav class="nav" aria-label="ページ内の案内"><a href="#search">検索</a><a href="#categories">メニュー</a><a href="zukan.html">図鑑</a><a href="#updates">更新</a><a href="#field-notes">メモ</a></nav>
 <div class="skies" role="group" aria-label="島の景色"><button type="button" data-sky="light" aria-label="昼の島">昼</button><button type="button" data-sky="sunset" aria-label="夕焼けの島">夕</button><button type="button" data-sky="dark" aria-label="月夜の島">夜</button></div>
 <button class="themeToggle" id="bgmToggle" type="button" aria-pressed="false" aria-label="島のBGMを再生">♫ <span>BGM</span></button>
 <details class="homeSettings"><summary>設定</summary><div class="homeSettingsPanel"><label class="scenePicker" aria-hidden="true">島の景色<select id="sceneSelect" tabindex="-1"><option value="light">昼の島</option><option value="sunset">夕焼け</option><option value="dark">月夜</option></select></label><button class="themeToggle" id="motionToggle" type="button" aria-pressed="false">⏸ 動きを止める</button></div></details></div></div></header>
@@ -230,8 +230,8 @@
 
   async function readWhyToday(){
     try{
-      // キャッシュを避けて、why-today.html の最新カードを読む。
-      const res = await fetch(`why-today.html?v=${Date.now()}`, { cache: 'no-store' });
+      // why-today.html の最新カードを読む（no-cache：変わっていなければ手元のものを使う）。
+      const res = await fetch('why-today.html', { cache: 'no-cache' });
       if(!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
       const doc = new DOMParser().parseFromString(text, 'text/html');
@@ -267,10 +267,8 @@
   async function readPukapukaDiary(){
     try{
       // ぷかぷか日誌の data-update-date を読み、トップの更新欄へ自動反映する。
-      const res = await fetch(`pukapuka-diary.html?v=${Date.now()}`, { cache: 'no-store' });
-      if(!res.ok) throw new Error(`HTTP ${res.status}`);
-      const text = await res.text();
-      const doc = new DOMParser().parseFromString(text, 'text/html');
+      // 日誌のページは大きいので、検索と同じ1回ぶんを使う（home-search.js）。
+      const doc = await window.UkiwaFind.diaryPage();
 
       return [...doc.querySelectorAll('article.entry[data-update-date]')].map((article, i) => {
         const parsed = normalizeDataUpdateDate(article.getAttribute('data-update-date'));
@@ -333,15 +331,25 @@
     render(merged);
   }
 
+  // 更新欄が近づいてから読む。それまでは、上に書いてある一覧がそのまま見える。
+  function wait(){
+    const box = document.getElementById('updatesList');
+    if(!box || !('IntersectionObserver' in window)){ init(); return; }
+    const eye = new IntersectionObserver(list => {
+      if(!list.some(x => x.isIntersecting)) return;
+      eye.disconnect(); init();
+    }, { rootMargin: '500px 0px' });
+    eye.observe(box);
+  }
   if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', init, { once: true });
+    document.addEventListener('DOMContentLoaded', wait, { once: true });
   }else{
-    init();
+    wait();
   }
 })();
 
 </script>
-<script src="home-search.js?v=1"></script><script src="home-island.js?v=20261228b"></script>
+<script src="home-search.js?v=2"></script><script src="home-island.js?v=20261228c"></script>
 <script src="ukiwa-lab-entry.js?v=2"></script>
 <script src="island-bgm.js?v=persistent-2"></script><script src="island-secret.js?v=tap-5"></script><script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227o"></script>
 </body></html>

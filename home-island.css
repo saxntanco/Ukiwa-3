@@ -57,9 +57,9 @@ html[data-theme="sunset"] .stage{background:#f3b48e}html[data-theme="dark"] .sta
 .view::-webkit-scrollbar{display:none}
 .land{position:relative;height:100%;aspect-ratio:3/2}
 .sky{position:absolute;inset:0;background:center/100% 100% no-repeat;opacity:0;transition:opacity .8s}
-html[data-theme="light"] .sky.d,html.seen-light .sky.d{background-image:url("ukiwa-island-day.webp")}
-html[data-theme="sunset"] .sky.s,html.seen-sunset .sky.s{background-image:url("ukiwa-island-sunset.webp")}
-html[data-theme="dark"] .sky.n,html.seen-dark .sky.n{background-image:url("ukiwa-island-night.webp")}
+html[data-theme="light"] .sky.d,html.seen-light .sky.d{background-image:url("ukiwa-island-day.webp");background-image:image-set(url("ukiwa-island-day.avif") type("image/avif"),url("ukiwa-island-day.webp") type("image/webp"))}
+html[data-theme="sunset"] .sky.s,html.seen-sunset .sky.s{background-image:url("ukiwa-island-sunset.webp");background-image:image-set(url("ukiwa-island-sunset.avif") type("image/avif"),url("ukiwa-island-sunset.webp") type("image/webp"))}
+html[data-theme="dark"] .sky.n,html.seen-dark .sky.n{background-image:url("ukiwa-island-night.webp");background-image:image-set(url("ukiwa-island-night.avif") type("image/avif"),url("ukiwa-island-night.webp") type("image/webp"))}
 html[data-theme="light"] .sky.d,html[data-theme="sunset"] .sky.s,html[data-theme="dark"] .sky.n{opacity:1}
 .spot{position:absolute;inset:0;opacity:0;transition:opacity .45s;pointer-events:none}
 .spot.on{opacity:1}
@@ -73,9 +73,9 @@ html[data-theme="light"] .sky.d,html[data-theme="sunset"] .sky.s,html[data-theme
 /* ぷかぷか浮き輪：水面に寝かせて浮かべる。下から、波紋→映り込みと影→水の中→水の上（dryの型で水ぎわを切る）→水ぎわの泡 */
 .float{position:absolute;left:38%;top:80%;width:clamp(176px,35vh,212px);aspect-ratio:800/540;margin:0;transform:translate(-50%,-50%) translateX(var(--drift,0px));z-index:1;-webkit-tap-highlight-color:transparent}
 .float i:not(.rip){position:absolute;left:0;top:0;display:block;width:100%;height:100%;background:0 0/100% 100% no-repeat;pointer-events:none}
-.under{background-image:url("assets/home/float-under.webp?v=1")!important}.wet{background-image:url("assets/home/float-wet.webp?v=1")!important}.ring{background-image:url("assets/home/float-ring.webp?v=1")!important}.foam{background-image:url("assets/home/float-foam.webp?v=1")!important}
-html[data-theme="sunset"] .under{background-image:url("assets/home/float-under-sunset.webp?v=1")!important}html[data-theme="sunset"] .wet{background-image:url("assets/home/float-wet-sunset.webp?v=1")!important}html[data-theme="sunset"] .ring{background-image:url("assets/home/float-ring-sunset.webp?v=1")!important}
-html[data-theme="dark"] .under{background-image:url("assets/home/float-under-night.webp?v=1")!important}html[data-theme="dark"] .wet{background-image:url("assets/home/float-wet-night.webp?v=1")!important}html[data-theme="dark"] .ring{background-image:url("assets/home/float-ring-night.webp?v=1")!important}
+.under{background-image:url("assets/home/float-under.webp?v=1")!important;background-image:image-set(url("assets/home/float-under.avif?v=1") type("image/avif"),url("assets/home/float-under.webp?v=1") type("image/webp"))!important}.wet{background-image:url("assets/home/float-wet.webp?v=1")!important}.ring{background-image:url("assets/home/float-ring.webp?v=1")!important}.foam{background-image:url("assets/home/float-foam.webp?v=1")!important}
+html[data-theme="sunset"] .under{background-image:url("assets/home/float-under-sunset.webp?v=1")!important;background-image:image-set(url("assets/home/float-under-sunset.avif?v=1") type("image/avif"),url("assets/home/float-under-sunset.webp?v=1") type("image/webp"))!important}html[data-theme="sunset"] .wet{background-image:url("assets/home/float-wet-sunset.webp?v=1")!important}html[data-theme="sunset"] .ring{background-image:url("assets/home/float-ring-sunset.webp?v=1")!important}
+html[data-theme="dark"] .under{background-image:url("assets/home/float-under-night.webp?v=1")!important;background-image:image-set(url("assets/home/float-under-night.avif?v=1") type("image/avif"),url("assets/home/float-under-night.webp?v=1") type("image/webp"))!important}html[data-theme="dark"] .wet{background-image:url("assets/home/float-wet-night.webp?v=1")!important}html[data-theme="dark"] .ring{background-image:url("assets/home/float-ring-night.webp?v=1")!important}
 .float .dry{-webkit-mask:url("assets/home/float-mask.webp?v=1") 0 0/100% 100% no-repeat;mask:url("assets/home/float-mask.webp?v=1") 0 0/100% 100% no-repeat}
 .bob{animation:bob 5.2s ease-in-out infinite;transform-origin:52% 46%}
 @keyframes bob{0%,100%{transform:translate(-.3%,1.5%) rotate(-1.5deg)}50%{transform:translate(.3%,-1.5%) rotate(1.4deg)}}

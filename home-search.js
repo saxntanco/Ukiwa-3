@@ -73,5 +73,10 @@
     if (relay && d[0].startsWith('protective-relay.html')) return relay.abbr ? ['protective-relay.html?q=' + encodeURIComponent(relay.abbr), '継電器の型式で「' + relay.abbr + '」'] : d;
     return null;
   }
-  return { fold, words, pages, terms, diary, readDiary, snippet, search, route };
+  /* 日誌のページは大きいので、トップの更新欄と検索で同じ1回ぶんを使う。
+     no-cache は「変わっていなければ手元のものを使う」。書き足した日誌は、すぐに出る */
+  let page = null;
+  const diaryPage = () => page || (page = fetch('pukapuka-diary.html', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(t => new DOMParser().parseFromString(t, 'text/html')).catch(e => { page = null; throw e; }));
+  return { fold, words, pages, terms, diary, readDiary, diaryPage, snippet, search, route };
 });

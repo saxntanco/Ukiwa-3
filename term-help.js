@@ -13,8 +13,30 @@
     node.onload = resolve; node.onerror = reject; document.head.append(node);
   });
   const ready = document.readyState === 'loading' ? new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true })) : Promise.resolve();
-  Promise.all([ready, load('term-help.css?v=20261227d', true), load('term-help-data.js?v=20261018b'), load('glossary-data.js?v=20261226').catch(() => null)])
-    .then(() => init(core.mergeGlossary(root.UkiwaTermData.entries, root.UkiwaGlossary || [], root.UkiwaGlossaryCats || []))).catch(() => { /* Original page remains fully usable if the optional glossary cannot load. */ });
+  let data = null;
+  const need = root.UkiwaTermHelp.need = () => data || (data = Promise.all([load('term-help.css?v=20261227d', true), load('term-help-data.js?v=20261018b'), load('glossary-data.js?v=20261226').catch(() => null)]).catch(error => { data = null; throw error; }));
+  const begin = () => Promise.all([ready, need()]).then(() => init(core.mergeGlossary(root.UkiwaTermData.entries, root.UkiwaGlossary || [], root.UkiwaGlossaryCats || [])));
+  let early = null, wanted = false; // early: the launcher shown before the data has arrived
+  // <html data-late-terms> (the home page): fetch the data on the first press of a control, not while the page is opening.
+  if (document.documentElement.hasAttribute('data-late-terms')) ready.then(() => {
+    early = makeLauncher(); early.addEventListener('click', () => { if (!root.UkiwaTermHelp.ready) wanted = true; }); place(early);
+    const arm = () => { const events = ['pointerdown', 'focusin', 'click']; const go = event => {
+      if (!event.target.closest?.('button,summary,input,[role="button"]')) return;
+      events.forEach(name => document.removeEventListener(name, go, true)); begin().catch(arm);
+    }; events.forEach(name => document.addEventListener(name, go, true)); };
+    arm();
+  });
+  else begin().catch(() => { /* Original page remains fully usable if the optional glossary cannot load. */ });
+
+  function makeLauncher() {
+    const launcher = document.createElement('button'); launcher.textContent = '? 用語のヒント'; launcher.className = 'ut-entry'; launcher.type = 'button'; launcher.setAttribute('aria-haspopup', 'dialog'); launcher.setAttribute('aria-controls', 'ut-dialog'); launcher.title = '青緑色の用語をタップすると解説。用語一覧と表示設定';
+    return launcher;
+  }
+  function place(launcher) {
+    const nav = document.querySelector('.hideout-navigation,.siteBar .sbTools') || document.querySelector('header .topActions,header .topin,header nav,header');
+    if (nav) nav.append(launcher);
+    else { const bar = document.createElement('div'); bar.className = 'ut-entry-wrap'; bar.append(launcher); document.body.prepend(bar); }
+  }
 
   function init(entries) {
     const matcher = core.createMatcher(entries);
@@ -171,11 +193,9 @@
       search.addEventListener('input', render); body.append(setting, searchLabel, search, status, list); render(); show(trigger);
     }
 
-    const launcher = el('button', '? 用語のヒント', 'ut-entry'); launcher.type = 'button'; launcher.setAttribute('aria-haspopup', 'dialog'); launcher.setAttribute('aria-controls', dialog.id); launcher.title = '青緑色の用語をタップすると解説。用語一覧と表示設定';
+    const launcher = early || makeLauncher();
     launcher.addEventListener('click', () => openList(launcher));
-    const nav = document.querySelector('.hideout-navigation,.siteBar .sbTools') || document.querySelector('header .topActions,header .topin,header nav,header');
-    if (nav) nav.append(launcher);
-    else { const bar = el('div', '', 'ut-entry-wrap'); bar.append(launcher); document.body.prepend(bar); }
+    if (!early) place(launcher);
 
     function annotate(scope) {
       if (!scope.isConnected || scope.closest?.(skip)) return;
@@ -247,6 +267,7 @@
     annotate(document.body); observer.observe(document.body, options);
     root.UkiwaTermHelp.count = entries.length;
     root.UkiwaTermHelp.ready = true;
+    if (wanted) openList(launcher);
   }
 })(typeof window === 'object' ? window : globalThis, function () {
   'use strict';
