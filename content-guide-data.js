@@ -400,12 +400,12 @@ window.UkiwaContents = [
     "path": "vcb-inspection-guide.html",
     "title": "VCBを点検する",
     "category": "測定・点検",
-    "description": "対地・相間と開いた接点間、主回路抵抗、動作・連動を図で区別。",
-    "tags": "真空遮断器 メガー 真空度 開極間 同極 異極 VCBの絶縁・接点・動作点検",
+    "description": "絶縁抵抗500MΩ・真空度22kV・接触抵抗・動作電圧・開極時間・連動。12の手順と、記録・判定。",
+    "tags": "真空遮断器 VCB点検 メガー 絶縁抵抗 500MΩ 真空度 真空チェッカー 22kV 接触抵抗 μΩ 注油 グリース 締付トルク 投入 引外し 最低動作電圧 60% 開極時間 三相不ぞろい 連動試験 トラッキング 清掃 周期 更新 普通点検 細密点検 巡視 故障 入らない 切れない 蓄勢 同極 異極 VMC",
     "related": [
       "insulation-resistance-principle.html",
-      "sequence-basics.html",
-      "equipment-map.html"
+      "withstand-connections.html",
+      "relay-judge-range.html"
     ]
   },
   {

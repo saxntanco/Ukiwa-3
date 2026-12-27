@@ -103,7 +103,7 @@ test('題名の上に、英語だけの飾りを置かない', () => {
 });
 
 // ── 長い読みもの：見出しを押した所だけ開く ──
-const FOLDED = ['ppe-withstand-guide', 'insulation-resistance-principle', 'pas-vt-withstand-simulator', 'scott-transformer', 'ukiwamemo_kyounonande_taiatsu_reactor_ic', 'ukiwamemo_kyounonande_shg_df3_ic_io', 'withstand-connections', 'relay-basics', 'ukiwamemo_kyounonande_b_ground_transformer', 'motor-starting-insulation', 'trigonometry', 'instrument-calibration-guide', 'three-phase-sqrt3', 'insulation-monitoring-test', 'cable-termination-guide', 'vcb-inspection-guide', 'pc-grounding-guide', 'earth-resistance-et5'];
+const FOLDED = ['ppe-withstand-guide', 'insulation-resistance-principle', 'pas-vt-withstand-simulator', 'scott-transformer', 'ukiwamemo_kyounonande_taiatsu_reactor_ic', 'ukiwamemo_kyounonande_shg_df3_ic_io', 'withstand-connections', 'relay-basics', 'ukiwamemo_kyounonande_b_ground_transformer', 'motor-starting-insulation', 'trigonometry', 'instrument-calibration-guide', 'three-phase-sqrt3', 'insulation-monitoring-test', 'cable-termination-guide', 'pc-grounding-guide', 'earth-resistance-et5'];
 test('長いページは節をたたみ、JavaScriptが使えないときは全文が見える', () => {
   const js = read('fold-guide.js'), css = read('fold-guide.css');
   assert.match(js, /window\.UkiwaFold = \{ open: reveal \}/); assert.match(js, /beforeprint/); assert.match(js, /hashchange/);

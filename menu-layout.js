@@ -102,9 +102,6 @@
       update();
       if (overview) $('#lesson').after(overview);
     }
-    if (page === 'vcb-inspection-guide.html') shortcuts($('.hero h1'), '点検項目から開く', [
-      ['絶縁抵抗', 'visual', 'earth'], ['接点間', 'visual', 'gap'], ['主回路抵抗', 'visual', 'contact'], ['動作・連動', 'visual', 'trip']
-    ]);
     if (page === 'instrument-calibration-guide.html') shortcuts($('.hero h1'), '計器と計算から開く', [
       ['携帯測定器', 'visual', 'source'], ['盤面計器', 'visual', 'panel'], ['誤差を計算', 'calculator']
     ]);

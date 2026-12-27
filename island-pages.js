@@ -9,4 +9,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (()=>{const s=document.createElement('script');s.src='ukiwa-analytics.js?v=20261227e';s.defer=true;document.head.append(s)})();
 (()=>{const s=document.createElement('script');s.src='island-weather.js?v=2';document.head.append(s)})();
 
-(()=>{const s=document.createElement("script");s.src=new URL("content-guide.js?v=20261227v",document.currentScript.src);s.defer=true;document.head.append(s)})();
+(()=>{const s=document.createElement("script");s.src=new URL("content-guide.js?v=20261227z",document.currentScript.src);s.defer=true;document.head.append(s)})();
