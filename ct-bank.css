@@ -1,0 +1,31 @@
+/* CT比を選ぶ：変圧器の行と、答え */
+.hero{padding:20px 22px!important;margin-bottom:16px!important}.hero h1{margin:0 0 4px!important}.hero p{font-size:16.5px}
+.card h2{margin:0 0 12px;font-size:22px}.card h3{margin:18px 0 6px;font-size:16.5px}
+.ctNote{margin:0 0 10px;padding:8px 13px;border-radius:10px;background:var(--island-bg-fff1dc-100,#fff1dc);color:var(--island-fg-8b631f-100,#7a5414);font-size:15px}
+#bank{list-style:none;margin:0;padding:0}
+.ctRow{margin:0 0 12px;padding:12px;border:1.5px solid var(--island-line-cbdbe4-100,#cbdbe4);border-left:7px solid #c98400;border-radius:14px;background:var(--island-bg-f8fbfd-100,#f8fbfd)}.ctRow.three{border-left-color:#0a66a8}
+.ctTop{display:grid;grid-template-columns:30px minmax(0,1fr) 46px;gap:9px;align-items:center}.ctTop>b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--island-bg-e8f1f6-100,#e8f1f6);font-size:16px}
+.ctSeg{display:flex;gap:6px}.ctSeg button{flex:1 1 0;min-width:0;min-height:46px;padding:4px 3px;border:1.5px solid var(--island-line-a9c2d0-100,#a9c2d0);border-radius:11px;background:var(--island-bg-ffffff-100,#fff);color:var(--island-fg-173749-100,#173749);font-size:16px;font-weight:700}
+.ctSeg button[aria-pressed=true],.volt[aria-pressed=true]{border-color:#0a66a8;background:#0a66a8;color:#fff}
+.ctDel{min-height:46px;padding:0;background:none;color:var(--island-fg-597383-100,#597383);font-size:25px;line-height:1}
+.ctNum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin:10px 0 0;align-items:end}.ctNum label{margin:0;font-size:14.5px}.ctNum .unit{height:50px;margin-top:3px}.ctNum .unit input{height:48px;padding:0 12px;font-size:22px}
+.ctCnt>span{display:block;font-size:14.5px;font-weight:700;line-height:1.7}.ctCnt>div{display:grid;grid-template-columns:46px 38px 46px;align-items:center;height:50px;margin-top:3px;border:1px solid var(--island-line-cbdbe4-100,#cbdbe4);border-radius:12px;background:var(--island-bg-ffffff-100,#fff)}.ctCnt button{height:100%;padding:0;background:none;font-size:22px;font-weight:700;color:var(--island-fg-173749-100,#173749)}.ctCnt output{text-align:center;font-size:20px;font-weight:700}
+.ctL{margin:10px 0 3px;font-size:14.5px;font-weight:700;line-height:1.7}
+.ctAdd{display:grid;grid-template-columns:1fr 1fr;gap:9px}.ctAdd button{min-height:52px;border-radius:14px;color:#fff;font-size:16.5px;font-weight:800}.ctAdd [data-add=single]{background:#8a5200}.ctAdd [data-add=three]{background:#0a66a8}
+.ctClear{min-height:44px;margin:4px 0 0;padding:4px 8px;background:none;text-decoration:underline;font-size:15px}
+.ctVolt{margin:10px 0 0;padding:12px 0 0;border-top:1px solid var(--island-line-cbdbe4-100,#cbdbe4)}.ctVolt label{margin:0 0 5px}.ctVolt>div{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:7px}.volt{min-height:46px;padding:4px 11px;border:1.5px solid var(--island-line-a9c2d0-100,#a9c2d0);border-radius:11px;background:var(--island-bg-ffffff-100,#fff);color:var(--island-fg-173749-100,#173749);font-size:16px;font-weight:700}.ctVolt .unit input{height:44px;padding:0 0 0 10px;font-size:18px}.ctVolt .unit span{padding:0 10px 0 4px}
+#ct-form details{margin-top:12px;padding:0 14px}#ct-form details[open]{padding-bottom:14px}#ct-form details>summary{display:flex;align-items:center;min-height:50px;font-size:16px;line-height:1.45;list-style:none}#ct-form details>summary::-webkit-details-marker{display:none}#ct-form details>summary:before{content:"＋";flex:none;margin-right:8px;font-weight:800}#ct-form details[open]>summary:before{content:"－"}#ct-form details p{margin:6px 0;font-size:16px}
+.ctIn{width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--island-line-a9c2d0-100,#a9c2d0);border-radius:10px;font-size:16px}
+.ctEx{display:grid;gap:8px}.ctEx button{min-height:48px;text-align:left;font-size:16px;font-weight:700}
+#result{border:2px solid #0a66a8;padding:20px 22px}#result .ratio{margin:0 0 4px!important;font-size:clamp(46px,14vw,66px)!important;line-height:1.15!important;white-space:nowrap}
+#result p{margin:0;font-size:16.5px;line-height:1.75}#result .ctWait{font-size:18px;font-weight:700}#result.bad{border-color:#c4261d}
+.ctPick{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:10px 0 0;padding:0}.ctPick li{min-width:44px;padding:3px 7px;border:1.5px solid var(--island-line-a9c2d0-100,#a9c2d0);border-radius:8px;font-size:15px;font-weight:700;text-align:center}.ctPick .low{opacity:.55;text-decoration:line-through}.ctPick .on{border-color:#0a66a8;background:#0a66a8;color:#fff}
+.ctSum{list-style:none;margin:0;padding:0}.ctSum li{padding:4px 0;border-top:1px solid var(--island-line-cbdbe4-100,#cbdbe4);font-size:16px}.ctSum b{font-size:19px}
+.ctBars div{display:grid;grid-template-columns:34px minmax(0,1fr) 72px;gap:9px;align-items:center;margin:0 0 7px;font-size:16px}.ctBars i{display:block;height:20px;border-radius:6px;background:var(--island-bg-e8f1f6-100,#e8f1f6);overflow:hidden}.ctBars u{display:block;height:100%;border-radius:6px;background:#7fa9c4}.ctBars .top u{background:#c4500a}.ctBars b{text-align:right}
+#result .ctWarn{margin:10px 0 0;padding:9px 13px;border-left:6px solid #c98400;border-radius:9px;background:var(--island-bg-fff1dc-100,#fff1dc);color:var(--island-fg-8b631f-100,#6b4a10);font-size:15.5px}
+#result .ctSec{margin:12px 0 0}#ct-form .record-panel h3{margin-top:0}#ct-form .record-panel{margin-top:14px}.ctR>details{background:var(--island-bg-ffffff-100,#fff)}#result-note{font-size:15px!important;line-height:1.75}
+.more details>summary{min-height:44px;font-size:16px}.more details p,.more details li{font-size:16px}
+html[data-theme="dark"] :is(.ctSeg button[aria-pressed=true],.volt[aria-pressed=true],.ctPick .on,.ctAdd [data-add=three]){border-color:#9bd4ff;background:#9bd4ff;color:#08203a}html[data-theme="dark"] .ctAdd [data-add=single]{background:#ffce7a;color:#2c1c00}html[data-theme="dark"] #result{border-color:#9bd4ff}html[data-theme="dark"] .ctRow.three{border-left-color:#9bd4ff}
+
+@media(max-width:780px){.card{padding:16px!important}}
+@media(max-width:350px){.ctVolt>div{grid-template-columns:1fr 1fr}.ctVolt .unit{grid-column:1/-1}.ctCnt>div{grid-template-columns:40px 30px 40px}}

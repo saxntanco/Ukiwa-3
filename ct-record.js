@@ -11,8 +11,7 @@
     el('ctRecordFallback').value = '';
     el('ctRecordFallback').hidden = true;
   }
-  function capture(load, candidate, error = '') {
-    const inputs = Object.fromEntries(['v','s','t','pair','rs','st','tr','margin','sec','source','series','ref'].map(id => [id, el(id).value]));
+  function capture(load, candidate, error, inputs) {
     snapshot = { load, candidate, error, inputs, calculatedAt: UkiwaRecord.time() };
     el('ctCopy').disabled = false;
     el('ctRecordText').textContent = record();
@@ -25,10 +24,9 @@
       `計算時刻：${calculatedAt}`,
       '区分：容量・電流による候補比較。実機適合・承認済みCT比を示すものではありません。',
       `受電線間電圧：${v.v} V`,
-      ...(v.pair === 'split' ? [`単相：RS ${v.rs} kVA／ST ${v.st} kVA／TR ${v.tr} kVA`] : [`単相：${v.s} kVA／接続相間 ${v.pair}`]),
-      `平衡三相：${v.t} kVA`,
-      '試算条件：全台定格容量・共通力率角・平衡電圧。入力例や初期値を使った項目も実設備の条件と照合してください。',
-      ...r.individual.map(x => `${x.phase === 'single' ? '単相 ' + x.connection : '三相'} ${fmt(x.capacity)} kVA → 定格一次電流 ${fmt(x.rated)} A`),
+      ...r.individual.map((x, i) => `変圧器${i + 1}：${x.phase === 'single' ? '単相 ' + ({ RS: 'R–S', ST: 'S–T', TR: 'R–T' }[x.connection]) + '間' + (v.rows[i].c === '?' ? '（相間不明のため仮定）' : '') : '三相'} ${fmt(x.capacity)} kVA × ${x.count}台 → 一次 ${fmt(x.total)} A`),
+      ...(v.worst ? [`相間不明の単相は、最大の相電流がいちばん大きくなる ${v.worst}間 に寄せて計算。`] : []),
+      '試算条件：全台が定格容量・共通の力率角・平衡電圧。',
       `受電一次電流：R ${fmt(r.lines[0])} A／S ${fmt(r.lines[1])} A／T ${fmt(r.lines[2])} A`,
       `最大相電流：${fmt(r.max)} A`,
       `候補比較の入力：余裕 ${v.margin} 倍／CT二次定格 ${v.sec} A`,

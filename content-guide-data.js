@@ -100,8 +100,8 @@ window.UkiwaContents = [
     "path": "ct-calculator.html",
     "title": "CT比を選ぶ",
     "category": "計算",
-    "description": "変圧器容量・接続相からCT候補を比較し、一次・二次電流を換算。",
-    "tags": "変流器 kVA アンペア 単相 三相 RS ST TR CT比と変圧器の相別電流",
+    "description": "変圧器を1台ずつ入れて合計。単相は相間ごと、三相は全部を足してCT候補を出す。",
+    "tags": "変流器 変流比 kVA アンペア 単相 三相 複数台 何台も 合計 相間 不明 RS ST TR 不平衡 75/5 CT比と変圧器の相別電流",
     "related": [
       "ocr-tap-calculator.html",
       "ukiwamemo_kyounonande_b_ground_transformer.html",

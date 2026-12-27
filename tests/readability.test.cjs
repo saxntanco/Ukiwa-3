@@ -41,7 +41,7 @@ test('名前：計算・解説のページも、メニューと題名が同じ',
 });
 test('道具のページ：復習カードと図は道具のあと。主役のボタンは塗りつぶし', () => {
   for (const f of ['learning-workbench.js', 'visual-learning.js']) assert.match(read(f), /ct-calculator\|cable-size-simulator\|ocr-tap-calculator\|relay-test-reference/);
-  for (const f of ['ct-calculator.html', 'ocr-tap-calculator.html', 'cable-size-simulator.html', 'ac-withstand-test-simulator.html']) assert.match(read(f), /<style id="main-button">[^<]*background:#0a66a8/);
+  for (const f of ['ocr-tap-calculator.html', 'cable-size-simulator.html', 'ac-withstand-test-simulator.html']) assert.match(read(f), /<style id="main-button">[^<]*background:#0a66a8/);
 });
 test('つなぎ方：機器ごとに結線図と4つの手順がそろい、番号が図と対応する。安全の前提は隠れない', () => {
   const s = read('withstand-connections.html'), nav = s.slice(s.indexOf('<nav class="which"'), s.indexOf('</nav>', s.indexOf('<nav class="which"')));

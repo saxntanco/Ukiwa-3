@@ -44,30 +44,23 @@ const server = http.createServer((req, res) => {
   const noOverflow = async () => assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1), 'no horizontal page overflow');
   try {
     await goto('ct-calculator.html');
-    assert.equal(await page.locator('#ctCopy').isDisabled(),true);
-    await page.locator('.calculate').click();
     assert.match(await page.locator('#result').innerText(),/75\s*\/\s*5/);
     let record=await copy('#ctCopy');
     assert.match(record,/最小候補：75 \/ 5 A/); assert.match(record,/受電一次電流：R 40\.087\.*/);
     assert.match(record,/最大二次電流：2\.672/); assert.match(record,/Y-0550U/);assert.match(record,/未判定：二次負担/);
-    await page.locator('#s').fill('200');
-    assert.equal(await page.locator('#ctCopy').isDisabled(),true);
-    await page.locator('.calculate').click();
-    assert.match(await copy('#ctCopy'),/最小候補：100 \/ 5 A/);
+    await page.locator('#k0').fill('200');assert.match(await copy('#ctCopy'),/最小候補：100 \/ 5 A/);
     await page.locator('#condition-title').click();
-    await page.locator('#sec').selectOption('1');await page.locator('.calculate').click();
-    assert.match(await copy('#ctCopy'),/候補は保留：登録品は5A二次/);
+    await page.locator('#sec').selectOption('1');assert.match(await copy('#ctCopy'),/候補は保留：登録品は5A二次/);
     await page.locator('#source').selectOption('custom');await page.locator('#series').fill('75,100,150');await page.locator('#ref').fill('検証用の利用者資料');
-    await page.locator('.calculate').click();assert.match(await copy('#ctCopy'),/最小候補：100 \/ 1 A/);
-    await page.locator('#s').fill('0');await page.locator('#t').fill('0');await page.locator('.calculate').click();
-    assert.equal(await page.locator('#ctCopy').isDisabled(),true);assert.match(await page.locator('#error').innerText(),/0より大きい/);
-    await page.locator('#s').fill('100000');await page.locator('.calculate').click();assert.match(await copy('#ctCopy'),/候補なし/);
-    await page.locator('.reset').click();await page.waitForFunction(()=>document.getElementById('ctCopy').disabled);
-    await page.locator('.calculate').click();
+    assert.match(await copy('#ctCopy'),/最小候補：100 \/ 1 A/);
+    await page.locator('#k0').fill('');assert.equal(await page.locator('#ctCopy').isDisabled(),true);
+    await page.locator('#k0').fill('0');assert.equal(await page.locator('#ctCopy').isDisabled(),true);assert.match(await page.locator('#result').innerText(),/0より大きい/);
+    await page.locator('#k0').fill('100000');assert.match(await copy('#ctCopy'),/候補なし/);
+    await page.locator('#sec').selectOption('5');await page.locator('#source').selectOption('catalog');await page.locator('#k0').fill('100');
     await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw Error('clipboard unavailable');}});
     await page.locator('#ctCopy').click();assert.equal(await page.locator('#ctRecordFallback').isVisible(),true);
     assert.match(await page.locator('#ctRecordFallback').inputValue(),/最小候補：75 \/ 5 A/);
-    await page.locator('#s').fill('200');assert.equal(await page.locator('#ctRecordFallback').isVisible(),false);
+    await page.locator('#k0').fill('');assert.equal(await page.locator('#ctRecordFallback').isVisible(),false);
     console.log('PASS CT snapshot, stale/zero/unsupported conditions, custom 1A, range exhaustion and copy fallback');
 
     await goto('ocr-tap-calculator.html');
