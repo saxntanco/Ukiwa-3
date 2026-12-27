@@ -65,7 +65,7 @@ function installGuide(){
  if(scene.related){const p=el('p','uv-links'),a=el('a','',scene.related[1]);a.href=scene.related[0];p.append(a);notes.append(p);}
  layout.append(figure,notes);body.append(layout);panel.append(summary,body);
  const hero=main.querySelector('.hero,.intro');
- if(document.body.classList.contains('finder'))main.append(panel);else if(hero&&hero.parentElement===main){let at=hero;while(at.nextElementSibling?.matches('.safety,.safe,.warn,.notice,.danger,.caution'))at=at.nextElementSibling;at.after(panel);}else{const h1=main.querySelector('h1');if(h1){let anchor=h1;while(anchor.parentElement!==main&&anchor.parentElement)anchor=anchor.parentElement;anchor.after(panel);}else main.prepend(panel);}
+ if(document.body.classList.contains('finder')||/^(ct-calculator|cable-size-simulator|ocr-tap-calculator|relay-test-reference|relay-quickref|relay-wiring|relay-wiring-k2ov-k2uv|equipment-map|generator-rescue-island|sequence-basics|relay-test-flow|RX4744_.*)\.html$/.test(file))main.append(panel);else if(hero&&hero.parentElement===main){let at=hero;while(at.nextElementSibling?.matches('.safety,.safe,.warn,.notice,.danger,.caution'))at=at.nextElementSibling;at.after(panel);}else{const h1=main.querySelector('h1');if(h1){let anchor=h1;while(anchor.parentElement!==main&&anchor.parentElement)anchor=anchor.parentElement;anchor.after(panel);}else main.prepend(panel);}
  select(0);
 }
 function scan(){document.querySelectorAll('main img,main svg,article img,article svg,.diagram img,.diagram svg').forEach(n=>attachZoom(n));}

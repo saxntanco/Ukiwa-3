@@ -2,10 +2,10 @@
 window.UkiwaContents = [
   {
     "path": "lightning-town.html",
-    "title": "雷と停電の街（保護協調と波及事故）",
+    "title": "雷と停電の街",
     "category": "保護・配線",
     "description": "66kV変電所と街の立体模型に雷を落とし、需要家と変電所の継電器の競争、再送電、波及事故、もらい動作を系統図・波形・協調曲線で確かめる。",
-    "tags": "保護協調 波及事故 もらい動作 再閉路 再送電 時限順送 OCR 過電流継電器 瞬時要素 超反限時 SOG PAS GR DGR 地絡 短絡 短絡電流 配電用変電所 変電所 送電鉄塔 避雷器 断路器 主変圧器 系統図 雷 落雷 停電 シミュレーター 3D",
+    "tags": "保護協調 波及事故 もらい動作 再閉路 再送電 時限順送 OCR 過電流継電器 瞬時要素 超反限時 SOG PAS GR DGR 地絡 短絡 短絡電流 配電用変電所 変電所 送電鉄塔 避雷器 断路器 主変圧器 系統図 雷 落雷 停電 シミュレーター 3D 雷と停電の街（保護協調と波及事故）",
     "related": [
       "ocr-tap-calculator.html",
       "relay-judge-range.html",
@@ -14,10 +14,10 @@ window.UkiwaContents = [
   },
   {
     "path": "withstand-connections.html",
-    "title": "耐圧試験のつなぎ方・機器別",
+    "title": "耐圧試験のつなぎ方",
     "category": "測定・点検",
     "description": "PAS・ケーブル・VT・CT・EVT・LA・変圧器などを、どこに印加・何を短絡・どこを接地・何を外すかで整理。",
-    "tags": "耐圧 耐圧試験 絶縁耐力試験 10350V 結線 つなぎ方 三線短絡 3相一括 短絡クリップ PAS VT CT EVT LA VCT 変圧器 進相コンデンサ",
+    "tags": "耐圧 耐圧試験 絶縁耐力試験 10350V 結線 つなぎ方 三線短絡 3相一括 短絡クリップ PAS VT CT EVT LA VCT 変圧器 進相コンデンサ 耐圧試験のつなぎ方・機器別",
     "related": [
       "ukiwamemo_kyounonande_taiatsu_reactor_ic.html",
       "ac-withstand-test-simulator.html",
@@ -26,10 +26,10 @@ window.UkiwaContents = [
   },
   {
     "path": "scott-transformer.html",
-    "title": "非常用発電機とスコットトランス",
+    "title": "非常用発電機とスコット",
     "category": "機器・動作",
     "description": "単相変圧器1台・2台・逆V結線・スコット・3台で単相負荷をつなぎ、発電機の逆相電流を比べる。スコットを選ぶ理由を文献つきで。",
-    "tags": "スコット スコット結線 スコットトランス T結線 M座 T座 主座 √3/2 逆相電流 不平衡 単相負荷 非常用発電機 ダブルスロー 切替開閉器 逆V結線 逆V 1:2:1 同相電流 単相変圧器2台 設備不平衡率 NEGA JEM 1354 シミュレーター",
+    "tags": "スコット スコット結線 スコットトランス T結線 M座 T座 主座 √3/2 逆相電流 不平衡 単相負荷 非常用発電機 ダブルスロー 切替開閉器 逆V結線 逆V 1:2:1 同相電流 単相変圧器2台 設備不平衡率 NEGA JEM 1354 シミュレーター 非常用発電機とスコットトランス",
     "related": [
       "generator-rescue-island.html",
       "single-line-lab.html",
@@ -134,10 +134,10 @@ window.UkiwaContents = [
   },
   {
     "path": "relay-test-reference.html",
-    "title": "型式別の試験早見表",
+    "title": "10型式の試験早見表",
     "category": "保護・配線",
     "description": "10型式の確認項目・基準・困ったとき・更新情報を一覧で読む。",
-    "tags": "戸上 オムロン 三菱 基準値 取説",
+    "tags": "戸上 オムロン 三菱 基準値 取説 型式別の試験早見表",
     "related": [
       "protective-relay.html",
       "relay-quickref.html",
@@ -326,10 +326,10 @@ window.UkiwaContents = [
   },
   {
     "path": "measurement-principles.html",
-    "title": "測定器の原理から学ぶ",
+    "title": "測定器の原理",
     "category": "測定・点検",
     "description": "絶縁抵抗・接地抵抗を、何を測る器具かから選んで学ぶ。",
-    "tags": "めがー アーステスター 原理 入門",
+    "tags": "めがー アーステスター 原理 入門 測定器の原理から学ぶ",
     "related": [
       "insulation-resistance-principle.html",
       "earth-resistance-et5.html",
@@ -374,10 +374,10 @@ window.UkiwaContents = [
   },
   {
     "path": "vcb-inspection-guide.html",
-    "title": "VCBの絶縁・接点・動作点検",
+    "title": "VCBを点検する",
     "category": "測定・点検",
     "description": "対地・相間と開いた接点間、主回路抵抗、動作・連動を図で区別。",
-    "tags": "真空遮断器 メガー 真空度 開極間 同極 異極",
+    "tags": "真空遮断器 メガー 真空度 開極間 同極 異極 VCBの絶縁・接点・動作点検",
     "related": [
       "insulation-resistance-principle.html",
       "sequence-basics.html",
@@ -386,10 +386,10 @@ window.UkiwaContents = [
   },
   {
     "path": "instrument-calibration-guide.html",
-    "title": "計器校正と誤差の意味",
+    "title": "計器を校正する",
     "category": "測定・点検",
     "description": "標準と指示値の比較、補正値、不確かさ、CT・VTを含む範囲を確認。",
-    "tags": "テスター 電圧計 電流計 誤差 rdg fs 標準器",
+    "tags": "テスター 電圧計 電流計 誤差 rdg fs 標準器 計器校正と誤差の意味",
     "related": [
       "measuring-instruments.html",
       "ct-calculator.html",
@@ -398,10 +398,10 @@ window.UkiwaContents = [
   },
   {
     "path": "ppe-withstand-guide.html",
-    "title": "手袋・長靴・防具の耐圧",
+    "title": "防具の耐圧試験",
     "category": "測定・点検",
     "description": "品目ごとに、絶縁の壁を挟む電極・試験条件・判定・記録を学ぶ。",
-    "tags": "保護具 ゴム ヘルメット シート カバー 操作棒 水",
+    "tags": "保護具 ゴム ヘルメット シート カバー 操作棒 水 手袋・長靴・防具の耐圧",
     "related": [
       "ac-withstand-test-simulator.html",
       "test-measurement.html",
@@ -410,10 +410,10 @@ window.UkiwaContents = [
   },
   {
     "path": "equipment-map.html",
-    "title": "図から受変電機器を探す",
+    "title": "機器の図から探す",
     "category": "機器・動作",
     "description": "キュービクルの絵から21機器の役割と点検教材を開く。",
-    "tags": "GIS PAS AS VCB LBS DS PF CT VT SC SR LA ZCT ZPD",
+    "tags": "GIS PAS AS VCB LBS DS PF CT VT SC SR LA ZCT ZPD 図から受変電機器を探す",
     "related": [
       "relay-basics.html",
       "measurement-principles.html",
@@ -422,10 +422,10 @@ window.UkiwaContents = [
   },
   {
     "path": "sequence-basics.html",
-    "title": "接点・コイル・時間のシーケンス",
+    "title": "リレーシーケンス",
     "category": "機器・動作",
     "description": "22教材を操作し、接点・自己保持・タイマ・設備動作を順に理解。",
-    "tags": "リレー a接点 b接点 励磁 消磁 スターデルタ インターロック",
+    "tags": "リレー a接点 b接点 励磁 消磁 スターデルタ インターロック 接点・コイル・時間のシーケンス",
     "related": [
       "motor-protection-relays.html",
       "generator-rescue-island.html",
@@ -434,10 +434,10 @@ window.UkiwaContents = [
   },
   {
     "path": "generator-rescue-island.html",
-    "title": "非常用発電機の試験としくみ",
+    "title": "非常用発電機の試験",
     "category": "機器・動作",
     "description": "自動始動・停止、保護、負荷、温度、蓄電池を目的別に探す。",
-    "tags": "発電機 63Q 26W ソレノイド ガバナ AVR 始動 負荷",
+    "tags": "発電機 63Q 26W ソレノイド ガバナ AVR 始動 負荷 非常用発電機の試験としくみ",
     "related": [
       "sequence-basics.html",
       "test-measurement.html",
@@ -638,10 +638,10 @@ window.UkiwaContents = [
   },
   {
     "path": "v-connection-60.html",
-    "title": "V結線60°のしくみ（2相の試験器で三相を出す）",
+    "title": "V結線60°のしくみ",
     "category": "保護・配線",
     "description": "電圧2相のリレー試験器で、V2を60°ずらすと三相の線間電圧がそろう理由を、ベクトル図を動かして確かめる。",
-    "tags": "V結線 60° -60° 120° 位相 三相 線間電圧 相順 正相順 逆相順 V1 COM V2 リレー試験器 NF RX47022 CPP1 不足電圧 ベクトル",
+    "tags": "V結線 60° -60° 120° 位相 三相 線間電圧 相順 正相順 逆相順 V1 COM V2 リレー試験器 NF RX47022 CPP1 不足電圧 ベクトル V結線60°のしくみ（2相の試験器で三相を出す）",
     "related": [
       "three-phase-sqrt3.html",
       "relay-anchoko.html",

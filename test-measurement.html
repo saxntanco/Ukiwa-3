@@ -60,6 +60,6 @@ function openMethod(id){const m=METHODS.find(x=>x.id===id);if(!m)return;$('#dCat
 $('#q').oninput=render;$('#reset').onclick=()=>{state={q:'',category:'すべて'};$('#q').value='';render()};$('#close').onclick=()=>$('#detail').close();$('#detail').addEventListener('click',e=>{if(e.target===$('#detail'))$('#detail').close()});$('#detail').addEventListener('close',urlState);
 (function(){const p=new URLSearchParams(location.search);state.q=p.get('q')||'';state.category=categories.includes(p.get('category'))?p.get('category'):'すべて';$('#q').value=state.q;render();const id=p.get('method');if(METHODS.some(m=>m.id===id))setTimeout(()=>openMethod(id),0)})();
 </script>
-<script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227d"></script>
+<script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227g"></script>
 </body>
 </html>

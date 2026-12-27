@@ -29,10 +29,11 @@
     const openLearn = button('考え方と例を見る', () => open('learn', openLearn), 'lw-primary');
     const openQuiz = button('確認問題 ' + guide.checks.length + '問', () => open('quiz', openQuiz));
     actions.append(openLearn, openQuiz); entry.append(actions);
-    // 題名と説明を先に見せ、復習の入口はその下へ。型式や試験名を探すページでは、一覧のあとに置く
+    // 題名と説明を先に見せ、復習の入口はその下へ。計算・検索の道具のページでは、道具を先に使えるように最後へ置く
     const main = document.querySelector('main'), h1 = document.querySelector('main h1, h1');
     const hero = h1 && (h1.closest('header.hero,section.hero,div.hero') || h1.closest('.intro,.heading,.modelhead,.ocr-entry'));
-    if (document.body.classList.contains('finder') && main) main.append(entry);
+    const tool = /^(ct-calculator|cable-size-simulator|ocr-tap-calculator|relay-test-reference|relay-quickref|relay-wiring|relay-wiring-k2ov-k2uv|equipment-map|generator-rescue-island|sequence-basics|relay-test-flow|RX4744_.*)\.html$/.test(page);
+    if ((tool || document.body.classList.contains('finder')) && main) main.append(entry);
     else if (hero) { let at = hero; while (at.nextElementSibling?.matches('.safety,.safe,.warn,.notice,.danger,.caution')) at = at.nextElementSibling; at.after(entry); }
     else if (h1) { let at = h1; while (at.nextElementSibling?.matches('p')) at = at.nextElementSibling; at.after(entry); }
     else (main || document.body).prepend(entry);

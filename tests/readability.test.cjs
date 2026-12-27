@@ -33,3 +33,18 @@ test('名前：メニュー・検索・ページの題名がそろっている',
     assert.ok(home.includes(`<a href="${f}"><span><b>${n}</b>`), 'メニュー ' + n); assert.ok(js.includes(`['${n}'`), '札 ' + n); assert.ok(data.includes(`"title": "${n}`), '検索 ' + n); assert.ok(read(f).includes(`<h1>${n}`), '題名 ' + n);
   }
 });
+test('名前：計算・解説のページも、メニューと題名が同じ', () => {
+  const home = read('index.html'), island = read('home-island.js'), data = read('content-guide-data.js');
+  for (const [f, n] of [['ct-calculator', 'CT比を選ぶ'], ['ocr-tap-calculator', 'OCRのタップを計算'], ['cable-size-simulator', '電線の太さを選ぶ'], ['vcb-inspection-guide', 'VCBを点検する'], ['instrument-calibration-guide', '計器を校正する'], ['ppe-withstand-guide', '防具の耐圧試験'], ['generator-rescue-island', '非常用発電機の試験'], ['withstand-connections', '耐圧試験のつなぎ方'], ['sequence-basics', 'リレーシーケンス'], ['equipment-map', '機器の図から探す'], ['relay-test-reference', '10型式の試験早見表'], ['v-connection-60', 'V結線60°のしくみ'], ['scott-transformer', '非常用発電機とスコット']]) {
+    const s = read(f + '.html'); assert.ok(s.includes(`<h1>${n}</h1>`), '題名 ' + n); assert.ok(home.includes(`<a href="${f}.html"><span><b>${n}</b>`) || island.includes(`['${n}'`) || data.includes(`"title": "${n}`), 'メニューか検索 ' + n);
+  }
+});
+test('道具のページ：復習カードと図は道具のあと。主役のボタンは塗りつぶし', () => {
+  for (const f of ['learning-workbench.js', 'visual-learning.js']) assert.match(read(f), /ct-calculator\|cable-size-simulator\|ocr-tap-calculator\|relay-test-reference/);
+  for (const f of ['ct-calculator.html', 'ocr-tap-calculator.html', 'cable-size-simulator.html', 'ac-withstand-test-simulator.html']) assert.match(read(f), /<style id="main-button">[^<]*background:#0a66a8/);
+});
+test('つなぎ方：上の機器選びから、全部の機器へ行ける。安全の前提は隠れない', () => {
+  const s = read('withstand-connections.html'), nav = s.slice(s.indexOf('<nav class="which"'), s.indexOf('</nav>', s.indexOf('<nav class="which"')));
+  const to = [...nav.matchAll(/href="#(\w+)"/g)].map(m => m[1]); assert.equal(to.length, 12); for (const id of to) assert.ok(s.includes(`id="${id}"`), id);
+  assert.equal((s.match(/<details class="eq"/g) || []).length, 10); assert.ok(s.indexOf('停電・検電・放電・接地の措置') < s.indexOf('<nav class="which"')); assert.ok(s.includes('<div class="point warn"><b>作業の前に</b>'));
+});
