@@ -30,3 +30,9 @@ test('丸い書体に、札・見出し・メニューの文字がそろって�
   const text = (html.slice(html.indexOf('<header'), html.indexOf('id="updatesList"')) + html.slice(html.indexOf('id="field-notes"'), html.indexOf('<p class="notice"'))).replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, '') + js.slice(js.indexOf('const PLACES'), js.indexOf('const isle'));
   assert.deepEqual([...new Set(text)].filter(c => !/[\s°]/.test(c) && !chars.has(c)), []);
 });
+test('ぷかぷか浮き輪：昼・夕・夜の絵と、水ぎわで切る型がそろっている', () => {
+  const css = read('home-island.css');
+  for (const layer of ['under', 'wet', 'ring']) for (const sky of ['', '-sunset', '-night']) { const f = `assets/home/float-${layer}${sky}.webp`; assert.ok(css.includes(f), f); assert.ok(exists(f), f); }
+  for (const f of ['mask', 'foam']) { assert.ok(css.includes(`assets/home/float-${f}.webp`)); assert.ok(exists(`assets/home/float-${f}.webp`)); }
+  for (const c of ['under', 'wet bob', 'dry', 'ring bob', 'foam', 'rip']) assert.ok(html.includes(`<i class="${c}">`), c);
+});

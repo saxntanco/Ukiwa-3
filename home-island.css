@@ -70,15 +70,24 @@ html[data-theme="light"] .sky.d,html[data-theme="sunset"] .sky.s,html[data-theme
 .sign[aria-pressed="true"]{background:var(--picked);z-index:2}
 @keyframes sway{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,calc(-100% - 4px))}}
 
-/* ぷかぷか浮き輪 */
-.float{position:absolute;left:43.5%;top:76%;width:clamp(116px,24vh,146px);aspect-ratio:1;margin:0;transform:translate(-50%,-50%) translateX(var(--drift,0px));z-index:1}
-.float:before,.float:after{content:"";position:absolute;left:50%;bottom:-1%;width:104%;height:24%;margin-left:-52%;border-radius:50%;border:2.5px solid rgba(255,255,255,.75);opacity:0;animation:ripple 5.5s ease-out infinite}
-.float:after{animation-delay:-2.75s}
-.bob{height:100%;animation:bob 5.5s ease-in-out infinite;transform-origin:50% 80%}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
-@keyframes ripple{0%{opacity:0;transform:scale(.55)}18%{opacity:.8}100%{opacity:0;transform:scale(1.22)}}
-.float .characterFrame{position:relative;width:100%;height:100%;border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.float .characterFrame img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(3,50,80,.34))}
+/* ぷかぷか浮き輪：水面に寝かせて浮かべる。下から、波紋→映り込みと影→水の中→水の上（dryの型で水ぎわを切る）→水ぎわの泡 */
+.float{position:absolute;left:38%;top:80%;width:clamp(176px,35vh,212px);aspect-ratio:800/540;margin:0;transform:translate(-50%,-50%) translateX(var(--drift,0px));z-index:1;-webkit-tap-highlight-color:transparent}
+.float i:not(.rip){position:absolute;left:0;top:0;display:block;width:100%;height:100%;background:0 0/100% 100% no-repeat;pointer-events:none}
+.under{background-image:url("assets/home/float-under.webp?v=1")!important}.wet{background-image:url("assets/home/float-wet.webp?v=1")!important}.ring{background-image:url("assets/home/float-ring.webp?v=1")!important}.foam{background-image:url("assets/home/float-foam.webp?v=1")!important}
+html[data-theme="sunset"] .under{background-image:url("assets/home/float-under-sunset.webp?v=1")!important}html[data-theme="sunset"] .wet{background-image:url("assets/home/float-wet-sunset.webp?v=1")!important}html[data-theme="sunset"] .ring{background-image:url("assets/home/float-ring-sunset.webp?v=1")!important}
+html[data-theme="dark"] .under{background-image:url("assets/home/float-under-night.webp?v=1")!important}html[data-theme="dark"] .wet{background-image:url("assets/home/float-wet-night.webp?v=1")!important}html[data-theme="dark"] .ring{background-image:url("assets/home/float-ring-night.webp?v=1")!important}
+.float .dry{-webkit-mask:url("assets/home/float-mask.webp?v=1") 0 0/100% 100% no-repeat;mask:url("assets/home/float-mask.webp?v=1") 0 0/100% 100% no-repeat}
+.bob{animation:bob 5.2s ease-in-out infinite;transform-origin:52% 46%}
+@keyframes bob{0%,100%{transform:translate(-.3%,1.5%) rotate(-1.5deg)}50%{transform:translate(.3%,-1.5%) rotate(1.4deg)}}
+.under{transform-origin:52% 46%;animation:under 5.2s ease-in-out infinite}
+@keyframes under{0%,100%{transform:scale(1.01,.97) rotate(1deg)}50%{transform:scale(1,1.05) rotate(-1deg)}}
+.foam{transform-origin:52% 46%;animation:foam 5.2s ease-in-out infinite}
+@keyframes foam{0%,100%{transform:scale(1.012);opacity:.75}50%{transform:scale(1);opacity:1}}
+.rip{position:absolute;left:52%;top:50%;width:80%;height:55%;margin:-18.5% 0 0 -40%;border:1.4px solid rgba(255,255,255,.8);border-radius:50%;opacity:0;animation:ripple 5.2s ease-out infinite}
+.rip+.rip{animation-delay:-2.6s}
+@keyframes ripple{0%{opacity:0;transform:scale(.94)}22%{opacity:.55}100%{opacity:0;transform:scale(1.42)}}
+.float .characterFrame{position:absolute;left:14%;top:9%;width:76%;height:64%;border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html[data-theme="sunset"] :is(.foam,.rip){filter:opacity(.8) sepia(.25)}html[data-theme="dark"] :is(.foam,.rip){filter:opacity(.42)}
 .paintRing{position:absolute;width:11.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;cursor:default;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 .skyChip{position:absolute;right:12px;top:10px;display:flex;align-items:center;min-height:36px;padding:0 6px 0 13px;border-radius:18px;background:var(--sheet);font-size:14px;font-weight:700;z-index:3}
@@ -166,7 +175,7 @@ header>.ut-entry{display:none!important}
   .land{width:100%;height:auto;margin-top:calc(-1*clamp(0px,(var(--lh) - var(--sh))*.5,max(0px,14vw - 142px)))}
   .sign{font-size:19px;padding:8px 16px 9px}.sign small{font-size:13.5px}
   .sign:hover{background:var(--picked)}
-  .float{left:68.5%;top:75.5%;width:clamp(170px,17vw,300px)}
+  .float{left:68.7%;top:73.4%;width:clamp(230px,21vw,400px)}
   .skyChip{right:28px;top:84px;font-size:15px}.skyChip .weather-open{max-width:230px;font-size:14px}
   .shore{height:56px}
   .sheet{position:absolute;left:36.4%;top:92px;width:clamp(292px,24vw,350px);max-height:calc(var(--sh2) - 150px);overflow-y:auto;overscroll-behavior:contain;padding:18px 22px 20px;border-radius:28px;background:var(--sheet);box-shadow:0 18px 50px rgba(4,26,46,.2);scrollbar-width:thin}
@@ -181,11 +190,12 @@ header>.ut-entry{display:none!important}
   .footer{padding:26px 28px 0}
 }
 @media(min-width:1000px) and (max-width:1199px){.sign{font-size:16.5px;padding:6px 12px 7px}.sign small{font-size:12px}.sheet{left:35.4%;width:280px;padding:16px 18px}.float{left:71.5%}}
+@media(min-width:1400px){.float{left:68%}}@media(min-width:1700px){.float{left:65.5%}}
 /* スマホで「PC版サイト」表示にしているとき：文字と押す所を大きくする */
 html.big{--navH:112px;scroll-padding-top:128px}
 .big .topin,.big .sheet,.big .main,.big .footer,.big .mobileNav a,.big .skyChip{zoom:1.9}
 .big .menu div{grid-template-columns:repeat(2,minmax(0,1fr))}.big .sheet{max-width:none}
-.big .sign{font-size:23px;padding:7px 13px 9px;border-radius:18px}.big .sign small{font-size:17px}.big .float{width:230px}.big .skyChip{top:8px;right:8px}
-html[data-motion="paused"] .sign,html[data-motion="paused"] .bob,html[data-motion="paused"] .float:before,html[data-motion="paused"] .float:after{animation:none}
-@media(prefers-reduced-motion:reduce){.sign,.bob,.float:before,.float:after{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+.big .sign{font-size:23px;padding:7px 13px 9px;border-radius:18px}.big .sign small{font-size:17px}.big .float{width:330px}.big .skyChip{top:8px;right:8px}
+html[data-motion="paused"] .sign,html[data-motion="paused"] .bob,html[data-motion="paused"] :is(.under,.foam,.rip){animation:none}
+@media(prefers-reduced-motion:reduce){.sign,.bob,.under,.foam,.rip{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.stage,.top,.mobileNav,.places,.search,.uc-home-search{display:none!important}}
