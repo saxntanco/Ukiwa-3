@@ -89,7 +89,7 @@ window.UkiwaContents = [
     "title": "OCRのタップを計算",
     "category": "計算",
     "description": "CT比と負荷条件を入力し、整定候補と時間協調の考え方を確認。",
-    "tags": "過電流 51 50 タップ 整定 K2OC OCRの限時・瞬時・ダイヤル",
+    "tags": "整定値 決め方 ちがい 突入 短絡 過電流 51 50 タップ 整定 K2OC OCRの限時・瞬時・ダイヤル",
     "related": [
       "ct-calculator.html",
       "relay-basics.html",

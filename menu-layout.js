@@ -72,16 +72,7 @@
       if (overview) $('main').append(overview);
     }
     if (page === 'ocr-tap-calculator.html') {
-      const intro = $('#ocr-start');
-      const content = document.createElement('div');
-      content.className = 'ocr-start';
-      const nodes = [...intro.children].filter(n => !n.matches('small,h1,.start-lead,#demoBanner'));
-      intro.append(content); nodes.forEach(n => content.append(n));
-      const details = fold(content, '3つのつまみを図で学ぶ');
-      details.id = 'ocr-introduction';
-      $('#recordPanel').before(details);
-      shortcuts(intro.querySelector('.start-lead'), '計算と学習の入口', [['すぐ計算する', 'commonPanel'], ['仕組みを学ぶ', 'ocr-introduction']]);
-      if (overview) details.append(overview);
+      if (overview) $('#ocr-start')?.append(overview);
     }
     if (page === 'ac-withstand-test-simulator.html') {
       fold($('.field-start'), '使い方：入力から結果比較まで');
