@@ -31,7 +31,7 @@
 .ctrl input[type=range]#cabV{flex:1;width:auto;min-width:160px}
 .rtab th{font-weight:800}
 @media(max-width:640px){.simfig{overflow-x:auto}.simfig svg{min-width:640px}.simfig:after{content:'← 図は横にスクロールできます →';display:block;font-size:13px;color:#4b6475;text-align:center;position:sticky;left:0}.ctrl .lbl{min-width:0;width:100%}.rtab{font-size:13px}.rtab .hide-sm{display:none}}
-</style>
+.simfig.narrowFig{overflow:visible}.simfig.narrowFig svg{min-width:0!important;width:100%}.simfig.narrowFig:after{display:none!important}</style>
 <style id="eye-fix">html[data-theme="dark"] .sheet [style*="#1f6fb2"],html[data-theme="dark"] .sheet .num.b{color:#8fc8ff!important}html[data-theme="dark"] .sheet [style*="#c0392b"],html[data-theme="dark"] .sheet .tagx{color:#ffab9e!important}</style><style id="no-zoom">body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"><link rel="stylesheet" href="fold-guide.css?v=20261227o"><script>document.documentElement.classList.add('fold-js')</script></head><body data-guide="pas-vt"><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="test-measurement.html">試験のやり方を調べる</a></nav><main>
 <section class="hero"><h1>VT内蔵PAS 耐圧試験シミュレーター</h1><p class="lead">つなぎ方を間違えるとどうなる？ U・V・Wのどれに試験電圧をかけ、どれを接地・開放するか。つなぎ方を変えると、内蔵VTと他の相にかかる電圧がどう変わるかを計算します。</p><span class="tag">原理を理解するための教材</span><nav data-fold-nav class="guide-nav" aria-label="ページ内目次"><a href="#basics">何を見ている？</a><a href="#sim">シミュレーター</a><a href="#flow">電流の流れ</a><a href="#flow-evt">EVT</a><a href="#why">なぜそうなる？</a><a href="#model">計算モデル</a><a href="#sources">根拠資料</a></nav><p class="caption">相の呼び方は U・V・W にしています（R・S・T と書く資料もあります）。試験電圧は6,600V系の10,350V（最大使用電圧6,900V×1.5）、数値は二次開放相当の仮定モデルです。上位電源から切り離したPASを「入」にして負荷側ケーブルを含める模式図で、引用取説の「切」の指定とは条件が異なります。VTの特性も仮定で、実機の数値ではありません。実際の試験はPASの取扱説明書・社内手順・作業責任者の指示に従います。</p></section>
 
@@ -46,7 +46,7 @@
 <p class="caption">例：CV38mm²の1心・30m（1心の静電容量 約9.6nF）、50Hz。絶縁抵抗は健全 10,000MΩ・劣化 5MΩとした仮の値です。交流なので、実際の電流は1秒に100回（60Hzなら120回）向きが入れかわります。シース（外側のビニル）は電流の通り道ではないので描いていません。シースの絶縁は、遮へいの接地を外して絶縁抵抗計で測る別の試験で確かめます。</p>
 
 <h3 id="basics-pas" style="margin-top:30px">PASの中の電流</h3>
-<p>図は、上位電源から切り離したPASを「入」にして、電源側端子から負荷側ケーブルまで一緒に印加する仮定です。日本高圧電気の引用取説は設置後のケーブル込み試験で「切」を指定しています。実機の開閉状態と印加範囲は、この模式図から決めず対象取説・操作票で確定します。主要メーカーの取扱説明書では、内蔵VT（SOGの制御電源用）は<b>負荷側</b>の<b>U相−V相の間</b>に1台つながっています。</p>
+<p>図は、上位電源から切り離したPASを「入」にして、電源側端子から負荷側ケーブルまで一緒に印加する仮定です。日本高圧電気の引用取説は、設置後のケーブル込み試験で「切」を指定しています。戸上電機は、受電しているとき・電源側をつないでいるときに「切」と指定しています。実機の開閉状態と印加範囲は、この模式図から決めず対象取説・操作票で確定します。日本高圧電気の取扱説明書では、内蔵VT（SOGの制御電源用）は<b>負荷側</b>の<b>U相−V相の間</b>につながっています。戸上電機（KLT-PA形）は、負荷側にVTが1つ描かれていますが、どの相の間かは書かれていません。この図は、U−V間に1台の例です。</p>
 <div class="pickers" id="pasBBtns"><button data-k="HHH" aria-pressed="true">正しい：3相一括</button><button data-k="HFF" aria-pressed="false">U相だけ</button><button data-k="FHF" aria-pressed="false">V相だけ</button><button data-k="FFH" aria-pressed="false">W相だけ</button><button data-k="HHF" aria-pressed="false">U＋V短絡</button><button data-k="FHH" aria-pressed="false">V＋W短絡</button><button data-k="HFH" aria-pressed="false">U＋W短絡</button></div>
 <p class="caption" style="margin:-6px 0 10px">3相一括以外は、選んだ相に試験電圧をかけ、残りの相は開放（何もつながない）にしたときの図です。内蔵VTは U−V間に1台。</p>
 <div class="simfig" id="pasBFig"></div>
@@ -74,9 +74,9 @@
 </svg></div>
 <p><b>③ 二次開放を仮定したモデル：励磁LとV相のCが直列</b><br>ここでは二次開放を仮定し、VTの励磁インダクタンス L とV相ケーブルの静電容量 C の直列回路で考えます。二次短絡時は一次から見たインピーダンスが変わるため、この励磁Lだけの式をそのまま使えません。コイルとコンデンサは電圧の向きが逆なので、分かれ方は次のようになります。</p>
 <div class="takeaway" style="font-size:16px">VTにかかる電圧 ＝ 10,350V × X<sub>L</sub> ÷（X<sub>L</sub> − X<sub>C</sub>）<br><span class="caption">X<sub>L</sub>：VTの励磁リアクタンス、X<sub>C</sub>：V相ケーブルの容量リアクタンス ＝ 1 ÷（2πfC）</span></div>
-<p>例：CV38mm²・30m なら C ≒ 9.6nF、X<sub>C</sub> ≒ 330kΩ（50Hz）。VTの X<sub>L</sub> を仮に 3.3MΩ（定格電圧で励磁電流2mA）とすると、<br>10,350 × 3.3 ÷（3.3 − 0.33）≒ <b>11,500V</b>（定格6,600Vの約1.7倍。上のシミュレーターの値と同じ）<br>V相は試験電圧と<b>逆向き</b>に約1,150Vになり、VTには試験電圧より大きい電圧がかかります。</p>
+<p>例：CV38mm²・30m なら C ≒ 9.6nF、X<sub>C</sub> ≒ 330kΩ（50Hz）。VTの X<sub>L</sub> を仮に 3.3MΩ（定格電圧で励磁電流2mA）とすると、<br>10,350 × 3.3 ÷（3.3 − 0.33）≒ <b>11,500V</b>（定格6,600Vの約1.7倍。シミュレーターの値と同じ）<br>V相は試験電圧と<b>逆向き</b>に約1,150Vになり、VTには試験電圧より大きい電圧がかかります。</p>
 <p><b>④ 過電圧や二次短絡で、過大な電流が流れるおそれ</b><br>二次開放でも、過電圧で鉄心が飽和すると励磁電流が増えるおそれがあります。飽和の始まる電圧や焼損までの時間は、励磁曲線・巻線抵抗・熱特性が未確認のため決められません。二次短絡時は、負担が一次側へ反映されることによる過電流も別に考えます。<b>約31mA</b>は「9.6nFのケーブル容量だけに10,350V・50Hzがかかる」とした I＝2πfCV の値です。直列L−C回路では容量にかかる電圧自体が変わるので、<b>31mAを回路電流の上限にはできません</b>。メーカーが一相ごとの耐電圧試験を禁止していることが、実機で守るべき条件です。</p>
-<p><b>二次開放・一点接地・一括接地は、同じ？</b><br>異なります。<b>二次開放</b>では二次負荷電流が流れません。<b>二次の一点接地</b>は電位の基準を決め、健全な一次絶縁を通る直接の導通路は作りません。一方、<b>二次両端を含む一括接地は二次短絡にもなる</b>ため、磁気結合を介して一次から見たインピーダンスや電流が変わります。「一次と二次が絶縁されている」ことは「二次の状態が一次に影響しない」ことではありません。</p><p>日本高圧電気の取扱説明書では、制御装置から制御線を外して端末を一括接地し、主回路を三相一括で試験します。三相一括なら相間VTの一次両端に電位差を作りません。二次の処置だけを変えて一相試験してよいという意味ではありません。</p>
+<p><b>二次開放・一点接地・一括接地は、同じ？</b><br>異なります。<b>二次開放</b>では二次負荷電流が流れません。<b>二次の一点接地</b>は電位の基準を決め、健全な一次絶縁を通る直接の導通路は作りません。一方、<b>二次両端を含む一括接地は二次短絡にもなる</b>ため、磁気結合を介して一次から見たインピーダンスや電流が変わります。「一次と二次が絶縁されている」ことは「二次の状態が一次に影響しない」ことではありません。</p><p><b>メーカーの処置の違いも、ここにあります。</b>P1・P2は、内蔵VTから制御装置へ105Vを送る線、つまりVTの二次側です（戸上電機の取扱説明書）。</p><ul><li><b>戸上電機（KLT-PA形）</b>：P1・P2を1本ずつ絶縁する → VTの<b>二次は開放</b>。このページの計算は、こちらに近い条件です。</li><li><b>日本高圧電気（PAS-07）</b>：全部の制御線を一括接地する → VTの<b>二次は短絡</b>。</li></ul><p>三相一括なら、相間VTの一次両端に電位差ができないので、どちらの処置でもVTに電圧はかかりません。1相だけにかけると、二次開放なら過電圧、二次短絡なら過電流の形になります。処置を変えれば一相試験をしてよい、という意味ではありません。</p>
 <p><b>⑤ 交流なので、往復し続ける</b><br>電流は半周期ごとに向きが入れかわり、V相のコンデンサの充電と放電をくり返します。「一度流れて終わり」ではなく、試験のあいだずっとVTの巻線の中を往復します。</p>
 <p class="caption">ケーブルがとても短い（Cが小さく X<sub>C</sub> が X<sub>L</sub> より大きい）ときは逆に、V相はU相に引っぱられて近い電圧になり、VTにかかる電圧は小さくなります（シミュレーターでケーブル長を0mにすると確かめられます）。X<sub>L</sub> の値はメーカー資料で確認できなかった仮の値です。V相だけ・V＋W短絡などのパターンも、「VTの片側だけに電圧がかかり、反対側の相のケーブルをVT経由で充電する」という同じ仕組みです。</p>
 </details>
@@ -91,7 +91,7 @@
 <div class="grp"><span class="lbl">V相</span><div class="seg" data-ph="V"><button data-s="H">試験電圧</button><button data-s="G">接地</button><button data-s="F">開放</button></div></div>
 <div class="grp"><span class="lbl">W相</span><div class="seg" data-ph="W"><button data-s="H">試験電圧</button><button data-s="G">接地</button><button data-s="F">開放</button></div></div>
 <div class="grp"><span class="lbl">負荷側ケーブル</span><select id="size" aria-label="ケーブルサイズ"><option value="0.27">CV 22mm²</option><option value="0.32" selected>CV 38mm²</option><option value="0.37">CV 60mm²</option><option value="0.45">CV 100mm²</option><option value="0.52">CV 150mm²</option><option value="0.55">CV 250mm²</option></select><input id="len" type="number" min="0" max="500" step="1" value="30" aria-label="ケーブル長さ m"><span>m</span><input id="lenr" type="range" min="0" max="300" step="1" value="30" aria-label="ケーブル長さのスライダー"></div>
-<div class="grp"><span class="lbl">内蔵VT</span><div class="seg" id="vtn"><button data-n="1">1台（U−V間）</button><button data-n="2">2台（V結線）</button></div><span class="caption">主要メーカーの取説は1台（負荷側のU−V間）</span></div>
+<div class="grp"><span class="lbl">内蔵VT</span><div class="seg" id="vtn"><button data-n="1">1台（U−V間）</button><button data-n="2">2台（V結線）</button></div><span class="caption">日本高圧電気の取説は負荷側のU−V間。戸上電機は相の記載なし</span></div>
 <div class="grp"><span class="lbl">周波数</span><div class="seg" id="freq"><button data-f="50">50Hz</button><button data-f="60">60Hz</button></div></div>
 </div>
 <div class="simfig" id="fig"></div>
@@ -101,7 +101,7 @@
 <p class="caption" id="current"></p>
 <details id="model"><summary>計算モデルと仮定（数値を変えられます）</summary>
 <p>電圧は交流の実効値で、試験器の電圧を基準（0°）にした複素数で計算しています。VTは「励磁インダクタンス」と「損失ぶんの抵抗」の並列、各相は「ケーブルとPASの対地静電容量」で大地につながる、という線形モデルです。</p>
-<p><b>鉄心の飽和・二次負担・二次短絡は計算に入っていません。</b>定格との比較は表示しますが、飽和の開始点や焼損を判定する機能ではありません。ケーブル長によってはLとCが共振に近づき、大きな計算値が出ます。実機の非線形な励磁特性を用いていないため、鉄共振の発生条件や異常電圧の大きさを予測する値には使えません。</p>
+<p><b>鉄心の飽和・二次負担・二次短絡は計算に入っていません。</b>定格との比較は表示しますが、飽和の開始点や焼損を判定する機能ではありません。ケーブル長によってはLとCが共振に近づき、大きな計算値が出ます。実機の非線形な励磁特性を用いていないため、鉄共振の発生条件や異常電圧の大きさを予測する値には使えません。そのため、<b>定格の3倍（19,800V）を超えた計算値は、数字を出さずに「3倍超」とだけ表示</b>します。</p>
 <div class="assume">
 <label>VTの励磁電流（定格6,600V時）[mA]<input id="iex" type="number" min="0.1" max="50" step="0.1" value="2"></label>
 <label>損失抵抗 ÷ 励磁リアクタンス [倍]<input id="rk" type="number" min="1" max="100" step="1" value="10"></label>
@@ -136,8 +136,9 @@
 </section>
 <section data-fold class="sheet" id="why"><h2 data-fh data-no-term-help>なぜそうなる？</h2>
 <p class="takeaway">VTは相と相の間につながっている。<b>VTの両端が同じ電圧なら、VTに電圧はかからない。</b>3相一括なら、VTの電位差を作らずに3相の対地絶縁をまとめて試験できます。</p>
-<details open><summary>内蔵VTは相と相の間：1台ならU−V間、2台ならV結線</summary><p>PASの内蔵VTは、SOG制御装置の制御電源用です。主要メーカーの取扱説明書では、<b>負荷側のU相−V相の間に1台</b>つながっています（6,600/105V・25VA の例）。2台をV結線にする場合は、VT1がU−V間、VT2がV−W間です。どちらも、つながっている2つの相の電圧の差がそのまま一次巻線にかかります。</p></details>
+<details open><summary>内蔵VTは相と相の間：1台ならU−V間、2台ならV結線</summary><p>PASの内蔵VTは、SOG制御装置の制御電源用です。日本高圧電気の取扱説明書では、<b>負荷側のU相−V相の間</b>につながっています。戸上電機の内蔵VTは6,600/105V・25VAで、つながる相は取扱説明書に書かれていません。2台をV結線にする場合は、VT1がU−V間、VT2がV−W間です。どちらも、つながっている2つの相の電圧の差がそのまま一次巻線にかかります。</p></details>
 <details><summary>3相一括：3本が同じ電圧なのでVTは0V</summary><p>U・V・Wを短絡して試験電圧をかけると、3本とも10,350Vで、VTの両端に差がありません。VTは励磁されず、試験されるのは3相とも「電路と大地の間」の絶縁だけになります。</p></details>
+<details><summary>VTの耐電圧は22kV。それなのに、10,350Vで焼ける？</summary><p>戸上電機の内蔵VTは、定格耐電圧が22/60kVです。この<b>22kVは「一次巻線と、二次巻線・鉄心・大地の間」の絶縁</b>の強さで、巻線の両端にかけてよい電圧ではありません。巻線の両端で使える電圧は、定格の6,600Vが基準です。</p><p>3相一括なら、10,350Vは「巻線と大地の間」だけにかかるので、22kVに対して余裕があります。1相だけだと、同じ10,350Vが「巻線の両端」にかかり、鉄心が飽和して電流が増えるおそれがあります。</p></details>
 <details><summary>他の相を接地：相間に試験電圧がそのままかかる</summary><p>U相に10,350V、V相を接地すると、VT1の両端の差は10,350V。定格6,600Vの約1.57倍です。一次に定格を超える電圧がかかり、過熱・焼損のおそれがあります。飽和開始点や焼損までの時間はこの教材では特定しません。二次開放を仮定した巻数比の計算では約165Vになりますが、二次短絡時には同じ電圧にならず過電流が問題になります。</p></details>
 <details><summary>他の相を開放：電圧が決まらない（ケーブル次第）</summary><p>二次開放相当の線形モデルでは、開放した相はVTの励磁インダクタンスと、その相の対地静電容量（ケーブル）の直列回路で電圧が決まります。二次負担・短絡・飽和がある実機には、下記の傾向をそのまま適用しません。</p><ul><li>ケーブルがない・短い：開放した相はVTに引っぱられて試験電圧に近づく。条件によっては試験電圧より少し高くなる</li><li>ケーブルが長い：開放した相は大地側に引っぱられ、逆向きの電圧になることもある。VTに試験電圧以上がかかり、過励磁・焼損のおそれ</li><li>その間：インダクタンスと静電容量が共振に近づき、異常な電圧になりうる</li></ul><p>「電圧バランスが崩れて、つないでいない相に思わぬ電圧がかかる」のはこのためです。</p></details>
 <details><summary>接地した相は、その回は試験されていない</summary><p>1相ずつ・2相ずつのつなぎ方では、接地した相の対地絶縁は試験されていません。3相一括なら、3相とも一度に試験できます。</p></details>
@@ -150,14 +151,14 @@
 <li><a href="https://jinden-tool.com/pas-in-vt-withstand-voltage/" target="_blank" rel="noopener">電気屋の気まぐれ忘備録「なぜ焼損するの？VT内蔵PASの絶縁耐力試験を１相毎にしてはいけない理由」</a> — 1相ずつでなく3相一括で試験すること（取扱説明書にも記載とのこと）、他相の高圧ケーブルの充電電流がVTを通って焼損する例。</li>
 <li><a href="https://www.swcc.co.jp/sfcc/products/pdf/SFCC_Catlog_S_web.pdf#page=19" target="_blank" rel="noopener">SFCC（SWCC）産業用電線・ケーブル カタログ 18〜19ページ</a> — 6,600V CVケーブル1心あたりの静電容量（このページのケーブル選択の値。<a href="ac-withstand-test-simulator.html">充電電流のページ</a>と同じ値）。</li>
 <li><a href="https://www.nkeco.co.jp/download/manual/PAS-07-B.pdf" target="_blank" rel="noopener">日本高圧電気「VT・LA内蔵形過電流ロック形高圧気中開閉器 取扱説明書（本文：取説-PAS-07-H）」</a> — 「VTは開閉器内部負荷側のU相と、V相に接続されていますので、ケーブル接続の耐電圧試験は三相一括で実施」、一相毎の試験はVTが焼損するおそれ、全ての制御線を外し端末部を一括接地、LA内蔵形は直流耐電圧試験を行わない。</li>
-<li><a href="https://www.togami-elec.co.jp/product/sog_kaiheiki/product_103.php" target="_blank" rel="noopener">戸上電機「VT内蔵GR付PAS」</a>・<a href="https://www.togami-elec.co.jp/product/sog_kaiheiki/product_104.php" target="_blank" rel="noopener">「VT･LA内蔵GR付PAS」</a> — VTは開閉器の負荷側に内蔵（6,600/105V・25VA）。一相のみに試験電圧をかけるとVT・SOG制御装置の焼損の原因。LA内蔵形はAC12kV以上・DC17kV以上をかけられない。<a href="https://www.togami-elec.co.jp/document/catalogs/01314.pdf" target="_blank" rel="noopener">取扱説明書（KLT-PA形）</a>：外箱はA種接地、SOG制御装置の端子間の耐電圧試験は行わない。</li>
+<li><a href="https://www.togami-elec.co.jp/product/sog_kaiheiki/product_103.php" target="_blank" rel="noopener">戸上電機「VT内蔵GR付PAS」</a>・<a href="https://www.togami-elec.co.jp/product/sog_kaiheiki/product_104.php" target="_blank" rel="noopener">「VT･LA内蔵GR付PAS」</a> — VTは開閉器の負荷側に内蔵（6,600/105V・25VA・耐電圧22/60kV）。一相ごとの商用周波耐電圧試験は「絶対に行わない」と指定。一相のみに試験電圧をかけるとVT・SOG制御装置の焼損の原因。LA内蔵形はAC12kV以上・DC17kV以上をかけられない。<a href="https://www.togami-elec.co.jp/document/catalogs/01314.pdf" target="_blank" rel="noopener">取扱説明書（KLT-PA形）</a>：外箱はA種接地、SOG制御装置の端子間の耐電圧試験は行わない。P1・P2は内蔵VTから105Vが来る端子で、耐電圧試験では1本ずつ絶縁。VTがつながる相の記載はない（2026年12月27日に確認）。</li>
 <li><a href="https://blog.memo-labo.com/?p=3271" target="_blank" rel="noopener">でんきメモ「PASと引込ケーブルの耐圧試験時、１相ずつ行ったら内蔵VT焼損しPASが爆発」</a>・<a href="https://memo-labo.com/vtest_chui.php" target="_blank" rel="noopener">「耐圧試験上の注意」</a> — リアクトルがなく1相ずつ試験してVTが焼損した事例、制御線の処置。</li>
 <li><a href="https://www.mitsubishielectric.co.jp/fa/ssl/learn/el/eln/course/fa_0220/cha_2/02020002.html" target="_blank" rel="noopener">三菱電機：計器用変成器の構造と動作</a> — VT二次短絡による過電流の説明。公開年月記載なし・2026年10月9日確認。</li>
 <li>VTを2台（V結線）にした場合の結線、VTの励磁特性は、メーカーの一次資料で確認できていません。実機の台数・結線・定格は銘板と取扱説明書で確認してください。</li>
 </ul></section>
 
 <section data-fold class="sheet"><h2 data-fh data-no-term-help>つながる教材</h2><div class="related"><a href="withstand-connections.html">耐圧試験のつなぎ方・機器別</a><a href="vt-water-analogy.html">図で見る：ケーブルはよくてVTがだめな理由</a><a href="vt-withstand-3d.html">VT単体の耐圧試験を3Dで見る</a><a href="pas-vtla-3d.html">VT・LA内蔵PASを3Dで見る</a><a href="ac-withstand-test-simulator.html">充電電流を根拠で比べる</a><a href="pukapuka-diary.html#pas-vt-simulator-20261007">このシミュレーターを作った話（日誌）</a><a href="pukapuka-diary.html#withstand-ip1110-20261007">IP-1110で絶縁耐力試験（日誌）</a><a href="pukapuka-diary.html#pas-withstand-20260822">PAS交換工事と耐圧試験（日誌）</a><a href="ppe-withstand-guide.html">防具耐圧試験</a></div></section>
-</main><footer>うきわメモ / 2026年10月7日作成 / 図と計算は原理説明用で、実設備の試験結線図・実測値ではありません。</footer>
+</main><footer>うきわメモ / 2026年10月7日作成・12月27日に計算と資料を照合 / 図と計算は原理説明用で、実設備の試験結線図・実測値ではありません。</footer>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -185,10 +186,38 @@ function solve(){
 }
 const fmt=v=>Math.round(v).toLocaleString('ja-JP');
 const vname=i=>vtn===1?'VT':'VT'+(i+1);
+// 共振に近い長さの計算値は、鉄心が飽和する実物とかけ離れる。定格の3倍を超えたら数字を出さない
+const CAP=3,capV=v=>v>VR*CAP?'19,800V超（計算上）':fmt(v)+'V',capR=r=>r>CAP?'3倍超':r.toFixed(2)+'倍';
 function lvl(r){return r<0.05?'ok':r<1?'warn':'ng'}
 const COL={ok:'#2f8a4e',warn:'#c27c0e',ng:'#c0392b',H:'#c0392b',G:'#7d8b94',F:'#c27c0e'};
+const narrow=matchMedia('(max-width:620px)');
+// スマホ用：横にずらさずに、VTの電圧と各相の対地電圧が1枚に入る形
+function drawNarrow(R,vr){
+ const bx=52,vx=128,hs=PH.filter(p=>st[p]==='H'),tx=(x,y,t,c,z=14,a='',b=0)=>'<text x="'+x+'" y="'+y+'" font-size="'+z+'"'+(b?' font-weight="800"':'')+(a?' text-anchor="'+a+'"':'')+' fill="'+c+'">'+t+'</text>';
+ let s='<svg viewBox="0 0 380 392" role="img" aria-label="PAS内蔵VTと耐圧試験の接続図。各相の対地電圧とVTの両端の電圧">';
+ s+='<rect x="8" y="8" width="150" height="50" rx="8" fill="#fde9e5" stroke="#c0392b"/>'+tx(83,30,'耐圧試験器','#7a2118',16,'middle',1)+tx(83,50,'10,350V','#7a2118',14,'middle');
+ s+='<path d="M18 58 V366 M8 366 H28 M11 372 H25 M14 378 H22" stroke="#7d8b94" stroke-width="1.5" fill="none"/>';
+ if(hs.length)s+='<path d="M'+bx+' 58 V'+Y[hs[hs.length-1]]+'" stroke="#c0392b" stroke-width="3" fill="none"/>';
+ if(hs.length>1)s+=tx(bx+8,Y[hs[0]]+44,'短絡','#7a2118',13);
+ s+=tx(372,30,'PAS（入）の負荷側','#4b6475',13,'end')+tx(372,49,'＋ケーブル '+fmt(R.len)+'m','#4b6475',13,'end');
+ PH.forEach(p=>{const y=Y[p],t=st[p],v=abs(R.V[p]),col=t==='H'?COL.H:t==='G'?COL.G:COL.F,x0=t==='H'?bx:92,rev=v>50&&R.V[p].re<0;
+  if(t==='H')s+='<circle cx="'+bx+'" cy="'+y+'" r="5" fill="#c0392b"/>';
+  if(t==='G')s+='<path d="M80 '+y+' H92 M80 '+y+' V'+(y+18)+' M70 '+(y+18)+' H90 M73 '+(y+23)+' H87 M76 '+(y+28)+' H84" stroke="#7d8b94" stroke-width="1.8" fill="none"/>'+tx(66,y+5,'接地','#4b6475',13,'end');
+  if(t==='F')s+='<circle cx="88" cy="'+y+'" r="4.5" fill="#fff" stroke="#c27c0e" stroke-width="2"/>'+tx(78,y+5,'開放','#6b4510',13,'end');
+  s+='<path d="M'+x0+' '+y+' H372" stroke="'+col+'" stroke-width="'+(t==='H'?4:2.5)+'"/>'+tx(104,y-9,p,'#203b50',17,'',1);
+  s+=tx(372,y-9,'対地 '+capV(v).replace('（計算上）','')+(rev&&v<=VR*CAP?'（逆向き）':''),t==='G'?'#4b6475':t==='H'?'#7a2118':'#6b4510',14,'end',1);
+  s+='<path d="M350 '+y+' V'+(y+14)+' M339 '+(y+14)+' H361 M339 '+(y+20)+' H361 M350 '+(y+20)+' V'+(y+30)+' M342 '+(y+30)+' H358 M345 '+(y+34)+' H355" stroke="#4b6475" stroke-width="1.5" fill="none"/>';});
+ s+=tx(372,Y.W+54,'対地静電容量','#4b6475',12.5,'end');
+ R.vt.forEach((x,i)=>{const top=i?Y.V:Y.U,bot=i?Y.W:Y.V,by=top+20,L=lvl(vr[i]),fc=L==='ok'?'#eaf6ee':L==='warn'?'#fdf4e3':'#fcebe8',sc=COL[L];
+  s+='<path d="M'+(vx+28)+' '+top+' V'+by+' M'+(vx+28)+' '+(by+40)+' V'+bot+'" stroke="#203b50" stroke-width="2"/><rect x="'+vx+'" y="'+by+'" width="56" height="40" rx="6" fill="'+fc+'" stroke="'+sc+'" stroke-width="2.5"/>'+tx(vx+28,by+26,vname(i),'#203b50',15,'middle',1);
+  s+=tx(vx+66,by+17,capV(abs(x.v)).replace('（計算上）',''),sc,15.5,'',1)+tx(vx+66,by+36,x.a+'−'+x.c+'間・定格の'+capR(vr[i]),'#4b6475',12.5);});
+ $('fig').classList.add('narrowFig');$('fig').innerHTML=s+'</svg>';
+}
+narrow.addEventListener('change',()=>render());
 function draw(R){
  const vr=R.vt.map(x=>abs(x.v)/VR);
+ if(narrow.matches){drawNarrow(R,vr);return vr}
+ $('fig').classList.remove('narrowFig');
  let s='<svg viewBox="0 0 900 420" role="img" aria-label="PAS内蔵VTのV結線と耐圧試験の接続図"><title>耐圧試験の接続とVTの電圧</title>';
  s+='<rect x="20" y="30" width="150" height="66" rx="8" fill="#fde9e5" stroke="#c0392b"/><text x="95" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="#7a2118">耐圧試験器</text><text x="95" y="82" text-anchor="middle" font-size="15" fill="#7a2118">10,350V</text>';
  s+='<path d="M50 96 V380 M38 380 H62 M42 386 H58 M46 392 H54" stroke="#7d8b94" stroke-width="1.5" fill="none"/>';
@@ -205,13 +234,13 @@ function draw(R){
   s+='<path d="M260 '+y+' H860" stroke="'+col+'" stroke-width="'+wd+'"/>';
   s+='<text x="270" y="'+(y-10)+'" font-size="17" font-weight="800" fill="#203b50">'+p+'</text>';
   const rev=v>50&&R.V[p].re<0;
-  s+='<text x="652" y="'+(y-10)+'" font-size="14" font-weight="700" fill="'+(t==='G'?'#4b6475':t==='H'?'#7a2118':'#6b4510')+'">対地 '+fmt(v)+'V'+(rev?'（逆向き）':'')+'</text>';
+  s+='<text x="652" y="'+(y-10)+'" font-size="14" font-weight="700" fill="'+(t==='G'?'#4b6475':t==='H'?'#7a2118':'#6b4510')+'">対地 '+capV(v)+(rev&&v<=VR*CAP?'（逆向き）':'')+'</text>';
   const cy=y+14;s+='<path d="M760 '+y+' V'+cy+' M748 '+cy+' H772 M748 '+(cy+6)+' H772 M760 '+(cy+6)+' V'+(cy+18)+' M752 '+(cy+18)+' H768 M755 '+(cy+22)+' H765" stroke="#4b6475" stroke-width="1.5" fill="none"/>';});
  s+='<text x="782" y="'+(Y.W+40)+'" font-size="12" fill="#4b6475">対地静電容量</text>';
  R.vt.forEach((x,i)=>{const top=i?Y.V:Y.U,bot=i?Y.W:Y.V,by=top+20,L=lvl(vr[i]),fc=L==='ok'?'#eaf6ee':L==='warn'?'#fdf4e3':'#fcebe8',sc=COL[L];
   s+='<path d="M400 '+top+' V'+by+' M400 '+(by+40)+' V'+bot+'" stroke="#203b50" stroke-width="2"/>';
   s+='<rect x="370" y="'+by+'" width="60" height="40" rx="6" fill="'+fc+'" stroke="'+sc+'" stroke-width="2.5"/><text x="400" y="'+(by+26)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#203b50">'+vname(i)+'</text>';
-  s+='<text x="440" y="'+(by+17)+'" font-size="14" font-weight="800" fill="'+sc+'">'+fmt(abs(x.v))+'V</text><text x="440" y="'+(by+35)+'" font-size="12" fill="#4b6475">'+x.a+'−'+x.c+'間／定格の'+vr[i].toFixed(2)+'倍</text>';});
+  s+='<text x="440" y="'+(by+17)+'" font-size="14" font-weight="800" fill="'+sc+'">'+capV(abs(x.v))+'</text><text x="440" y="'+(by+35)+'" font-size="12" fill="#4b6475">'+x.a+'−'+x.c+'間／定格の'+capR(vr[i])+'</text>';});
  if(vtn===2)s+='<circle cx="400" cy="'+Y.V+'" r="4" fill="#203b50"/>';
  s+='</svg>';$('fig').innerHTML=s;
  return vr;
@@ -226,7 +255,8 @@ function render(){
  else if(allH){cls='ok';head='正しいつなぎ方。3本とも同じ電圧なので、VTに電圧はかかりません。';det='3相とも「電路と大地の間」の絶縁を試験できています。'}
  else{
   const worst=vr.indexOf(maxr),nm=vname(worst);
-  if(maxr>=1){cls='ng';head=nm+'に定格の'+maxr.toFixed(2)+'倍（'+fmt(maxr*VR)+'V）の計算値。過熱・焼損のおそれ。';det='二次開放相当の線形計算です。飽和開始点・実際の電流・焼損までの時間は判定できません。二次電圧の巻数比換算値は約'+fmt(maxr*v2)+'Vで、二次短絡時には適用できません。'}
+  if(maxr>CAP){cls='ng';head=nm+'に、定格の3倍を超える計算値。このケーブル長は、LとCの共振に近い長さです。';det='実物では鉄心が飽和するので、計算どおりの電圧にはなりません。何Vになるかは予測できず、過熱・焼損のおそれがあります。'}
+  else if(maxr>=1){cls='ng';head=nm+'に定格の'+maxr.toFixed(2)+'倍（'+fmt(maxr*VR)+'V）の計算値。過熱・焼損のおそれ。';det='二次開放相当の線形計算です。飽和開始点・実際の電流・焼損までの時間は判定できません。二次電圧の巻数比換算値は約'+fmt(maxr*v2)+'Vで、二次短絡時には適用できません。'}
   else if(maxr>=0.05){cls='warn';head=nm+'に、本来かからない電圧（定格の'+maxr.toFixed(2)+'倍）がかかっています。';det='二次開放相当の巻数比換算値は約'+fmt(maxr*v2)+'V。実機の二次負担・短絡条件で変わります。'}
   else{cls='warn';head='モデルでのVT電圧はほぼ0Vですが、指定の三相一括ではありません。';det='電圧差が小さいのは、VTがつながっている相（'+(vtn===1?'U−V':'U−V・V−W')+'）が同じ扱いになっているからです。VTがつながる相はメーカー・型式で違うので、取り違えると焼損のおそれがあります。メーカーの取扱説明書は「三相一括で実施」と指示しています。'}
   if(fs.length&&fs.some(p=>dev(p)>0.05))det+='　開放した相（'+fs.join('・')+'）の電圧が試験電圧とずれて、電圧バランスが崩れています。';
@@ -239,11 +269,11 @@ function render(){
  let t='<tr><th>相</th><th>つなぎ方</th><th>対地電圧</th><th class="hide-sm" style="width:34%">試験電圧（縦線）との比較</th><th>対地絶縁の試験</th></tr>';
  PH.forEach(p=>{const v=abs(R.V[p]),k=st[p],col=k==='H'?COL.H:k==='G'?COL.G:COL.F,pct=Math.min(100,v/sc*100);
   const tested=k==='H'?'できている':k==='G'?'されていない':(dev(p)<0.05?'ほぼ試験電圧':v<0.05*VT?'ほぼかかっていない':'電圧が決まらない');
-  t+='<tr><td><b>'+p+'</b></td><td><span class="tagx" style="color:'+col+'">'+(k==='H'?'試験電圧':k==='G'?'接地':'開放')+'</span></td><td class="num">'+fmt(v)+' V'+(k==='F'&&rev(p)?'<br><small>（逆向き）</small>':'')+'</td><td class="hide-sm"><div class="bar"><i style="width:'+pct+'%;background:'+col+'"></i><b style="left:'+(VT/sc*100)+'%"></b></div></td><td>'+tested+'</td></tr>'});
+  t+='<tr><td><b>'+p+'</b></td><td><span class="tagx" style="color:'+col+'">'+(k==='H'?'試験電圧':k==='G'?'接地':'開放')+'</span></td><td class="num">'+capV(v).replace(/V$/,' V')+(k==='F'&&rev(p)&&v<=VR*CAP?'<br><small>（逆向き）</small>':'')+'</td><td class="hide-sm"><div class="bar"><i style="width:'+pct+'%;background:'+col+'"></i><b style="left:'+(VT/sc*100)+'%"></b></div></td><td>'+tested+'</td></tr>'});
  $('phTab').innerHTML=t;
  let u='<tr><th>VT</th><th>一次電圧</th><th>定格比</th><th>二次開放の換算値</th><th>状態</th></tr>';
  R.vt.forEach((x,i)=>{const r=vr[i],L=lvl(r),stt=r>=1?'定格以上：実機特性未評価':r>=0.05?'本来かからない電圧':'ほぼ0V（正常）';
-  u+='<tr><td><b>'+vname(i)+'</b>（'+x.a+'−'+x.c+'）</td><td class="num">'+fmt(abs(x.v))+' V</td><td class="num">'+r.toFixed(2)+' 倍</td><td class="num">'+fmt(r*v2)+' V</td><td style="color:'+COL[L]+';font-weight:800">'+stt+'</td></tr>'});
+  u+='<tr><td><b>'+vname(i)+'</b>（'+x.a+'−'+x.c+'）</td><td class="num">'+capV(abs(x.v)).replace(/V$/,' V')+'</td><td class="num">'+capR(r).replace(/倍$/,' 倍')+'</td><td class="num">'+(r>CAP?'—':fmt(r*v2)+' V')+'</td><td style="color:'+COL[L]+';font-weight:800">'+stt+'</td></tr>'});
  $('vtTab').innerHTML=u;
  $('current').textContent=R.hasH?'試験器から流れる電流（目安）：約'+(abs(R.I)*1000).toFixed(1)+' mA（二次開放相当。飽和・二次負担・相互容量は未評価）':'';
  document.querySelectorAll('#presets button,#presets2 button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===PH.map(p=>st[p]).join(''))));
@@ -428,7 +458,7 @@ function drawPasB(k){const st={U:k[0],V:k[1],W:k[2]},PHS=['U','V','W'],hvs=PHS.f
  s+='<path d="M420 170 V184 M420 216 V230" stroke="'+vc+'" stroke-width="2.5"/><circle cx="420" cy="170" r="3.5" fill="'+TX+'"/><circle cx="420" cy="230" r="3.5" fill="'+TX+'"/>';
  s+='<rect x="405" y="184" width="60" height="32" rx="5" fill="#fff" stroke="'+vc+'" stroke-width="2.5"/>'+tx(435,205,'VT',{a:'middle',b:1,c:TX});
  s+='<path d="M465 200 H485 V60 H510" fill="none" stroke="'+G+'" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M510 60 V76" stroke="'+G+'" stroke-width="1.5"/>'+gnd(510,76);
- s+='<rect x="540" y="38" width="100" height="40" rx="6" fill="#fff" stroke="'+G+'"/>'+tx(590,63,'SOG制御装置',{a:'middle',s:12,c:TX})+tx(520,100,'制御線は外して',{s:12})+tx(520,116,'端末を一括接地',{s:12})+tx(522,152,'負荷側ケーブル',{s:12,c:TX,b:1});
+ s+='<rect x="540" y="38" width="100" height="40" rx="6" fill="#fff" stroke="'+G+'"/>'+tx(590,63,'SOG制御装置',{a:'middle',s:12,c:TX})+tx(520,100,'制御線は外して',{s:12})+tx(520,116,'取説どおりに処置',{s:12})+tx(522,152,'負荷側ケーブル',{s:12,c:TX,b:1});
  hvs.forEach(p=>{const y=YP[p];s+=flow('M130 48 H150 V'+y+' H575 V'+(y-9),BLUE,3,'1.3s')});
  if(st.U==='H')s+=flow('M380 166 V126',BLUE,1.2,'1.6s');if(st.W==='H')s+=flow('M380 294 V346',BLUE,1.2,'1.6s');
  s+=flow('M355 350 V440',BLUE,1.2,'1.6s')+flow('M645 161 V440 H40 V74',PU,Math.max(2,hvs.length*1.4),'1.1s');
@@ -439,7 +469,7 @@ function drawPasB(k){const st={U:k[0],V:k[1],W:k[2]},PHS=['U','V','W'],hvs=PHS.f
  if(all)rows.push(['電流の通り道','① PAS内部の絶縁（がいし・空気）→ 外箱 → 外箱の接地線　② 負荷側ケーブルの絶縁体 → 遮へい層 → 遮へい接地線。どちらも大地を通って試験器へ戻る'],['大きさ','ほとんどがケーブルの充電電流（例：38mm²・30mなら3相で約94mA）。PAS内部を通る分はごくわずか'],['結果','正しい。3相とも1回で試験でき、VTも無事']);
  else if(vtCur)rows.push(['結果',hvs.length===1?'VTが焼損のおそれ。メーカーの取扱説明書が「一相ごとの試験は行わない」としているのはこの形':'VTが焼損のおそれ。2相をまとめても、VTの両端（U・V）が別々の扱いになっていると同じことが起きる']);
  else rows.push(['結果','このモデルのVT電圧差は0V。ただし'+fs.join('・')+'相は指定条件で試験できていないため、対象取説に従い三相一括で試験する'],['注意','電圧差が0Vなのは、このモデルのVTがU−V間にあるため。実機の結線を取り違えると焼損のおそれがある。メーカーの「三相一括で実施」に従う']);
- rows.push(['制御線','外して、端末を一括接地する（取扱説明書の指定）']);
+ rows.push(['制御線','制御装置から外す。端末は、日本高圧電気が全部を一括接地、戸上電機がP1・P2だけ1本ずつ絶縁（ほかは一括接地）。型式の取説に合わせる']);
  table('pasBTab',rows);
 }
 bind('pasBBtns',drawPasB);drawPasB('HHH');

@@ -29,7 +29,7 @@ nav.toc a{display:inline-block;margin:6px 12px 6px 0}
 .related a{display:inline-block;margin:6px 12px 6px 0}
 .reading .first{font-size:16px;line-height:1.8;margin:6px 0 14px}
 .panel{scroll-margin-top:72px}
-</style><link rel="stylesheet" href="site-bar.css?v=20261227n"><link rel="stylesheet" href="connect-guide.css?v=20261227q"><link rel="stylesheet" href="fold-guide.css?v=1"><script>document.documentElement.classList.add('fold-js')</script></head><body><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="zukan.html">図鑑</a></nav>
+</style><link rel="stylesheet" href="site-bar.css?v=20261227n"><link rel="stylesheet" href="connect-guide.css?v=1"><link rel="stylesheet" href="fold-guide.css?v=1"><script>document.documentElement.classList.add('fold-js')</script></head><body><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="zukan.html">図鑑</a></nav>
 
 <main class="reading">
 <h1>耐圧試験のつなぎ方</h1>
@@ -53,7 +53,7 @@ nav.toc a{display:inline-block;margin:6px 12px 6px 0}
 <p class="wcAll" data-no-term-help><span>外した制御線は、メーカーで処置がちがう</span><b>戸上電機（KLT-PA形）</b>：P1・P2は1本ずつテープなどで絶縁。ほかは一括接地。<i class="ev">資料</i><br><b>日本高圧電気（PAS-07）</b>：全部を一括接地。<i class="ev">資料</i><br>ほかの型式は、その取説で確かめる。</p>
 <details class="wcMore"><summary>くわしく読む</summary><div><h3>「入」と「切」、どちらで試す？</h3><p>機種の取説と操作票で決めます。戸上電機は、受電しているとき、または電源側をつないでいるときは「切」と指定しています。日本高圧電気は、ケーブルをつないだ試験で「切」を指定しています。<i class="ev">資料</i> 10/7の現場は「入」で、負荷側のケーブルを含めて試験しました。<i class="ev g">現場</i></p><p>「入」なら電源側の端子まで試験電圧がかかり、「切」なら開いた接点の間（極間）に試験電圧がかかります。</p>
 <h3>そろえる「9つの点」</h3><p>PAS負荷側の3点、ケーブル上端の3点、ケーブル下端の3点です。芯線は上から下まで1本なので、ケーブル側はどちらかの端でつなげば足ります。PASとケーブルが離れているときだけ、柱の上でPASのU・V・Wを3つともつかみ、ケーブルの1本とつなぎます（→<a href="#vct">VCTがまだ無いとき</a>）。<i class="ev g">現場</i></p><p>PASだけを単体で試すときは、負荷側の3端子を短絡します。<i class="ev k">一般</i></p>
-<h3>P1・P2は、何の線？</h3><p>VT内蔵形では、内蔵VTにつながる線です。3相一括なら一次巻線の両端が同じ電圧なので、VTには電圧が出ないのが正しい状態です。処置が2社で違う理由は、取説に書かれていません。どちらかに決めつけず、その型式の取説に合わせます。<i class="ev">資料</i></p>
+<h3>P1・P2は、何の線？</h3><p>内蔵VTから制御装置へ105 Vを送る線、つまりVTの二次側です（戸上電機）。1本ずつ絶縁すると二次側は開放、一括接地すると二次側は短絡になります。3相一括なら一次巻線の両端が同じ電圧なので、どちらでもVTに電圧はかかりません。違いの理由は取説に書かれていないので、その型式の指定に合わせます。<i class="ev">資料</i></p><p><b>P1・P2に、外から電源を入れないこと。</b>VTが逆向きに働いて主回路に高い電圧が出たり、VTが焼けたりするおそれがあります（戸上電機）。<i class="ev">資料</i></p>
 <h3>接地は「全部が同じ大地」</h3><p>PASの外箱はA種接地。地上からは見えないので、PAS本体に接地線が入っていることを目で確かめます。<i class="ev g">現場</i> 試験器のEは、試験器の取説どおり接地へ（R-1220KはEARTHコードを接地へ。電流計を通って戻る道になる）。<i class="ev">資料</i></p>
 <h3>内蔵LAと、制御回路の試験</h3><p>LA内蔵形には、交流12 kV以上・直流17 kV以上をかけないこと（戸上電機）。日本高圧電気は、LA内蔵形の直流試験を行わないとしています。制御回路は別の試験で、一括と大地の間に交流2,000 V。SOG制御装置の端子どうしの間は、絶縁抵抗も耐電圧も測りません。<i class="ev">資料</i></p>
 <p>戸上電機のKLT-PA形では、試験の前後に見る絶縁抵抗の目安は、主回路が1,000 Vのメガーで100 MΩ以上、制御回路が500 Vのメガーで100 MΩ以上です。<i class="ev">資料</i></p></div></details>

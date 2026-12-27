@@ -152,3 +152,17 @@ test('equivalent-circuit top conductor does not bridge the VT winding', () => {
   assert.match(conductor[1], /H230 M310 50 H380/);
   assert.doesNotMatch(conductor[1], /V50 H380/);
 });
+
+test('PAS model: near-resonance results are not shown as real voltages', () => {
+  const model = pasModel(); model.values.len = 3;
+  const r = model.solve('HFF'), v = Math.hypot(r.vt[0].v.re, r.vt[0].v.im);
+  assert.ok(v > 6600 * 10, `linear model near resonance ${v}`);
+  assert.match(pas, /const CAP=3,capV=v=>v>VR\*CAP\?'19,800V超（計算上）'/);
+  assert.match(pas, /if\(maxr>CAP\)\{cls='ng'/); assert.match(pas, /実物では鉄心が飽和するので、計算どおりの電圧にはなりません/);
+});
+
+test('control wire treatment and VT phase are attributed to each maker', () => {
+  assert.doesNotMatch(pas, /主要メーカー/); assert.doesNotMatch(pas, /外して、端末を一括接地する（取扱説明書の指定）/);
+  assert.match(pas, /P1・P2を1本ずつ絶縁する → VTの<b>二次は開放<\/b>/); assert.match(pas, /全部の制御線を一括接地する → VTの<b>二次は短絡<\/b>/);
+  assert.match(pas, /22kVは「一次巻線と、二次巻線・鉄心・大地の間」の絶縁/);
+});
