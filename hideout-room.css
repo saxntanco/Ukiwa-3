@@ -1,0 +1,71 @@
+/* うきわの隠れ家：中のページ共通。部屋ごとの色（--rm-*）・部屋の絵・移動の帯
+   den=電験二種 boi=エネルギー管理士 oly=オリンピック lib=図書室 gre=偉人 wor=組作業 ter=幻想の島 */
+@font-face{font-family:"Ukiwa Maru";src:url("assets/fonts/zenmaru-home-900.woff2?v=2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Ukiwa Rooms";src:url("assets/fonts/zenmaru-rooms-900.woff2?v=1") format("woff2");font-weight:100 900;font-display:swap}
+html[data-room]{--rm-round:"Ukiwa Maru","Ukiwa Rooms","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+  --rm-bg:#f0f8f3;--rm-pale:#f7fbf8;--rm-soft:#e0f0e8;--rm-line:#bdd8cc;--rm-mid:#6fa08f;--rm-accent:#17695c;--rm-deep:#0f5146;--rm-sub:#47645f;--rm-ink:#15332f;--rm-wave:var(--rm-bg);color-scheme:light;scroll-padding-top:70px;background:var(--rm-bg)}
+html[data-room="boi"]{--rm-bg:#fef4ea;--rm-pale:#fffaf4;--rm-soft:#fbe6d6;--rm-line:#ebcbb3;--rm-mid:#c58a66;--rm-accent:#a3461c;--rm-deep:#823512;--rm-sub:#74533f;--rm-ink:#3c2417}
+html[data-room="oly"]{--rm-bg:#eef6ff;--rm-pale:#f7fbff;--rm-soft:#dcebfb;--rm-line:#bcd5ee;--rm-mid:#6f9dcb;--rm-accent:#1c62b0;--rm-deep:#134b8b;--rm-sub:#48617c;--rm-ink:#15304d}
+html[data-room="lib"]{--rm-bg:#fcf5e7;--rm-pale:#fffcf5;--rm-soft:#f3e7cb;--rm-line:#dfcda6;--rm-mid:#a98a58;--rm-accent:#1d6769;--rm-deep:#124d4f;--rm-sub:#6a563f;--rm-ink:#38281a}
+html[data-room="gre"]{--rm-bg:#fff3f0;--rm-pale:#fffaf8;--rm-soft:#fcdfda;--rm-line:#f0c5be;--rm-mid:#cf8089;--rm-accent:#aa3750;--rm-deep:#8a2740;--rm-sub:#78505b;--rm-ink:#44212a}
+html[data-room="wor"]{--rm-bg:#fff9e6;--rm-pale:#fffdf5;--rm-soft:#fdecbd;--rm-line:#e8d79f;--rm-mid:#7fa6bf;--rm-accent:#1f6697;--rm-deep:#154d74;--rm-sub:#58666b;--rm-ink:#1c3446}
+html[data-room="ter"]{--rm-bg:#eefaff;--rm-pale:#f8fdff;--rm-soft:#d6f0fb;--rm-line:#b3dcee;--rm-mid:#64a7c4;--rm-accent:#0a6c9a;--rm-deep:#075377;--rm-sub:#456577;--rm-ink:#11384a}
+html[data-room] body{color:var(--rm-ink)}
+html[data-room] :is(h1,h2,h3,summary>strong,.room-plate,.hideout-navigation,.uc-entry,.ut-entry){font-family:var(--rm-round);font-feature-settings:"palt"}
+html[data-room] :is(h1,h2){font-weight:900;letter-spacing:0;word-break:auto-phrase;text-wrap:pretty}
+html[data-room] .ut-term{color:var(--rm-accent)!important}
+
+:where(html[data-room]) a{color:var(--rm-accent)}
+/* 教材への入口（エネルギー管理士・電験二種） */
+.paths{display:grid;margin:4px 0 30px}
+html[data-room] .paths a{display:block;border-radius:0;position:relative;padding:14px 34px 14px 0;border-top:1.5px solid var(--rm-line);color:var(--rm-ink);text-decoration:none}
+html[data-room] .paths a:last-child{border-bottom:1.5px solid var(--rm-line)}
+.paths b{display:block;font-family:var(--rm-round);font-size:17px;line-height:1.5;color:var(--rm-accent);word-break:auto-phrase}
+html[data-room] .paths small{display:block;margin:2px 0 0;font-size:13.5px;line-height:1.7;color:var(--rm-sub)}
+.paths a:after{content:"";position:absolute;right:8px;top:50%;width:10px;height:10px;margin-top:-6px;border:solid var(--rm-accent);border-width:2.8px 2.8px 0 0;border-radius:1px;transform:rotate(45deg)}
+.paths a:hover b{text-decoration:underline;text-underline-offset:4px}
+html[data-room] .study-hub{gap:8px;margin:14px 0 18px}
+html[data-room] .study-hub :is(a,button){display:inline-flex;align-items:center;min-height:46px;margin:0;padding:8px 18px;border:0;border-radius:23px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--rm-line);color:var(--rm-accent);font-size:15px;font-weight:700;text-decoration:none}
+/* 札に部屋の名前があるので、同じことを言う小さな英字は出さない */
+html[data-room] :is(.intro>span:first-child,.hero .eyebrow,.open-intro>.eyebrow,.library-hero>.eyebrow,.wrap .top){display:none}
+html[data-room] .asof{border-radius:18px}
+html[data-room="oly"] .room-view:not(.slim)~main :is(.crumb,.eyebrow),html[data-room="ter"] .intro .eyebrow{display:none}
+@media(max-width:680px){html[data-room="den"] body:not(.studying)>.room-view:not(.slim)~main{padding-left:16px;padding-right:16px}}
+.open-selector>*,.open-selector select{min-width:0;max-width:100%}
+html[data-room] main>h1:first-child,html[data-room] main>header+h1,html[data-room] main>header.top+h1{margin-top:6px}
+
+/* 部屋の絵（入口） */
+.room-view{position:relative;height:clamp(190px,56vw,300px);overflow:hidden;background:var(--rm-soft)}
+.room-view.slim{height:clamp(118px,31vw,200px)}
+.room-view img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+html[data-room="oly"] .room-view.slim img{object-position:50% 74%}html[data-room="lib"] .room-view.slim img{object-position:50% 66%}html[data-room="den"] .room-view.slim img{object-position:50% 58%}html[data-room="boi"] .room-view img{object-position:42% 62%}html[data-room="ter"] .room-view img{object-position:50% 68%}
+.room-view svg{position:absolute;left:0;bottom:-1px;width:100%;height:26px;fill:var(--rm-wave)}
+.room-plate{position:absolute;left:max(16px,calc(50vw - 520px));bottom:28px;padding:3px 16px 5px;border:2.5px solid #7a4f2a;border-radius:12px;background:#fff6df;color:#4a2c12!important;font-size:16px;font-weight:900;line-height:1.5;white-space:nowrap;text-decoration:none!important;box-shadow:0 4px 12px rgba(30,16,4,.3)}
+.slim .room-plate{bottom:20px;font-size:13.5px;padding:2px 13px 3px;border-width:2px}
+a.room-plate:hover{background:#ffd658}
+body:is(.ready,.studying) .room-view{display:none}
+@media(min-width:1000px){.room-view{height:clamp(320px,29vw,520px)}.room-view.slim{height:clamp(170px,15vw,260px)}.room-view svg{height:44px}.room-plate{bottom:54px;font-size:21px;padding:4px 22px 6px;border-radius:14px}.slim .room-plate{bottom:44px;font-size:16px}
+  body:has(#reader-view:not([hidden])) .room-view,body:has(#entrance[hidden]) .room-view{height:clamp(130px,11vw,190px)}}
+@media(max-width:999px){html[data-room="lib"] .room-view:not(.slim){height:clamp(166px,50vw,300px)}html[data-room] body:has(#reader-view:not([hidden])) .room-view:not(.slim),html[data-room] body:has(#entrance[hidden]) .room-view{height:clamp(96px,24vw,150px)}}
+
+/* 移動の帯 */
+.hideout-navigation .uc-entry{order:3}.hideout-navigation .ut-entry{order:4}
+.hideout-navigation{position:sticky;top:0;z-index:200;display:flex;align-items:center;gap:8px;height:52px;margin:0;padding:0 max(12px,env(safe-area-inset-left,0px));background:#fff7e6;color:#4a2c12;font-size:14px;font-weight:900;line-height:1.4;box-shadow:0 1px 0 #ecdcbd}
+.hideout-navigation>a,.hideout-navigation summary,html body .hideout-navigation :is(.uc-entry,.ut-entry){display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;height:38px;margin:0;padding:0 14px!important;border:0!important;border-radius:19px!important;background:#fff!important;box-shadow:inset 0 0 0 1.5px #ecdcbd;color:#4a2c12!important;font:900 14px/1.3 var(--rm-round)!important;text-decoration:none;white-space:nowrap;cursor:pointer;list-style:none}
+.hideout-navigation summary::-webkit-details-marker{display:none}
+.hideout-navigation details{position:relative;margin:0 auto 0 0;padding:0!important;border:0!important;background:none!important}
+.hideout-navigation summary:before,.hideout-navigation summary:after{display:none}
+.hideout-navigation summary i{width:8px;height:8px;margin-top:-4px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}
+.hideout-navigation details[open] summary{background:#ffd658!important;margin:0}.hideout-navigation details[open] summary i{margin-top:4px;transform:rotate(225deg)}
+.hideout-links{position:absolute;left:0;top:calc(100% + 8px);width:min(320px,calc(100vw - 24px));max-height:calc(100dvh - 80px);overflow-y:auto;display:grid;gap:2px;padding:10px;border-radius:22px;background:#fffdf6;box-shadow:0 18px 50px rgba(50,30,8,.3)}
+.hideout-navigation .hideout-links a{display:grid;grid-template-columns:66px 1fr;align-items:center;gap:12px;padding:6px 12px 6px 6px;border-radius:15px;color:#4a2c12;font-size:15px;text-decoration:none}
+.hideout-links img{display:block;width:66px;height:44px;border-radius:11px;object-fit:cover}
+.hideout-navigation .hideout-links a:is(:hover,[aria-current=page],[data-here]){background:#ffefc4}
+.hideout-navigation :focus-visible{outline:3px solid #1c62b0;outline-offset:2px}
+body.has-hideout-nav .sitebar{display:none}
+@media(min-width:1000px){.hideout-navigation{padding:0 24px;gap:12px}body.has-hideout-nav.studying .exercise{height:calc(100dvh - 339px)}}
+@media(max-width:560px){.hideout-navigation{gap:6px;padding:0 10px}.hideout-navigation details{position:static}.hideout-links{left:12px;width:calc(100vw - 24px)}.hideout-navigation>a,.hideout-navigation summary,html body .hideout-navigation :is(.uc-entry,.ut-entry){padding:0 11px!important;font-size:13.5px!important}
+  html body .hideout-navigation :is(.uc-entry,.ut-entry){font-size:0!important;gap:0}.hideout-navigation .uc-entry:after{content:"探す"}.hideout-navigation .ut-entry:after{content:"ヒント"}.hideout-navigation :is(.uc-entry,.ut-entry):after{font-size:13.5px}}
+@media(max-width:345px){.hideout-navigation>a span{display:none}}
+@media print{.room-view,.hideout-navigation{display:none!important}}
+html[data-room="ter"] dialog{border-radius:22px}

@@ -1,19 +1,19 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="2026年10月〜2027年12月の科学の予定。流星群・日食・惑星、MMXなど探査機の打ち上げ、ノーベル賞など賞の発表、南極観測隊。日本から見えるかどうかつき。"><title>科学カレンダー｜うきわメモ</title><link rel="stylesheet" href="hideout-library.css?v=1"><style>
+<!doctype html><html lang="ja" data-room="lib"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="2026年10月〜2027年12月の科学の予定。流星群・日食・惑星、MMXなど探査機の打ち上げ、ノーベル賞など賞の発表、南極観測隊。日本から見えるかどうかつき。"><title>科学カレンダー｜うきわメモ</title><link rel="stylesheet" href="hideout-room.css?v=room-1"><link rel="stylesheet" href="hideout-library.css?v=room-1"><style>
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
 .filters button{font:inherit;font-size:13px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
-.filters button[aria-pressed=true]{border-color:var(--cyan);background:#17405a}
+.filters button[aria-pressed=true]{border-color:var(--cyan);background:var(--rm-soft)}
 .month{margin-top:34px}
 .month h3{font-size:20px;border-bottom:1px solid var(--line);padding-bottom:6px}
 .ev{list-style:none;margin:10px 0;padding:0}
-.ev li{display:grid;grid-template-columns:6.8em 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed #2c4260}
+.ev li{display:grid;grid-template-columns:6.8em 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .ev .d{color:var(--cyan);font-weight:700;font-size:14.5px}
 .ev .t{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:0 7px;margin-right:6px;vertical-align:2px}
-.t.sky{background:#1f4e66;color:#bfefff}.t.space{background:#5a4512;color:#ffe3a3}.t.prize{background:#5b2a24;color:#ffc9bd}.t.event{background:#33405a;color:#d6e2f5}
+.t.sky{background:#d3ecfa;color:#0f4d6b}.t.space{background:#ffe9b0;color:#6b4700}.t.prize{background:#ffd9d0;color:#8c2c1d}.t.event{background:#e3e8f4;color:#34466b}
 .ev .note2{display:block;color:var(--muted);font-size:13.5px}
 .ev .jp-no{color:var(--warn);font-size:12.5px;font-weight:700}
 .ev li[hidden],.month[hidden]{display:none}
 @media(max-width:600px){.ev li{grid-template-columns:1fr;gap:2px}}
-</style></head><body><main>
+</style></head><body><div class="room-view slim"><img src="assets/hideout/eye-lib.webp?v=1" alt="" width="1760" height="820" fetchpriority="high" decoding="async"><a class="room-plate" href="library.html">うきわ図書室</a><svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52C160 18 330 12 520 40s350 36 540 8 250-32 380-8v50H0z"/></svg></div><main>
 <header class="top"><a href="library.html">← うきわ図書室</a><span>UKIWA LIBRARY</span></header>
 <h1>科学カレンダー</h1>
 <p class="lead">流星群、日食、探査機の打ち上げ、賞の発表。分野ごとにバラバラに発表される「科学の予定」を、1本の年表にまとめました。星空の時刻は日本時間です。</p>
@@ -112,4 +112,4 @@
 <script>
 (()=>{const bs=[...document.querySelectorAll('.filters button')];bs.forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.ev li').forEach(li=>{li.hidden=!(f==='all'||li.dataset.k===f)});document.querySelectorAll('.month').forEach(m=>{m.hidden=![...m.querySelectorAll('.ev li')].some(li=>!li.hidden)})}))})();
 </script>
-<script src="hideout-nav.js?v=1" defer></script></body></html>
+<script src="hideout-nav.js?v=room-1" defer></script></body></html>

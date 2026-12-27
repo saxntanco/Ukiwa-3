@@ -24,3 +24,21 @@ test('丸い書体に、隠れ家の文字がそろっている', () => {
   const chars = new Set(read('assets/fonts/zenmaru-home-chars.txt')), text = html.slice(html.indexOf('<body>')).replace(/<[^>]+>/g, '') + rooms.map(r => r.name).join('');
   assert.deepEqual([...new Set(text)].filter(c => !/[\s°]/.test(c) && !chars.has(c)), []);
 });
+const inner = fs.readdirSync(root).filter(f => f.endsWith('.html') && read(f).includes('hideout-nav.js'));
+test('中のページ：部屋の色と絵がついていて、暗い配色が残っていない', () => {
+  assert.equal(inner.length, 24);
+  for (const f of inner) {
+    const s = read(f), key = /<html[^>]* data-room="(\w+)"/.exec(s)?.[1];
+    assert.ok(rooms.some(r => r.key === key), f); assert.ok(s.indexOf('hideout-room.css') < s.search(/<link rel="stylesheet" href="(?!hideout-room)|<style/) || !/<link rel="stylesheet" href="(?!hideout-room)|<style/.test(s), f + ' 読む順番');
+    if (f !== 'denken-step.html') assert.ok(s.includes(`assets/hideout/eye-${key}.webp`) && has(`assets/hideout/eye-${key}.webp`), f);
+    const css = [...s.matchAll(/href="([\w-]+\.css)/g)].map(m => read(m[1])).join('') + s;
+    assert.ok(!/color-scheme: ?dark|#091322|#101b29|#101c21/.test(css), f + ' 暗い色');
+  }
+});
+test('部屋を移るメニュー：7部屋とも行き先と小さな絵がある', () => {
+  const nav = read('hideout-nav.js'); for (const r of rooms) assert.ok(nav.includes(`['${r.key}','${r.href}'`), r.key);
+});
+test('見出し用の書体：中のページの見出しの文字がそろっている', () => {
+  const chars = new Set(read('assets/fonts/zenmaru-home-chars.txt') + read('assets/fonts/zenmaru-rooms-chars.txt'));
+  for (const f of inner) for (const m of read(f).matchAll(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/g)) assert.deepEqual([...new Set(m[1].replace(/<[^>]+>|&\w+;/g, ''))].filter(c => c.charCodeAt(0) > 0x7f && !/[\s°]/.test(c) && !chars.has(c)), [], f);
+});

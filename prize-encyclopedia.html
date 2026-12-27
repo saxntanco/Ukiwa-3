@@ -1,10 +1,10 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ノーベル賞・フィールズ賞・アーベル賞・チューリング賞・京都賞など、世界の大きな賞を解説つきで。1901年からの歴代受賞者の検索、時代ごとの流れ、日本人受賞者の歩みまで。"><title>賞の図鑑｜うきわメモ</title><link rel="stylesheet" href="hideout-library.css?v=1"><style>
-:root{color-scheme:dark;--bg:#091322;--panel:#132339;--panel2:#0f1d31;--line:#405675;--text:#eef6ff;--muted:#b7c8dc;--cyan:#76eced;--gold:#f0c96b;--jp:#ff9f8f}
+<!doctype html><html lang="ja" data-room="lib"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ノーベル賞・フィールズ賞・アーベル賞・チューリング賞・京都賞など、世界の大きな賞を解説つきで。1901年からの歴代受賞者の検索、時代ごとの流れ、日本人受賞者の歩みまで。"><title>賞の図鑑｜うきわメモ</title><link rel="stylesheet" href="hideout-room.css?v=room-1"><link rel="stylesheet" href="hideout-library.css?v=room-1"><style>
+:root{color-scheme:light;--bg:var(--rm-bg);--panel:#fff;--panel2:var(--rm-soft);--line:var(--rm-line);--text:var(--rm-ink);--muted:var(--rm-sub);--cyan:var(--rm-accent);--gold:#8a5400;--jp:#ffd3c6;--ok:#1d7a4e;--warn:#9a5200;--open:#3d53ae}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(at 85% 0%,#24365d,transparent 55%),var(--bg);color:var(--text);font-family:system-ui,"Hiragino Sans","Yu Gothic",sans-serif;line-height:1.8}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Hiragino Sans","Yu Gothic",sans-serif;line-height:1.8}
 main{max-width:1040px;margin:auto;padding:40px 22px 80px}
 a{color:var(--cyan)}
-header.top{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#a9c5d7}
+header.top{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted)}
 header.top a{color:inherit;text-decoration:none}
 h1{font-size:clamp(34px,6vw,58px);line-height:1.2;margin:38px 0 12px}
 .lead{color:var(--muted);font-size:17px;margin:0 0 14px;max-width:760px}
@@ -25,7 +25,7 @@ p{margin:0 0 12px}
 .card .field{display:block;font-size:12px;letter-spacing:.12em;color:var(--gold);font-weight:700;margin-bottom:4px}
 .card .field.c{color:var(--cyan)}
 .who{margin:6px 0 10px;padding:0;list-style:none}
-.who li{padding:3px 0;border-bottom:1px dashed #2c4260}
+.who li{padding:3px 0;border-bottom:1px dashed var(--line)}
 .who li:last-child{border-bottom:0}
 .who small{color:var(--muted)}
 .why{margin:8px 0 10px;padding:10px 12px;border-radius:10px;background:var(--panel2);font-size:14.5px}
@@ -54,15 +54,15 @@ details[open] summary{margin-bottom:8px}
 .era-list details{background:var(--panel)}
 .era-y{display:inline-block;min-width:6.6em;color:var(--gold);font-variant-numeric:tabular-nums}
 .jp-timeline{list-style:none;margin:0;padding:0}
-.jp-timeline li{padding:6px 0;border-bottom:1px dashed #2c4260;font-size:15px}
+.jp-timeline li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
 .jp-timeline li:last-child{border-bottom:0}
-.jp-timeline b{display:inline-block;min-width:3.4em;color:var(--jp);font-variant-numeric:tabular-nums}
+.jp-timeline b{display:inline-block;min-width:3.4em;color:#a5371c;font-variant-numeric:tabular-nums}
 #history-app{margin:16px 0}
 .hx-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
 .hx-tabs button,.hx-cats button,.hx-order{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;cursor:pointer}
 .hx-tabs button{flex:0 0 auto;padding:7px 14px;font-size:14px;font-weight:700;line-height:1.3;text-align:left}
 .hx-tabs button small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
-.hx-tabs button.on{border-color:var(--cyan);background:#123a4a;box-shadow:inset 0 0 0 1px var(--cyan)}
+.hx-tabs button.on{border-color:var(--cyan);background:var(--rm-soft);box-shadow:inset 0 0 0 1px var(--cyan)}
 .hx-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:10px 0}
 .hx-search{flex:1 1 260px;display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:4px}
 .hx-search input{font:inherit;font-size:16px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;width:100%}
@@ -72,7 +72,7 @@ details[open] summary{margin-bottom:8px}
 .hx-order{padding:8px 14px;font-size:14px}
 .hx-cats{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
 .hx-cats button{padding:4px 12px;font-size:13px;color:var(--muted)}
-.hx-cats button.on{color:var(--text);border-color:var(--gold);background:#3a3218}
+.hx-cats button.on{color:var(--text);border-color:var(--gold);background:#fff0c9}
 .hx-count{font-size:14px;margin:6px 0 2px;color:var(--cyan)}
 .hx-note{font-size:13px;margin:0 0 6px}
 .hx-dec h3{margin:22px 0 8px;padding:6px 0;color:var(--gold);font-size:17px;border-bottom:1px solid var(--line)}
@@ -89,7 +89,7 @@ details[open] summary{margin-bottom:8px}
 body.has-hideout-nav header.top{display:none}
 footer{margin-top:50px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:600px){main{padding:24px 16px 60px}h1{margin-top:26px}.card{padding:16px}}
-</style></head><body><main>
+</style></head><body><div class="room-view slim"><img src="assets/hideout/eye-lib.webp?v=1" alt="" width="1760" height="820" fetchpriority="high" decoding="async"><a class="room-plate" href="library.html">うきわ図書室</a><svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52C160 18 330 12 520 40s350 36 540 8 250-32 380-8v50H0z"/></svg></div><main>
 <header class="top"><a href="library.html">← うきわ図書室</a><span>UKIWA LIBRARY</span></header>
 <h1>賞の図鑑</h1>
 <p class="lead">ノーベル賞から、フィールズ賞、チューリング賞、京都賞まで。世界の大きな賞が「何に贈られるのか」と、最近の受賞者の仕事を、ひとことで分かるようにまとめました。1901年からの歴代受賞者も、すべて探せます。</p>
@@ -334,4 +334,4 @@ footer{margin-top:50px;color:var(--muted);font-size:13px;border-top:1px solid va
 
 <!--libnav--><nav class="libnav" aria-label="うきわ図書室"><a href="library.html">📚 うきわ図書室</a><a href="prize-encyclopedia.html">賞の図鑑</a><a href="unsolved-problems.html">未解決問題の図鑑</a><a href="big-science.html">巨大な実験装置の図鑑</a><a href="unit-people.html">単位になった人の図鑑</a><a href="named-laws.html">法則の図鑑</a><a href="science-calendar.html">科学カレンダー</a></nav><!--/libnav-->
 <footer>うきわメモ / 賞の図鑑 / 2026年10月17日の時点の情報です。</footer>
-</main><script src="prize-history-data.js?v=1" defer></script><script src="prize-history.js?v=1" defer></script><script src="hideout-nav.js?v=1" defer></script></body></html>
+</main><script src="prize-history-data.js?v=1" defer></script><script src="prize-history.js?v=1" defer></script><script src="hideout-nav.js?v=room-1" defer></script></body></html>
