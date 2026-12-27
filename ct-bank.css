@@ -25,6 +25,7 @@
 #result .ctWarn{margin:10px 0 0;padding:9px 13px;border-left:6px solid #c98400;border-radius:9px;background:var(--island-bg-fff1dc-100,#fff1dc);color:var(--island-fg-8b631f-100,#6b4a10);font-size:15.5px}
 #result .ctSec{margin:12px 0 0}#ct-form .record-panel h3{margin-top:0}#ct-form .record-panel{margin-top:14px}.ctR>details{background:var(--island-bg-ffffff-100,#fff)}#result-note{font-size:15px!important;line-height:1.75}
 .more details>summary{min-height:44px;font-size:16px}.more details p,.more details li{font-size:16px}
+#result .ctGo{display:flex;align-items:center;justify-content:center;min-height:54px;margin:14px 0 0;padding:8px 14px;border-radius:14px;background:#0a66a8;color:#fff;font-size:16.5px;font-weight:800;line-height:1.4;text-align:center;text-decoration:none}html[data-theme="dark"] #result .ctGo{background:#9bd4ff;color:#08203a}
 html[data-theme="dark"] :is(.ctSeg button[aria-pressed=true],.volt[aria-pressed=true],.ctPick .on,.ctAdd [data-add=three]){border-color:#9bd4ff;background:#9bd4ff;color:#08203a}html[data-theme="dark"] .ctAdd [data-add=single]{background:#ffce7a;color:#2c1c00}html[data-theme="dark"] #result{border-color:#9bd4ff}html[data-theme="dark"] .ctRow.three{border-left-color:#9bd4ff}
 
 @media(max-width:780px){.card{padding:16px!important}}
