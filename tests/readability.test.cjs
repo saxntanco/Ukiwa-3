@@ -56,6 +56,7 @@ test('つなぎ方：機器ごとに結線図と4つの手順がそろい、番�
   }
   const evt = panels.find(x => x.includes('id="evt"')), zpd = panels.find(x => x.includes('id="zpd"')), pas = panels.find(x => x.includes('id="pas"'));
   assert.match(evt, /外さないと焼損する/); assert.match(evt, /かけない。/); assert.match(zpd, /二次側のY1–Y2/); assert.match(pas, /戸上電機（KLT-PA形）/); assert.match(pas, /日本高圧電気（PAS-07）/); assert.match(pas, /1相ずつ・2相ずつかけない/);
+  const vct = panels.find(x => x.includes('id="vct"')); assert.match(vct, /PASの3つと/); assert.match(vct, /ケーブルの1本/); assert.equal((vct.match(/class="op"/g) || []).length, 2, '上の残り2本は開放'); assert.match(vct, /ここにも10,350 Vがかかる/); assert.match(vct, /1つも忘れない/);
   assert.doesNotMatch(s, /平成20年版/); assert.match(s, /令和6年10月22日改正/);
   assert.match(read('connect-guide.css'), /\.wc-on \.wcP\{display:none\}/); // 台本が読めないときは、全部の機器がならぶ
 });

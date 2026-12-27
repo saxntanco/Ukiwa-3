@@ -5,6 +5,7 @@
 .wcFig text{font-size:14px;fill:#17384b;paint-order:stroke;stroke:#f8fcfe;stroke-width:3.5px;stroke-linejoin:round;font-family:inherit}
 .wcFig .b{font-size:15.5px;font-weight:700}.wcFig .s{font-size:13px}
 .wcFig .l1,.wcFig .l2,.wcFig .l3{font-size:14px;font-weight:700}.wcFig .l1{fill:var(--w1)}.wcFig .l2{fill:var(--w2)}.wcFig .l3,.wcFig .gt{fill:var(--w3)}.wcFig .gt{font-size:13px;font-weight:700}
+.wcFig .l4,.wcFig .l4s{font-size:13px;font-weight:700;fill:var(--w4)}.wcFig .op{fill:#fff;stroke:var(--w4);stroke-width:2.6}
 .wcFig path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .wcFig .hv{stroke:#d9756e;stroke-width:3.4}.wcFig .hl{stroke:var(--w4);stroke-width:5}
 .wcFig .sc{stroke:var(--w2);stroke-width:6}.wcFig .cl{fill:#fff;stroke:var(--w2);stroke-width:3}
@@ -61,3 +62,4 @@ html[data-theme="dark"] .wcBtns button{background:#16294a;border-color:#4f78a8;c
 .stackT th a{display:inline-flex;align-items:center;min-height:44px}}
 @media print{.wc-on .wcP{display:block!important;break-inside:avoid}.which,.wcBtns,.wcMove{display:none!important}}
 @media(prefers-reduced-motion:reduce){.wcFig svg *{transition:none!important}}
+@media(min-width:760px){.principles{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
