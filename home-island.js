@@ -123,22 +123,39 @@
     if (has(['非常用発電機', '発電機', '自動起動', '自動停止', '復電', 'タイムチャート', '同期', '並列運転'])) return ['generator-rescue-island.html', '非常用発電機の試験'];
     if (has(['充電電流', 'リアクトル', 'r-1220k', 'dr-1220mh', 'dr-1250mh'])) return ['ac-withstand-test-simulator.html', '耐圧の充電電流を計算'];
     if (has(['di-05', 'di05', 'di-11', 'di11', 'ir4052', 'et-5', 'et5', 'kew', '4300', 'bt3554', 'ip-r2000', 'ipr2000', 'gcr', '測定器', '試験器', '接地抵抗', '絶縁抵抗', 'バッテリ'])) return ['test-measurement.html?q=' + encodeURIComponent(q), '試験のやり方で「' + q + '」'];
-    if (has(['mdg', 'moc', 'mgr', 'k2', 'ocr', 'dgr', 'gr', 'ovgr', 'rpr', '逆電力', 'uvr', 'ovr', 'ufr', 'ofr', '地絡', '過電流', '不足電圧', '過電圧', '周波数'])) return ['protective-relay.html?q=' + encodeURIComponent(q), '継電器の型式で「' + q + '」'];
+    if (/(?:^|[^a-z])i?gr(?:$|[^a-z])/.test(n) || has(['mdg', 'moc', 'mgr', 'k2', 'ocr', 'dgr', 'ovgr', 'rpr', '逆電力', 'uvr', 'ovr', 'ufr', 'ofr', '地絡', '過電流', '不足電圧', '過電圧', '周波数'])) return ['protective-relay.html?q=' + encodeURIComponent(q), '継電器の型式で「' + q + '」'];
     return null;
   }
-  const norm = s => String(s || '').normalize('NFKC').toLowerCase();
-  function find() {
-    const q = input.value.trim(), terms = norm(q).split(/\s+/).filter(Boolean); lastQuery = q;
-    if (!terms.length) { isle.classList.remove('finding'); body.classList.remove('found'); const keep = isle.classList.contains('asking'); pick(picked, true); isle.classList.toggle('asking', keep); if (keep && !wide.matches) blank(); return; }
-    isle.classList.add('asking', 'finding'); body.classList.add('found');
-    const hits = (window.UkiwaContents || []).map(x => { const a = norm(x.title), h = norm([x.tags, x.category, x.description].join(' ')); return [terms.reduce((s, t) => s + (a.includes(t) ? 3 : h.includes(t) ? 1 : 0), 0), x]; }).filter(r => r[0]).sort((a, b) => b[0] - a[0]).map(r => r[1]);
-    const d = direct(q), list = hits.filter(x => !d || x.path !== d[0]).slice(0, 20).map(x => [x.title, x.category, x.path]);
-    if (d) list.unshift([d[1] + 'を開く', '検索ボタンでも、ここへ進みます', d[0]]);
-    if (list.length) show(`「${q}」${list.length}件`, d ? '型式や試験名は、いちばん上から。' : '近い順にならべました。', list);
-    else show(`「${q}」はページ名にありません`, '型式なら、データベースのほうにあるかもしれません。', [['継電器を型式で調べる', `「${q}」で開く`, 'protective-relay.html?q=' + encodeURIComponent(q)], ['試験のやり方を調べる', `「${q}」で開く`, 'test-measurement.html?q=' + encodeURIComponent(q)]]);
+  /* 見つかったものを「用語・ページ・日誌」に分けて出す。さがす中身は home-search.js */
+  const F = window.UkiwaFind; let diary = null, asked = false, missed = false;
+  function stock() { // 用語と日誌は、検索欄にさわったときに読む
+    if (asked) return; asked = true; const again = () => { if (input.value.trim() && isle.classList.contains('asking')) find(); };
+    if (!window.UkiwaGlossary) { const s = el('script'); s.src = 'glossary-data.js?v=20261226'; s.onload = again; document.head.append(s); }
+    fetch('pukapuka-diary.html').then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => { diary = F.readDiary(new DOMParser().parseFromString(t, 'text/html')); missed = false; again(); }).catch(() => { diary = []; missed = true; again(); asked = false; }); // 読めなかったら、次に打ったときにもう一度
   }
-  function jump(raw) { const d = direct(raw); if (d) { go(d[0]); return; } input.value = (raw || '').trim(); if (!input.value) { input.focus(); return; } ask(); find(); input.blur(); }
-  function ask() { if (isle.classList.contains('asking')) return; isle.classList.add('asking'); if (!wide.matches) { if (!input.value.trim()) blank(); scrollTo({ top: 0, behavior: 'instant' }); } }
+  const look = q => F.search(q, { pages: window.UkiwaContents, glossary: window.UkiwaGlossary, extra: (window.UkiwaTermData || {}).entries, diary });
+  function group(name, list, few) {
+    if (!list.length) return []; const head = el('h3', '', name); head.append(el('small', '', `${list.length}件`)); const out = [head, ...rows(list.slice(0, few))];
+    if (list.length > few) {
+      const b = el('button', 'moreHits', `${name}をあと${list.length - few}件見る`); b.type = 'button';
+      b.addEventListener('click', () => { const r = rows(list.slice(few)); b.replaceWith(...r); r[0].focus({ preventScroll: true }); });
+      out.push(b);
+    }
+    return out;
+  }
+  function find() {
+    const q = input.value.trim(); lastQuery = q;
+    if (!F.words(q).length) { isle.classList.remove('finding'); body.classList.remove('found'); const keep = isle.classList.contains('asking'); pick(picked, true); isle.classList.toggle('asking', keep); if (keep && !wide.matches) blank(); return; }
+    stock(); isle.classList.add('asking', 'finding'); body.classList.add('found');
+    const r = look(q), d = F.route(direct(q), r.exact), pages = r.pages.filter(x => !d || x.path !== d[0]).map(x => [x.title, x.category, x.path]);
+    const terms = r.terms.map(x => [(x.abbr && x.abbr !== x.ja ? x.abbr + ' ' : '') + x.ja, x.desc, 'glossary.html#' + encodeURIComponent(x.id)]), notes = r.diary.map(x => [x.title, x.inTitle ? x.date : x.date + '　' + F.snippet(x.raw, r.words), x.href]);
+    const G = group('用語', terms, r.exact.length ? 3 : 4), P = group('ページ', pages, 6), N = group('日誌', notes, 4), n = (d ? 1 : 0) + pages.length + terms.length + notes.length;
+    if (n) { show(`「${q}」${n}件`, d ? '型式や試験名は、いちばん上から。' : missed ? '用語とページからさがしました。日誌は読み込めませんでした。' : '用語・ページ・日誌からさがしました。', d ? [[d[1] + 'を開く', '検索ボタンでも、ここへ進みます', d[0]]] : []); body.append(...(r.exact.length ? [...G, ...P] : [...P, ...G]), ...N); }
+    else if (!diary) show(`「${q}」をさがしています`, '日誌の中を見ています。', []);
+    else show(`「${q}」は見つかりませんでした`, (missed ? '日誌は読み込めませんでした。' : '') + '短い言葉や、ひらがなでも試せます。型式やメーカー名なら、下の一覧にあるかもしれません。', [['継電器を型式で調べる', `「${q}」で開く`, 'protective-relay.html?q=' + encodeURIComponent(q)], ['測定器を型式で調べる', `「${q}」で開く`, 'measuring-instruments.html?q=' + encodeURIComponent(q)]]);
+  }
+  function jump(raw) { const d = F.route(direct(raw), look(raw).exact); if (d) { go(d[0]); return; } input.value = (raw || '').trim(); if (!input.value) { input.focus(); return; } ask(); find(); input.blur(); }
+  function ask() { stock(); if (isle.classList.contains('asking')) return; isle.classList.add('asking'); if (!wide.matches) { if (!input.value.trim()) blank(); scrollTo({ top: 0, behavior: 'instant' }); } }
   const blank = () => show('なにをさがす？', '打つと候補が出ます。よく使うのはこちら。', DAILY);
   function leave() { input.blur(); pick(picked, true); if (!wide.matches) { scrollTo({ top: 0, behavior: 'instant' }); if (picked >= 0) view.scrollLeft = land.offsetWidth * PLACES[picked][2] / 100 - view.clientWidth / 2; drifted(); } }
   $('#leaveFind').addEventListener('click', leave);
