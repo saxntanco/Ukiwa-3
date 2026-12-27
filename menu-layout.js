@@ -17,6 +17,7 @@
       return details;
     };
     const jump = target => {
+      if (window.UkiwaFold) window.UkiwaFold.open(target);
       for (let p = target.parentElement; p; p = p.parentElement) {
         if (p.tagName === 'DETAILS') p.open = true;
       }
@@ -107,12 +108,6 @@
     if (page === 'instrument-calibration-guide.html') shortcuts($('.hero h1'), '計器と計算から開く', [
       ['携帯測定器', 'visual', 'source'], ['盤面計器', 'visual', 'panel'], ['誤差を計算', 'calculator']
     ]);
-    if (page === 'ppe-withstand-guide.html') {
-      const labels = ['手袋', '長靴', 'ヘルメット', 'シート・カバー', '操作棒'];
-      const figures = all('#zukan figure');
-      const entries = figures.map((n, i) => { n.id = 'ppe-item-' + i; return [labels[i], n.id]; }).filter(([label]) => label);
-      shortcuts($('.hero h1'), '防具の種類から開く', entries);
-    }
     if (page === 'cable-size-simulator.html') {
       const result = $('#singleResults');
       const details = fold(result, '単相3線の各区間を詳しく確認');

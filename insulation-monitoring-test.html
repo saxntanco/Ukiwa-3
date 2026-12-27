@@ -17,9 +17,9 @@
 <style id="ukiwa-readable-theme">
 :root{color-scheme:light}html,body{background:var(--island-bg-eaf3f7-100,#eaf3f7)!important;color:var(--island-fg-173749-100,#173749)!important}body{background-image:none!important}input,select,textarea{color:var(--island-fg-173749-100,#173749)!important;background-color:var(--island-bg-ffffff-100,#fff)!important;border-color:var(--island-line-a9c2d0-100,#a9c2d0)!important}input::placeholder,textarea::placeholder{color:var(--island-fg-617888-100,#617888)!important}a{color:var(--island-fg-096e92-100,#096e92)}body:before,body:after{background-image:none!important}pre,code{color:var(--island-fg-23475b-100,#23475b)}::selection{background:var(--island-bg-bce3ed-100,#bce3ed);color:var(--island-fg-12374b-100,#12374b)}
 </style>
-<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227n"></script>
+<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227o"></script>
 <link rel="stylesheet" href="visual-learning.css?v=1">
-<style id="eye-fix">html[data-theme="light"] :is(.arrows,.arrow){color:#0a6d90}html[data-theme="light"] footer{color:#526d7b!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"></head>
+<style id="eye-fix">html[data-theme="light"] :is(.arrows,.arrow){color:#0a6d90}html[data-theme="light"] footer{color:#526d7b!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"><link rel="stylesheet" href="fold-guide.css?v=20261227o"><script>document.documentElement.classList.add('fold-js')</script></head>
 <body><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="protective-relay.html">継電器を型式で調べる</a></nav>
 
 <main class="wrap">
@@ -35,8 +35,8 @@
   <p>LSIG-8Aのメーカー取説では、試験トリップ設定や外部接続によっては試験操作で警報・遮断が起こり得ること、試験後は必ず元の状態へ戻すことが明記されています。本教材は<strong>「なぜその試験条件になるのか」</strong>を理解するためのものです。</p>
 </section>
 
-<section class="section">
-  <h2>まず3つだけ区別する</h2>
+<section data-fold data-fold-open class="section">
+  <h2 data-fh data-no-term-help>まず3つだけ区別する</h2>
   <p class="lead">「漏電電流を見ている」という点は似ていますが、Io・Ior・Igrは同じ意味ではありません。</p>
   <div class="keybox">
     <div class="key"><b>Io</b><span>零相電流。ZCTが拾う「漏れている電流の合計」。抵抗分も容量分も含みます。</span></div>
@@ -46,8 +46,8 @@
   <div class="warn" style="margin-top:12px"><b>特に重要：</b> LT-14はメーカー取説上、LIG-1/2系の<strong>Igr機能試験専用</strong>です。Ior機能や漏電監視部の試験は別の試験器（DGR試験器相当）が必要とされています。「絶縁監視試験器だから全部試せる」と考えないでください。</div>
 </section>
 
-<section class="section">
-  <h2>Io → Ior をベクトルで見る</h2>
+<section data-fold class="section">
+  <h2 data-fh data-no-term-help>Io → Ior をベクトルで見る</h2>
   <p class="lead">簡略化すると、抵抗分Iorと容量分Iocはほぼ直交する成分として考えられます。容量分が大きい設備では、Ioだけを見ると「絶縁抵抗が悪い」のか「対地容量が大きい」のか分けにくくなります。</p>
   <div class="simbox">
     <div class="controls">
@@ -67,8 +67,8 @@
   </div>
 </section>
 
-<section class="section">
-  <h2>「集合形」って何が集合している？</h2>
+<section data-fold class="section">
+  <h2 data-fh data-no-term-help>「集合形」って何が集合している？</h2>
   <p class="lead">LSIG-8Aの例では、本体1台で最大8回路を監視します。各フィーダのZCTからIoを受け、各回路の対地電圧情報と組み合わせてIorを演算します。</p>
   <div class="arch">
     <div class="feeders" id="feeders"></div>
@@ -78,8 +78,8 @@
   <div class="good" style="margin-top:12px">集合形のメリットは「8回路をまとめて表示できる」だけではありません。回路ごとに整定・履歴・Io/Ior現在値／最大値を持ち、どのフィーダで異常が起きたかを追いやすくします。</div>
 </section>
 
-<section class="section">
-  <h2>通常時 → 絶縁劣化 → 警報まで</h2>
+<section data-fold class="section">
+  <h2 data-fh data-no-term-help>通常時 → 絶縁劣化 → 警報まで</h2>
   <div class="flow">
     <div class="step"><span class="num">1</span><b>通常時</b><p>ZCTが各回路のIoを検出。Iorが整定値未満なら警報待機。</p></div>
     <div class="step"><span class="num">2</span><b>絶縁劣化</b><p>対地絶縁抵抗が下がると抵抗分の漏洩電流Iorが増加。</p></div>
@@ -92,8 +92,8 @@
   <div class="termnote" style="margin-top:10px"><b>コイルの読み方：</b> LSIG-8Aはデジタル演算形の監視装置なので、古典的な電磁リレーのように「どのコイルが励磁したか」を中心に追うより、<b>ZCT/電圧入力 → Ior演算 → 時限判定 → 出力接点</b>の順で追う方が分かりやすいです。<br><b>端子名の注意：</b> LSIG-8A取説に出てくる「a2」「c1,2」「a3」「c3」はメーカーの端子名称です。ここでいう「a2」を、一般論としての「a接点」という意味だけで読まないでください。接点の常態・外部シーケンスは実機端子図・展開接続図で確認します。</div>
 </section>
 
-<section class="section">
-  <h2>機種ごとの違いを先に押さえる</h2>
+<section data-fold class="section">
+  <h2 data-fh data-no-term-help>機種ごとの違いを先に押さえる</h2>
   <div class="tabs"><button class="tab on" data-panel="lsig">LSIG-8A</button><button class="tab" data-panel="lig">LIG-2A</button><button class="tab" data-panel="lt">LT-14</button></div>
   <div class="panel on" id="panel-lsig">
     <table class="compare"><tr><th>機種</th><td>LSIG-8A</td></tr><tr><th>方式</th><td>Ior検出方式</td></tr><tr><th>監視回路</th><td>1～8回路</td></tr><tr><th>入力</th><td>ZCTによるIo＋各回路の対地電圧情報</td></tr><tr><th>絶縁監視</th><td>Iorで抵抗分を監視。絶縁監視部には方向判別なし。</td></tr><tr><th>漏電監視</th><td>Ior方式＋方向性機能</td></tr><tr><th>試験の考え方</th><td>Ior試験は「ZCTへ電流だけ」では成立しない。電圧要素＋電流要素＋位相関係が必要。</td></tr></table>
@@ -106,8 +106,8 @@
   </div>
 </section>
 
-<section class="section" id="calculator">
-  <h2>LSIG-8A 公式条件を「計算で読む」</h2>
+<section data-fold class="section" id="calculator">
+  <h2 data-fh data-no-term-help>LSIG-8A 公式条件を「計算で読む」</h2>
   <p class="lead">ここは操作手順ではなく、メーカー取説に記載された試験条件・許容差を数値に置き換えて理解する計算ツールです。実設備での配線・切離しは必ず現場手順を優先してください。</p>
   <div class="calc-grid">
     <div class="field"><label for="sys">監視する電路</label><select id="sys"><option value="100">1φ2W AC100V</option><option value="100">1φ3W AC200/100V</option><option value="242">3φ3W/4W Y 中性点接地 AC420V</option><option value="200">3φ3W Δ 中性点外接地 AC200V</option><option value="custom">その他（対地電圧を入力）</option></select></div>
@@ -122,15 +122,15 @@
   <div class="result" id="calcResult"></div>
 </section>
 
-<section class="section">
-  <h2>なぜDGR試験器が出てくるのか</h2>
+<section data-fold class="section">
+  <h2 data-fh data-no-term-help>なぜDGR試験器が出てくるのか</h2>
   <div class="mini-diagram"><div class="box"><b>電圧要素</b><br>対地電圧に相当</div><div class="arrow">＋</div><div class="box"><b>電流要素</b><br>ZCTへ模擬Io</div><div class="arrow">＋</div><div class="box"><b>位相</b><br>0°同相を基準</div></div>
   <p class="lead">Ior方式では電流の「大きさだけ」でなく、電圧との位相関係から抵抗分を分離します。そのためLSIG-8A・LIG-2AのIor試験では、電圧と電流を同時に扱えて位相を設定できるDGR試験器等が使われます。</p>
   <div class="danger"><b>重要：</b> LSIG-8A取説は、一般的なDGR試験配線とZCT試験端子側の極性が逆になる点を注意事項として示しています。さらに配線極性が逆だと正常に動作しません。ここは「覚える」のではなく、実機形式と最新版取説で毎回確認する箇所です。</div>
 </section>
 
-<section class="section">
-  <h2>公式取説を読むための端子メモ</h2>
+<section data-fold class="section">
+  <h2 data-fh data-no-term-help>公式取説を読むための端子メモ</h2>
   <p class="lead">下記はLSIG-8Aのメーカー取説を理解するための読解メモです。現場配線の指示ではありません。</p>
   <table class="compare">
     <tr><th>端子・記号</th><th>現場での意味</th></tr>
@@ -148,8 +148,8 @@
   </div></details>
 </section>
 
-<section class="section">
-  <h2>試験前後で「何を確認するか」</h2>
+<section data-fold class="section">
+  <h2 data-fh data-no-term-help>試験前後で「何を確認するか」</h2>
   <div class="checklist">
     <label class="check"><input type="checkbox">対象機種の完全型式・製造時期を確認</label>
     <label class="check"><input type="checkbox">最新版メーカー取説と社内手順書を照合</label>
@@ -162,8 +162,8 @@
   </div>
 </section>
 
-<section class="section">
-  <h2>よく混同するところ</h2>
+<section data-fold class="section">
+  <h2 data-fh data-no-term-help>よく混同するところ</h2>
   <div class="grid2">
     <div>
       <h3>Ioが大きい = 絶縁抵抗が悪い？</h3><div class="warn">必ずしもそうではありません。Ioには容量分Iocも含まれるため、対地静電容量が大きい設備ではIoが大きくても抵抗分Iorが小さい場合があります。</div>
@@ -176,8 +176,8 @@
   </div>
 </section>
 
-<section class="section">
-  <h2>公式資料</h2>
+<section data-fold class="section">
+  <h2 data-fh data-no-term-help>公式資料</h2>
   <p class="lead">この教材では、取説の図を転載せず、メーカー公式資料の内容をもとに独自の説明図・計算ツールへ置き換えています。</p>
   <div class="source-list">
     <div class="source"><b>光商工 LSIG-8A 製品ページ</b><small>Ior方式・8回路・専用ZCT・方向性漏電監視・伝送機能など</small><a href="https://www.hikari-gr.co.jp/products/search/product02/list001" target="_blank" rel="noopener">メーカー公式 ↗</a></div>
@@ -227,6 +227,7 @@ $('#alarm').addEventListener('change',setupCalc);['sys','customV','testKind','ta
 // model query navigation from the library
 const model=new URLSearchParams(location.search).get('model');if(model){const m=model.toUpperCase();if(m.includes('LIG-2A'))document.querySelector('[data-panel="lig"]').click();else if(m.includes('LT-14'))document.querySelector('[data-panel="lt"]').click();else document.querySelector('[data-panel="lsig"]').click()}
 </script>
-<script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227j"></script>
+<script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227o"></script>
+<script src="fold-guide.js?v=20261227o" onerror="document.documentElement.classList.remove('fold-js')"></script>
 </body>
 </html>

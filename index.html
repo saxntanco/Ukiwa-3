@@ -7,7 +7,7 @@
 <title>うきわメモ｜電気保安の「わからない」を探す</title>
 <meta name="description" content="保護継電器、試験・測定、充電電流、非常用発電機、リレーシーケンス、測定原理を横断して探せる電気保安フィールドノート。">
 <link rel="preload" href="assets/fonts/zenmaru-home-900.woff2?v=3" as="font" type="font/woff2" crossorigin>
-<script src="island-pages.js?v=20261227n"></script>
+<script src="island-pages.js?v=20261227o"></script>
 <link rel="stylesheet" href="island-secret.css?v=3"><link rel="stylesheet" href="home-island.css?v=20261227n"><link rel="stylesheet" href="visual-learning.css?v=1">
 <script src="ukiwa-analytics.js?v=20261227e" defer></script>
 </head>
@@ -68,7 +68,8 @@
 <a href="lightning-town.html"><span><b>雷と停電の街</b><small>保護協調・再送電・波及事故・もらい動作</small></span></a></div></section></div></div>
 
 <div class="lower"><section id="updates"><h2>更新・おすすめ</h2>
-<div class="updates" id="updatesList"><a href="ac-withstand-test-simulator.html"><time datetime="2026-12-27">2026/12/27</time><b>計算の答えが、すぐ見えるように。「耐圧の充電電流を計算」は、ボタンを押すと3つの方式の電流とリアクトルの台数が1画面に並ぶ。「リレーの良否を計算」は、種類を押すと入力欄と判定範囲が続けて出る。ページの題名・ブラウザのタブ・検索の名前もそろえた。</b></a>
+<div class="updates" id="updatesList"><a href="ppe-withstand-guide.html"><time datetime="2026-12-27">2026/12/27</time><b>長い読みものを、見出しを押した所だけ開く形に。「防具の耐圧試験」「絶縁抵抗測定の原理」など18ページ。防具は、手袋やヘルメットなどの品目を押すと、試験電圧・電極・見る所・周期が開く。防具の内容も資料で照合し直し、ヘルメットの規格の根拠、定期の試験電圧（10,000 V「以上」）、フック棒の仕様の説明を直した。</b></a>
+<a href="ac-withstand-test-simulator.html"><time datetime="2026-12-27">2026/12/27</time><b>計算の答えが、すぐ見えるように。「耐圧の充電電流を計算」は、ボタンを押すと3つの方式の電流とリアクトルの台数が1画面に並ぶ。「リレーの良否を計算」は、種類を押すと入力欄と判定範囲が続けて出る。ページの題名・ブラウザのタブ・検索の名前もそろえた。</b></a>
 <a href="zukan.html#models3d"><time datetime="2026-12-27">2026/12/27</time><b>360°図鑑を、開いてすぐ使える形に作り直し。図鑑は絵つきの一覧になり、最初の画面から機器を選べる。機器のページは、題名のすぐ下に模型が出て、すぐに回せる。説明は模型の下へまとめた。スマホの下の案内ボタンは、どのページでも「ホーム・試験・測定器・継電器・図鑑」の同じ並び。更新とメモへは、トップの検索の下から行ける。</b></a>
 <a href="index.html#categories"><time datetime="2026-12-27">2026/12/27</time><b>全ページの読みやすさを見直し。「継電器」「測定器」「試験のやり方」「用語」は、文字を大きくし、1行ずつの一覧から押したものだけ詳しく開く形に。用語は分野から引ける。どのページも上の帯を同じ形にそろえ、トップには「良否を計算」「アンチョコ」「充電電流」「つなぎ方」の近道を置いた。メニューの名前も「やること」で選べるように変更。夜の表示で字が読みにくかった所も直した。計算のページは入力欄が先に出て、「耐圧試験のつなぎ方」は機器を選ぶとそこだけ開く。</b></a>
 <a href="index.html#search"><time datetime="2026-12-26">2026/12/26</time><b>トップページを「島めぐり」に作り直し。島の絵に立てた9枚の札を押すと、日誌・試験・計算・耐圧・測定器・雷と停電・学ぶ・継電器・図鑑の行き先が出る。検索は打ちながら候補が並び、昼・夕・夜はボタンで切り替え。海にはこれまでの浮き輪がぷかぷか浮かんでいる。</b></a>
@@ -119,6 +120,7 @@
   // 固定でトップに残しておきたい更新。
   // 「今日のなんで？」と「ぷかぷか日誌」は各ページから自動取得します。
   const BASE_UPDATES = [
+{date:'2026-12-27',title:'長い読みものを、見出しを押した所だけ開く形に。「防具の耐圧試験」「絶縁抵抗測定の原理」など18ページ。防具は、手袋やヘルメットなどの品目を押すと、試験電圧・電極・見る所・周期が開く。防具の内容も資料で照合し直し、ヘルメットの規格の根拠、定期の試験電圧（10,000 V「以上」）、フック棒の仕様の説明を直した。',href:'ppe-withstand-guide.html'},
 {date:'2026-12-27',title:'計算の答えが、すぐ見えるように。「耐圧の充電電流を計算」は、ボタンを押すと3つの方式の電流とリアクトルの台数が1画面に並ぶ。「リレーの良否を計算」は、種類を押すと入力欄と判定範囲が続けて出る。ページの題名・ブラウザのタブ・検索の名前もそろえた。',href:'ac-withstand-test-simulator.html'},
 {date:'2026-12-27',title:'360°図鑑を、開いてすぐ使える形に作り直し。図鑑は絵つきの一覧になり、最初の画面から機器を選べる。機器のページは、題名のすぐ下に模型が出て、すぐに回せる。説明は模型の下へまとめた。スマホの下の案内ボタンは、どのページでも「ホーム・試験・測定器・継電器・図鑑」の同じ並び。更新とメモへは、トップの検索の下から行ける。',href:'zukan.html#models3d'},
 {date:'2026-12-27',title:'全ページの読みやすさを見直し。「継電器」「測定器」「試験のやり方」「用語」は、文字を大きくし、1行ずつの一覧から押したものだけ詳しく開く形に。用語は分野から引ける。どのページも上の帯を同じ形にそろえ、トップには「良否を計算」「アンチョコ」「充電電流」「つなぎ方」の近道を置いた。メニューの名前も「やること」で選べるように変更。夜の表示で字が読みにくかった所も直した。計算のページは入力欄が先に出て、「耐圧試験のつなぎ方」は機器を選ぶとそこだけ開く。',href:'index.html#categories'},
@@ -318,5 +320,5 @@
 </script>
 <script src="home-island.js?v=20261227n"></script>
 <script src="ukiwa-lab-entry.js?v=2"></script>
-<script src="island-bgm.js?v=persistent-2"></script><script src="island-secret.js?v=tap-5"></script><script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227j"></script>
+<script src="island-bgm.js?v=persistent-2"></script><script src="island-secret.js?v=tap-5"></script><script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227o"></script>
 </body></html>

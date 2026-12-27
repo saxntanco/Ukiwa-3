@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="VT内蔵PASの耐圧試験で、どの相に試験電圧をかけ、どの相を接地・開放するかを切り替えて、各相とVTにかかる電圧を確かめるシミュレーター。"><title>VT内蔵PAS 耐圧試験シミュレーター｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227n"></script>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="VT内蔵PASの耐圧試験で、どの相に試験電圧をかけ、どの相を接地・開放するかを切り替えて、各相とVTにかかる電圧を確かめるシミュレーター。"><title>VT内蔵PAS 耐圧試験シミュレーター｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227o"></script>
 <link rel="stylesheet" href="menu-layout.css?v=20260930">
 <style>
 .ctrl{display:grid;gap:14px;margin:6px 0 18px}
@@ -32,10 +32,10 @@
 .rtab th{font-weight:800}
 @media(max-width:640px){.simfig{overflow-x:auto}.simfig svg{min-width:640px}.simfig:after{content:'← 図は横にスクロールできます →';display:block;font-size:13px;color:#4b6475;text-align:center;position:sticky;left:0}.ctrl .lbl{min-width:0;width:100%}.rtab{font-size:13px}.rtab .hide-sm{display:none}}
 </style>
-<style id="eye-fix">html[data-theme="dark"] .sheet [style*="#1f6fb2"],html[data-theme="dark"] .sheet .num.b{color:#8fc8ff!important}html[data-theme="dark"] .sheet [style*="#c0392b"],html[data-theme="dark"] .sheet .tagx{color:#ffab9e!important}</style><style id="no-zoom">body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"></head><body data-guide="pas-vt"><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="test-measurement.html">試験のやり方を調べる</a></nav><main>
-<section class="hero"><h1>VT内蔵PAS 耐圧試験シミュレーター</h1><p class="lead">つなぎ方を間違えるとどうなる？ U・V・Wのどれに試験電圧をかけ、どれを接地・開放するか。つなぎ方を変えると、内蔵VTと他の相にかかる電圧がどう変わるかを計算します。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#basics">何を見ている？</a><a href="#sim">シミュレーター</a><a href="#flow">電流の流れ</a><a href="#flow-evt">EVT</a><a href="#why">なぜそうなる？</a><a href="#model">計算モデル</a><a href="#sources">根拠資料</a></nav><p class="caption">相の呼び方は U・V・W にしています（R・S・T と書く資料もあります）。試験電圧は6,600V系の10,350V（最大使用電圧6,900V×1.5）、数値は二次開放相当の仮定モデルです。上位電源から切り離したPASを「入」にして負荷側ケーブルを含める模式図で、引用取説の「切」の指定とは条件が異なります。VTの特性も仮定で、実機の数値ではありません。実際の試験はPASの取扱説明書・社内手順・作業責任者の指示に従います。</p></section>
+<style id="eye-fix">html[data-theme="dark"] .sheet [style*="#1f6fb2"],html[data-theme="dark"] .sheet .num.b{color:#8fc8ff!important}html[data-theme="dark"] .sheet [style*="#c0392b"],html[data-theme="dark"] .sheet .tagx{color:#ffab9e!important}</style><style id="no-zoom">body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"><link rel="stylesheet" href="fold-guide.css?v=20261227o"><script>document.documentElement.classList.add('fold-js')</script></head><body data-guide="pas-vt"><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="test-measurement.html">試験のやり方を調べる</a></nav><main>
+<section class="hero"><h1>VT内蔵PAS 耐圧試験シミュレーター</h1><p class="lead">つなぎ方を間違えるとどうなる？ U・V・Wのどれに試験電圧をかけ、どれを接地・開放するか。つなぎ方を変えると、内蔵VTと他の相にかかる電圧がどう変わるかを計算します。</p><span class="tag">原理を理解するための教材</span><nav data-fold-nav class="guide-nav" aria-label="ページ内目次"><a href="#basics">何を見ている？</a><a href="#sim">シミュレーター</a><a href="#flow">電流の流れ</a><a href="#flow-evt">EVT</a><a href="#why">なぜそうなる？</a><a href="#model">計算モデル</a><a href="#sources">根拠資料</a></nav><p class="caption">相の呼び方は U・V・W にしています（R・S・T と書く資料もあります）。試験電圧は6,600V系の10,350V（最大使用電圧6,900V×1.5）、数値は二次開放相当の仮定モデルです。上位電源から切り離したPASを「入」にして負荷側ケーブルを含める模式図で、引用取説の「切」の指定とは条件が異なります。VTの特性も仮定で、実機の数値ではありません。実際の試験はPASの取扱説明書・社内手順・作業責任者の指示に従います。</p></section>
 
-<section class="sheet" id="basics"><h2>そもそも、耐圧試験は何を見ている？</h2>
+<section data-fold class="sheet" id="basics"><h2 data-fh data-no-term-help>そもそも、耐圧試験は何を見ている？</h2>
 <p class="takeaway">試験電圧を10分間かけても、<b>絶縁が破れないか</b>を確かめる試験。電流計に出る電流の大部分は、絶縁体を通る<b>充電電流</b>。</p>
 <h3 id="basics-cable">ケーブルの中の電流</h3>
 <p>高圧ケーブルは、<b>導体と遮へい層が電極、絶縁体がそのあいだ</b>のコンデンサと同じ形です。遮へい層は接地されているので、試験電圧をかけると、電流は導体 → 絶縁体 → 遮へい層 → 遮へい接地線 → 大地 → 試験器、と一周します。</p>
@@ -82,7 +82,7 @@
 </details>
 <p class="caption">図は原理を説明するための模式図で、実物の部品配置ではありません。メーカーにより、VTの台数・つなぐ相、ZCT・LAの有無と位置は異なります。お使いのPASの銘板と取扱説明書で確認してください。</p>
 </section>
-<section class="sheet" id="sim"><h2>つなぎ方を変えてみる</h2><p class="caption"><b>数値は二次開放相当の線形モデルです。</b>制御線を一括接地して二次短絡する実試験の電流・二次電圧を再現していません。一次の三相一括と、制御線の処置は両方とも対象の取扱説明書に従います。</p>
+<section data-fold data-fold-open class="sheet" id="sim"><h2 data-fh data-no-term-help>つなぎ方を変えてみる</h2><p class="caption"><b>数値は二次開放相当の線形モデルです。</b>制御線を一括接地して二次短絡する実試験の電流・二次電圧を再現していません。一次の三相一括と、制御線の処置は両方とも対象の取扱説明書に従います。</p>
 <div class="ctrl">
 <div class="grp"><span class="lbl">正しいやり方</span><div class="pickers" id="presets" style="margin:0"><button data-p="HHH" aria-pressed="true">3相一括（三線短絡）</button></div></div>
 <div class="grp"><span class="lbl">間違いの例</span><div class="pickers" id="presets2" style="margin:0"><button data-p="HGG" aria-pressed="false">1相・他相を接地</button><button data-p="HFF" aria-pressed="false">1相・他相を開放</button><button data-p="HHG" aria-pressed="false">2相（U＋V）・W接地</button><button data-p="HGH" aria-pressed="false">2相（U＋W）・V接地</button><button data-p="HHF" aria-pressed="false">2相（U＋V）・W開放</button></div></div>
@@ -112,7 +112,7 @@
 </details>
 </section>
 
-<section class="sheet" id="flow"><h2>VTを描いて、電流の流れを見る</h2>
+<section data-fold class="sheet" id="flow"><h2 data-fh data-no-term-help>VTを描いて、電流の流れを見る</h2>
 <p class="takeaway">焼損のおそれがあるのは、<b>VTの一次巻線が「試験電圧から大地への通り道」の一部になってしまう</b>とき。3相一括なら、電流は巻線の外側を回る。</p>
 <p class="caption">図の見方：<span style="color:#c0392b;font-weight:800">赤い動く線</span>＝VTの巻線を通ってしまう電流、<span style="color:#1f6fb2;font-weight:800">青い動く線</span>＝ケーブルの充電電流（巻線の外を通る、正常な電流）。オレンジの線は試験電圧がかかっている部分です。</p>
 <h3 id="flow-pas">PASの内蔵VT</h3>
@@ -134,7 +134,7 @@
 <p class="caption">EVTの数値は、一次 6,600/√3 V・三次 190/3 V（オープンデルタで完全地絡時190V）の例で計算した目安です。切り離すか中性点の接地を外すかは、EVTと保護継電器の取扱説明書・社内手順に従います。</p>
 <p class="caption">動きは電流の通り道を見せるためのもので、向きや速さは実際の交流を表していません（交流なので実際は向きが1秒に100回・120回入れかわります）。例の数字は、VT負担25VA（負担の一次換算電流は25/6,600 ≒ 3.8mA。励磁分を含む一次全電流とは別）、VT単体は巻数比60（6,600/110V）、PAS内蔵VTは6,600/105Vの二次開放時の換算例、CV38mm²・30m・50Hzの1相分の充電電流（約31mA）で計算した目安です。VT単体の正しい結線では、二次端子を短絡して外箱と一緒に接地します。PAS図の二次電圧は、一括接地（短絡）した二次側の電圧ではありません。実際の二次側の扱いは、PASの取扱説明書に従います。</p>
 </section>
-<section class="sheet" id="why"><h2>なぜそうなる？</h2>
+<section data-fold class="sheet" id="why"><h2 data-fh data-no-term-help>なぜそうなる？</h2>
 <p class="takeaway">VTは相と相の間につながっている。<b>VTの両端が同じ電圧なら、VTに電圧はかからない。</b>3相一括なら、VTの電位差を作らずに3相の対地絶縁をまとめて試験できます。</p>
 <details open><summary>内蔵VTは相と相の間：1台ならU−V間、2台ならV結線</summary><p>PASの内蔵VTは、SOG制御装置の制御電源用です。主要メーカーの取扱説明書では、<b>負荷側のU相−V相の間に1台</b>つながっています（6,600/105V・25VA の例）。2台をV結線にする場合は、VT1がU−V間、VT2がV−W間です。どちらも、つながっている2つの相の電圧の差がそのまま一次巻線にかかります。</p></details>
 <details><summary>3相一括：3本が同じ電圧なのでVTは0V</summary><p>U・V・Wを短絡して試験電圧をかけると、3本とも10,350Vで、VTの両端に差がありません。VTは励磁されず、試験されるのは3相とも「電路と大地の間」の絶縁だけになります。</p></details>
@@ -146,7 +146,7 @@
 <details><summary>VTの接地はどこ？「電線を接地」とは？</summary><p>VTの一次側には接地する点がありません（相と相の間につながるだけ）。接地するのは二次側で、V結線なら2台の二次をつないだ共通端子にD種接地をします（電気設備技術基準の解釈 第28条）。</p><p>図の「接地」は、試験のときに<b>電線</b>を大地につないだ状態です。停電作業では、検電・放電のあと短絡接地器具で3相の電線を短絡接地します（労働安全衛生規則 第339条）。これを外し忘れたまま1相に試験電圧をかけると、「他相を接地」と同じ形になります。</p></details>
 </section>
 
-<section class="sheet" id="sources"><h2>根拠資料</h2><ul>
+<section data-fold class="sheet" id="sources"><h2 data-fh data-no-term-help>根拠資料</h2><ul>
 <li><a href="https://jinden-tool.com/pas-in-vt-withstand-voltage/" target="_blank" rel="noopener">電気屋の気まぐれ忘備録「なぜ焼損するの？VT内蔵PASの絶縁耐力試験を１相毎にしてはいけない理由」</a> — 1相ずつでなく3相一括で試験すること（取扱説明書にも記載とのこと）、他相の高圧ケーブルの充電電流がVTを通って焼損する例。</li>
 <li><a href="https://www.swcc.co.jp/sfcc/products/pdf/SFCC_Catlog_S_web.pdf#page=19" target="_blank" rel="noopener">SFCC（SWCC）産業用電線・ケーブル カタログ 18〜19ページ</a> — 6,600V CVケーブル1心あたりの静電容量（このページのケーブル選択の値。<a href="ac-withstand-test-simulator.html">充電電流のページ</a>と同じ値）。</li>
 <li><a href="https://www.nkeco.co.jp/download/manual/PAS-07-B.pdf" target="_blank" rel="noopener">日本高圧電気「VT・LA内蔵形過電流ロック形高圧気中開閉器 取扱説明書（本文：取説-PAS-07-H）」</a> — 「VTは開閉器内部負荷側のU相と、V相に接続されていますので、ケーブル接続の耐電圧試験は三相一括で実施」、一相毎の試験はVTが焼損するおそれ、全ての制御線を外し端末部を一括接地、LA内蔵形は直流耐電圧試験を行わない。</li>
@@ -156,7 +156,7 @@
 <li>VTを2台（V結線）にした場合の結線、VTの励磁特性は、メーカーの一次資料で確認できていません。実機の台数・結線・定格は銘板と取扱説明書で確認してください。</li>
 </ul></section>
 
-<section class="sheet"><h2>つながる教材</h2><div class="related"><a href="withstand-connections.html">耐圧試験のつなぎ方・機器別</a><a href="vt-water-analogy.html">図で見る：ケーブルはよくてVTがだめな理由</a><a href="vt-withstand-3d.html">VT単体の耐圧試験を3Dで見る</a><a href="pas-vtla-3d.html">VT・LA内蔵PASを3Dで見る</a><a href="ac-withstand-test-simulator.html">充電電流を根拠で比べる</a><a href="pukapuka-diary.html#pas-vt-simulator-20261007">このシミュレーターを作った話（日誌）</a><a href="pukapuka-diary.html#withstand-ip1110-20261007">IP-1110で絶縁耐力試験（日誌）</a><a href="pukapuka-diary.html#pas-withstand-20260822">PAS交換工事と耐圧試験（日誌）</a><a href="ppe-withstand-guide.html">防具耐圧試験</a></div></section>
+<section data-fold class="sheet"><h2 data-fh data-no-term-help>つながる教材</h2><div class="related"><a href="withstand-connections.html">耐圧試験のつなぎ方・機器別</a><a href="vt-water-analogy.html">図で見る：ケーブルはよくてVTがだめな理由</a><a href="vt-withstand-3d.html">VT単体の耐圧試験を3Dで見る</a><a href="pas-vtla-3d.html">VT・LA内蔵PASを3Dで見る</a><a href="ac-withstand-test-simulator.html">充電電流を根拠で比べる</a><a href="pukapuka-diary.html#pas-vt-simulator-20261007">このシミュレーターを作った話（日誌）</a><a href="pukapuka-diary.html#withstand-ip1110-20261007">IP-1110で絶縁耐力試験（日誌）</a><a href="pukapuka-diary.html#pas-withstand-20260822">PAS交換工事と耐圧試験（日誌）</a><a href="ppe-withstand-guide.html">防具耐圧試験</a></div></section>
 </main><footer>うきわメモ / 2026年10月7日作成 / 図と計算は原理説明用で、実設備の試験結線図・実測値ではありません。</footer>
 <script>
 (()=>{
@@ -445,5 +445,6 @@ function drawPasB(k){const st={U:k[0],V:k[1],W:k[2]},PHS=['U','V','W'],hvs=PHS.f
 bind('pasBBtns',drawPasB);drawPasB('HHH');
 })();
 </script>
-<script src="menu-layout.js?v=20260930"></script>
+<script src="menu-layout.js?v=20261227o"></script>
+<script src="fold-guide.js?v=20261227o" onerror="document.documentElement.classList.remove('fold-js')"></script>
 </body></html>

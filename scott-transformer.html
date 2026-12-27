@@ -84,23 +84,23 @@ html[data-theme="dark"] .sc-tag{color:#0c172b}
 @media(max-width:860px){.sc-grid{grid-template-columns:minmax(0,1fr)}.learning-path ol{grid-template-columns:1fr 1fr}.reasons{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.sc-modes{grid-template-columns:repeat(2,minmax(0,1fr))}.sc-modes button{padding:8px 10px}.sc-modes button b{font-size:14px}.sc-scopes{grid-template-columns:minmax(0,1fr)}.sc-hint{display:block}.card{padding:16px 12px}.hero{padding-top:30px}}
 </style>
-<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227n"></script>
+<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227o"></script>
 <link rel="stylesheet" href="visual-learning.css?v=1">
-<meta name="description" content="非常用発電機の単相負荷に、なぜスコットトランスを使う？ 単相変圧器1台・2台・逆V結線・スコット・3台の5通りで発電機の逆相電流がどう変わるかを動かして比べるシミュレーター付き。発電機容量・JEM 1354の許容逆相電流・設備不平衡率・ダブルスローまで、文献つきで整理。"><style id="eye-fix">html[data-theme="sunset"] span.k{color:#0e5f78}</style><style id="no-zoom">body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"></head><body><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="generator-rescue-island.html">非常用発電機</a></nav><main class="in">
+<meta name="description" content="非常用発電機の単相負荷に、なぜスコットトランスを使う？ 単相変圧器1台・2台・逆V結線・スコット・3台の5通りで発電機の逆相電流がどう変わるかを動かして比べるシミュレーター付き。発電機容量・JEM 1354の許容逆相電流・設備不平衡率・ダブルスローまで、文献つきで整理。"><style id="eye-fix">html[data-theme="sunset"] span.k{color:#0e5f78}</style><style id="no-zoom">body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"><link rel="stylesheet" href="fold-guide.css?v=20261227o"><script>document.documentElement.classList.add('fold-js')</script></head><body><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="generator-rescue-island.html">非常用発電機</a></nav><main class="in">
 
 <section class="hero"><h1>非常用発電機とスコット</h1><p>停電してダブルスローが発電機側に倒れると、非常照明やコンセントなどの単相負荷は、すべて発電機1台にのります。<b>その単相負荷を、発電機の3つの相に平衡してのせるための変圧器</b>がスコットトランスです。「普通の変圧器じゃだめなの？」「逆V結線なら？」を、5通りのつなぎ方の<a href="#lab">シミュレーター</a>で確かめられます。</p></section>
 
 <div class="safe"><b>このページの前提：</b>理想変圧器・三相210Vの発電機で計算した学習用のモデルです。発電機の許容逆相電流、変圧器の仕様、負荷の振り分けは、設備の図面、発電機・変圧器の仕様書とメーカー資料、出力計算書を優先してください。</div>
 
-<nav class="card learning-path" aria-label="このページの順番"><b>この順番で読むと、「なぜスコット？」に答えられます。</b><ol><li><a href="#answer">ひとことで</a></li><li><a href="#lab">動かして比べる</a></li><li><a href="#normal">普通の変圧器じゃだめ？</a></li><li><a href="#inverse-v">逆V結線・単相2台は？</a></li><li><a href="#reasons">スコットを選ぶ7つの理由</a></li><li><a href="#names">M座・T座ってなに？</a></li><li><a href="#how">√3/2 のしくみ</a></li><li><a href="#double-throw">ダブルスローとの関係</a></li><li><a href="#field">現場で見るところ</a></li><li><a href="#refs">出典</a></li></ol></nav>
+<nav data-fold-nav class="card learning-path" aria-label="このページの順番"><b>この順番で読むと、「なぜスコット？」に答えられます。</b><ol><li><a href="#answer">ひとことで</a></li><li><a href="#lab">動かして比べる</a></li><li><a href="#normal">普通の変圧器じゃだめ？</a></li><li><a href="#inverse-v">逆V結線・単相2台は？</a></li><li><a href="#reasons">スコットを選ぶ7つの理由</a></li><li><a href="#names">M座・T座ってなに？</a></li><li><a href="#how">√3/2 のしくみ</a></li><li><a href="#double-throw">ダブルスローとの関係</a></li><li><a href="#field">現場で見るところ</a></li><li><a href="#refs">出典</a></li></ol></nav>
 
-<section class="card" id="answer"><span class="k">01 ひとことで</span><h2>単相負荷の「偏り」を、発電機に背負わせないため。</h2>
+<section data-fold data-fold-open class="card" id="answer"><span class="k">01 ひとことで</span><h2 data-fh data-no-term-help>単相負荷の「偏り」を、発電機に背負わせないため。</h2>
 <p class="plain-answer"><b>スコットトランスは、三相を、位相が90°ずれた2つの単相に変える変圧器です。</b><br>2つの単相（M座とT座）に同じくらいの負荷をかければ、発電機から見た三相の電流がそろいます。</p>
 <p>商用電源なら、少しくらい単相負荷が偏っていても巨大な系統が吸収してくれます。<b>発電機は容量が小さく、内部のインピーダンスも大きいので、偏りがそのまま発電機の負担になります。</b>偏ると、次の3つが起きます。</p>
 <ul><li><b>回転子が熱くなる</b>：電流の偏りから<b>逆相電流</b>が生まれ、回転子の表面や制動巻線に渦電流が流れます。</li><li><b>電圧が崩れる</b>：同じ発電機で動く消火ポンプや排煙機などの三相モーターが過熱し、トルクも落ちます。</li><li><b>発電機を大きくしないといけない</b>：出力計算で、偏りの分だけ必要な発電機容量が増えます。</li></ul>
 </section>
 
-<section class="card" id="lab"><span class="k">02 動かして比べる</span><h2>同じ単相負荷を、5通りのつなぎ方で。</h2>
+<section data-fold class="card" id="lab"><span class="k">02 動かして比べる</span><h2 data-fh data-no-term-help>同じ単相負荷を、5通りのつなぎ方で。</h2>
 <p>線の太さが電流の大きさ、流れる点の速さも電流に合わせて動きます。スコットで「半分ずつ」を押すと、3本の線の太さがそろいます。逆V結線では、ベクトル図で2本の電流が<b>同じ向きに重なる</b>ところを見てください。</p>
 <div class="sc-modes" role="group" aria-label="単相負荷のつなぎ方">
   <button type="button" id="sc-mode-single" data-mode="single" aria-pressed="true"><b>単相変圧器1台</b><span>2線の間に1台。つなぐ相を選べる</span></button>
@@ -153,7 +153,7 @@ html[data-theme="dark"] .sc-tag{color:#0c172b}
 </details>
 </section>
 
-<section class="card" id="normal"><span class="k">03 普通の変圧器じゃだめ？</span><h2>小さければ大丈夫。大きくなると発電機が困る。</h2>
+<section data-fold class="card" id="normal"><span class="k">03 普通の変圧器じゃだめ？</span><h2 data-fh data-no-term-help>小さければ大丈夫。大きくなると発電機が困る。</h2>
 <p>単相変圧器1台を発電機の2つの相（U–W）にだけつなぐと、単相負荷の電流はU相とW相だけに流れ、V相は遊びます。このとき、逆相電流の大きさはとてもシンプルな式になります。</p>
 <p class="formula">逆相電流 ÷ 定格電流 ＝ 単相負荷 ÷ 発電機容量</p>
 <p>100kVAの発電機に20kVAの単相負荷なら20%。JEM 1354 の規定値15%を超えます。10kVAなら10%で、計算のうえでは収まります。<b>「普通の変圧器でいい」かどうかは、単相負荷と発電機容量の比で決まります。</b></p>
@@ -163,7 +163,7 @@ html[data-theme="dark"] .sc-tag{color:#0c172b}
 <details><summary>逆相電流の式はどこから？</summary><p class="formula">I₂ = (I_U + a²·I_V + a·I_W) ÷ 3　　a = 1∠120°</p><p>2相間の単相負荷 S（線間電圧 V）では、線電流 I = S/V、逆相電流 I₂ = I/√3。定格電流 Iₙ = Sₙ/(√3V) なので、I₂/Iₙ = S/Sₙ になります。</p></details>
 </section>
 
-<section class="card" id="inverse-v"><span class="k">04 逆V結線・単相2台はどう？</span><h2>3本に流れても、偏りが減るとは限らない。</h2>
+<section data-fold class="card" id="inverse-v"><span class="k">04 逆V結線・単相2台はどう？</span><h2 data-fh data-no-term-help>3本に流れても、偏りが減るとは限らない。</h2>
 <h3>逆V結線：単相変圧器2台で、単相を1回路</h3>
 <p>三相のうち1つの相を「共通の相」にして、単相変圧器2台の一次を、共通の相と残りの2相の間に1台ずつ（共通相Uなら U–V と U–W）つなぎます。2台の二次は直列にして、1つの単相回路にします。巻数比が同じなら、二次の電圧は1台分の√3倍です。</p>
 <p>二次が直列なので、2台には<b>同じ電流</b>が流れます。一次側も同じで、共通相をUとすると、V相とW相には I が<b>同じ向き</b>に流れ、U相には2つがまとめて 2I で戻ってきます。これが「1 : 2 : 1」です。ダイヘンはこれを「不平衡同相電流」と呼んでいます。</p>
@@ -187,7 +187,7 @@ html[data-theme="dark"] .sc-tag{color:#0c172b}
 <p>発電機の販売・レンタル会社のコラムでは、<b>単相200Vから擬似的な三相200Vを作る</b>トランスを「逆Vトランス」と呼んでいます。単相しかない現場で三相モーターを一時的に動かすための応急用です。ここでいう逆V結線（三相から単相を取る受変電の変圧器）とは向きが逆なので、資料を読むときは入力と出力が三相・単相のどちらかを確かめてください。</p>
 </section>
 
-<section class="card" id="reasons"><span class="k">05 スコットを選ぶ理由</span><h2>逆相電流だけじゃない、7つの理由。</h2>
+<section data-fold class="card" id="reasons"><span class="k">05 スコットを選ぶ理由</span><h2 data-fh data-no-term-help>逆相電流だけじゃない、7つの理由。</h2>
 <ol class="reasons">
 <li><b>1. 発電機の逆相電流を出さない</b>M座とT座の負荷がそろえば、発電機から見た三相の電流は平衡し、逆相電流は0です。許容逆相電流の規定値はJEM 1354で15%（0.150 pu）で、これを超えると特別仕様の発電機になります。<span class="src">NEGA C 201</span></li>
 <li><b>2. 発電機を大きくしなくて済む</b>消防用の非常電源の発電機は、NEGA C 201の出力算定法で容量を決めます。単相負荷が各線間で偏ると、偏り（ΔP）から「線電流の増加係数 Sf」が大きくなり、定常負荷出力係数 RG1 が増えます。逆相電流で決まる RG4 も効きます。<b>同じ負荷でも、偏っているだけで必要な発電機容量が上がります。</b>発電機が大きくなれば、本体の価格、発電機室の広さ、燃料まで大きくなります。NEGA C 201 は RG4 が過大なときの対策に「負荷の平衡化」を挙げています。<span class="src">NEGA C 201／消防予第159号</span></li>
@@ -200,7 +200,7 @@ html[data-theme="dark"] .sc-tag{color:#0c172b}
 <p class="small muted"><b>確認できなかったこと：</b>「単相変圧器3台よりスコットのほうが安い・小さい」という、メーカーの価格や寸法の直接比較は見つかりませんでした。台数が少なく、T座の一次巻線が√3/2で済むので有利と考えられますが、実際は見積もりで確かめてください。</p>
 </section>
 
-<section class="card" id="how"><span class="k">06 しくみ</span><h2>T座の巻数は、M座の √3/2。</h2>
+<section data-fold class="card" id="how"><span class="k">06 しくみ</span><h2 data-fh data-no-term-help>T座の巻数は、M座の √3/2。</h2>
 <h3 id="names">M座・T座は何の略？</h3>
 <div class="table-wrap"><table class="sc-table sc-names"><thead><tr><th></th><th>M座</th><th>T座</th></tr></thead><tbody>
 <tr><th scope="row">略</th><td><b>M ＝ Main</b>（メイン）。日本語では「主座」とも</td><td><b>T ＝ Teaser</b>（ティーザー）</td></tr>
@@ -220,13 +220,13 @@ html[data-theme="dark"] .sc-tag{color:#0c172b}
 <details><summary>電験で問われるところ</summary><ul><li>T座の巻数（タップ位置）は主座の <b>√3/2（約0.866）</b></li><li>二次は大きさが等しく <b>90°ずれた</b>2つの単相（二相）</li><li>二次負荷が平衡していれば、一次側（三相）も平衡する</li><li>用途：交流電気鉄道のき電、電気炉、非常用発電機の単相負荷</li></ul></details>
 </section>
 
-<section class="card" id="double-throw"><span class="k">07 ダブルスローとの関係</span><h2>発電機側に倒れた瞬間から、この話になる。</h2>
+<section data-fold class="card" id="double-throw"><span class="k">07 ダブルスローとの関係</span><h2 data-fh data-no-term-help>発電機側に倒れた瞬間から、この話になる。</h2>
 <p>ダブルスロー（切替開閉器）は、非常用の負荷を商用と発電機のどちらにつなぐかを切り替えます。両方に同時につながらない構造（インターロック）になっています。よくある構成は2つです。</p>
 <ul><li><b>単相回路を切り替える</b>：非常用の単相負荷を2グループに分け、商用時は電灯変圧器から、停電時はダブルスローでM座とT座の二次から受けます。</li><li><b>三相側で切り替える</b>：三相の非常用母線をダブルスローで切り替え、その下のスコットから、商用時も発電時も単相負荷に送ります。</li></ul>
 <p>どちらの構成かは、現場の単線結線図で確かめてください。どちらでも、<b>商用の単相とスコットの二次、M座とT座の二次は、それぞれ別の電源</b>です。M座とT座の二次は位相が90°ずれているので、互いにつないではいけません。</p>
 </section>
 
-<section class="card" id="field"><span class="k">08 現場で見るところ</span><h2>点検と改修で気をつけること。</h2>
+<section data-fold class="card" id="field"><span class="k">08 現場で見るところ</span><h2 data-fh data-no-term-help>点検と改修で気をつけること。</h2>
 <ul>
 <li><b>二次の2回路を並列にしない。</b>M座とT座の出力をまとめて1回路にすると、変圧器の焼損につながります。</li>
 <li><b>1つの座で使えるのは定格容量の半分まで。</b>定格容量は「M座＋T座」で、両方が同じとして設計されています。</li>
@@ -237,7 +237,7 @@ html[data-theme="dark"] .sc-tag{color:#0c172b}
 <p>関連：<a href="generator-rescue-island.html">非常用発電機 試験・シーケンス</a>／<a href="single-line-lab.html">動く単線結線図</a>／<a href="ct-calculator.html">変圧器容量からCT選定（単相と三相の合成）</a>／<a href="ocr-tap-calculator.html#imax-method">単相Trが混ざるときのOCR（Imax方式）</a></p>
 </section>
 
-<section class="card" id="refs"><span class="k">出典</span><h2>このページで使った資料</h2>
+<section data-fold class="card" id="refs"><span class="k">出典</span><h2 data-fh data-no-term-help>このページで使った資料</h2>
 <p class="small muted">2026年10月18日に確認。</p>
 <ul class="refs">
 <li><a href="https://nega.or.jp/publication/pdf/negac201_hontai.pdf" target="_blank" rel="noopener">NEGA C 201:2026 自家発電設備の出力算定法（日本内燃力発電設備協会）</a><small>単相負荷の不平衡（ΔP・Sf）と RG1、許容逆相電流 RG4、KG4 は JEM 1354 の規定値 0.150。RG4 が過大なときの対策に負荷の平衡化。</small></li>
@@ -258,5 +258,6 @@ html[data-theme="dark"] .sc-tag{color:#0c172b}
 </ul>
 <p class="small muted">電圧の不平衡は「逆相電流 × 逆相リアクタンス」、モーターの温度上昇の増え方は「電圧不平衡率 u% のとき約 2u² %」（NEMA MG1の目安）で見積もっています。</p>
 </section>
-</main><footer class="footer"><div class="in">© 2026 うきわメモ｜教育用モデル。設計・改修は図面・仕様書・出力計算書・メーカー資料を優先。</div></footer><script src="scott-transformer.js?v=20261024"></script><script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227j"></script>
+</main><footer class="footer"><div class="in">© 2026 うきわメモ｜教育用モデル。設計・改修は図面・仕様書・出力計算書・メーカー資料を優先。</div></footer><script src="scott-transformer.js?v=20261024"></script><script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227o"></script>
+<script src="fold-guide.js?v=20261227o" onerror="document.documentElement.classList.remove('fold-js')"></script>
 </body></html>

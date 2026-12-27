@@ -89,3 +89,27 @@ test('充電電流：入力→結果→実測Cの順に並び、押すと結果�
 test('題名の上に、英語だけの飾りを置かない', () => {
   for (const f of pages) for (const m of read(f).matchAll(/<(?:span|div|p|small) class="(?:eyebrow|k|kicker|label)"[^>]*>([^<]*)</g)) assert.ok(!/^[A-Z][A-Z0-9 .&;'’×·/→-]{7,}$/.test(m[1].trim()), f + ' ' + m[1]);
 });
+
+// ── 長い読みもの：見出しを押した所だけ開く ──
+const FOLDED = ['ppe-withstand-guide', 'insulation-resistance-principle', 'pas-vt-withstand-simulator', 'scott-transformer', 'ukiwamemo_kyounonande_taiatsu_reactor_ic', 'ukiwamemo_kyounonande_shg_df3_ic_io', 'withstand-connections', 'relay-basics', 'ukiwamemo_kyounonande_b_ground_transformer', 'motor-starting-insulation', 'trigonometry', 'instrument-calibration-guide', 'three-phase-sqrt3', 'insulation-monitoring-test', 'cable-termination-guide', 'vcb-inspection-guide', 'pc-grounding-guide', 'earth-resistance-et5'];
+test('長いページは節をたたみ、JavaScriptが使えないときは全文が見える', () => {
+  const js = read('fold-guide.js'), css = read('fold-guide.css');
+  assert.match(js, /window\.UkiwaFold = \{ open: reveal \}/); assert.match(js, /beforeprint/); assert.match(js, /hashchange/);
+  assert.match(css, /html\.fold-js \[data-fold\]:not\(\[data-fold-open\]\)>:not\(\[data-fh\]\)\{display:none!important\}/);
+  for (const f of FOLDED) {
+    const s = read(f + '.html'), folds = (s.match(/<section data-fold\b/g) || []).length, heads = (s.match(/ data-fh\b/g) || []).length;
+    assert.ok(folds >= 6, `${f}: たたむ節 ${folds}`); assert.equal(heads, folds, f);
+    assert.equal((s.match(/ data-no-term-help data-no-term-help/g) || []).length, 0, f);
+    assert.match(s, /fold-guide\.js\?v=[\w]+" onerror="document\.documentElement\.classList\.remove\('fold-js'\)"/, `${f}: 読み込めないときは全文を出す`);
+    for (const [, id] of s.matchAll(/href="#([^"]+)"/g)) assert.ok(s.includes(`id="${id}"`), `${f}: #${id} がない`);
+  }
+});
+test('防具の耐圧試験：品目を選ぶと、電圧・電極・周期が開く', () => {
+  const s = read('ppe-withstand-guide.html');
+  for (const id of ['gloves', 'boots', 'helmet', 'wear', 'sheet', 'rod', 'detector']) assert.match(s, new RegExp(`<details class="ppeItem" id="item-${id}">`));
+  assert.equal((s.match(/10,000 V以上・1分<\/span><\/summary>/g) || []).length, 5);
+  assert.match(s, /使う電圧の2倍・5分<\/span>/); assert.match(s, /試験中は、水・電極・試験物の全部が高電圧です/);
+  assert.doesNotMatch(s, /特別高圧用を含む/); assert.doesNotMatch(s, /保護帽の規格による/);
+  for (const v of ['AC 1,500 V以上・1分', 'AC 6,000 V以上・1分', 'AC 10,000 V以上・1分']) assert.ok(s.includes(v), v);
+  assert.match(s, /告示第66号/); assert.match(s, /基発第990号/); assert.match(s, /資料確認 2026年9月20日・10月9日・12月27日/);
+});

@@ -33,7 +33,7 @@
     const main = document.querySelector('main'), h1 = document.querySelector('main h1, h1');
     const hero = h1 && (h1.closest('header.hero,section.hero,div.hero') || h1.closest('.intro,.heading,.modelhead,.ocr-entry'));
     const tool = /^(ct-calculator|cable-size-simulator|ocr-tap-calculator|relay-test-reference|relay-quickref|relay-wiring|relay-wiring-k2ov-k2uv|equipment-map|generator-rescue-island|sequence-basics|relay-test-flow|RX4744_.*|[\w-]+-3d)\.html$/.test(page);
-    if ((tool || document.body.classList.contains('finder')) && main) main.append(entry);
+    if ((tool || document.body.classList.contains('finder') || document.querySelector('[data-fold]')) && main) main.append(entry);
     else if (hero) { let at = hero; while (at.nextElementSibling?.matches('.safety,.safe,.warn,.notice,.danger,.caution')) at = at.nextElementSibling; at.after(entry); }
     else if (h1) { let at = h1; while (at.nextElementSibling?.matches('p')) at = at.nextElementSibling; at.after(entry); }
     else (main || document.body).prepend(entry);

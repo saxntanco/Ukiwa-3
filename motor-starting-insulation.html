@@ -18,30 +18,30 @@
 @media(max-width:760px){.rules{grid-template-columns:1fr}.start-tabs{grid-template-columns:1fr 1fr}.learning-path ol{grid-template-columns:1fr 1fr;font-size:14px}.hero{padding-top:30px}.sim-grid{grid-template-columns:1fr}.ir-inputs{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){#start-methods{padding:16px 10px}.sim-row button{font-size:13px;padding:6px 10px}}
 </style>
-<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227n"></script>
+<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227o"></script>
 <link rel="stylesheet" href="visual-learning.css?v=1">
-<meta name="description" content="直入れ・正逆・スターデルタ・リアクトル・コンドルファ・巻線形・インバーター。停止中につながっている「島」を数えて、絶縁抵抗測定で当てる点を決める。端子をタップして確かめるシミュレーター付き。"><style id="no-zoom">body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"></head><body><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="insulation-resistance-principle.html#motor-measurement">絶縁抵抗の原理</a></nav><main class="in">
+<meta name="description" content="直入れ・正逆・スターデルタ・リアクトル・コンドルファ・巻線形・インバーター。停止中につながっている「島」を数えて、絶縁抵抗測定で当てる点を決める。端子をタップして確かめるシミュレーター付き。"><style id="no-zoom">body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"><link rel="stylesheet" href="fold-guide.css?v=20261227o"><script>document.documentElement.classList.add('fold-js')</script></head><body><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="insulation-resistance-principle.html#motor-measurement">絶縁抵抗の原理</a></nav><main class="in">
 <section class="hero"><h1>始動方式別 絶縁抵抗は何本当てる？</h1><p>マグネットの二次側、何本当てればいい？ 直入れなら1本、スターデルタなら3本……と覚える前に。<b>停止して接触器が全部開いたとき、直流でつながっている「島」がいくつあるか</b>を数えれば、どの始動方式でも当てる点が決まります。<a href="#start-methods">シミュレーター</a>で、端子をタップして確かめられます。</p></section>
 <div class="safe"><b>安全上の前提：</b>絶縁抵抗測定は、無電圧・切離し・誤投入防止・残留電荷の放電確認が前提です。このページは回路のつながりから測定範囲を考える教材で、試験結線図や操作手順ではありません。試験電圧・測定箇所・判定は、設備の図面、メーカーの取扱説明書、保安規程・社内手順、責任者の作業計画を優先してください。</div>
-<nav class="card learning-path" aria-label="このページの順番"><b>この順番で読むと、現場の「何本？」に答えられます。</b><ol><li><a href="#islands">島の数え方</a></li><li><a href="#one-point">1本で済むとき</a></li><li><a href="#start-methods">メガーを当ててみる</a></li><li><a href="#quick-table">早見表</a></li><li><a href="#judge">判定と合成</a></li><li><a href="#field-steps">現場での確かめ方</a></li><li><a href="#refs">図で学べるサイト</a></li></ol></nav>
+<nav data-fold-nav class="card learning-path" aria-label="このページの順番"><b>この順番で読むと、現場の「何本？」に答えられます。</b><ol><li><a href="#islands">島の数え方</a></li><li><a href="#one-point">1本で済むとき</a></li><li><a href="#start-methods">メガーを当ててみる</a></li><li><a href="#quick-table">早見表</a></li><li><a href="#judge">判定と合成</a></li><li><a href="#field-steps">現場での確かめ方</a></li><li><a href="#refs">図で学べるサイト</a></li></ol></nav>
 
-<section class="card" id="islands"><span class="k">01 考え方</span><h2>数えるのは、マグネットの数ではなく「島」。</h2><p class="plain-answer"><b>対地の絶縁抵抗なら、島1つにつき1点。</b><br>LINE側を当てた点と、直流でつながっている範囲だけに試験電圧が届きます。</p>
+<section data-fold data-fold-open class="card" id="islands"><span class="k">01 考え方</span><h2 data-fh data-no-term-help>数えるのは、マグネットの数ではなく「島」。</h2><p class="plain-answer"><b>対地の絶縁抵抗なら、島1つにつき1点。</b><br>LINE側を当てた点と、直流でつながっている範囲だけに試験電圧が届きます。</p>
 <div class="rules"><div class="rule"><span class="ico" aria-hidden="true">✂</span><b>開いた接点は島を分ける</b>接触器・ブレーカー・スイッチが開いていれば、その両側は別の島。</div><div class="rule"><span class="ico" aria-hidden="true">🔗</span><b>巻線や抵抗は島をつなぐ</b>モーター巻線、サーマルのヒーター、リアクトル、単巻変圧器、始動抵抗は、直流では数Ω程度の導体。MΩを測るメガーから見れば導線と同じです。</div><div class="rule"><span class="ico" aria-hidden="true">〰</span><b>ケーブルだけの区間は、相ごとに別の島</b>ブレーカー二次〜MC一次のように負荷がつながっていない区間は、3本がばらばら。「1本でいい」のは、モーターで3相がつながった先だけです。</div><div class="rule"><span class="ico" aria-hidden="true">⛔</span><b>電子機器は数えずに切り離す</b>インバーター、ソフトスタータ、サーミスタ等の検出回路は島として扱わず、取説の指定で区分します。</div></div>
 <details><summary>交流をかけて XL＝2πfL で測ることはできない？</summary><p>邪魔になるのはXLよりも<b>静電容量</b>です。巻線のXLは50Hzでもせいぜい数Ω〜数十Ω程度で、MΩの世界から見れば巻線はほぼ素通りです。困るのは巻線と鉄心・外箱の間の静電容量で、交流では Xc＝1/(2πfC) を通る電流が流れ続けます。計器はそれを「絶縁を漏れた電流」と区別できず、絶縁抵抗が実際より低く見えてしまいます。</p><p>直流なら、容量を充電する電流は時間とともに減り、残るのは主に絶縁を漏れる電流です。絶縁抵抗計が直流を使うのはこのためです。なお、通電中に交流の漏れ電流から抵抗分（Ior）だけを取り出す方法は、<a href="insulation-monitoring-test.html">集合形絶縁監視の教材</a>で扱っています。</p></details>
 <details><summary>操作回路が一次側から取られているときは？</summary><p>MCのコイルや表示灯・リレーの電源を、ブレーカー二次（MC一次）の2相から取っている盤では、操作回路を通って相どうしがつながることがあります。押しボタンや補助接点が開いていればつながりません。表示灯・タイマー・電子式リレーなどに試験電圧がかかることもあるので、操作回路のヒューズ・切り離しの扱いは図面と社内手順で決めます。シミュレーターでは操作回路を省略しています。</p></details></section>
 
-<section class="card" id="one-point"><span class="k">02 1本で済むとき</span><h2>マグネット1個とサーマル。<br>その先がモーターなら、二次側は1点。</h2><p>サーマルが付いていれば、負荷は三相モーターの可能性が高い。モーターの中で3相がY結線かΔ結線でつながっていれば、<b>1相に当てるだけで、巻線を通って三相分に試験電圧が届きます。</b>この推定は現場の手がかりとして有効です。</p><p>ただしサーマル自身は3相をつないでいません（各相が別々に通るだけ）。つながる理由は、その先の巻線の結線です。だから次の3つがそろって初めて「1点でよい」と言えます。</p><ol class="steps"><li><b>負荷が固定結線のモーター</b>：3本口出し、または端子箱の短絡片でY/Δに固定されている。</li><li><b>途中に開いた接点・断線がない</b>：手元スイッチ、断線、外した配線がない。</li><li><b>別の負荷が混ざっていない</b>：ヒーター、電子機器、別回路のブレーキなどが同じ二次側にない。</li></ol>
+<section data-fold class="card" id="one-point"><span class="k">02 1本で済むとき</span><h2 data-fh data-no-term-help>マグネット1個とサーマル。<br>その先がモーターなら、二次側は1点。</h2><p>サーマルが付いていれば、負荷は三相モーターの可能性が高い。モーターの中で3相がY結線かΔ結線でつながっていれば、<b>1相に当てるだけで、巻線を通って三相分に試験電圧が届きます。</b>この推定は現場の手がかりとして有効です。</p><p>ただしサーマル自身は3相をつないでいません（各相が別々に通るだけ）。つながる理由は、その先の巻線の結線です。だから次の3つがそろって初めて「1点でよい」と言えます。</p><ol class="steps"><li><b>負荷が固定結線のモーター</b>：3本口出し、または端子箱の短絡片でY/Δに固定されている。</li><li><b>途中に開いた接点・断線がない</b>：手元スイッチ、断線、外した配線がない。</li><li><b>別の負荷が混ざっていない</b>：ヒーター、電子機器、別回路のブレーキなどが同じ二次側にない。</li></ol>
 <p class="plain-answer"><b>確かめ方：テスターでU–V・V–W・W–Uの導通を見る。</b><br>無電圧を確認したあと、3組とも巻線抵抗程度（数Ω前後）で導通していれば、3相は1つの島です。どこかが開放なら、島が割れています。</p>
 <div class="fig-wrap" id="one-figure"></div>
 <p class="note">Y結線で1つの巻線が断線すると、その端子だけが孤立した島になります。Δ結線なら1つの巻線が断線しても、残り2つの巻線で3端子はつながったままです（断線自体は別の不良として扱います）。なお、ここで言う1点は<b>マグネットの二次側から先</b>の話。ブレーカー二次〜マグネット一次の配線は、相ごとに別の島です。</p></section>
 
-<section class="card" id="start-methods"><span class="k">03 メガーを当ててみる</span><h2>端子をタップして、届く範囲を確かめる。</h2><ol class="how"><li>始動方式を選ぶ。</li><li>図の<b>白い丸（当てる点）</b>をタップ。LINE側を当てたときに届く範囲が光り、測れた島に✓が付きます。</li><li>接点の開閉、U相巻線の断線、短絡線を切り替えると、島のつながりが変わります。</li><li><b>練習モード</b>では島の色が隠れます。全部の島に届く最少の点を探してください。</li></ol>
+<section data-fold class="card" id="start-methods"><span class="k">03 メガーを当ててみる</span><h2 data-fh data-no-term-help>端子をタップして、届く範囲を確かめる。</h2><ol class="how"><li>始動方式を選ぶ。</li><li>図の<b>白い丸（当てる点）</b>をタップ。LINE側を当てたときに届く範囲が光り、測れた島に✓が付きます。</li><li>接点の開閉、U相巻線の断線、短絡線を切り替えると、島のつながりが変わります。</li><li><b>練習モード</b>では島の色が隠れます。全部の島に届く最少の点を探してください。</li></ol>
 <nav class="start-tabs" id="start-tabs" aria-label="始動方式を選ぶ"></nav>
 <div id="sim"><div id="sim-controls"></div><div class="sim-grid"><div class="sim-fig" id="start-figure"></div><div><div id="sim-status" class="sim-status" aria-live="polite"></div><details class="sim-probe-list"><summary>当てる点をボタンで選ぶ</summary><div id="sim-probes" class="sim-probes"></div></details></div></div></div>
 <p class="note">図は停止中の主回路を、つながりが分かるように単純化した概念図です（操作回路・接地線・EARTH側の帰路は省略）。R・S・TやX・Y・Zの記号だけが付いた端は、同じ記号の線につながっています。色と、線の上の丸い記号（A・B…）で島を区別しています。</p>
 <div id="start-answer"></div></section>
 
-<section class="card" id="quick-table"><span class="k">04 早見表</span><h2>方式ごとの島の数。</h2><p>停止中・全接触器が開いた状態での、島ごとに1点ずつ当てる場合の数です。</p><div class="table-wrap"><table class="quick-table"><thead><tr><th>始動方式・回路</th><th>マグネット二次側から先</th><th>一次側（ブレーカー二次〜接触器一次）</th><th>見落としやすいところ</th></tr></thead><tbody>
+<section data-fold class="card" id="quick-table"><span class="k">04 早見表</span><h2 data-fh data-no-term-help>方式ごとの島の数。</h2><p>停止中・全接触器が開いた状態での、島ごとに1点ずつ当てる場合の数です。</p><div class="table-wrap"><table class="quick-table"><thead><tr><th>始動方式・回路</th><th>マグネット二次側から先</th><th>一次側（ブレーカー二次〜接触器一次）</th><th>見落としやすいところ</th></tr></thead><tbody>
 <tr><td><a href="#start-methods" data-open="dol">直入れ（MC＋THR）</a></td><td class="num">1</td><td class="num">3（相ごと）</td><td>一次側を1本で済ませる。途中の断線・手元スイッチ</td></tr>
 <tr><td><a href="#start-methods" data-open="rev">正逆（MCF・MCR）</a></td><td class="num">1</td><td class="num">3</td><td>MCの数で数えない。負荷が2台なら別</td></tr>
 <tr><td><a href="#start-methods" data-open="yd3">スターデルタ 3コンタクタ</a></td><td class="num">3＋スター点の渡り線</td><td class="num">3</td><td>V・W巻線の測り残し。MCSの渡り線は届かない</td></tr>
@@ -56,7 +56,7 @@
 <tr><td>ブレーキ・ヒーター・温度検出</td><td class="num">主回路とは別</td><td class="num">—</td><td>サーミスタ等は印加不可の場合あり。取説で確認</td></tr>
 </tbody></table></div><p class="note">短絡線で同じ区間の3線をまとめれば、その区間は1回で測れます（作業計画で認められていれば。<a href="#field-steps">注意点</a>）。メーカーが測定箇所を指定している場合はその指定を優先します。</p></section>
 
-<section class="card" id="judge"><span class="k">05 判定と合成</span><h2>島ごとの値は、合成して考える。</h2><p>低圧の電路の絶縁抵抗は、電気設備技術基準（省令）第58条で、<b>開閉器又は過電流遮断器で区切ることのできる電路ごとに</b>、使用電圧の区分に応じた値以上と定められています。ブレーカーで区切った1回路が、1つの単位です。</p>
+<section data-fold class="card" id="judge"><span class="k">05 判定と合成</span><h2 data-fh data-no-term-help>島ごとの値は、合成して考える。</h2><p>低圧の電路の絶縁抵抗は、電気設備技術基準（省令）第58条で、<b>開閉器又は過電流遮断器で区切ることのできる電路ごとに</b>、使用電圧の区分に応じた値以上と定められています。ブレーカーで区切った1回路が、1つの単位です。</p>
 <div class="table-wrap"><table class="quick-table law-table"><thead><tr><th>電路の使用電圧の区分</th><th>絶縁抵抗値</th><th>例</th></tr></thead><tbody><tr><td>300V以下・対地電圧150V以下</td><td class="num">0.1MΩ以上</td><td>単相3線式100/200V</td></tr><tr><td>300V以下・その他</td><td class="num">0.2MΩ以上</td><td>三相3線式200V（対地電圧200V）</td></tr><tr><td>300V超</td><td class="num">0.4MΩ以上</td><td>400V級</td></tr></tbody></table></div>
 <p class="note">絶縁抵抗の測定が困難な場合は、使用電圧が加わった状態での漏えい電流が1mA以下であること（電気設備技術基準の解釈 第14条）。</p>
 <p class="plain-answer"><b>1つの回路を島に分けて測っても、運転中はそれらが1つの電路としてつながります。</b><br>回路全体の対地絶縁抵抗に相当するのは、島ごとの値の<b>並列合成</b>です。0.5MΩの島が3つなら、どれも0.2MΩを上回っているのに、合成は約0.17MΩ。</p>
@@ -65,7 +65,7 @@
 <details><summary>線間（電線相互間）は？</summary><p>第58条の値は電線相互間にも適用されます。ただしモーターをつないだままでは、線間に当てても巻線の導通を測るだけで、線間の絶縁は評価できません。スターデルタで全接触器が開いた6本口出しなら、U–V間で巻線どうしの絶縁は見られます。線間をどの時点・どの状態で確認するかは、保安規程・点検要領で決めます。</p></details>
 <details><summary>このページの判定の扱い</summary><p>「合成して考える」は、運転中のつながりからの原理の整理です。判定方法と記録のしかたは、保安規程・社内基準を優先してください。条文の最新版は<a href="https://laws.e-gov.go.jp/law/409M50000400052" target="_blank" rel="noopener">e-Gov法令検索</a>で確認してください。</p></details></section>
 
-<section class="card" id="field-steps"><span class="k">06 現場で</span><h2>迷ったら、この順番で島を確定する。</h2><ol class="steps">
+<section data-fold class="card" id="field-steps"><span class="k">06 現場で</span><h2 data-fh data-no-term-help>迷ったら、この順番で島を確定する。</h2><ol class="steps">
 <li><b>図面と銘板で方式を確認する</b>：主回路図の接触器の数と位置、MCΔのつなぎ方、モーターの口出し線（3本か6本か）、端子箱の短絡片、巻線形かどうか、操作回路をどこから取っているか。</li>
 <li><b>無電圧にして、誤投入を防ぐ</b>：上流のブレーカーを開放し、検電。2コンタクタのY–Δは、マグネットが止まっていても巻線が充電されている場合があります。</li>
 <li><b>テスターで導通を見て、島を数える</b>：二次側はU–V・V–W・W–U（6本口出しならX・Y・Zも）。一次側はモーターがつながっていないので、相ごとに別の島です。</li>
@@ -77,7 +77,7 @@
 <details><summary>EARTH側をつないだのに、モーターの外箱が測れていないことがある？</summary><p>EARTH側を盤の接地端子につないだ場合、モーター外箱はモーターの接地線を通して初めて大地側になります。接地線が外れていると、巻線と外箱の間の絶縁が測定に入らず、高い値が出ることがあります。接地線の接続も一緒に確認します。</p></details>
 <details><summary>進相コンデンサが負荷側にあるときは？</summary><p>コンデンサが島に入っていると、充電に時間がかかって値が落ち着くのが遅く、測定後の残留電荷も大きくなります。コンデンサ用の接触器の位置と放電を確認し、必要なら切り離して区分します。</p></details></section>
 
-<section class="card" id="refs"><span class="k">07 図で学べるサイト</span><h2>始動方式そのものを、図で確かめる。</h2><p>このページの図は「島」を見るために簡略化しています。始動方式の主回路や動作の流れは、次の資料の図が参考になります。</p><ul class="refs">
+<section data-fold class="card" id="refs"><span class="k">07 図で学べるサイト</span><h2 data-fh data-no-term-help>始動方式そのものを、図で確かめる。</h2><p>このページの図は「島」を見るために簡略化しています。始動方式の主回路や動作の流れは、次の資料の図が参考になります。</p><ul class="refs">
 <li><a href="https://f-net.fujielectric.co.jp/Catalog/FCS_appli/EMS_Method%20Selection/%E9%9B%BB%E5%8B%95%E6%A9%9F%E3%81%AE%E5%A7%8B%E5%8B%95%E6%96%B9%E6%B3%95.pdf" target="_blank" rel="noopener">富士電機「電動機の始動方法」（PDF）</a><small>メーカー資料。直入れ、スターデルタ（3電磁接触器式・2電磁接触器式）、リアクトル、補償器、コンドルファ、二次抵抗、ソフトスタータ、インバーターの主回路と動作フロー。一番まとまっています。</small></li>
 <li><a href="https://www.mitsubishielectric.co.jp/fa/products/lvd/lvsw/ex/select/scale/index.html" target="_blank" rel="noopener">三菱電機「選定スケール」</a><small>じか入れとスターデルタ（3接触器方式）の結線図。MCM・MCS・MCDの選定表付き。</small></li>
 <li><a href="https://denki.forepon.com/denken3/machine/how-to-start-motor/" target="_blank" rel="noopener">でんき技術者の知識「三相誘導電動機の始動方法７選」</a><small>オープン／クローズドトランジションのY–Δ、リアクトル、コンドルファ、インバーター、二次抵抗を図で比較。</small></li>
@@ -87,5 +87,6 @@
 <li><a href="https://laws.e-gov.go.jp/law/409M50000400052" target="_blank" rel="noopener">e-Gov法令検索「電気設備に関する技術基準を定める省令」</a><small>第58条（低圧の電路の絶縁性能）。</small></li>
 <li><a href="https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/dengikaisetsu.pdf" target="_blank" rel="noopener">経済産業省「電気設備の技術基準の解説」（PDF）</a><small>省令の各条の解説。</small></li></ul>
 <details><summary>根拠と適用範囲</summary><p><b>資料で確認した事項：</b>各始動方式の接触器構成と動作の概要、2電磁接触器式のスターデルタは停止中も巻線に電圧がかかるため推奨しにくいこと、コンドルファは中性点を開いてリアクトル状態を経て全電圧へ移ること（富士電機「電動機の始動方法」）。3接触器方式のMCM・MCS・MCDの名称（三菱電機「選定スケール」）。</p><p><b>法令：</b>低圧電路の絶縁抵抗値（省令第58条）と、測定が困難な場合の漏えい電流（解釈第14条）。条文の最新版はe-Govで確認してください。</p><p><b>回路の原理から整理した事項：</b>「島」の数え方、シミュレーターが計算する方式別の島の数、島ごとの値を合成して考えること。実際の盤では接触器の位置、渡り線、操作回路、追加の回路で島が変わるため、図面と導通確認で確定してください。全方式を一律に「1本／3本」と定めたメーカー資料ではありません。</p><p>資料確認：2026年10月9日。関連：<a href="insulation-resistance-principle.html#motor-measurement">絶縁抵抗の原理：マグネットの負荷側</a>／<a href="insulation-resistance-principle.html#scope-inverter">インバーターがあるとき</a>／<a href="motor-protection-relays.html">1E・2E・3Eのモータ保護</a>／<a href="sequence-basics.html">リレーシーケンス</a></p></details></section>
-</main><footer class="footer"><div class="in">© 2026 うきわメモ｜教育用モデル。実測は図面・取説・社内手順・安全措置を優先。</div></footer><script src="motor-starting-insulation.js?v=20261009b"></script><script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227j"></script>
+</main><footer class="footer"><div class="in">© 2026 うきわメモ｜教育用モデル。実測は図面・取説・社内手順・安全措置を優先。</div></footer><script src="motor-starting-insulation.js?v=20261009b"></script><script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227o"></script>
+<script src="fold-guide.js?v=20261227o" onerror="document.documentElement.classList.remove('fold-js')"></script>
 </body></html>

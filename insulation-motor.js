@@ -4,7 +4,7 @@ const cases={joined:{title:'固定Y結線の例：巻線を通じて3相がつ�
 function render(key){const c=cases[key];let s=`<svg viewBox="0 0 620 340" role="img" aria-label="${c.title}。LINEは上段へ、EARTHは外箱へ。"><text x="24" y="32">開いた接触器の負荷側を抜き出した概念図</text>`;
 for(let i=0;i<3;i++){const y=90+i*70,on=i===0||key==='joined',color=on?'#087baf':'#72818d',dash=on?'':'stroke-dasharray="6 5"';s+=`<text x="30" y="${y-12}">${key==='cable'?['芯1','芯2','芯3'][i]:['U1','V1','W1'][i]}</text><path d="M35 ${y} H200 ${key==='cable'?'H390':'l12 -12 18 24 18 -24 18 24 18 -24 18 24 12 -12 H450'}" fill="none" stroke="${color}" stroke-width="5" ${dash}/><text x="${key==='cable'?410:468}" y="${y+6}">${on?'届く':'届かない'}</text>`;if(key==='separate')s+=`<text x="400" y="${y-12}">${['U2','V2','W2'][i]}</text>`;}
 if(key==='joined')s+='<path d="M450 90 V230" stroke="#087baf" stroke-width="5"/><text x="358" y="265">固定のスター点</text>';
-s+='<text x="24" y="65" style="font-weight:bold">LINE →</text><path d="M25 292 H580" stroke="#65815c" stroke-width="3"/><text x="25" y="322">EARTH → 接地された外箱（導体とは絶縁）</text></svg>';
+s+='<text x="72" y="78" style="font-weight:bold">← LINE</text><path d="M25 292 H580" stroke="#65815c" stroke-width="3"/><text x="25" y="322">EARTH → 接地された外箱（導体とは絶縁）</text></svg>';
 host.innerHTML=s;answer.innerHTML='<h3>'+c.title+'</h3><p>'+c.body+'</p>';document.querySelectorAll('[data-motor-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.motorCase===key)));}
 document.querySelectorAll('[data-motor-case]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.motorCase)));render('joined');
 })();

@@ -122,9 +122,9 @@ footer{padding:16px 0 50px;color:var(--island-fg-5f7887-100,#5f7887);font-size:.
 <style id="ukiwa-readable-theme">
 :root{color-scheme:light}html,body{background:var(--island-bg-eaf3f7-100,#eaf3f7)!important;color:var(--island-fg-173749-100,#173749)!important}body{background-image:none!important}input,select,textarea{color:var(--island-fg-173749-100,#173749)!important;background-color:var(--island-bg-ffffff-100,#fff)!important;border-color:var(--island-line-a9c2d0-100,#a9c2d0)!important}input::placeholder,textarea::placeholder{color:var(--island-fg-617888-100,#617888)!important}a{color:var(--island-fg-096e92-100,#096e92)}body:before,body:after{background-image:none!important}pre,code{color:var(--island-fg-23475b-100,#23475b)}::selection{background:var(--island-bg-bce3ed-100,#bce3ed);color:var(--island-fg-12374b-100,#12374b)}
 </style>
-<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227n"></script>
+<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227o"></script>
 <link rel="stylesheet" href="visual-learning.css?v=1">
-<meta name="description" content="Ic・IoとVo・Io、非接地とPC接地の違いを原理から読む。"><link rel="stylesheet" href="site-bar.css?v=20261227n"></head>
+<meta name="description" content="Ic・IoとVo・Io、非接地とPC接地の違いを原理から読む。"><link rel="stylesheet" href="site-bar.css?v=20261227n"><link rel="stylesheet" href="fold-guide.css?v=20261227o"><script>document.documentElement.classList.add('fold-js')</script></head>
 <body><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="why-today.html">今日の「なんで？」</a></nav>
 <header class="hero">
   <div class="wrap">
@@ -137,7 +137,7 @@ footer{padding:16px 0 50px;color:var(--island-fg-5f7887-100,#5f7887);font-size:.
       </div>
     </div>
     <div class="notice"><strong>安全上の前提：</strong>この記事は原理理解と試験計画用の整理です。実設備への試験結線・操作に先立ち、現場責任者、社内手順書・操作票、系統図、停電・無電圧確認・放電・所定の接地・誤投入防止、試験回路の切離し、補助電源の回り込み防止、トリップ／警報回路の扱い、実機形式に一致するメーカー結線図、使用試験器の取扱説明書を照合してください。<br><strong>今回の原資料照合では試験条件の資料間不一致が残りました。</strong>下の表をそのまま実行手順や合否判定に使わず、<a href="#sourceConflicts">未解決の条件</a>についてメーカーの訂正資料・回答を確認してください。</div>
-    <nav class="toc" aria-label="記事内メニュー">
+    <nav data-fold-nav class="toc" aria-label="記事内メニュー">
       <a href="#summary">30秒まとめ</a><a href="#whyic">なぜIc？</a><a href="#pc">非接地とPC接地</a><a href="#methods">2つの試験方法</a><a href="#tests">試験・管理値</a><a href="#phase">位相試験</a><a href="#field">現場メモ</a>
     </nav>
   </div>
@@ -153,8 +153,8 @@ footer{padding:16px 0 50px;color:var(--island-fg-5f7887-100,#5f7887);font-size:.
   </tbody></table></div>
   <p class="small">根拠は<a href="#sources">末尾のメーカー原資料</a>。管理値表の数値を掲載することと、実機に適用できる試験条件が確定したことは別です。</p>
 </section>
-<section id="summary">
-  <h2><span class="num">1</span>30秒でつかむ結論</h2>
+<section data-fold data-fold-open id="summary">
+  <h2 data-fh data-no-term-help><span class="num">1</span>30秒でつかむ結論</h2>
   <p class="lead">SHG-DF3は、一般的なVo-Io方式ではなく、<strong>Ic（零相基準入力・抑制電流）とIo（零相電流）で判断する「電流抑制方式」DGR</strong>。</p>
   <div class="quick">
     <div><b>Io</b>地絡を検出する主役。主ZCTから入る。</div>
@@ -165,8 +165,8 @@ footer{padding:16px 0 50px;color:var(--island-fg-5f7887-100,#5f7887);font-size:.
   <p class="small">記号の区別：Iは電流 Electric current [A]、Vは電圧 Voltage [V] の慣用記号。このページのIcはメーカー表記の<strong>抑制電流</strong> [mA]で、耐圧ページのIc（Charging current：充電電流）とは用途が違います。cの正式な英語展開はメーカー資料に記載なし。Io・Voのoは原資料の零相の識別表記です。Io整定値は主ZCTの検出・試験電流側で扱い、継電器の二次入力端子電流や、対称座標法で定義するI₀をそのまま代入しません。</p>
 </section>
 
-<section id="whyic">
-  <h2><span class="num">2</span>なんで、わざわざIcを作るの？</h2>
+<section data-fold id="whyic">
+  <h2 data-fh data-no-term-help><span class="num">2</span>なんで、わざわざIcを作るの？</h2>
   <p>一般的なDGRはVo（零相電圧）とIo（零相電流）の関係で方向を判定する。一方SHG-DF3は、<strong>Voの大きさそのものを保護動作の必須条件にせず</strong>、Ioを高感度に拾いつつ、外部地絡側の不要動作をIcで抑制する考え方を採っている。</p>
   <div class="compare">
     <div class="panel">
@@ -209,8 +209,8 @@ footer{padding:16px 0 50px;color:var(--island-fg-5f7887-100,#5f7887);font-size:.
   </div>
 </section>
 
-<section id="pc">
-  <h2><span class="num">3</span>「非接地」と「PC接地」は何が違う？</h2>
+<section data-fold id="pc">
+  <h2 data-fh data-no-term-help><span class="num">3</span>「非接地」と「PC接地」は何が違う？</h2>
   <div class="pc-word"><div class="pc">PC</div><div><strong>Petersen Coil（ペテルゼンコイル）</strong><br><span class="small">日本語では消弧リアクトル。中性点－大地間にリアクトルを入れ、対地容量による地絡電流を補償する方式で使う。</span></div></div>
 
   <div class="compare">
@@ -230,8 +230,8 @@ footer{padding:16px 0 50px;color:var(--island-fg-5f7887-100,#5f7887);font-size:.
   <div class="callout warn"><strong>混同注意：</strong>KAF2D-3はPC接地用のコイルではない。KAF2D-3は<strong>Icを作るための零相基準入力装置（接地用コンデンサ）</strong>。PC接地のPetersen Coilは上位系統側の<strong>リアクトル</strong>。</div>
 </section>
 
-<section id="methods">
-  <h2><span class="num">4</span>SHG-DF3は「Ic-Io試験」と「Vo-Io試験」の両方ができる</h2>
+<section data-fold id="methods">
+  <h2 data-fh data-no-term-help><span class="num">4</span>SHG-DF3は「Ic-Io試験」と「Vo-Io試験」の両方ができる</h2>
   <p>SHG-DF3本体の保護原理は<strong>Ic-Ioの電流抑制方式</strong>。ただしメーカーは、定期点検用として<strong>Ic-Io試験器編</strong>と<strong>Vo-Io試験器編</strong>の両方を用意している。</p>
 
   <h3>① Ic-Io試験：指定ZCT経路で2つの電流を模擬する</h3>
@@ -243,8 +243,8 @@ footer{padding:16px 0 50px;color:var(--island-fg-5f7887-100,#5f7887);font-size:.
   <div class="callout good">だから「Vo-Ioで試験できる＝SHG-DF3がVo-Io方式」という意味ではない。<strong>本体はあくまでIc-Io方式。</strong></div>
 </section>
 
-<section id="tests">
-  <h2><span class="num">5</span>各試験方法とメーカー管理値</h2>
+<section data-fold id="tests">
+  <h2 data-fh data-no-term-help><span class="num">5</span>各試験方法とメーカー管理値</h2>
   <p class="small">以下の数値は泰和電気「SHG-DF3試験管理値」1頁を整理したものです。<a href="#sourceConflicts">資料間不一致</a>がある条件は試験適用未確定としています。社内管理値・継電器単体動作時間・遮断器までの連動時間を混ぜずに別管理します。</p>
 
   <div class="table-wrap">
@@ -270,8 +270,8 @@ footer{padding:16px 0 50px;color:var(--island-fg-5f7887-100,#5f7887);font-size:.
   <div class="callout warn"><strong>265Vと350Vも混ぜない：</strong><br><strong>265V/50Hz</strong>はVo方式でIc抑制感度を見る基準。<strong>350V/50Hz</strong>はVo基準の位相特性試験で使う代表的な入力。</div>
 </section>
 
-<section id="phase">
-  <h2><span class="num">6</span>位相特性試験：非接地とPC接地で管理値が変わる</h2>
+<section data-fold id="phase">
+  <h2 data-fh data-no-term-help><span class="num">6</span>位相特性試験：非接地とPC接地で管理値が変わる</h2>
   <p>ここは特に混同しやすい。<strong>「何を基準にIoを移相しているか」</strong>と、<strong>「系統が非接地かPC接地か」</strong>の2点を最初に確認する。</p>
 
   <h3>Ic基準の位相特性</h3>
@@ -297,8 +297,8 @@ footer{padding:16px 0 50px;color:var(--island-fg-5f7887-100,#5f7887);font-size:.
   <div class="callout red"><strong>最重要：</strong>Ic基準の角度とVo基準の角度を横流ししない。さらに非接地用とPC接地用も別物。試験前に<strong>基準量・接地方式・周波数</strong>を必ずそろえる。</div>
 </section>
 
-<section id="sequence">
-  <h2><span class="num">7</span>試験を頭の中で追う</h2>
+<section data-fold id="sequence">
+  <h2 data-fh data-no-term-help><span class="num">7</span>試験を頭の中で追う</h2>
   <h3>Io動作電流試験</h3>
   <ol class="step-list">
     <li><strong>通常：</strong>Ioは整定値未満。出力リレーは不動作。</li>
@@ -322,8 +322,8 @@ footer{padding:16px 0 50px;color:var(--island-fg-5f7887-100,#5f7887);font-size:.
   <p class="small">接点の基準は継電器が復帰して不動作の状態で、a接点は開、b接点は閉です。動作すると出力接点が切り替わりますが、内部コイルの常時励磁／無励磁をこの記事では断定しません。遮断器のトリップコイルに電流が流れるか、警報が出るかは、引外し方式・外部電源・インターロック・外部自己保持によります。接点動作だけで遮断器の開放完了を確認したことにはなりません。</p>
 </section>
 
-<section id="field">
-  <h2><span class="num">8</span>現場での確認ポイント</h2>
+<section data-fold id="field">
+  <h2 data-fh data-no-term-help><span class="num">8</span>現場での確認ポイント</h2>
   <div class="check-grid">
     <div class="check">SHG-DF3のIo整定値</div>
     <div class="check">動作時間整定</div>
@@ -343,8 +343,8 @@ footer{padding:16px 0 50px;color:var(--island-fg-5f7887-100,#5f7887);font-size:.
   <div class="big-memory">現場の一言まとめ：<br><strong>「SHG-DF3はIoで拾う。Icで止める。方向を見るときはIc-Ioの位相。PC接地なら位相特性が変わる。」</strong></div>
 </section>
 
-<section id="sources"><div class="callout"><strong>2026-09-12 原資料本文を再照合・一部未確定</strong><p>次のメーカーPDFを再取得しました。試験管理値表、専用取説・仕様書、共用試験マニュアルを比較し、<a href="#sourceConflicts">位相・倍率・端子の資料間不一致</a>を記録しています。原理と表の転記確認が済んだことは、実機の試験条件が確定したことを意味しません。</p><ul><li><a href="https://www.taiwadenki.co.jp/download.php?file=product/files/RH/RH69D%2dM%2d%20SHG%2dDF3%81%40%8E%E6%88%B5%90%E0%96%BE%8F%91%282024%2e7a%81j%2epdf&amp;name=RH69D%2dM%2d%20SHG%2dDF3%81%40%8E%E6%88%B5%90%E0%96%BE%8F%91%282024%2e7a%81j%2epdf" target="_blank" rel="noopener">RH69D-M- SHG-DF3　取扱説明書(2024.7a）.pdf</a><br>取扱説明書：ファイル名2024.7a、本文1201-802・2024.7。2〜5頁の端子・仕様・復帰・原理、6〜7頁の試験、8頁の組合せ品を照合。適用は実機と照合。</li><li><a href="https://www.taiwadenki.co.jp/download.php?file=product/files/RH/RH69B%2dS%201201%2d102c%81%40SHG%2dDF3%81%40%8Ed%97l%8F%91%81%40%282024%2d7a%81j%2epdf&amp;name=RH69B%2dS%201201%2d102c%81%40SHG%2dDF3%81%40%8Ed%97l%8F%91%81%40%282024%2d7a%81j%2epdf" target="_blank" rel="noopener">RH69B-S 1201-102c　SHG-DF3　仕様書　(2024-7a）.pdf</a><br>仕様書：1201-102c。変更履歴は2024年7月6日。2〜4頁の機能・特性、6頁のDF3端子・組合せ機器を照合。</li><li><a href="https://www.taiwadenki.co.jp/download.php?file=product/files/RH/RH69%2dT%20SHG%2dDF3%8E%8E%8C%B1%8A%C7%97%9D%92l%2epdf&amp;name=RH69%2dT%20SHG%2dDF3%8E%8E%8C%B1%8A%C7%97%9D%92l%2epdf" target="_blank" rel="noopener">RH69-T SHG-DF3試験管理値.pdf</a><br>全1ページ：管理値・入力倍率・位相条件を本記事の表と照合。発行年月の記載は確認できず。</li><li><a href="https://www.taiwadenki.co.jp/download.php?file=product/files/RH/RH69%2dR3%20%28TR1202A%29SHG%2dAF3%8E%8E%8C%B1%95%FB%96%40%83%7D%83j%83%85%83A%83%8B%81%83%82u%82%8F%81%7C%82h%82%8F%8E%8E%8C%B1%8A%ED%95%D2%81%84%2epdf&amp;name=RH69%2dR3%20%28TR1202A%29SHG%2dAF3%8E%8E%8C%B1%95%FB%96%40%83%7D%83j%83%85%83A%83%8B%81%83%82u%82%8F%81%7C%82h%82%8F%8E%8E%8C%B1%8A%ED%95%D2%81%84%2epdf" target="_blank" rel="noopener">RH69-R3 (TR1202A)SHG-AF3試験方法マニュアル＜Ｖｏ－Ｉｏ試験器編＞.pdf</a><br>TR1202A、全3ページ。表題はSHG-AF3形・SHG-DF3形共用。Vo-Io試験器用。発行年月の記載なし。本文3頁4.3.2の倍率不一致と共用本文の端子記載に注意。</li><li><a href="https://www.taiwadenki.co.jp/download.php?file=product/files/RH/RH69%2dR4%20%28TR1203A%29SHG%2dAF3%8E%8E%8C%B1%95%FB%96%40%83%7D%83j%83%85%83A%83%8B%81%83%82h%82%83%81%7C%82h%82%8F%8E%8E%8C%B1%8A%ED%95%D2%81%84%2epdf&amp;name=RH69%2dR4%20%28TR1203A%29SHG%2dAF3%8E%8E%8C%B1%95%FB%96%40%83%7D%83j%83%85%83A%83%8B%81%83%82h%82%83%81%7C%82h%82%8F%8E%8E%8C%B1%8A%ED%95%D2%81%84%2epdf" target="_blank" rel="noopener">RH69-R4 (TR1203A)SHG-AF3試験方法マニュアル＜Ｉｃ－Ｉｏ試験器編＞.pdf</a><br>TR1203A、全3ページ。表題はSHG-AF3形・SHG-DF3形共用。Ic-Io試験器用。発行年月の記載なし。図1の試験経路を照合。本文2頁4.2の位相と3頁4.3.2の倍率不一致に注意。</li></ul></div>
-  <h2><span class="num">9</span>確認資料</h2>
+<section data-fold id="sources"><div class="callout"><strong>2026-09-12 原資料本文を再照合・一部未確定</strong><p>次のメーカーPDFを再取得しました。試験管理値表、専用取説・仕様書、共用試験マニュアルを比較し、<a href="#sourceConflicts">位相・倍率・端子の資料間不一致</a>を記録しています。原理と表の転記確認が済んだことは、実機の試験条件が確定したことを意味しません。</p><ul><li><a href="https://www.taiwadenki.co.jp/download.php?file=product/files/RH/RH69D%2dM%2d%20SHG%2dDF3%81%40%8E%E6%88%B5%90%E0%96%BE%8F%91%282024%2e7a%81j%2epdf&amp;name=RH69D%2dM%2d%20SHG%2dDF3%81%40%8E%E6%88%B5%90%E0%96%BE%8F%91%282024%2e7a%81j%2epdf" target="_blank" rel="noopener">RH69D-M- SHG-DF3　取扱説明書(2024.7a）.pdf</a><br>取扱説明書：ファイル名2024.7a、本文1201-802・2024.7。2〜5頁の端子・仕様・復帰・原理、6〜7頁の試験、8頁の組合せ品を照合。適用は実機と照合。</li><li><a href="https://www.taiwadenki.co.jp/download.php?file=product/files/RH/RH69B%2dS%201201%2d102c%81%40SHG%2dDF3%81%40%8Ed%97l%8F%91%81%40%282024%2d7a%81j%2epdf&amp;name=RH69B%2dS%201201%2d102c%81%40SHG%2dDF3%81%40%8Ed%97l%8F%91%81%40%282024%2d7a%81j%2epdf" target="_blank" rel="noopener">RH69B-S 1201-102c　SHG-DF3　仕様書　(2024-7a）.pdf</a><br>仕様書：1201-102c。変更履歴は2024年7月6日。2〜4頁の機能・特性、6頁のDF3端子・組合せ機器を照合。</li><li><a href="https://www.taiwadenki.co.jp/download.php?file=product/files/RH/RH69%2dT%20SHG%2dDF3%8E%8E%8C%B1%8A%C7%97%9D%92l%2epdf&amp;name=RH69%2dT%20SHG%2dDF3%8E%8E%8C%B1%8A%C7%97%9D%92l%2epdf" target="_blank" rel="noopener">RH69-T SHG-DF3試験管理値.pdf</a><br>全1ページ：管理値・入力倍率・位相条件を本記事の表と照合。発行年月の記載は確認できず。</li><li><a href="https://www.taiwadenki.co.jp/download.php?file=product/files/RH/RH69%2dR3%20%28TR1202A%29SHG%2dAF3%8E%8E%8C%B1%95%FB%96%40%83%7D%83j%83%85%83A%83%8B%81%83%82u%82%8F%81%7C%82h%82%8F%8E%8E%8C%B1%8A%ED%95%D2%81%84%2epdf&amp;name=RH69%2dR3%20%28TR1202A%29SHG%2dAF3%8E%8E%8C%B1%95%FB%96%40%83%7D%83j%83%85%83A%83%8B%81%83%82u%82%8F%81%7C%82h%82%8F%8E%8E%8C%B1%8A%ED%95%D2%81%84%2epdf" target="_blank" rel="noopener">RH69-R3 (TR1202A)SHG-AF3試験方法マニュアル＜Ｖｏ－Ｉｏ試験器編＞.pdf</a><br>TR1202A、全3ページ。表題はSHG-AF3形・SHG-DF3形共用。Vo-Io試験器用。発行年月の記載なし。本文3頁4.3.2の倍率不一致と共用本文の端子記載に注意。</li><li><a href="https://www.taiwadenki.co.jp/download.php?file=product/files/RH/RH69%2dR4%20%28TR1203A%29SHG%2dAF3%8E%8E%8C%B1%95%FB%96%40%83%7D%83j%83%85%83A%83%8B%81%83%82h%82%83%81%7C%82h%82%8F%8E%8E%8C%B1%8A%ED%95%D2%81%84%2epdf&amp;name=RH69%2dR4%20%28TR1203A%29SHG%2dAF3%8E%8E%8C%B1%95%FB%96%40%83%7D%83j%83%85%83A%83%8B%81%83%82h%82%83%81%7C%82h%82%8F%8E%8E%8C%B1%8A%ED%95%D2%81%84%2epdf" target="_blank" rel="noopener">RH69-R4 (TR1203A)SHG-AF3試験方法マニュアル＜Ｉｃ－Ｉｏ試験器編＞.pdf</a><br>TR1203A、全3ページ。表題はSHG-AF3形・SHG-DF3形共用。Ic-Io試験器用。発行年月の記載なし。図1の試験経路を照合。本文2頁4.2の位相と3頁4.3.2の倍率不一致に注意。</li></ul></div>
+  <h2 data-fh data-no-term-help><span class="num">9</span>確認資料</h2>
   <p>次は従来記事の関連資料です。今回の製品仕様・試験条件の照合根拠は上記の取得済みメーカーPDFです。</p>
   <ul class="source-list">
     <li><a href="https://www.taiwadenki.co.jp/product/product_search.php" target="_blank" rel="noopener">泰和電気工業｜継電器シリーズ SHG-DF3</a> — 「電流抑制方式・非接地／PC接地系」、SHG-AF3/DF3向けVo-Io試験器編・Ic-Io試験器編、取扱説明書、仕様書、試験管理値への導線。</li>
@@ -359,6 +359,7 @@ footer{padding:16px 0 50px;color:var(--island-fg-5f7887-100,#5f7887);font-size:.
 <footer>
   <div class="wrap">ぷかぷかうきわメモ｜今日のなんで？ — SHG-DF3 / Ic-Io 電流抑制方式</div>
 </footer>
-<script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227j"></script>
+<script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227o"></script>
+<script src="fold-guide.js?v=20261227o" onerror="document.documentElement.classList.remove('fold-js')"></script>
 </body>
 </html>

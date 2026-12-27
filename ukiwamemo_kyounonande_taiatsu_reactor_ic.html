@@ -83,9 +83,9 @@ footer{padding:16px 0 48px;color:var(--island-fg-617b8a-100,#617b8a);font-size:.
 <style id="ukiwa-readable-theme">
 :root{color-scheme:light}html,body{background:var(--island-bg-eaf3f7-100,#eaf3f7)!important;color:var(--island-fg-173749-100,#173749)!important}body{background-image:none!important}input,select,textarea{color:var(--island-fg-173749-100,#173749)!important;background-color:var(--island-bg-ffffff-100,#fff)!important;border-color:var(--island-line-a9c2d0-100,#a9c2d0)!important}input::placeholder,textarea::placeholder{color:var(--island-fg-617888-100,#617888)!important}a{color:var(--island-fg-096e92-100,#096e92)}body:before,body:after{background-image:none!important}pre,code{color:var(--island-fg-23475b-100,#23475b)}::selection{background:var(--island-bg-bce3ed-100,#bce3ed);color:var(--island-fg-12374b-100,#12374b)}
 </style>
-<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227n"></script>
+<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227o"></script>
 <link rel="stylesheet" href="visual-learning.css?v=1">
-<link rel="stylesheet" href="site-bar.css?v=20261227n"></head>
+<link rel="stylesheet" href="site-bar.css?v=20261227n"><link rel="stylesheet" href="fold-guide.css?v=20261227o"><script>document.documentElement.classList.add('fold-js')</script></head>
 <body><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="why-today.html">今日の「なんで？」</a></nav>
 
 <header class="hero">
@@ -100,13 +100,13 @@ footer{padding:16px 0 48px;color:var(--island-fg-617b8a-100,#617b8a);font-size:.
       </div>
     </div>
     <div class="notice"><strong>安全上の前提：</strong>これは電流経路を理解するための概念教材であり、実設備の結線指示書ではありません。実際の耐圧試験は、現場責任者、社内手順書・操作票、系統状態、無電圧確認、誤投入防止、試験区画、メーカー最新版取扱説明書・指定結線図、試験後の放電・残留電荷確認を優先してください。</div>
-    <nav class="toc" aria-label="記事内メニュー"><a href="#summary">30秒まとめ</a><a href="#standalone">R単体</a><a href="#reactor">DR併用</a><a href="#paths">電流の動き</a><a href="#cable">ケーブルのC</a><a href="#meters">A1・A2</a><a href="#earth">0・接地・アレスター</a><a href="#floating">未接地</a></nav>
+    <nav data-fold-nav class="toc" aria-label="記事内メニュー"><a href="#summary">30秒まとめ</a><a href="#standalone">R単体</a><a href="#reactor">DR併用</a><a href="#paths">電流の動き</a><a href="#cable">ケーブルのC</a><a href="#meters">A1・A2</a><a href="#earth">0・接地・アレスター</a><a href="#floating">未接地</a></nav>
   </div>
 </header>
 
 <main class="wrap">
-<section id="summary">
-  <h2><span class="num">1</span>30秒でつかむ結論</h2>
+<section data-fold data-fold-open id="summary">
+  <h2 data-fh data-no-term-help><span class="num">1</span>30秒でつかむ結論</h2>
   <p class="lead">いちばん大事なのは、機器名より先に<strong>「電流が一周して電源へ戻る輪」</strong>を見ること。</p>
   <div class="quick">
     <div><b>ケーブルにはIcが流れる</b>芯線と接地された金属遮へい層の間に静電容量があるため。</div>
@@ -117,8 +117,8 @@ footer{padding:16px 0 48px;color:var(--island-fg-617b8a-100,#617b8a);font-size:.
   <div class="memory" style="margin-top:15px">接地側であることと、そこから直接大地へ追加接続することは同じではない。<br>A2を迂回する帰路を作れば、Icが分流してA2は全体を測れない。</div>
 </section>
 
-<section id="standalone">
-  <h2><span class="num">2</span>まずR-1220K単体――A2はまだ出てこない</h2>
+<section data-fold id="standalone">
+  <h2 data-fh data-no-term-help><span class="num">2</span>まずR-1220K単体――A2はまだ出てこない</h2>
   <div class="mini-eq">AC100V → IP-R2000（電圧調整・制御）→ R-1220K一次側 → 昇圧 → 高圧試験電圧</div>
   <p class="small">R-1220K取説上、トランス部は入力AC0～120V、出力AC0～12000V、巻線比1:100。10350Vは取説に示される試験電圧例であり、実際の試験電圧は対象設備・適用基準・メーカー手順による。IP-R2000は実機では計器部と電源部に分かれるが、ここでは電源・制御機能としてまとめ、端子を推定して描かない。</p>
   <p>リアクトルを接続していない段階では、DR-1220MHのメーター部そのものがないため、<strong>A2は登場しない</strong>。ここを飛ばすと「なぜ最初からA2があるの？」となる。</p>
@@ -136,8 +136,8 @@ footer{padding:16px 0 48px;color:var(--island-fg-617b8a-100,#617b8a);font-size:.
   <p class="small">120V端子、PUN、IP-R2000側の詳細端子は、この電流帰路の説明に必要な範囲だけ扱う。製品の内部回路や端子構成を推定して追加しない。</p>
 </section>
 
-<section id="reactor">
-  <h2><span class="num">3</span>DR-1220MHを高圧側へ並列追加する</h2>
+<section data-fold id="reactor">
+  <h2 data-fh data-no-term-help><span class="num">3</span>DR-1220MHを高圧側へ並列追加する</h2>
   <p>被試験ケーブルは容量性負荷C。DR-1220MHは、そのCと<strong>並列</strong>に接続して遅れ電流ILを流す。直列に入れてケーブル電流を止める機器ではない。</p>
   <p>同じ高圧母線から、被試験ケーブルCの枝へ進み電流Icが、リアクトルLの枝へ遅れ電流ILが流れる並列回路です。</p>
   <div class="compare">
@@ -154,8 +154,8 @@ footer{padding:16px 0 48px;color:var(--island-fg-617b8a-100,#617b8a);font-size:.
   </div>
 </section>
 
-<section id="paths">
-  <h2><span class="num">4</span>順番に、電流が戻る道を見る</h2>
+<section data-fold id="paths">
+  <h2 data-fh data-no-term-help><span class="num">4</span>順番に、電流が戻る道を見る</h2>
   <div class="mode-controls" aria-label="回路表示モード">
     <button type="button" class="active" data-path-mode="standalone" aria-pressed="true">1 R単体</button>
     <button type="button" data-path-mode="parallel" aria-pressed="false">2 DR並列</button>
@@ -198,8 +198,8 @@ footer{padding:16px 0 48px;color:var(--island-fg-617b8a-100,#617b8a);font-size:.
   <p class="small">この図は公開取扱説明書の外部結線と一般的な交流回路理論を整理した概念図です。IcとILの矢印は逆相の無効電流の代表的な向きを示し、実際の交流は半周期ごとに向きが変わります。アニメーション速度は実際の周波数を再現しません。メーカー製品の非公開内部回路を推定したものではありません。</p>
 </section>
 
-<section id="cable">
-  <h2><span class="num">5</span>なぜ、ケーブルから大地へIcが流れる？</h2>
+<section data-fold id="cable">
+  <h2 data-fh data-no-term-help><span class="num">5</span>なぜ、ケーブルから大地へIcが流れる？</h2>
   <p class="lead">高圧ケーブルの主なコンデンサは、<strong>芯線と、接地された金属遮へい層</strong>の間にできる。</p>
   <div class="diagram">
     <svg viewBox="0 0 900 300" role="img" aria-label="高圧ケーブル断面と電荷の移動イメージ">
@@ -219,8 +219,8 @@ C：静電容量[F]　f：周波数[Hz]　V：印加電圧[V]</div>
   <p class="small">親公式はi＝C×dv/dtです。i・vは瞬時値、Cは静電容量 Capacitance [F]、tは時間 Time [s]、fは周波数 Frequency [Hz]、Vは印加電圧の実効値 [V]。正弦波を微分すると2πfが現れ、Ic＝2πfCVを復元できます。単位は(1/s)×(A·s/V)×V＝A。f・C・Vのどれかが2倍ならIcも2倍です。L枝はIL＝V/(2πfL)なので、同じVでfが2倍ならILは半分。図のCは被試験物全体であり、一括3心の容量か1心分かを先に確認します。</p>
 </section>
 
-<section id="meters">
-  <h2><span class="num">6</span>A1とA2を、数値で分ける</h2>
+<section data-fold id="meters">
+  <h2 data-fh data-no-term-help><span class="num">6</span>A1とA2を、数値で分ける</h2>
   <div class="sim">
     <div>
       <div class="range-row"><div class="range-head"><label for="icRange">Ic ケーブル充電電流</label><output id="icValue">160 mA</output></div><input id="icRange" type="range" min="0" max="400" value="160" step="5"></div>
@@ -239,8 +239,8 @@ C：静電容量[F]　f：周波数[Hz]　V：印加電圧[V]</div>
   <div class="callout red"><strong>誤接地時の正確な表現：</strong>A2が必ず0Aになる、試験電圧が必ず出ない、ではない。A2以外の帰路ができるため、A2に全充電電流が流れず、その表示値をIc全体として信用できない。</div>
 </section>
 
-<section id="earth">
-  <h2><span class="num">7</span>0端子・接地端子・アレスターを整理</h2>
+<section data-fold id="earth">
+  <h2 data-fh data-no-term-help><span class="num">7</span>0端子・接地端子・アレスターを整理</h2>
   <div class="compare">
     <div class="panel"><h3>0端子（ゼロ端子）</h3><p>DRリアクトル巻線の低圧側。リアクトル電流ILが出てくる<strong>回路端子</strong>で、A1側アース端子と結ぶ共通点側になる。</p></div>
     <div class="panel"><h3>接地端子 ⏚</h3><p>大地へ確実に接続する<strong>保護接地側</strong>。DR取説ではA種接地へ接続するよう指定されている。</p></div>
@@ -258,8 +258,8 @@ C：静電容量[F]　f：周波数[Hz]　V：印加電圧[V]</div>
   <div class="callout good"><strong>教材での描き方：</strong>共通の接地母線を一本描き、各機器の接地端子から個別に枝線を下ろす。0端子の共通線とは明確に分ける。</div>
 </section>
 
-<section id="floating">
-  <h2><span class="num">8</span>端末未処理で、金属遮へい層も未接地なら？</h2>
+<section data-fold id="floating">
+  <h2 data-fh data-no-term-help><span class="num">8</span>端末未処理で、金属遮へい層も未接地なら？</h2>
   <p class="lead">遮へい層が未接地の状態を最小の回路に置き換えると、<strong>浮いた遮へい層を挟む二つの静電容量</strong>として考えられます。</p>
   <p>C1は芯線と遮へい層の間の容量、C2は遮へい層と大地の間の浮遊容量です。添字1・2はこの2か所を区別します。両者の単位はFです。ここでは漏れ抵抗や別の機器との接続を省略しています。</p>
   <p>C1とC2が直列になったように振る舞い、遮へい層の対地電位は0Vに固定されない。簡略化すると、遮へい層電位は次の容量分圧で決まる。</p>
@@ -275,8 +275,8 @@ C：静電容量[F]　f：周波数[Hz]　V：印加電圧[V]</div>
   <div class="callout red"><strong>現場判断：</strong>端末未処理・遮へい層未接地のまま印加するための手順として使わない。ケーブル形式、端末構造、遮へい層、非試験心の処理、メーカー指定試験方法を確認してから試験計画を決める。</div>
 </section>
 
-<section id="quiz">
-  <h2><span class="num">9</span>3問だけ確認</h2>
+<section data-fold id="quiz">
+  <h2 data-fh data-no-term-help><span class="num">9</span>3問だけ確認</h2>
   <div class="quiz">
     <div class="question" data-answer="b" data-explain="A2は被試験物側の漏れ（充電）電流を確認する。"><p>1. A2は何を確認する電流計？</p><div class="answers"><button type="button" data-choice="a">A：トランス一次電流</button><button type="button" data-choice="b">B：被試験物の充電電流</button><button type="button" data-choice="c">C：リアクトル単独電流</button></div><div class="quiz-result" aria-live="polite"></div></div>
     <div class="question" data-answer="b" data-explain="Icはケーブルに流れ続け、ILがトランスから見た無効電流を補償する。"><p>2. リアクトルを接続すると、ケーブルのIcはゼロになる？</p><div class="answers"><button type="button" data-choice="a">A：なる</button><button type="button" data-choice="b">B：ならない</button></div><div class="quiz-result" aria-live="polite"></div></div>
@@ -284,8 +284,8 @@ C：静電容量[F]　f：周波数[Hz]　V：印加電圧[V]</div>
   </div>
 </section>
 
-<section id="sources">
-  <h2><span class="num">10</span>根拠・確認できたこと・未確認事項</h2>
+<section data-fold id="sources">
+  <h2 data-fh data-no-term-help><span class="num">10</span>根拠・確認できたこと・未確認事項</h2>
   <h3>メーカー一次資料</h3>
   <ul class="source-list">
     <li><a href="https://www.musashi-in.co.jp/manual/r-1220k_01.pdf" target="_blank" rel="noopener">ムサシインテック「R-1220K 耐圧トランス 取扱説明書」</a><br><span class="source-meta">文書番号 4110-030ST001、第1版。本文6頁の定格、11〜12頁のE・T.E・A1、21頁の時間定格、27頁のIc計算式、30〜31頁のDR併用結線・A1/A2を照合。発行年月：記載なし。2026年9月12日再確認。</span></li>
@@ -384,6 +384,7 @@ C：静電容量[F]　f：周波数[Hz]　V：印加電圧[V]</div>
   });
 })();
 </script>
-<script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227j"></script>
+<script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227o"></script>
+<script src="fold-guide.js?v=20261227o" onerror="document.documentElement.classList.remove('fold-js')"></script>
 </body>
 </html>

@@ -14,9 +14,9 @@
 <style id="ukiwa-readable-theme">
 :root{color-scheme:light}html,body{background:var(--island-bg-eaf3f7-100,#eaf3f7)!important;color:var(--island-fg-173749-100,#173749)!important}body{background-image:none!important}input,select,textarea{color:var(--island-fg-173749-100,#173749)!important;background-color:var(--island-bg-ffffff-100,#fff)!important;border-color:var(--island-line-a9c2d0-100,#a9c2d0)!important}input::placeholder,textarea::placeholder{color:var(--island-fg-617888-100,#617888)!important}a{color:var(--island-fg-096e92-100,#096e92)}body:before,body:after{background-image:none!important}pre,code{color:var(--island-fg-23475b-100,#23475b)}::selection{background:var(--island-bg-bce3ed-100,#bce3ed);color:var(--island-fg-12374b-100,#12374b)}
 </style>
-<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227n"></script>
+<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227o"></script>
 <link rel="stylesheet" href="visual-learning.css?v=1">
-<style id="eye-fix">html[data-theme="light"] footer{color:#526d7b!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"></head>
+<style id="eye-fix">html[data-theme="light"] footer{color:#526d7b!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"><link rel="stylesheet" href="fold-guide.css?v=20261227o"><script>document.documentElement.classList.add('fold-js')</script></head>
 <body><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="protective-relay.html">継電器を型式で調べる</a><small>教育用／実設備操作票ではありません</small></nav>
 
 <section class="hero">
@@ -31,8 +31,8 @@
 </div>
 </section>
 <main class="wrap">
-<section class="section" id="overview">
-<div class="head"><div class="icon">4</div><div><h2>30秒で全体像</h2><p>まず「何を見ているリレーか」を分ける</p></div></div>
+<section data-fold data-fold-open class="section" id="overview">
+<div data-fh class="head"><div class="icon">4</div><div><h2 data-no-term-help>30秒で全体像</h2><p>まず「何を見ているリレーか」を分ける</p></div></div>
 <div class="flow">大電流 ─────────────→ OCR
 
 地絡 ─┬─ 零相電圧 Vo の大きさ ─→ OVGR
@@ -42,8 +42,8 @@
 <div class="table"><table><tr><th>リレー</th><th>主に見る量</th><th>目的</th><th>国内サイト基本表示</th></tr><tr><td>OCR</td><td>CTからの電流</td><td>過電流</td><td>51（瞬時要素50を持つ機種あり）</td></tr><tr><td>DGR</td><td>Io + Vo 等</td><td>地絡＋方向</td><td>67G</td></tr><tr><td>OVGR</td><td>Vo</td><td>零相電圧上昇</td><td>64</td></tr><tr><td>RPR</td><td>電圧＋電流＋位相</td><td>逆電力</td><td>67P</td></tr></table></div>
 </section>
 
-<section class="section" id="ocr">
-<div class="head"><div class="icon">OCR</div><div><h2>過電流継電器</h2><p>Over Current Relay</p></div><div class="num">器具No.<br>51</div></div>
+<section data-fold class="section" id="ocr">
+<div data-fh class="head"><div class="icon">OCR</div><div><h2 data-no-term-help>過電流継電器</h2><p>Over Current Relay</p></div><div class="num">器具No.<br>51</div></div>
 <div class="thirty"><b>30秒で分かる</b><strong>CTで見た電流が大きすぎると判定し、外部の引外し回路へ命令を渡す。</strong></div>
 <div class="diagram"><div class="node">一次主回路</div><div class="arrow">→</div><div class="node">CT → OCR</div><div class="arrow">→</div><div class="node">接点 / 引外し回路 → VCB</div></div>
 <div class="steps"><div class="step"><b>通常時</b>：CT二次電流は整定値未満。OCRは非動作。</div><div class="step"><b>事故</b>：一次電流が増え、CT二次電流も増える。</div><div class="step"><b>判定</b>：限時要素は時間特性に従い、瞬時要素は設定条件を満たすと速く動作。</div><div class="step"><b>接点・出力</b>：OCRのトリップ出力が外部回路を成立させる。</div><div class="step"><b>遮断</b>：VCB側の引外し機構へ必要なエネルギーが与えられ、遮断器が開く。</div><div class="step"><b>復帰</b>：リレー接点、動作表示、VCBの復帰条件は機種・回路ごとに確認。</div><div class="step"><b>故障時</b>：CT回路、OCR本体、トリップ回路のどこが失われたかを分けて考える。</div></div>
@@ -78,12 +78,12 @@ CT二次 → OCR電流入力 → CT二次へ戻る
 <div class="source"><b>一次資料：</b><br>オムロン K2OC 形式/種類・定格/性能（確認 2026-08-09）<br><a href="https://www.fa.omron.co.jp/products/family/3660/lineup/" target="_blank" rel="noopener">公式ページ</a><br>三菱電機 FAQ「保護リレーからVCBの引外し方式の確認」FAQ 13096（公開 2012-03-14）<br><a href="https://fa-faq.mitsubishielectric.co.jp/faq/show/13096?site_domain=default" target="_blank" rel="noopener">公式FAQ</a><br>ムサシインテック リレー試験器ページ（3端子OCR＋電流引外し式CBの記載、確認 2026-08-09）<br><a href="https://www.musashi-in.co.jp/cat-3/cat-3.html" target="_blank" rel="noopener">公式ページ</a></div>
 </section>
 
-<section class="section" id="dgr">
-<div class="head"><div class="icon">DGR</div><div><h2>地絡方向継電器</h2><p>Directional Ground Relay</p></div><div class="num">器具No.<br>67G</div></div>
+<section data-fold class="section" id="dgr">
+<div data-fh class="head"><div class="icon">DGR</div><div><h2 data-no-term-help>地絡方向継電器</h2><p>Directional Ground Relay</p></div><div class="num">器具No.<br>67G</div></div>
 <div class="thirty"><b>30秒で分かる</b><strong>「地絡がある」だけでなく、基準量との位相関係から“動作すべき方向”かを判定する。</strong></div>
-<div class="flow">主回路 → ZCT → Io ┐
-                       ├→ DGR → 方向判定 → 出力
-系統   → ZPD/ZVT → Vo ┘</div>
+<div class="flow">① 主回路 → ZCT → Io
+② 系統 → ZPD/ZVT → Vo
+①と② → DGR → 方向判定 → 出力</div>
 <div class="steps"><div class="step"><b>通常時</b>：Io・Voは動作条件を満たさない。</div><div class="step"><b>地絡発生</b>：ZCTが零相電流Io、ZPD/ZVT等が零相電圧Voを与える。</div><div class="step"><b>方向判定</b>：大きさだけでなくIoとVo等の位相関係を確認。</div><div class="step"><b>接点</b>：電流・電圧・位相・時限の条件を満たすと出力接点が動く。</div><div class="step"><b>遮断・警報</b>：設備側の外部シーケンスに応じてVCB/PAS等のトリップや警報へつながる。</div><div class="step"><b>復帰</b>：自動/手動復帰は型式・設定で確認。</div><div class="step"><b>故障時</b>：Io入力、Vo入力、制御電源、共通信号を分けて診断する。</div></div>
 <details open><summary>M・N端子って何？ — 三菱旧MELPRO-Aの具体例</summary><div class="inside">
 <div class="status"><span class="v">✓ メーカー一次資料で確認</span><span>MDG-A1 / A2 + MPD-3</span></div>
@@ -113,8 +113,8 @@ CT二次 → OCR電流入力 → CT二次へ戻る
 <div class="source"><b>一次資料：</b><br>三菱電機 FAQ 13142「組合せ変成器について」（M-N＝Vo拡張端子、公開 2012-02-24）<br><a href="https://fa-faq.mitsubishielectric.co.jp/faq/show/13142?site_domain=default" target="_blank" rel="noopener">公式FAQ</a><br>三菱電機 MDG-A3 マニュアル JEP0-IL2122-D、Ver.D、2022年10月<br><a href="https://www.mitsubishielectric.co.jp/fa/products/faspec/download.page?category=ex&formNm=MDG-A3&id=spec&kisyu=%2Fpror&sub=manual" target="_blank" rel="noopener">公式マニュアル一覧</a><br>オムロン K2DG 定格/性能（Io・Vo・動作位相、確認 2026-08-09）<br><a href="https://www.fa.omron.co.jp/products/family/3661/specification/" target="_blank" rel="noopener">公式ページ</a><br>ムサシインテック DGR試験器（「電流抑制タイプ」の存在、確認 2026-08-09）<br><a href="https://www.musashi-in.co.jp/cat-3/cat-3.html" target="_blank" rel="noopener">公式ページ</a></div>
 </section>
 
-<section class="section" id="ovgr">
-<div class="head"><div class="icon">OVGR</div><div><h2>地絡過電圧継電器</h2><p>Over Voltage Ground Relay</p></div><div class="num">器具No.<br>64</div></div>
+<section data-fold class="section" id="ovgr">
+<div data-fh class="head"><div class="icon">OVGR</div><div><h2 data-no-term-help>地絡過電圧継電器</h2><p>Over Voltage Ground Relay</p></div><div class="num">器具No.<br>64</div></div>
 <div class="thirty"><b>30秒で分かる</b><strong>ZPD・EVT・GPT等から得る零相電圧 Vo が設定値を超えたかを見る。</strong></div>
 <div class="flow">系統 → ZPD / EVT / GPT 等 → Vo → OVGR → 接点 → 警報 / 遮断シーケンス</div>
 <div class="compare"><div class="box"><b>OVGR</b>基本はVoの大きさを判定。</div><div class="box"><b>DGR</b>Io＋Vo等から地絡の方向まで判定。</div></div>
@@ -124,8 +124,8 @@ CT二次 → OCR電流入力 → CT二次へ戻る
 <div class="source"><b>一次資料：</b> オムロン K2ZC-K2RV 形式/種類・定格/性能（OVGR 64、確認 2026-08-09）<br><a href="https://www.fa.omron.co.jp/products/family/3832/specification/" target="_blank" rel="noopener">公式ページ</a></div>
 </section>
 
-<section class="section" id="rpr">
-<div class="head"><div class="icon">RPR</div><div><h2>逆電力継電器</h2><p>Reverse Power Relay</p></div><div class="num">国内基本表示<br>67P</div></div>
+<section data-fold class="section" id="rpr">
+<div data-fh class="head"><div class="icon">RPR</div><div><h2 data-no-term-help>逆電力継電器</h2><p>Reverse Power Relay</p></div><div class="num">国内基本表示<br>67P</div></div>
 <div class="thirty"><b>30秒で分かる</b><strong>電流の向きだけでなく、電圧・電流・位相から有効電力の方向を判断する。</strong></div>
 <div class="diagram"><div class="node">電圧入力</div><div class="arrow">＋</div><div class="node">電流入力・位相</div><div class="arrow">→</div><div class="node">有効電力の方向 → RPR</div></div>
 <div class="steps"><div class="step"><b>通常時</b>：受電点の有効電力方向が許容側。</div><div class="step"><b>逆方向の電力</b>：発電量と負荷の関係などで、監視点の電力方向が反転。</div><div class="step"><b>判定</b>：電圧・電流・位相から逆電力を算出し、整定値・時限を判定。</div><div class="step"><b>出力</b>：RPR接点が外部の連系・遮断シーケンスへ命令を渡す。</div><div class="step"><b>復帰</b>：逆電力が復帰条件を満たした後の接点復帰は型式仕様に従う。</div></div>
@@ -142,13 +142,13 @@ CT二次 → OCR電流入力 → CT二次へ戻る
 <div class="source"><b>一次資料：</b> オムロン K2ZC-K2RV 自家消費型太陽光発電用保護継電器。公式仕様でOVGR（64）、RPR（67P）、電圧入力・電流入力・位相特性を確認（2026-08-09）。<br><a href="https://www.fa.omron.co.jp/products/family/3832/specification/" target="_blank" rel="noopener">公式仕様</a></div>
 </section>
 
-<section class="section" id="check">
-<div class="head"><div class="icon">✓</div><div><h2>新人セルフチェック</h2><p>答えられなければ、該当章だけ戻る</p></div></div>
+<section data-fold class="section" id="check">
+<div data-fh class="head"><div class="icon">✓</div><div><h2 data-no-term-help>新人セルフチェック</h2><p>答えられなければ、該当章だけ戻る</p></div></div>
 <div class="steps"><div class="step">OCRが事故を見つける部分と、VCBを開かせるエネルギー源を分けて説明できる？</div><div class="step">「3端子だから○○」と端子数だけで決めず、引外し方式と内部接続図を確認する理由を説明できる？</div><div class="step">DGRがIoだけでなくVo等の基準量を使う理由を説明できる？</div><div class="step">三菱MDG-A1/A2のM-Nが何のための端子か説明できる？</div><div class="step">「親機・子機」がメーカー正式用語とは限らない理由を説明できる？</div><div class="step">電流抑制タイプDGRについて、確認済みと未確認を区別できる？</div><div class="step">OVGRとDGRの違いを一言で説明できる？</div><div class="step">RPRが電流だけではなく電圧・位相も必要な理由を説明できる？</div><div class="step">RPRの67Pと海外32/32Rを同じ規格番号として混ぜない？</div><div class="step">太陽光設備のOVGR/RPR構成を、売電/自家消費だけで断定しない理由を説明できる？</div></div>
 </section>
 
-<section class="section sources-all" id="sources">
-<div class="head"><div class="icon">文</div><div><h2>一次資料と確認状態</h2><p>教材の事実と、まだ調査中の部分を分ける</p></div></div>
+<section data-fold class="section sources-all" id="sources">
+<div data-fh class="head"><div class="icon">文</div><div><h2 data-no-term-help>一次資料と確認状態</h2><p>教材の事実と、まだ調査中の部分を分ける</p></div></div>
 <ul>
 <li>三菱電機：MDG-A1/A2のM-Nを「Vo拡張端子」と公式確認。MPD-3直接接続5台、M-Nから追加20台の条件はFAQ 13142の当該構成。<br><a href="https://fa-faq.mitsubishielectric.co.jp/faq/show/13142?site_domain=default">https://fa-faq.mitsubishielectric.co.jp/faq/show/13142?site_domain=default</a></li>
 <li>三菱電機：MDG-A3取説 JEP0-IL2122-D、Ver.D、更新2022年10月。<br><a href="https://www.mitsubishielectric.co.jp/fa/products/faspec/download.page?category=ex&formNm=MDG-A3&id=spec&kisyu=%2Fpror&sub=manual">公式マニュアルページ</a></li>
@@ -162,6 +162,7 @@ CT二次 → OCR電流入力 → CT二次へ戻る
 </section>
 </main>
 <footer class="foot">うきわメモ v12｜技術確認日 2026-08-09<br>教育用。実設備では完全型式・最新版取扱説明書・単線結線図・展開接続図・現場手順を確認してください。</footer>
-<script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227j"></script>
+<script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227o"></script>
+<script src="fold-guide.js?v=20261227o" onerror="document.documentElement.classList.remove('fold-js')"></script>
 </body>
 </html>

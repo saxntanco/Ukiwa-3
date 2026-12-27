@@ -1,0 +1,35 @@
+/* 長い読みもの：見出しを押した所だけ開く。
+   たたむのは html.fold-js のときだけ。JavaScriptが動かない環境と印刷では、全文がそのまま見える */
+html.fold-js [data-fold]:not([data-fold-open])>:not([data-fh]){display:none!important}
+html.fold-js [data-fold-nav]{display:none!important}
+html.fold-js [data-fold]{position:relative;scroll-margin-top:64px}
+html.fold-js [data-fold]:not([data-fold-open]){margin:0 0 8px!important;padding:0!important;border:1.5px solid var(--sb-line)!important;border-radius:16px!important;background:var(--sb-pill)!important;box-shadow:none!important}
+html.fold-js [data-fold]>[data-fh]{cursor:pointer}
+html.fold-js [data-fold]:not([data-fold-open])>[data-fh]{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.fhBtn{all:unset;box-sizing:border-box;display:block;position:relative;width:100%;padding-right:34px;cursor:pointer;font:inherit;color:inherit;text-align:left;letter-spacing:inherit}
+.fhBtn:focus-visible{outline:3px solid var(--sb-accent);outline-offset:3px;border-radius:12px}
+.fhBtn:after{content:"";position:absolute;right:8px;top:50%;width:10px;height:10px;margin-top:-9px;border:solid var(--sb-accent);border-width:0 2.6px 2.6px 0;transform:rotate(45deg);transition:transform .15s}
+[data-fold-open]>[data-fh] .fhBtn:after{margin-top:-3px;transform:rotate(225deg)}
+.fhLabel{display:block;margin:0 0 2px;color:var(--sb-accent);font-size:13.5px;font-weight:700;line-height:1.4;letter-spacing:0}
+[data-fold-open]>[data-fh] .fhLabel{display:none}
+html.fold-js [data-fold]:not([data-fold-open]) h2{margin:0!important;padding:0!important;border:0!important;font-size:17px!important;line-height:1.5!important;color:var(--sb-ink)!important}
+html.fold-js [data-fold]:not([data-fold-open]) h2 br{display:none}
+html.fold-js [data-fold]:not([data-fold-open]) .fhBtn{display:flex;flex-direction:column;justify-content:center;min-height:60px;padding:10px 40px 10px 16px}
+html.fold-js [data-fold]:not([data-fold-open]) .fhBtn>.fhText{display:block}
+/* 見出しの横に印や番号がある作りのページ */
+html.fold-js [data-fold]:not([data-fold-open])>[data-fh]:not(h2){display:flex!important;align-items:center;gap:0}html.fold-js [data-fold]:not([data-fold-open])>[data-fh]:not(h2)>*{min-width:0}html.fold-js [data-fold]:not([data-fold-open])>[data-fh]:not(h2)>:has(h2){flex:1}
+html.fold-js [data-fold]:not([data-fold-open])>[data-fh]:not(h2) .icon{margin:8px 0 8px 12px}html.fold-js [data-fold]:not([data-fold-open])>[data-fh]:not(h2) :is(.num,h2~p){display:none!important}
+.foldAll{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 10px;font-size:14px;color:var(--sb-sub)}
+.foldAll button,.foldEnd{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--sb-pill);box-shadow:inset 0 0 0 1.5px var(--sb-line);color:var(--sb-ink);font:700 14.5px/1.3 "Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;cursor:pointer}
+.foldEnd{display:block;margin:20px auto 2px}
+html:not(.fold-js) :is(.foldAll,.foldEnd){display:none}
+.foldAll:hover button,.foldEnd:hover{box-shadow:inset 0 0 0 2px var(--sb-accent)}
+@media(min-width:760px){html.fold-js [data-fold]:not([data-fold-open]) h2{font-size:18.5px!important}html.fold-js [data-fold]:not([data-fold-open]) .fhBtn{min-height:64px;padding-left:22px}}
+@media(prefers-reduced-motion:reduce){.fhBtn:after{transition:none}}
+@media print{html.fold-js [data-fold]>*{display:revert!important}.foldAll,.foldEnd{display:none!important}}
+/* 開いたときも矢印を右端にそろえる。閉じた見出しは、文の切れ目で折り返す */
+html.fold-js [data-fold]>[data-fh]:not(h2)>:has(>h2){flex:1;min-width:0}
+html.fold-js [data-fold]:not([data-fold-open]) .fhText{text-wrap:wrap;word-break:auto-phrase}
+html.fold-js [data-fold][data-fold-open]+[data-fold]{margin-top:14px!important}
+/* リンクから来たとき、節そのものには枠を出さない（押せる見出しには出る） */
+[data-fold]:focus,.ppeItem:focus{outline:none!important}

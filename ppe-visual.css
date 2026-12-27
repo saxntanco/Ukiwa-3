@@ -47,3 +47,25 @@
 }
 @media print{.pv-card{break-inside:avoid}.pv-card svg{background:#fff}}
 .pv-card .uv-zoom-button{margin:8px 12px 0}
+
+/* 品目の札：押すと、電圧のかけ方・見る所・周期が開く */
+.ppeSafe{margin:8px 0 0;padding:9px 13px;border-left:4px solid #c0602a;border-radius:0 8px 8px 0;background:rgba(192,96,42,.09);font-size:14.5px;line-height:1.65}
+.ppePick>h2{margin-bottom:4px!important}.ppePick>.caption{margin:0 0 12px}
+.ppeItem{padding:0!important;border:0!important;border-top:1.5px solid var(--island-line-cbdbe4-100,#cbdbe4)!important}
+.ppeItem>summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px;padding:9px 30px 9px 2px;list-style:none;cursor:pointer}
+.ppeItem>summary::-webkit-details-marker{display:none}
+.ppeItem>summary:after{content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;margin-top:-8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.ppeItem[open]>summary:after{margin-top:-2px;transform:rotate(225deg)}
+.ppeItem .nm{font-size:17.5px;font-weight:800;line-height:1.4}.ppeItem .nm small{display:block;font-size:13px;font-weight:500;opacity:.85}
+.ppeItem .vv{flex:none;max-width:46%;color:var(--sb-accent);font-size:14.5px;font-weight:700;line-height:1.4;text-align:right}
+.ppeItem{scroll-margin-top:12px}
+.ppeBody{padding:4px 0 20px}.ppeFig{max-width:420px;margin:0 auto 14px}.ppeFig.wide{max-width:640px}.ppeFig svg{display:block;width:100%;height:auto;border-radius:14px}
+.ppeBody dl{margin:0}.ppeBody dl>div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 14px;padding:10px 0;border-top:1px dashed var(--island-line-cbdbe4-100,#cbdbe4)}
+.ppeBody dt{font-size:14.5px;font-weight:700;line-height:1.75;color:var(--sb-accent)}.ppeBody dd{margin:0;font-size:16px;line-height:1.75}
+.ppeMore{margin-top:8px;padding-top:8px;border-top:1px dashed var(--island-line-cbdbe4-100,#cbdbe4)}.ppeMore h4{margin:6px 0;font-size:16px}.ppeMore p{margin:8px 0;font-size:15px;line-height:1.8}.ppeGo a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.ppeKey{margin-top:0;border-top:1.5px solid var(--island-line-cbdbe4-100,#cbdbe4)!important}
+@media(max-width:560px){.ppeBody dl>div{grid-template-columns:1fr;gap:0}}
+@media(min-width:900px){.ppeBody{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 34px;align-items:start}.ppeBody>:not(.ppeFig):not(dl){grid-column:1/-1}.ppeBody>dl:first-child{grid-column:1/-1}.ppeBody>.ppeFig.wide{grid-column:1/-1;margin-bottom:8px}.ppeBody>.wide~dl{grid-column:1/-1}}
+/* 電圧の表は、スマホでは1区分ずつの札にする */
+@media(max-width:640px){.stackTable{overflow:visible!important}.stackTable table,.stackTable tbody{display:block;width:100%;min-width:0!important}.stackTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stackTable tr{display:block;padding:12px 0;border-top:1.5px solid var(--island-line-cbdbe4-100,#cbdbe4)}.stackTable td{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:0 10px;padding:4px 0!important;border:0!important;font-size:15.5px;line-height:1.7}
+.stackTable td:before{content:attr(data-l);grid-row:1/span 3;font-size:13px;font-weight:700;line-height:2;color:var(--sb-accent)}.stackTable td small{grid-column:2}.stackTable td br{display:none}.stackTable td[data-l="使う電路"],.stackTable td[data-l="確かめること"]{font-weight:700}}

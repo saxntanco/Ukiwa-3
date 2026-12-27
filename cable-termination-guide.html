@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ケーブルの端末処理｜うきわメモ</title><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227n"></script><link rel="stylesheet" href="relay-test-reference.css?v=20261227d">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ケーブルの端末処理｜うきわメモ</title><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227o"></script><link rel="stylesheet" href="relay-test-reference.css?v=20261227d">
 <meta name="description" content="高圧CVケーブルの端末処理を図解。テープ巻形・ゴムストレスコーン形（プレハブ）・常温収縮形・熱収縮形・がい管形の違いと、屋内・屋外・耐塩害の選び方。">
 <style>
 .reading{max-width:900px}
@@ -23,16 +23,16 @@ nav.toc a{display:inline-block;margin:6px 12px 6px 0}
 .tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid #94afbb;margin:2px 4px 2px 0}
 .point{border-left:5px solid #2b8bb0;padding:8px 12px;margin:12px 0;background:rgba(43,139,176,.08);border-radius:0 8px 8px 0}
 .warn{border-left-color:#c0602a;background:rgba(192,96,42,.08)}
-</style><link rel="stylesheet" href="site-bar.css?v=20261227n"></head><body><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="equipment-map.html">機器の図から探す</a></nav>
+</style><link rel="stylesheet" href="site-bar.css?v=20261227n"><link rel="stylesheet" href="fold-guide.css?v=20261227o"><script>document.documentElement.classList.add('fold-js')</script></head><body><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="equipment-map.html">機器の図から探す</a></nav>
 
 <main class="reading">
 <p class="eyebrow">図解 · 高圧CVケーブル（6.6kV）</p>
 <h1>ケーブルの端末処理</h1>
 <p>ケーブルの先っぽ、どう処理してる？ キュービクルや柱の上で、CVTケーブルが3本に分かれ、黒や灰色の細長い部品を通って開閉器につながっている部分。これが<strong>終端接続部</strong>で、現場では「端末処理」「ケーブルヘッド（CH）」とも呼びます。</p>
 <p>見た目は似ていても、<strong>中で電界をならす部品（ストレスコーン）をどう作るか</strong>で工法が分かれ、<strong>置く場所の汚れやすさ</strong>で屋内用・屋外用・耐塩害用を選びます。この2つの軸で整理します。</p>
-<nav class="toc" aria-label="この資料の目次"><a href="#why">①なぜ必要？</a><a href="#map">②分類の全体像</a><a href="#methods">③工法の違い</a><a href="#compare">④比較表</a><a href="#place">⑤屋内・屋外・耐塩害</a><a href="#field">⑥現場で見分ける</a><a href="#check">⑦点検ポイント</a><a href="#src">根拠資料</a></nav>
+<nav data-fold-nav class="toc" aria-label="この資料の目次"><a href="#why">①なぜ必要？</a><a href="#map">②分類の全体像</a><a href="#methods">③工法の違い</a><a href="#compare">④比較表</a><a href="#place">⑤屋内・屋外・耐塩害</a><a href="#field">⑥現場で見分ける</a><a href="#check">⑦点検ポイント</a><a href="#src">根拠資料</a></nav>
 
-<section class="panel" id="why"><h2>① なぜ、ただ端子を付けるだけではだめ？</h2>
+<section data-fold data-fold-open class="panel" id="why"><h2 data-fh data-no-term-help>① なぜ、ただ端子を付けるだけではだめ？</h2>
 <p>高圧CVケーブルは、導体と絶縁体（架橋ポリエチレン）の外側に<strong>外部半導電層</strong>と<strong>遮へい銅テープ</strong>を持っています。ケーブルの途中では、この遮へい層が絶縁体をぐるっと包んでいるので、絶縁体の中の電界はきれいにそろっています。</p>
 <div class="diagram"><svg viewBox="0 0 640 230" role="img" aria-label="高圧CVケーブルを段はぎした側面図。左からシース、遮へい銅テープ、外部半導電層、絶縁体、導体の順に露出している">
 <rect x="20" y="70" width="170" height="90" rx="8" fill="#3b3b3b"/>
@@ -63,7 +63,7 @@ nav.toc a{display:inline-block;margin:6px 12px 6px 0}
 <p>端末処理は、この電界緩和に加えて<strong>絶縁・防水・遮へいの接地・機械的な支持</strong>をまとめて成り立たせる作業です。</p>
 </section>
 
-<section class="panel" id="map"><h2>② 分類の全体像：2本の軸で考える</h2>
+<section data-fold class="panel" id="map"><h2 data-fh data-no-term-help>② 分類の全体像：2本の軸で考える</h2>
 <p>接続部はまず「機器につなぐ<strong>終端</strong>」と「ケーブル同士をつなぐ<strong>直線（中間）接続</strong>」に分かれます。このページは終端の話です。終端は次の2本の軸で選びます。</p>
 <div class="diagram"><svg viewBox="0 0 640 360" role="img" aria-label="ケーブル接続部の分類図。終端接続部は、施工方法の軸（テープ巻形、プレハブ形、収縮形、がい管形）と、設置場所の軸（屋内、屋外、耐塩害）で選ぶ">
 <rect x="220" y="12" width="200" height="40" rx="10" fill="#fff" stroke="#235c76" stroke-width="2"/><text x="320" y="38" text-anchor="middle" font-size="17" fill="#173b50">ケーブル接続部</text>
@@ -85,7 +85,7 @@ nav.toc a{display:inline-block;margin:6px 12px 6px 0}
 <p>たとえば「プレハブ形の屋外用」「テープ巻形の屋内用」のように、<strong>2つの軸の組み合わせ</strong>で1つの製品が決まります。JCAA（日本電力ケーブル接続技術協会）の規格番号も、この組み合わせごとに分かれています。</p>
 </section>
 
-<section class="panel" id="methods"><h2>③ 工法ごとの違いを図で見る</h2>
+<section data-fold class="panel" id="methods"><h2 data-fh data-no-term-help>③ 工法ごとの違いを図で見る</h2>
 <p>どの工法も、ケーブルを決められた寸法で<strong>段はぎ</strong>し、遮へいの切れ目をまたぐように電界緩和部を置く点は同じです。違うのは、<strong>その電界緩和部と絶縁部を「現場で作る」か「工場で作ったものを付ける」か</strong>です。</p>
 <div class="methods">
 
@@ -162,7 +162,7 @@ nav.toc a{display:inline-block;margin:6px 12px 6px 0}
 <details><summary>「差込形」と呼ばれるものは？</summary><p>2つの意味で使われることがあるので注意します。</p><p><strong>① プレハブ形の施工のしかた：</strong>ゴムの端末本体をケーブルに「差し込む」ので、メーカーによっては「プレハブ差込工法」と呼びます。上のプレハブ形のことです。</p><p><strong>② 機器に直接差し込む形：</strong>変圧器やGISなどの機器側に套管（ブッシング）があり、ケーブル側の接続部をそこへ差し込む形（T形端末なども含む）。充電部が外に出ないので安全・コンパクトですが、機器とセットで選ぶ必要があります。</p></details>
 </section>
 
-<section class="panel" id="compare"><h2>④ ひと目でくらべる</h2>
+<section data-fold class="panel" id="compare"><h2 data-fh data-no-term-help>④ ひと目でくらべる</h2>
 <div class="tablewrap"><table><thead><tr><th>工法</th><th>ストレスコーンの作り方</th><th>作業者の腕の影響</th><th>火気・加熱</th><th>よく使われる場面</th></tr></thead><tbody>
 <tr><td><strong>テープ巻形</strong></td><td>現場でテープを巻き上げて成形</td><td>大きい</td><td>製品による（はんだ付けを伴うものも）</td><td>既設の更新・補修、構成を柔軟に合わせたいとき</td></tr>
 <tr><td><strong>プレハブ形</strong><br>（ゴムストレスコーン形・ゴムとう管形）</td><td>工場成形のゴムを差し込む</td><td>小さい</td><td>不要の製品が多い</td><td>キュービクル内・屋外の一般的な引込み</td></tr>
@@ -173,7 +173,7 @@ nav.toc a{display:inline-block;margin:6px 12px 6px 0}
 <p class="caption">一般的な傾向です。火気の要否・寸法・適用ケーブルは製品ごとに違うため、使う端末処理材の工法書で確認します。</p>
 </section>
 
-<section class="panel" id="place"><h2>⑤ 屋内・屋外・耐塩害の違い</h2>
+<section data-fold class="panel" id="place"><h2 data-fh data-no-term-help>⑤ 屋内・屋外・耐塩害の違い</h2>
 <p>屋外の端末は、雨水・紫外線・塩分・ほこりで<strong>表面がぬれたり汚れたり</strong>します。すると端子から遮へい（接地）側へ、表面をつたって電気が漏れやすくなります（沿面放電・トラッキング）。そこで、屋外ほど<strong>表面の道のり（沿面距離）を長く</strong>します。</p>
 <div class="diagram"><svg viewBox="0 0 640 286" role="img" aria-label="屋内用、屋外用、耐塩害用の端末の外形比較。屋内用はひだなし、屋外用は雨覆が付き、耐塩害用はひだが多く大きい。赤い点線は端子から接地側までの沿面の道のり">
 <g font-size="20" fill="#173b50" text-anchor="middle"><text x="105" y="24">屋内用</text><text x="320" y="24">屋外用</text><text x="535" y="24">耐塩害用</text></g>
@@ -201,7 +201,7 @@ nav.toc a{display:inline-block;margin:6px 12px 6px 0}
 <div class="point warn"><strong>「屋外用だからどこでもOK」「形が似ているから流用」はNG。</strong>ケーブルの種類（CV・CVT・EM-CET・耐火）、導体サイズ、汚損区分、電力会社の引込み仕様に合った品を、適用表で照合して使います。</div>
 </section>
 
-<section class="panel" id="field"><h2>⑥ 現場で見分けるコツ</h2>
+<section data-fold class="panel" id="field"><h2 data-fh data-no-term-help>⑥ 現場で見分けるコツ</h2>
 <ol>
 <li><strong>まず場所：</strong>柱の上・屋外なら雨覆付きの屋外用か耐塩害用。キュービクルの中なら屋内用。</li>
 <li><strong>ひだの大きさと数：</strong>小さめの雨覆が1〜2枚なら一般屋外用。白っぽいがい管や、ひだがたくさん並ぶ長いものは耐塩害用の可能性が高い。</li>
@@ -211,7 +211,7 @@ nav.toc a{display:inline-block;margin:6px 12px 6px 0}
 <p class="caption">逆光の写真やシルエットだけでは工法を断定できません。銘板・品番・記録で確かめてください。</p>
 </section>
 
-<section class="panel" id="check"><h2>⑦ 点検で見るところ</h2>
+<section data-fold class="panel" id="check"><h2 data-fh data-no-term-help>⑦ 点検で見るところ</h2>
 <ul>
 <li>表面の汚れ・塩分・水滴、ひび割れ、変色、ふくらみ、ずれ</li>
 <li>沿面放電やトラッキングの跡（黒い筋・焦げ跡）</li>
@@ -224,7 +224,7 @@ nav.toc a{display:inline-block;margin:6px 12px 6px 0}
 <div class="point warn">このページは<strong>しくみと違いを理解するための資料</strong>です。端末処理の段はぎ寸法や組立手順は製品ごとに異なります。施工は資格・技能を持つ作業者が、使用する端末処理材の工法書と設計図書に従って行います。</div>
 </section>
 
-<section class="panel" id="src"><h2>根拠資料</h2>
+<section data-fold class="panel" id="src"><h2 data-fh data-no-term-help>根拠資料</h2>
 <ul>
 <li><a href="https://denki-study.com/high-voltage-cable-termination/">電気・計装・制御の勉強部屋：高圧ケーブル端末処理（構造・ストレスコーン・工法・点検）</a></li>
 <li><a href="https://jinden-tool.com/hv-cable/">電気屋の気まぐれ忘備録：高圧ケーブルってなに？（テープ巻形・プレハブ形・がい管形）</a></li>
@@ -237,4 +237,5 @@ nav.toc a{display:inline-block;margin:6px 12px 6px 0}
 </section>
 <footer><a href="equipment-map.html">← 機器マップへ</a></footer>
 </main>
+<script src="fold-guide.js?v=20261227o" onerror="document.documentElement.classList.remove('fold-js')"></script>
 </body></html>

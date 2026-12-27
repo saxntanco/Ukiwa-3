@@ -12,7 +12,7 @@
 <style id="ukiwa-readable-theme">
 :root{color-scheme:light}html,body{background:var(--island-bg-eaf3f7-100,#eaf3f7)!important;color:var(--island-fg-173749-100,#173749)!important}body{background-image:none!important}input,select,textarea{color:var(--island-fg-173749-100,#173749)!important;background-color:var(--island-bg-ffffff-100,#fff)!important;border-color:var(--island-line-a9c2d0-100,#a9c2d0)!important}input::placeholder,textarea::placeholder{color:var(--island-fg-617888-100,#617888)!important}a{color:var(--island-fg-096e92-100,#096e92)}body:before,body:after{background-image:none!important}pre,code{color:var(--island-fg-23475b-100,#23475b)}::selection{background:var(--island-bg-bce3ed-100,#bce3ed);color:var(--island-fg-12374b-100,#12374b)}
 </style>
-<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227n"></script>
+<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227o"></script>
 <link rel="stylesheet" href="visual-learning.css?v=1">
 <style id="eye-fix">html[data-theme="light"] :is(button.active,button.active small,.cardhead){color:#2b1008!important}html[data-theme="light"] small{color:#a63a1e}html[data-theme="light"] :is(button,.card) small{color:inherit}</style><style id="no-zoom">body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"></head>
 <body><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div>
@@ -60,5 +60,5 @@ function renderChecks(){el("checks").innerHTML=DATA.restoreChecklist.map(x=>'<la
 function renderAll(){renderPicker();renderPhase();renderField();renderWiring();renderSignal();renderSequence();renderOps();renderTestMenu();renderCalc();renderFailures();renderEvidence()}
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-view]").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));b.classList.add("active");el(b.dataset.view).classList.add("active")});el("phase").onchange=renderOps;el("freq").onchange=renderOps;renderChecks();renderAll();
 </script>
-<script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227j"></script>
+<script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227o"></script>
 </body></html>

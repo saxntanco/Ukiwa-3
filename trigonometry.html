@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="三角関数をまるごと。sin・cos・tanに加えて、cot（コタンジェント）・sec（セカント）・csc（コセカント）、逆三角関数 arcsin・arccos・arctan（tan⁻¹）とatan2、ラジアン、相互関係・加法定理・合成、双曲線関数までを、単位円を動かしながら電気の計算（力率・インピーダンス角・力率改善・勾配）と一緒に。"><title>三角関数をまるごと｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227n"></script>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="三角関数をまるごと。sin・cos・tanに加えて、cot（コタンジェント）・sec（セカント）・csc（コセカント）、逆三角関数 arcsin・arccos・arctan（tan⁻¹）とatan2、ラジアン、相互関係・加法定理・合成、双曲線関数までを、単位円を動かしながら電気の計算（力率・インピーダンス角・力率改善・勾配）と一緒に。"><title>三角関数をまるごと｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227o"></script>
 <link rel="stylesheet" href="menu-layout.css?v=20260930">
 <style>
 .simbox{background:#f5f9fc;color:#203b50;border:1px solid #cbdce5;border-radius:16px;padding:14px;margin:10px 0 6px}
@@ -35,11 +35,11 @@
 .fx{font-size:16px;line-height:2}
 @media(max-width:760px){.simgrid,.vs{grid-template-columns:1fr}.sheet{padding:20px 16px}.hero .lead{font-size:17px}}
 </style>
-<style id="eye-fix">html[data-theme="dark"] .vs div,html[data-theme="dark"] .vs div :is(b:not(.t),span,p){color:#173749}html[data-theme="dark"] .vs .ut-term{color:#0c6874!important}html[data-theme="dark"] .calc :is(.row,.num,sub,b,span),html[data-theme="dark"] .calc,html[data-theme="dark"] .fvals,html[data-theme="dark"] .fvals div,html[data-theme="dark"] .fvals b{color:#173749}html[data-theme="dark"] :is(.calc,figure) .ut-term{color:#0c6874!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"></head><body><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="three-phase-sqrt3.html">三相の√3</a></nav><main>
+<style id="eye-fix">html[data-theme="dark"] .vs div,html[data-theme="dark"] .vs div :is(b:not(.t),span,p){color:#173749}html[data-theme="dark"] .vs .ut-term{color:#0c6874!important}html[data-theme="dark"] .calc :is(.row,.num,sub,b,span),html[data-theme="dark"] .calc,html[data-theme="dark"] .fvals,html[data-theme="dark"] .fvals div,html[data-theme="dark"] .fvals b{color:#173749}html[data-theme="dark"] :is(.calc,figure) .ut-term{color:#0c6874!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"><link rel="stylesheet" href="fold-guide.css?v=20261227o"><script>document.documentElement.classList.add('fold-js')</script></head><body><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="three-phase-sqrt3.html">三相の√3</a></nav><main>
 
-<section class="hero"><span class="eyebrow">動かして学ぶ / 数学の道具</span><h1>三角関数をまるごと</h1><p class="lead">cot・sec・csc・arctanまで。sin・cos・tanは「角度 → 辺の比」。その<b>逆数</b>が csc・sec・cot、<b>逆向き</b>（比 → 角度）が arcsin・arccos・arctan です。全部で12個あるように見えますが、もとは<b>直角三角形1つ</b>です。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#six">6つの比</a><a href="#circle">単位円で動かす</a><a href="#table">角度の表</a><a href="#inverse">逆三角関数</a><a href="#trap">tan⁻¹とcotの違い</a><a href="#radian">ラジアン</a><a href="#ids">公式</a><a href="#elec">電気で使う場面</a><a href="#hyp">双曲線関数</a><a href="#summary">まとめ</a></nav></section>
+<section class="hero"><span class="eyebrow">動かして学ぶ / 数学の道具</span><h1>三角関数をまるごと</h1><p class="lead">cot・sec・csc・arctanまで。sin・cos・tanは「角度 → 辺の比」。その<b>逆数</b>が csc・sec・cot、<b>逆向き</b>（比 → 角度）が arcsin・arccos・arctan です。全部で12個あるように見えますが、もとは<b>直角三角形1つ</b>です。</p><span class="tag">原理を理解するための教材</span><nav data-fold-nav class="guide-nav" aria-label="ページ内目次"><a href="#six">6つの比</a><a href="#circle">単位円で動かす</a><a href="#table">角度の表</a><a href="#inverse">逆三角関数</a><a href="#trap">tan⁻¹とcotの違い</a><a href="#radian">ラジアン</a><a href="#ids">公式</a><a href="#elec">電気で使う場面</a><a href="#hyp">双曲線関数</a><a href="#summary">まとめ</a></nav></section>
 
-<section class="sheet" id="six"><h2>直角三角形の「6つの比」</h2>
+<section data-fold data-fold-open class="sheet" id="six"><h2 data-fh data-no-term-help>直角三角形の「6つの比」</h2>
 <p>直角三角形で、角θから見て<b>斜辺</b>・<b>隣の辺（底辺）</b>・<b>向かいの辺（高さ）</b>の3つの辺があります。3つの辺から2つ選んで割り算すると、組み合わせは6通り。それぞれに名前がついています。</p>
 <div class="simbox"><svg viewBox="0 0 360 200" role="img" aria-label="角θ、底辺、高さ、斜辺のある直角三角形"><polygon points="50,170 300,170 300,40" fill="#7c4dcc14" stroke="#203b50" stroke-width="2.5" stroke-linejoin="round"/><path d="M288 170 V158 H300" fill="none" stroke="#203b50" stroke-width="1.5"/><path d="M95 170 A45 45 0 0 0 90 149" fill="none" stroke="#7c4dcc" stroke-width="2"/><text x="102" y="162" font-size="15" font-weight="800" fill="#7c4dcc">θ</text><text x="175" y="192" text-anchor="middle" font-size="14" font-weight="800" fill="#1f5fd1">底辺（隣の辺）＝ x</text><text x="308" y="110" font-size="14" font-weight="800" fill="#d6403a">高さ</text><text x="308" y="128" font-size="14" font-weight="800" fill="#d6403a">＝ y</text><text x="160" y="92" text-anchor="end" font-size="14" font-weight="800" fill="#203b50">斜辺 ＝ r</text></svg></div>
 <div class="table-wrap"><table class="ftab"><thead><tr><th>名前（読み）</th><th>定義</th><th>関係</th><th>電力の三角形なら</th></tr></thead><tbody>
@@ -58,7 +58,7 @@
 </details>
 </section>
 
-<section class="sheet" id="circle"><h2>単位円で動かす（6つ全部が線の長さになる）</h2>
+<section data-fold class="sheet" id="circle"><h2 data-fh data-no-term-help>単位円で動かす（6つ全部が線の長さになる）</h2>
 <p>半径1の円（単位円）の上で角θの点をとると、<b>6つの値がすべて図の線の長さ</b>として見えます。ボタンで表示する関数を選べます。</p>
 <div class="simbox">
 <div class="simgrid">
@@ -78,7 +78,7 @@
 <p class="keyline">θを90°に近づけると、tanとsecは<b>どこまでも長く</b>なり、90°ちょうどでは<b>定義できません</b>（線が平行になって交わらない）。cotとcscは0°・180°で同じことが起きます。</p>
 </section>
 
-<section class="sheet" id="table"><h2>よく使う角度の値（6つ全部）</h2>
+<section data-fold class="sheet" id="table"><h2 data-fh data-no-term-help>よく使う角度の値（6つ全部）</h2>
 <div class="table-wrap"><table class="ftab"><thead><tr><th>角度</th><th>sin</th><th>cos</th><th>tan</th><th>cot</th><th>sec</th><th>csc</th></tr></thead><tbody>
 <tr><td>0°</td><td>0</td><td>1</td><td>0</td><td>—</td><td>1</td><td>—</td></tr>
 <tr><td>30°</td><td>1/2</td><td>√3/2</td><td>1/√3</td><td>√3</td><td>2/√3</td><td>2</td></tr>
@@ -104,7 +104,7 @@
 </details>
 </section>
 
-<section class="sheet" id="inverse"><h2>逆三角関数：比から角度を出す</h2>
+<section data-fold class="sheet" id="inverse"><h2 data-fh data-no-term-help>逆三角関数：比から角度を出す</h2>
 <p>sin・cos・tanは「角度 → 比」。その<b>逆向き</b>（比 → 角度）が逆三角関数です。書き方が2通りあります。</p>
 <div class="table-wrap"><table class="ftab"><thead><tr><th>名前</th><th>別の書き方</th><th>入れる値</th><th>出てくる角度（主値）</th></tr></thead><tbody>
 <tr><td><b>arcsin x</b>（アークサイン）</td><td>sin⁻¹ x</td><td>−1 〜 1</td><td>−90° 〜 90°</td></tr>
@@ -137,7 +137,7 @@
 </details>
 </section>
 
-<section class="sheet" id="trap"><h2>いちばんの落とし穴：tan⁻¹ と cot は別物</h2>
+<section data-fold class="sheet" id="trap"><h2 data-fh data-no-term-help>いちばんの落とし穴：tan⁻¹ と cot は別物</h2>
 <div class="vs">
 <div><b class="t" style="color:#b0560a">tan⁻¹ x ＝ arctan x</b>「tanが x になる<b>角度</b>」<br>tan⁻¹ 0.75 ＝ <b>36.87°</b>（答えは角度）</div>
 <div><b class="t" style="color:#12785a">cot θ ＝ 1 / tan θ ＝ (tan θ)⁻¹</b>「tanの<b>逆数</b>」<br>cot 36.87° ＝ 1 ÷ 0.75 ＝ <b>1.333</b>（答えは比）</div>
@@ -146,7 +146,7 @@
 <p class="keyline">ややこしいことに、<b>sin²θ は (sinθ)²</b>（2乗）の意味です。右肩の数字が「−1」のときだけ逆関数、それ以外は累乗、と覚えます。</p>
 </section>
 
-<section class="sheet" id="radian"><h2>度（°）とラジアン（rad）</h2>
+<section data-fold class="sheet" id="radian"><h2 data-fh data-no-term-help>度（°）とラジアン（rad）</h2>
 <p>角度には「度」のほかに、<b>円の半径と同じ長さの弧</b>に対する角度を1とする「ラジアン」があります。円1周（360°）は弧の長さが 2π なので、<b>360° ＝ 2π rad</b>、<b>180° ＝ π rad</b>。</p>
 <div class="table-wrap"><table class="ftab"><thead><tr><th>度</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>120°</th><th>180°</th><th>360°</th></tr></thead><tbody>
 <tr><td>rad</td><td>π/6</td><td>π/4</td><td>π/3</td><td>π/2</td><td>2π/3</td><td>π</td><td>2π</td></tr>
@@ -158,7 +158,7 @@
 </ul>
 </section>
 
-<section class="sheet" id="ids"><h2>公式（関係式）</h2>
+<section data-fold class="sheet" id="ids"><h2 data-fh data-no-term-help>公式（関係式）</h2>
 <p class="fx"><b>sin²θ ＋ cos²θ ＝ 1</b>（三平方の定理を斜辺1で書いたもの）<br>
 両辺を cos²θ で割ると <b>1 ＋ tan²θ ＝ sec²θ</b>、sin²θ で割ると <b>1 ＋ cot²θ ＝ csc²θ</b></p>
 <p>力率 cosθ ＝ 0.8 なら sinθ ＝ √(1 − 0.64) ＝ 0.6。tanθ ＝ 0.6/0.8 ＝ 0.75。<b>1つわかれば残りの5つは全部出せます</b>。</p>
@@ -197,7 +197,7 @@
 </details>
 </section>
 
-<section class="sheet" id="elec"><h2>電気で使う場面</h2>
+<section data-fold class="sheet" id="elec"><h2 data-fh data-no-term-help>電気で使う場面</h2>
 <div class="table-wrap"><table class="ftab"><thead><tr><th>場面</th><th>使う関数</th><th>式</th></tr></thead><tbody>
 <tr><td>力率・有効電力</td><td>cos</td><td>P ＝ S cosθ、力率 ＝ P/S</td></tr>
 <tr><td>無効電力</td><td>sin・tan</td><td>Q ＝ S sinθ ＝ P tanθ</td></tr>
@@ -218,7 +218,7 @@
 <p class="keyline">力率改善は「cos」で考えたくなりますが、<b>コンデンサ容量は tan の差</b>で決まります。Q ＝ P tanθ で、Pを変えずに Q だけ減らすからです。</p>
 </section>
 
-<section class="sheet" id="hyp"><h2>おまけ：双曲線関数（sinh・cosh・tanh）</h2>
+<section data-fold class="sheet" id="hyp"><h2 data-fh data-no-term-help>おまけ：双曲線関数（sinh・cosh・tanh）</h2>
 <p>名前は似ていますが、角度の関数ではなく、指数関数 e<sup>x</sup> からつくる関数です。</p>
 <ul>
 <li>sinh x ＝ (e<sup>x</sup> − e<sup>−x</sup>)/2、cosh x ＝ (e<sup>x</sup> ＋ e<sup>−x</sup>)/2、tanh x ＝ sinh x / cosh x</li>
@@ -232,7 +232,7 @@
 </details>
 </section>
 
-<section class="sheet" id="summary"><h2>まとめ（覚え方）</h2>
+<section data-fold class="sheet" id="summary"><h2 data-fh data-no-term-help>まとめ（覚え方）</h2>
 <ul>
 <li>sin・cos・tan ＝ <b>角度 → 比</b>（高さ/斜辺、底辺/斜辺、高さ/底辺）</li>
 <li>csc・sec・cot ＝ <b>その逆数</b>（1/sin、1/cos、1/tan）。「coがつく・つかない」で組になる</li>
@@ -248,7 +248,7 @@
 </details>
 </section>
 
-<section class="sheet"><h2>つながる教材</h2><div class="related"><a href="three-phase-sqrt3.html">三相の電力の√3はどこから来る？</a><a href="single-line-lab.html">動く単線結線図（負荷と力率で電流を比べる）</a><a href="pukapuka-diary.html">ぷかぷか日記</a></div></section>
+<section data-fold class="sheet"><h2 data-fh data-no-term-help>つながる教材</h2><div class="related"><a href="three-phase-sqrt3.html">三相の電力の√3はどこから来る？</a><a href="single-line-lab.html">動く単線結線図（負荷と力率で電流を比べる）</a><a href="pukapuka-diary.html">ぷかぷか日記</a></div></section>
 </main><footer>うきわメモ / 2026年11月23日作成 / 図は原理説明用です。</footer>
 <script>
 (()=>{
@@ -351,5 +351,6 @@ $('#invPre').addEventListener('click',e=>{const b=e.target.closest('button');if(
 inv();
 })();
 </script>
-<script src="menu-layout.js?v=20260930"></script>
+<script src="menu-layout.js?v=20261227o"></script>
+<script src="fold-guide.js?v=20261227o" onerror="document.documentElement.classList.remove('fold-js')"></script>
 </body></html>
