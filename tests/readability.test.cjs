@@ -43,10 +43,21 @@ test('道具のページ：復習カードと図は道具のあと。主役の�
   for (const f of ['learning-workbench.js', 'visual-learning.js']) assert.match(read(f), /ct-calculator\|cable-size-simulator\|ocr-tap-calculator\|relay-test-reference/);
   for (const f of ['ct-calculator.html', 'ocr-tap-calculator.html', 'cable-size-simulator.html', 'ac-withstand-test-simulator.html']) assert.match(read(f), /<style id="main-button">[^<]*background:#0a66a8/);
 });
-test('つなぎ方：上の機器選びから、全部の機器へ行ける。安全の前提は隠れない', () => {
+test('つなぎ方：機器ごとに結線図と4つの手順がそろい、番号が図と対応する。安全の前提は隠れない', () => {
   const s = read('withstand-connections.html'), nav = s.slice(s.indexOf('<nav class="which"'), s.indexOf('</nav>', s.indexOf('<nav class="which"')));
-  const to = [...nav.matchAll(/href="#(\w+)"/g)].map(m => m[1]); assert.equal(to.length, 12); for (const id of to) assert.ok(s.includes(`id="${id}"`), id);
-  assert.equal((s.match(/<details class="eq"/g) || []).length, 10); assert.ok(s.indexOf('停電・検電・放電・接地の措置') < s.indexOf('<nav class="which"')); assert.ok(s.includes('<div class="point warn"><b>作業の前に</b>'));
+  const to = [...nav.matchAll(/href="#(\w+)"/g)].map(m => m[1]); assert.equal(to.length, 14); for (const id of to) assert.ok(s.includes(`id="${id}"`), id);
+  assert.ok(s.indexOf('停電・検電・放電・接地の措置') < s.indexOf('<nav class="which"')); assert.ok(s.includes('<div class="point warn"><b>作業の前に</b>'));
+  const panels = s.split('<section class="wcP"').slice(1).map(x => x.slice(0, x.indexOf('</section>'))); assert.equal(panels.length, 13);
+  for (const x of panels) {
+    const id = x.match(/id="(\w+)"/)[1]; if (id === 'secondary') continue;
+    assert.equal((x.match(/<li data-s="[1-4]"/g) || []).length, 4, id); assert.equal((x.match(/<button type="button" data-s="[1-4]"/g) || []).length, 4, id);
+    assert.match(x, /<svg viewBox="0 0 360 \d+" role="img" aria-label="[^"]{20,}"/, id);
+    for (const n of [1, 2, 3, 4]) if (!['evt', 'la'].includes(id) || n === 1 || n === 3) if (!(n === 1 && id === 'zpd') && !(n === 1 && id === 'sc')) assert.ok(x.includes(`class="bd g${n}"`), `${id} の図に ${n} がない`);
+  }
+  const evt = panels.find(x => x.includes('id="evt"')), zpd = panels.find(x => x.includes('id="zpd"')), pas = panels.find(x => x.includes('id="pas"'));
+  assert.match(evt, /外さないと焼損する/); assert.match(evt, /かけない。/); assert.match(zpd, /二次側のY1–Y2/); assert.match(pas, /戸上電機（KLT-PA形）/); assert.match(pas, /日本高圧電気（PAS-07）/); assert.match(pas, /1相ずつ・2相ずつかけない/);
+  assert.doesNotMatch(s, /平成20年版/); assert.match(s, /令和6年10月22日改正/);
+  assert.match(read('connect-guide.css'), /\.wc-on \.wcP\{display:none\}/); // 台本が読めないときは、全部の機器がならぶ
 });
 test('3Dのページ：題名のすぐ下に模型。説明と資料の範囲は消えていない', () => {
   const pages = fs.readdirSync(root).filter(f => /-3d\.html$/.test(f)); assert.equal(pages.length, 22);

@@ -55,7 +55,7 @@
 
   // ページの中のリンクと、外から来た「#場所」は、開いてから移動する
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]'); if (!a || a.hash.length < 2) return;
+    const a = e.target.closest('a[href^="#"]'); if (!a || !a.hash || a.hash.length < 2) return; // 図の中のリンクには hash がない
     const target = find(a.hash); if (!target) return;
     reveal(target);
     if (a.hash === location.hash) { e.preventDefault(); target.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' }); }

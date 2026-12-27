@@ -120,18 +120,18 @@
 <div class="pickers" id="pasFlowBtns"><button data-k="0" aria-pressed="true">正しい：3相一括</button><button data-k="1" aria-pressed="false">1相（U）・他相を接地</button><button data-k="2" aria-pressed="false">1相（U）・他相を開放</button><button data-k="3" aria-pressed="false">2相（U＋V）・W接地</button><button data-k="4" aria-pressed="false">2相（U＋W）・V接地</button></div>
 <div class="simfig" id="pasFlowFig"></div>
 <div class="table-wrap"><table class="rtab" id="pasFlowTab"></table></div>
-<p class="caption">図の「電線を接地」は、試験のときにその相の電線を大地につないだ状態（作業用接地の外し忘れ、1相ずつ試験するときの試験しない相など）です。VTの一次側には接地する点がありません。接地するのは二次側で、V結線なら2台の二次をつないだ共通端子にD種接地をします（電気設備技術基準の解釈 第28条）。PAS内蔵VTの二次側（制御線）は、試験のときは外して端末を一括接地します（取扱説明書の指定）。一点接地と二次両端の一括接地（短絡）は異なり、後者は一次から見たインピーダンス・電流にも影響します。上の計算モデルは二次開放相当です。</p>
+<p class="caption">図の「電線を接地」は、試験のときにその相の電線を大地につないだ状態（作業用接地の外し忘れ、1相ずつ試験するときの試験しない相など）です。VTの一次側には接地する点がありません。接地するのは二次側で、V結線なら2台の二次をつないだ共通端子にD種接地をします（電気設備技術基準の解釈 第28条）。PAS内蔵VTの二次側（制御線）は、試験のときは外して端末を一括接地します（日本高圧電気の指定。戸上電機のKLT-PA形は、P1・P2だけ1本ずつ絶縁）。一点接地と二次両端の一括接地（短絡）は異なり、後者は一次から見たインピーダンス・電流にも影響します。上の計算モデルは二次開放相当です。</p>
 <h3 id="flow-vt" style="margin-top:30px">VT単体（単相VT 1台）</h3>
 <div class="pickers" id="vtFlowBtns"><button data-k="0" aria-pressed="true">正しい：U・V短絡</button><button data-k="1" aria-pressed="false">Uだけ・V開放（何もなし）</button><button data-k="2" aria-pressed="false">Uだけ・V開放（ケーブルあり）</button><button data-k="3" aria-pressed="false">Uだけ・V接地・二次短絡</button><button data-k="4" aria-pressed="false">Uだけ・V接地・二次開放</button></div>
 <div class="simfig" id="vtFlowFig"></div>
 <div class="table-wrap"><table class="rtab" id="vtFlowTab"></table></div>
 <h3 id="flow-evt" style="margin-top:30px">EVT（接地形計器用変圧器・Y結線）は、3相一括でも危ない</h3>
 <p>EVTは零相電圧を取り出すための計器用変圧器で、一次側は<b>Y結線</b>、<b>中性点を接地</b>しています（<a href="pukapuka-diary.html#evt-zpd-backfeed-20261004">10/4の日誌：電磁形EVTとコンデンサ形ZPD</a>）。巻線が「相と相の間」ではなく<b>「相と大地の間」</b>につながっているので、三線短絡して3相一括にしても、各巻線に試験電圧がそのままかかります。</p>
-<div class="pickers" id="evtFlowBtns"><button data-k="0" aria-pressed="true">中性点を接地したまま（間違い）</button><button data-k="1" aria-pressed="false">EVTを切り離す</button><button data-k="2" aria-pressed="false">中性点の接地を外す</button></div>
+<div class="pickers" id="evtFlowBtns"><button data-k="0" aria-pressed="true">中性点を接地したまま（間違い）</button><button data-k="1" aria-pressed="false">EVTを切り離す</button><button data-k="2" aria-pressed="false">参考：中性点の接地を外す</button></div>
 <div class="simfig" id="evtFlowFig"></div>
 <div class="table-wrap"><table class="rtab" id="evtFlowTab"></table></div>
-<div class="table-wrap" style="margin-top:14px"><table class="rtab"><tr><th></th><th>相間につなぐVT（PAS内蔵など）</th><th>EVT（Y結線・中性点接地）</th></tr><tr><th>巻線のつながり方</th><td>相と相の間</td><td>相と大地（中性点）の間</td></tr><tr><th>3相一括のとき巻線にかかる電圧</th><td>0V（両端が同じ電圧）</td><td>10,350V（定格 約3,810Vの約2.7倍）</td></tr><tr><th>守り方</th><td>三線短絡して3相一括にすれば守れる</td><td>3相一括では守れない。切り離す、または中性点の接地を外す（取扱説明書の指定による）</td></tr></table></div>
-<p class="caption">EVTの数値は、一次 6,600/√3 V・三次 190/3 V（オープンデルタで完全地絡時190V）の例で計算した目安です。切り離すか中性点の接地を外すかは、EVTと保護継電器の取扱説明書・社内手順に従います。</p>
+<div class="table-wrap" style="margin-top:14px"><table class="rtab"><tr><th></th><th>相間につなぐVT（PAS内蔵など）</th><th>EVT（Y結線・中性点接地）</th></tr><tr><th>巻線のつながり方</th><td>相と相の間</td><td>相と大地（中性点）の間</td></tr><tr><th>3相一括のとき巻線にかかる電圧</th><td>0V（両端が同じ電圧）</td><td>10,350V（定格 約3,810Vの約2.7倍）</td></tr><tr><th>守り方</th><td>三線短絡して3相一括にすれば守れる</td><td>3相一括では守れない。一次側を3相とも電路から切り離す（<a href="https://dl.mitsubishielectric.co.jp/dl/fa/document/catalog/pmd/ym-c-y-0550/y0550y2603.pdf" target="_blank" rel="noopener">三菱電機</a>・<a href="https://www.tktk.co.jp/product/vct-ct-vt/evt-01/" target="_blank" rel="noopener">東光高岳</a>）</td></tr></table></div>
+<p class="caption">EVTの数値は、一次 6,600/√3 V・三次 190/3 V（オープンデルタで完全地絡時190V）の例で計算した目安です。三菱電機と東光高岳は、現地の耐圧ではEVTの一次側を切り離すよう示しています。「中性点の接地を外す」は電圧の違いを見るための参考で、このやり方を認めるメーカー資料は確認できていません。</p>
 <p class="caption">動きは電流の通り道を見せるためのもので、向きや速さは実際の交流を表していません（交流なので実際は向きが1秒に100回・120回入れかわります）。例の数字は、VT負担25VA（負担の一次換算電流は25/6,600 ≒ 3.8mA。励磁分を含む一次全電流とは別）、VT単体は巻数比60（6,600/110V）、PAS内蔵VTは6,600/105Vの二次開放時の換算例、CV38mm²・30m・50Hzの1相分の充電電流（約31mA）で計算した目安です。VT単体の正しい結線では、二次端子を短絡して外箱と一緒に接地します。PAS図の二次電圧は、一括接地（短絡）した二次側の電圧ではありません。実際の二次側の扱いは、PASの取扱説明書に従います。</p>
 </section>
 <section data-fold class="sheet" id="why"><h2 data-fh data-no-term-help>なぜそうなる？</h2>
@@ -141,8 +141,8 @@
 <details><summary>他の相を接地：相間に試験電圧がそのままかかる</summary><p>U相に10,350V、V相を接地すると、VT1の両端の差は10,350V。定格6,600Vの約1.57倍です。一次に定格を超える電圧がかかり、過熱・焼損のおそれがあります。飽和開始点や焼損までの時間はこの教材では特定しません。二次開放を仮定した巻数比の計算では約165Vになりますが、二次短絡時には同じ電圧にならず過電流が問題になります。</p></details>
 <details><summary>他の相を開放：電圧が決まらない（ケーブル次第）</summary><p>二次開放相当の線形モデルでは、開放した相はVTの励磁インダクタンスと、その相の対地静電容量（ケーブル）の直列回路で電圧が決まります。二次負担・短絡・飽和がある実機には、下記の傾向をそのまま適用しません。</p><ul><li>ケーブルがない・短い：開放した相はVTに引っぱられて試験電圧に近づく。条件によっては試験電圧より少し高くなる</li><li>ケーブルが長い：開放した相は大地側に引っぱられ、逆向きの電圧になることもある。VTに試験電圧以上がかかり、過励磁・焼損のおそれ</li><li>その間：インダクタンスと静電容量が共振に近づき、異常な電圧になりうる</li></ul><p>「電圧バランスが崩れて、つないでいない相に思わぬ電圧がかかる」のはこのためです。</p></details>
 <details><summary>接地した相は、その回は試験されていない</summary><p>1相ずつ・2相ずつのつなぎ方では、接地した相の対地絶縁は試験されていません。3相一括なら、3相とも一度に試験できます。</p></details>
-<details><summary>3相一括でも守れないもの：EVT・ZPD・LAなど</summary><p>相と大地の間につながるものは、3相を短絡しても試験電圧がそのままかかります。</p><ul><li><b>EVT（接地形計器用変圧器）</b>：一次はY結線で中性点を接地。各巻線（定格 約3,810V）に10,350Vがかかり約2.7倍。三次のオープンデルタにも約520Vが出る。切り離すか、中性点の接地を外す（<a href="#flow-evt">上の図</a>）</li><li><b>ZPD（コンデンサ形の零相電圧検出器）</b>：相と大地の間につながる。扱いは取扱説明書で確認</li><li><b>LA内蔵形のPAS</b>：交流10,350Vの3相一括はできる。ただし AC12kV以上・DC17kV以上はかけられない（戸上電機）、直流耐電圧試験（DC20,700V）はLAが壊れるので行わない（日本高圧電気）</li></ul><p>どれも、扱いは機器とPASの取扱説明書で確認します。</p></details>
-<details><summary>制御線とSOG制御装置の扱い</summary><p>日本高圧電気の取扱説明書では、耐電圧試験のときは<b>全ての制御線を外し、端末部を一括接地</b>します。制御回路は一括と大地の間でAC2,000Vの試験です。戸上電機の取扱説明書では、<b>SOG制御装置の各端子間の絶縁抵抗測定・耐電圧試験は行わない</b>としています。1相だけに試験電圧をかけると、VTの二次側の電圧が上がって<b>SOG制御装置も焼損する</b>おそれがあります。</p></details>
+<details><summary>3相一括でも守れないもの：EVT・ZPD・LAなど</summary><p>相と大地の間につながるものは、3相を短絡しても試験電圧がそのままかかります。</p><ul><li><b>EVT（接地形計器用変圧器）</b>：一次はY結線で中性点を接地。各巻線（定格 約3,810V）に10,350Vがかかり約2.7倍。三次のオープンデルタにも約520Vが出る。一次側を切り離す（<a href="#flow-evt">上の図</a>）</li><li><b>ZPD（コンデンサ形の零相電圧検出器）</b>：相と大地の間につながる。光商工のZPCは、二次側のY1–Y2を短絡して10,350V・10分をかける。ほかの機種は取扱説明書で確認</li><li><b>LA内蔵形のPAS</b>：交流10,350Vの3相一括はできる。ただし AC12kV以上・DC17kV以上はかけられない（戸上電機）、直流耐電圧試験（DC20,700V）はLAが壊れるので行わない（日本高圧電気）</li></ul><p>どれも、扱いは機器とPASの取扱説明書で確認します。</p></details>
+<details><summary>制御線とSOG制御装置の扱い</summary><p>日本高圧電気の取扱説明書では、耐電圧試験のときは<b>全ての制御線を外し、端末部を一括接地</b>します。戸上電機（KLT-PA形）は、全ての制御線を外したあと、<b>P1・P2だけは1本ずつテープなどで絶縁し、ほかを一括接地</b>するよう示しています。メーカーで違うので、型式の取扱説明書に合わせます。制御回路は一括と大地の間でAC2,000Vの試験です。戸上電機の取扱説明書では、<b>SOG制御装置の各端子間の絶縁抵抗測定・耐電圧試験は行わない</b>としています。1相だけに試験電圧をかけると、VTの二次側の電圧が上がって<b>SOG制御装置も焼損する</b>おそれがあります。</p></details>
 <details><summary>VTの接地はどこ？「電線を接地」とは？</summary><p>VTの一次側には接地する点がありません（相と相の間につながるだけ）。接地するのは二次側で、V結線なら2台の二次をつないだ共通端子にD種接地をします（電気設備技術基準の解釈 第28条）。</p><p>図の「接地」は、試験のときに<b>電線</b>を大地につないだ状態です。停電作業では、検電・放電のあと短絡接地器具で3相の電線を短絡接地します（労働安全衛生規則 第339条）。これを外し忘れたまま1相に試験電圧をかけると、「他相を接地」と同じ形になります。</p></details>
 </section>
 
@@ -346,7 +346,7 @@ bind('pasFlowBtns',drawPAS);document.querySelectorAll('#flowVtn button').forEach
 const EV=[
  {m:'g',rows:[['EVTの巻線','相と大地（中性点）の間につながる。3相一括でも、各巻線に10,350Vがかかる'],['定格との比','巻線の定格は約3,810V（6,600/√3）なので約2.7倍。過励磁で焼損のおそれ'],['三次側','3相に同じ電圧がかかる零相電圧を印加する形。巻数比による換算はオープンデルタで約520V（完全地絡時190Vの約2.7倍）だが、この過電圧での実機特性は未評価。継電器への過電圧のおそれ'],['結果','間違い。EVTも、つながる継電器も壊すおそれ']]},
  {m:'cut',rows:[['EVT','一次側のヒューズなどで電路から切り離すので、試験電圧がかからない'],['結果','EVTを守れる。そのかわりEVTの絶縁はこの試験では確認していない'],['注意','切り離し方・戻し方は取扱説明書と社内手順に従う。試験後の戻し忘れに注意']]},
- {m:'open',rows:[['中性点','接地を外すと、中性点もほぼ10,350Vまで上がる'],['EVTの巻線','両端がほぼ同じ電圧になり、巻線に電圧はかからない'],['注意','中性点の端子や配線にも10,350Vがかかる。それに耐える設計か、この方法でよいかは取扱説明書で確認。試験後に接地を戻す']]}];
+ {m:'open',rows:[['中性点','接地を外すと、中性点もほぼ10,350Vまで上がる'],['EVTの巻線','両端がほぼ同じ電圧になり、巻線に電圧はかからない'],['注意','参考の比較。中性点の端子や配線にも10,350Vがかかる。三菱電機・東光高岳の指定は「一次側を切り離す」']]}];
 function drawEVT(k){const c=EV[k],YE={U:110,V:150,W:190},X={U:360,V:420,W:480};
  let s='<svg viewBox="0 0 680 440" role="img" aria-label="EVT（Y結線）の耐圧試験と電流の流れ">'+tester;
  s+='<path d="M40 76 V420" stroke="'+G+'" stroke-width="1.5" fill="none"/>'+gnd(40,420);
@@ -446,5 +446,5 @@ bind('pasBBtns',drawPasB);drawPasB('HHH');
 })();
 </script>
 <script src="menu-layout.js?v=20261227o"></script>
-<script src="fold-guide.js?v=20261227o" onerror="document.documentElement.classList.remove('fold-js')"></script>
+<script src="fold-guide.js?v=20261227p" onerror="document.documentElement.classList.remove('fold-js')"></script>
 </body></html>
