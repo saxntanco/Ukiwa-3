@@ -4,7 +4,7 @@ const html = read('index.html'), js = read('home-island.js');
 const exists = href => fs.existsSync(path.join(root, href.split(/[?#]/)[0]));
 
 test('札と行き先：9か所、行き先のページがすべてある', () => {
-  const block = js.slice(js.indexOf('const PLACES'), js.indexOf('const DAILY'));
+  const block = js.slice(js.indexOf('const PLACES'), js.indexOf('const spots'));
   assert.equal([...block.matchAll(/^    \['/gm)].length, 9);
   const links = [...js.slice(js.indexOf('const PLACES'), js.indexOf('const isle')).matchAll(/'([\w-]+\.html(?:#[\w-]+)?)'/g)].map(m => m[1]);
   assert.ok(links.length > 40); for (const l of links) assert.ok(exists(l), l);
@@ -37,10 +37,16 @@ test('ぷかぷか浮き輪：昼・夕・夜の絵と、水ぎわで切る型�
   for (const c of ['under', 'wet bob', 'dry', 'ring bob', 'foam', 'rip']) assert.ok(html.includes(`<i class="${c}">`), c);
 });
 
-test('場所の絵とアイテム絵（見本）：?mihon のときだけ。項目の数と絵の数が合い、ファイルがある', () => {
-  const fs = require('node:fs'), path = require('node:path'), root = path.resolve(__dirname, '..'), js = fs.readFileSync(path.join(root, 'home-island.js'), 'utf8'), css = fs.readFileSync(path.join(root, 'home-island.css'), 'utf8');
-  assert.match(js, /has\('mihon'\) \? \{ 3: \{ scene: 'taki', items: \['test', 'vt', 'pas', 'glove'\] \} \} : \{\}/);
-  for (const f of ['test', 'vt', 'pas', 'glove']) assert.ok(fs.existsSync(path.join(root, 'assets/home/menu', f + '.webp')), f);
-  for (const m of css.matchAll(/url\("(assets\/home\/menu\/[^"?]+)/g)) assert.ok(fs.existsSync(path.join(root, m[1])), m[1]);
-  assert.ok(!fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes('mihon'));
+test('場所の絵とアイテム絵：9か所ぶんそろい、どの行き先にも絵があり、ファイルが全部ある', () => {
+  const fs = require('node:fs'), path = require('node:path'), root = path.resolve(__dirname, '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8'), has = f => fs.existsSync(path.join(root, f));
+  const js = read('home-island.js'), css = read('home-island.css'), html = read('index.html');
+  const cut = (a, b) => js.slice(js.indexOf(a) + a.length, js.indexOf(b, js.indexOf(a)));
+  const PLACES = new Function('return ' + cut('const PLACES = ', ';\n'))(), ICON = new Function('return ' + cut('const ICON = ', ';\n'))();
+  const SCENES = new Function(js.match(/const spots = [^\n]+/)[0] + '\nreturn ' + cut('const SCENES = ', ';\n'))();
+  assert.equal(PLACES.length, 9); assert.equal(SCENES.length, PLACES.length); assert.equal(new Set(SCENES.map(s => s[0])).size, 9);
+  for (const [name] of SCENES) for (const t of ['day', 'sunset', 'night']) { assert.ok(has(`assets/home/menu/${name}-${t}.webp`), name + t); assert.ok(css.includes(`.scene-${name} .pic{background-image:url("assets/home/menu/${name}-${t}.webp`), name + t); }
+  const key = h => h.split(/[?#]/)[0].replace(/\.html$/, ''), menu = html.slice(html.indexOf('id="categories"'), html.indexOf('id="updates"'));
+  for (const h of [...PLACES.flatMap(p => p[5].map(r => r[2])), ...[...menu.matchAll(/<a href="([^"]+)"><span><b>/g)].map(m => m[1])]) { assert.ok(ICON[key(h)], '絵がない：' + h); assert.ok(has(`assets/home/menu/${ICON[key(h)]}.webp`), h); assert.ok(has(key(h) + '.html'), h); }
+  for (const m of css.matchAll(/url\("(assets\/home\/menu\/[^"?]+)/g)) assert.ok(has(m[1]), m[1]);
+  assert.ok(!js.includes('mihon')); assert.match(css, /prefers-reduced-motion:reduce\)\{\.pic,\.fx/);
 });

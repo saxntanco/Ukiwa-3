@@ -24,9 +24,35 @@
     ['継電器', 'きのこの丘', 91.5, 68, '似た形を、型式で見分ける。', [['継電器を型式で調べる', '保護継電器・ELR・絶縁監視', 'protective-relay.html'], ['10型式の試験早見表', '管理値と、困ったとき', 'relay-test-reference.html'], ['K2DG-AV1の配線と試験', '試験配線と常設配線', 'relay-wiring.html'], ['K2OV・K2UVの配線と試験', '試験配線と常設配線', 'relay-wiring-k2ov-k2uv.html'], ['モータ保護リレー（1E・2E・3E）', '何から守るか', 'motor-protection-relays.html']]],
     ['図鑑', '風車の島', 89.5, 27, '回して、切り開いて、名前を知る。', [['360°で見る高圧機器', '21台とキュービクル全体', 'zukan.html#models3d'], ['用語を引く', '略語・読み・英語で461語', 'glossary.html'], ['機器の図から探す', 'キュービクルの絵を押す', 'equipment-map.html'], ['ケーブルの端末処理', '種類の見分け方', 'cable-termination-guide.html']]]
   ];
-  const SHOTS = { 5: ['lightning-town.html', 'assets/home/town.webp', '夜の街に雷が落ちた瞬間。雷と停電の街へ', 'shot'], 8: ['zukan.html#models3d', 'assets/home/cubicle.webp', '扉を開けたキュービクルの立体模型。360°で見る高圧機器へ', 'shot cub'] };
-  // 場所の絵とアイテムの絵（見本：?mihon を付けて開いたときだけ。耐圧から）
-  const ART = new URLSearchParams(location.search).has('mihon') ? { 3: { scene: 'taki', items: ['test', 'vt', 'pas', 'glove'] } } : {};
+  // 場所の絵。PLACES と同じ順。[絵の名前, 動くもの（クラス名, 位置と速さ…）]。絵は assets/home/menu/（昼 -day・夕 -sunset・夜 -night）
+  const spots = (cls, list) => list.map(([x, y, d = 0, t = 0]) => [cls, x, y, d, t]);
+  const SCENES = [
+    ['ie', spots('leaf', [[22, 4, 0, 7], [40, -6, -2.4, 8], [58, 2, -4.6, 7.4], [74, -4, -1.2, 9], [88, 6, -6, 8.2], [50, 20, -3.4, 9.4], [30, 30, -5.4, 8.6]])],
+    ['toudai', [['beam'], ['beam back'], ['flow'], ...spots('bird', [[-8, 30, 0, 26], [-12, 36, 1.6, 26], [-9, 41, .7, 26]])]],
+    ['sanbashi', spots('glint', [[93, 34, 0, 3.2], [82, 12, -1.1, 3.8], [62, 9, -2, 3.4], [97, 62, -.6, 4], [48, 92, -1.7, 3.6], [84, 86, -2.6, 3.1], [57, 84, -.9, 4.2], [98, 14, -3, 3.7]])],
+    ['taki', [['flow']]],
+    ['kansoku', [['flow'], ...spots('bird', [[-8, 16, 0, 30], [-12, 22, 1.8, 30], [-10, 9, 3, 30]])]],
+    ['kaminari', [['rain'], ['bolt']]],
+    ['mon', [['flow'], ...spots('glint', [[35, 74, 0, 4], [41, 62, -1.6, 3.6], [38, 88, -2.7, 4.3], [46, 80, -.8, 3.8]])]],
+    ['kinoko', spots('spore', [[56, 60, 0, 6], [62, 54, -1.4, 7], [70, 50, -3, 6.4], [77, 58, -4.4, 7.4], [84, 66, -2.2, 6.8], [66, 78, -5, 7.2], [52, 76, -3.6, 6.2], [90, 74, -.9, 6.6], [44, 82, -5.6, 7.6], [73, 70, -2.7, 5.8]])],
+    ['fuusha', [['flow'], ['hane'], ...spots('bird', [[-8, 20, 0, 28], [-11, 27, 1.5, 28]])]]
+  ];
+  // 行き先ごとのアイテム絵（assets/home/menu/名前.webp）。ここにないページは絵なしで出る
+  const ICON = {
+    'pukapuka-diary': 'nikki', 'near-miss': 'hiyari', 'field-essentials': 'dougu', 'why-today': 'nande',
+    'relay-judge-range': 'ryohi', 'relay-anchoko': 'anchoko', 'test-measurement': 'shiken', 'vcb-inspection-guide': 'vcb', 'generator-rescue-island': 'hatsuden',
+    'ac-withstand-test-simulator': 'juuden', 'ocr-tap-calculator': 'tap', 'ct-calculator': 'ct', 'cable-size-simulator': 'futosa', 'three-phase-sqrt3': 'root3',
+    'withstand-connections': 'test', 'vt-withstand-3d': 'vt', 'vt-water-analogy': 'pas', 'ppe-withstand-guide': 'glove',
+    'measuring-instruments': 'keiki', 'measurement-principles': 'genri', 'insulation-resistance-principle': 'megger', 'earth-resistance-et5': 'setti', 'instrument-calibration-guide': 'kousei',
+    'lightning-town': 'kaminari', 'single-line-lab': 'tansen',
+    'sequence-basics': 'sequence', 'relay-basics': 'yottsu', 'scott-transformer': 'scott', 'v-connection-60': 'vketsu', 'trigonometry': 'sankaku',
+    'protective-relay': 'keiden', 'relay-test-reference': 'hayami', 'relay-wiring': 'haisen', 'relay-wiring-k2ov-k2uv': 'haisen2', 'motor-protection-relays': 'motor',
+    'zukan': 'cubicle', 'glossary': 'jisho', 'equipment-map': 'chizu', 'cable-termination-guide': 'tanmatsu'
+  };
+  function icon(href, size, lazy) {
+    const k = ICON[href.split(/[?#]/)[0].replace(/\.html$/, '')]; if (!k) return null;
+    const box = el('i', 'slot'), im = el('img'); if (lazy) im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.width = im.height = size; im.src = `assets/home/menu/${k}.webp?v=2`; box.append(im); return box;
+  }
   const DAILY = [['リレーの良否を計算', '整定値から、何〜何なら良か', 'relay-judge-range.html'], ['リレー試験のアンチョコ', 'OVGR・RPR・K2・DUT・3E', 'relay-anchoko.html'], ['耐圧の充電電流を計算', 'ケーブルの太さと長さから', 'ac-withstand-test-simulator.html'], ['耐圧試験のつなぎ方', 'どこに印加、どこを接地', 'withstand-connections.html']];
 
   // スマホの最初の画面に出す、現場でよく使う4つ
@@ -40,25 +66,22 @@
     const b = el('button', 'sign'); b.type = 'button'; b.style.setProperty('--x', p[2]); b.style.setProperty('--y', p[3]); b.style.animationDelay = -i * 0.7 + 's';
     b.append(p[0], el('small', '', p[1]), el('i')); b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => pick(i)); land.append(b); return b;
   });
-  $('.places').append(...TOOLS.map(([t, s, href]) => { const a = el('a', '', t); a.href = href; a.append(el('small', '', s)); return a; }));
+  $('.places').append(...TOOLS.map(([t, s, href]) => { const a = el('a', '', t); a.href = href; a.append(el('small', '', s), icon(href, 44)); return a; }));
+  document.querySelectorAll('.menu a').forEach(a => { const s = icon(a.getAttribute('href'), 38, true); if (s) { a.classList.add('has'); a.prepend(s); } });
 
-  function rows(list) { return list.map(([t, s, href]) => { const a = el('a', 'row'); a.href = href; const x = el('span'); x.append(el('b', '', t), el('small', '', s)); a.append(x); return a; }); }
-  function scene(title, note, art) {
-    const box = el('div', 'scene scene-' + art.scene), plate = el('div', 'plate'), [place, line] = note.split('。');
-    plate.append(el('small', '', place), el('h2', '', title)); box.append(el('i', 'flow'), plate); return [box, el('p', 'note', line + '。')];
+  function rows(list) { return list.map(([t, s, href], k) => { const a = el('a', 'row'), i = icon(href, 58); a.href = href; if (i) { a.classList.add('has'); a.style.setProperty('--k', k); a.append(i); } const x = el('span'); x.append(el('b', '', t), el('small', '', s)); a.append(x); return a; }); }
+  function scene(title, place, line, [name, fx]) {
+    const box = el('div', 'scene scene-' + name), pic = el('div', 'pic'), plate = el('div', 'plate');
+    pic.append(...fx.map(([cls, x, y, d, t]) => { const n = el('i', 'fx ' + cls); if (x != null) n.style.cssText = `left:${x}%;top:${y}%;animation-delay:${d}s;animation-duration:${t}s`; return n; }));
+    plate.append(el('small', '', place), el('h2', '', title)); box.append(pic, plate); return [box, el('p', 'note', line)];
   }
-  function show(title, note, list, shot, art) {
-    if (art) { const r = rows(list); r.forEach((a, k) => { if (!art.items[k]) return; const s = el('i', 'slot'), im = el('img'); im.src = `assets/home/menu/${art.items[k]}.webp?v=1`; im.alt = ''; im.width = im.height = 58; im.decoding = 'async'; s.append(im); a.classList.add('has'); a.prepend(s); }); body.replaceChildren(...scene(title, note, art), ...r); return; }
-    const out = [el('h2', '', title), el('p', 'note', note)]; 
-    if (shot) { const a = el('a', shot[3]); a.href = shot[0]; const im = el('img'); im.src = shot[1]; im.alt = shot[2]; im.decoding = 'async'; a.append(im); out.push(a); }
-    body.replaceChildren(...out, ...rows(list));
-  }
+  function show(title, note, list) { body.replaceChildren(el('h2', '', title), el('p', 'note', note), ...rows(list)); }
   function pan(x) { view.scrollTo({ left: x, behavior: calm() ? 'auto' : 'smooth' }); }
   function pick(i, quiet) {
     picked = i === picked && !quiet ? -1 : i; input.value = ''; lastQuery = ''; isle.classList.remove('asking', 'finding'); body.classList.remove('found');
     signs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === picked)));
     const p = PLACES[picked];
-    if (p) { spot.style.background = `radial-gradient(circle at ${p[2]}% ${p[3] + 5}%, rgba(4,26,46,0) 9%, rgba(4,26,46,.5) 22%)`; show(p[0], `${p[1]}。${p[4]}`, p[5], SHOTS[picked], ART[picked]); }
+    if (p) { spot.style.background = `radial-gradient(circle at ${p[2]}% ${p[3] + 5}%, rgba(4,26,46,0) 9%, rgba(4,26,46,.5) 22%)`; body.replaceChildren(...scene(p[0], p[1], p[4], SCENES[picked]), ...rows(p[5])); }
     else if (wide.matches) show('どこへ行く？', '島の札を押すと、行き先が出ます。よく使うのはこちら。', DAILY);
     else body.replaceChildren();
     spot.classList.toggle('on', !!p); sheet.scrollTop = 0;
@@ -69,10 +92,10 @@
       setTimeout(reveal, calm() ? 0 : 650);
     }
   }
-  // スマホ：行き先の一覧が画面に入るところまで、必要なぶんだけ送る
+  // スマホ：場所の絵が、上の帯のすぐ下に来るところまで送る（その場所に入った感じにする）
   function reveal() {
-    const nav = $('.mobileNav').getBoundingClientRect().top, last = body.getBoundingClientRect().bottom, top = ($('.scene', body) || $('.search')).getBoundingClientRect().top - $('.top').getBoundingClientRect().height - 12;
-    const need = Math.min(last - nav + 8, top); if (need > 4) window.scrollBy({ top: need, behavior: calm() ? 'auto' : 'smooth' });
+    const need = body.firstElementChild ? body.firstElementChild.getBoundingClientRect().top - $('.top').getBoundingClientRect().height - 12 : 0;
+    if (Math.abs(need) > 4) window.scrollBy({ top: need, behavior: calm() ? 'auto' : 'smooth' });
   }
 
   /* 左右の島・浮き輪の流れ */

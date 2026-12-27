@@ -27,3 +27,9 @@
 
 - 新しいページを足すときは、`</head>` の直前に `pc-view.js` を読み込む（トップの `index.html` だけは `home-island.js` の `.big` で大きくする）。
 - 座標を自分で計算するスクリプトでは、`style.left/top` や `scrollTop` に入れる値を `(window.UkiwaZoom || 1)` で割る。
+
+## トップの絵
+
+- 札の場所ごとの絵は `home-island.js` の `SCENES`（`PLACES` と同じ順）と `assets/home/menu/<名前>-day|sunset|night.webp`。島の絵 `ukiwa-island-*.webp` から切り出して精細にしたもの。
+- 行き先のアイテム絵は `ICON`（ページ名 → 絵の名前）と `assets/home/menu/<名前>.webp`（216px・背景なし）。絵がないページは文字だけで出る。
+- 動きは「動きを止める」設定と端末の「視差効果を減らす」に従う。光るのは7秒に1回、2度まで。

@@ -8,12 +8,12 @@
 <meta name="description" content="保護継電器、試験・測定、充電電流、非常用発電機、リレーシーケンス、測定原理を横断して探せる電気保安フィールドノート。">
 <link rel="preload" href="assets/fonts/zenmaru-home-900.woff2?v=3" as="font" type="font/woff2" crossorigin>
 <script src="island-pages.js?v=20261227u"></script>
-<link rel="stylesheet" href="island-secret.css?v=3"><link rel="stylesheet" href="home-island.css?v=20261227x"><link rel="stylesheet" href="visual-learning.css?v=1">
+<link rel="stylesheet" href="island-secret.css?v=3"><link rel="stylesheet" href="home-island.css?v=20261227y"><link rel="stylesheet" href="visual-learning.css?v=1">
 <script src="ukiwa-analytics.js?v=20261227e" defer></script>
 </head>
 <body>
 <!-- トップ「島めぐり」：札と行き先は home-island.js の PLACES、見た目は home-island.css。
-     新しいページは「ぜんぶのメニュー」と PLACES に足し、更新は #updatesList と BASE_UPDATES の両方に足す。
+     新しいページは「ぜんぶのメニュー」と PLACES に足し（アイテム絵は home-island.js の ICON と assets/home/menu/ に足す）、更新は #updatesList と BASE_UPDATES の両方に足す。
      丸い書体は使う文字だけに絞ってある（assets/fonts/zenmaru-home-chars.txt）。ない文字は端末の書体で出る。 -->
 <header class="top"><div class="topin"><h1 class="brandH"><a class="brand" href="index.html"><img src="icon-192.png" alt="" width="38" height="38"><span>うきわメモ</span></a></h1><div class="topActions"><nav class="nav" aria-label="ページ内の案内"><a href="#search">検索</a><a href="#categories">メニュー</a><a href="zukan.html">図鑑</a><a href="#updates">更新</a><a href="#field-notes">メモ</a></nav>
 <div class="skies" role="group" aria-label="島の景色"><button type="button" data-sky="light" aria-label="昼の島">昼</button><button type="button" data-sky="sunset" aria-label="夕焼けの島">夕</button><button type="button" data-sky="dark" aria-label="月夜の島">夜</button></div>
@@ -68,7 +68,8 @@
 <a href="lightning-town.html"><span><b>雷と停電の街</b><small>保護協調・再送電・波及事故・もらい動作</small></span></a></div></section></div></div>
 
 <div class="lower"><section id="updates"><h2>更新・おすすめ</h2>
-<div class="updates" id="updatesList"><a href="relay-judge-range.html"><time datetime="2026-12-27">2026/12/27</time><b>「リレーの良否を計算」に「3秒 ±1.7秒」のような中心と幅の表示を追加。OCRの試験電流が瞬時の整定に届くときは、瞬時をロックする注意も出る。</b></a>
+<div class="updates" id="updatesList"><a href="index.html"><time datetime="2026-12-27">2026/12/27</time><b>トップの札を押すと、その場所の絵が出るように。灯台の光・滝・風車・雷などが動く。メニューには、ひと目で分かるアイテム絵を39個つけた。</b></a>
+<a href="relay-judge-range.html"><time datetime="2026-12-27">2026/12/27</time><b>「リレーの良否を計算」に「3秒 ±1.7秒」のような中心と幅の表示を追加。OCRの試験電流が瞬時の整定に届くときは、瞬時をロックする注意も出る。</b></a>
 <a href="insulation-resistance-principle.html"><time datetime="2026-12-27">2026/12/27</time><b>「絶縁抵抗測定の原理」を法令・日置の取説・メーカー資料と照合。何MΩで合格か（0.1・0.2・0.4MΩ）と、どのレンジで測るかを追加。抵抗を動かすと、メガーの電圧と電流、判定がその場で変わる。</b></a>
 <a href="about.html"><time datetime="2026-12-27">2026/12/27</time><b>スマホで「PC版サイト」を表示していても、全ページの字とボタンが大きく出るように。段組みもスマホ向けに切り替わる。大きすぎるときは、上の「字を小さく」で戻せる。</b></a>
 <a href="pas-vt-withstand-simulator.html"><time datetime="2026-12-27">2026/12/27</time><b>「VT内蔵PAS 耐圧試験シミュレーター」の計算と資料を照合。計算は別の方法で解いた値と一致。制御線の処置はメーカーで違い、二次側を「開放」にするか「短絡」にするかの差だとわかる説明を追加。VTの耐電圧が22kVなのに10,350Vで焼ける理由も足した。</b></a>
@@ -125,6 +126,7 @@
   // 固定でトップに残しておきたい更新。
   // 「今日のなんで？」と「ぷかぷか日誌」は各ページから自動取得します。
   const BASE_UPDATES = [
+{date:'2026-12-27',title:'トップの札を押すと、その場所の絵が出るように。灯台の光・滝・風車・雷などが動く。メニューには、ひと目で分かるアイテム絵を39個つけた。',href:'index.html'},
 {date:'2026-12-27',title:'「リレーの良否を計算」に「3秒 ±1.7秒」のような中心と幅の表示を追加。OCRの試験電流が瞬時の整定に届くときは、瞬時をロックする注意も出る。',href:'relay-judge-range.html'},
 {date:'2026-12-27',title:'「絶縁抵抗測定の原理」を法令・日置の取説・メーカー資料と照合。何MΩで合格か（0.1・0.2・0.4MΩ）と、どのレンジで測るかを追加。抵抗を動かすと、メガーの電圧と電流、判定がその場で変わる。',href:'insulation-resistance-principle.html'},
 {date:'2026-12-27',title:'スマホで「PC版サイト」を表示していても、全ページの字とボタンが大きく出るように。段組みもスマホ向けに切り替わる。大きすぎるときは、上の「字を小さく」で戻せる。',href:'about.html'},
@@ -328,7 +330,7 @@
 })();
 
 </script>
-<script src="home-island.js?v=20261227x"></script>
+<script src="home-island.js?v=20261227y"></script>
 <script src="ukiwa-lab-entry.js?v=2"></script>
 <script src="island-bgm.js?v=persistent-2"></script><script src="island-secret.js?v=tap-5"></script><script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227o"></script>
 </body></html>
