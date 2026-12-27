@@ -25,13 +25,28 @@ const cfg = window.UKIWA_LAB_CONFIG || {};
 const $ = (id) => document.getElementById(id);
 const panels = ['setupPanel', 'loginPanel', 'deniedPanel', 'appPanel'];
 
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const narrow = matchMedia('(max-width: 899px)');
+
 function show(id) {
+  $('waitPanel').classList.add('hidden');
   panels.forEach((p) => $(p)?.classList.toggle('hidden', p !== id));
+  document.body.dataset.state = id.replace('Panel', '');
+}
+// ログインした直後だけ、ガラスの研究室へ近づいてから中を見せる
+async function enterRoom(animate) {
+  if (animate && !calm.matches) {
+    document.body.classList.add('dive');
+    await new Promise((done) => setTimeout(done, 850));
+  }
+  show('appPanel');
+  document.body.classList.remove('dive');
+  scrollTo(0, 0);
 }
 function status(el, text, isError = false) {
   if (!el) return;
   el.textContent = text;
-  el.style.color = isError ? '#ffc1c1' : '';
+  el.classList.toggle('bad', isError);
   el.classList.remove('hidden');
 }
 function hideStatus(el) { el?.classList.add('hidden'); }
@@ -84,13 +99,50 @@ if (!configured()) {
   let unsubscribe = null;
   let articles = [];
   let selectedId = '';
+  let loaded = false;
+  let category = '';
+  let justLoggedIn = false;
+  let view = 'list';
+  let pushed = false;
+  let listY = 0;
+  let before = null;
+
+  // 書きかけの確認
+  const draft = () => ['titleInput', 'categoryInput', 'tagsInput', 'bodyInput'].map((id) => $(id).value).join('\u0000');
+  const leaveOk = () => before === null || draft() === before || confirm('書きかけの内容は保存されていません。閉じますか？');
+
+  // スマホでは「一覧」「読む」「書く」を一枚ずつ見せる。端末の「戻る」でも一覧へ帰れる
+  function setView(next) {
+    if (next === view) return;
+    if (view === 'list') listY = scrollY;
+    view = next;
+    $('appPanel').dataset.view = next;
+    document.body.dataset.view = next;
+    if (!narrow.matches) return;
+    if (next !== 'list' && !pushed) { history.pushState({ lab: next }, ''); pushed = true; }
+    scrollTo(0, next === 'list' ? listY : 0);
+  }
+  function goList() {
+    if (pushed) history.back(); else setView('list');
+  }
+  addEventListener('popstate', () => {
+    if (!pushed) return;
+    if (!leaveOk()) { history.pushState({ lab: view }, ''); return; }
+    pushed = false;
+    before = null;
+    $('editor').classList.add('hidden');
+    $('articleView').classList.remove('hidden');
+    setView('list');
+  });
 
   async function login() {
     hideStatus($('loginStatus'));
     try {
       await setPersistence(auth, browserLocalPersistence);
+      justLoggedIn = true;
       await signInWithPopup(auth, provider);
     } catch (err) {
+      justLoggedIn = false;
       status($('loginStatus'), friendlyAuthError(err), true);
     }
   }
@@ -110,23 +162,31 @@ if (!configured()) {
     $('tagsInput').value = (article?.tags || []).join(', ');
     $('bodyInput').value = article?.body || '';
     $('deleteBtn').classList.toggle('hidden', !article?.id);
+    before = draft();
+    setView('edit');
     setTimeout(() => $('titleInput').focus(), 0);
   }
 
   function closeEditor() {
+    before = null;
     $('editor').classList.add('hidden');
     $('articleView').classList.remove('hidden');
-    if (selectedId) {
-      const a = articles.find(x => x.id === selectedId);
-      if (a) renderArticle(a); else renderWelcome();
-    } else renderWelcome();
+    const a = selectedId && articles.find(x => x.id === selectedId);
+    if (a) { renderArticle(a); setView('read'); } else { renderWelcome(); goList(); }
+  }
+
+  function openArticle(article) {
+    if (!leaveOk()) return;
+    before = null;
+    renderArticle(article);
+    setView('read');
   }
 
   function renderWelcome() {
     $('articleView').replaceChildren();
     const div = document.createElement('div');
     div.className = 'empty';
-    div.textContent = '左の一覧から記事を選ぶか、「＋ 新しい記事」でメモを作成してください。';
+    div.textContent = '一覧から記事を選ぶか、「＋ 新しい記事」から書けます。';
     $('articleView').appendChild(div);
   }
 
@@ -140,12 +200,12 @@ if (!configured()) {
     const h = document.createElement('h2'); h.textContent = article.title || '無題';
     const meta = document.createElement('div'); meta.className = 'meta';
     meta.textContent = [article.category, formatDate(article.updatedAt)].filter(Boolean).join(' ・ ');
-    const tags = document.createElement('div');
+    const tags = document.createElement('div'); tags.className = 'tags';
     (article.tags || []).forEach(t => {
       const s = document.createElement('span'); s.className = 'tag'; s.textContent = t; tags.appendChild(s);
     });
     const body = document.createElement('div'); body.className = 'body'; body.textContent = article.body || '';
-    const actions = document.createElement('div'); actions.style.marginTop = '24px';
+    const actions = document.createElement('div'); actions.className = 'actions';
     const edit = document.createElement('button'); edit.className = 'btn'; edit.type = 'button'; edit.textContent = '編集';
     edit.addEventListener('click', () => openEditor(article));
     actions.appendChild(edit);
@@ -155,23 +215,53 @@ if (!configured()) {
 
   function filteredArticles() {
     const q = $('searchInput').value.trim().toLowerCase();
-    if (!q) return articles;
-    return articles.filter(a => [a.title, a.category, (a.tags || []).join(' '), a.body].join(' ').toLowerCase().includes(q));
+    return articles.filter(a => (!category || a.category === category) &&
+      (!q || [a.title, a.category, (a.tags || []).join(' '), a.body].join(' ').toLowerCase().includes(q)));
+  }
+
+  // 「⚡ 電気」を、絵と名前に分ける
+  function splitCategory(text) {
+    const m = String(text || '').match(/^(\S+)\s+(.+)$/);
+    return m ? [m[1], m[2]] : ['📄', String(text || '')];
+  }
+
+  function renderChips() {
+    const counts = new Map([...$('categoryInput').options].map(o => [o.value, 0]));
+    articles.forEach(a => { if (a.category) counts.set(a.category, (counts.get(a.category) || 0) + 1); });
+    if (category && !counts.get(category)) category = '';
+    const used = [...counts].filter(([, n]) => n);
+    $('chips').classList.toggle('hidden', used.length < 2);
+    $('chips').replaceChildren(...[['', articles.length], ...used].map(([value, n]) => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.setAttribute('aria-pressed', String(value === category));
+      const small = document.createElement('small'); small.textContent = n;
+      b.append(value || 'すべて', small);
+      b.addEventListener('click', () => { category = value; renderList(); });
+      return b;
+    }));
   }
 
   function renderList() {
+    renderChips();
     const root = $('articleList');
     root.replaceChildren();
     const items = filteredArticles();
+    $('listCount').textContent = !loaded || !articles.length ? '' : items.length === articles.length ? `${items.length}件` : `${articles.length}件のうち ${items.length}件`;
     if (!items.length) {
-      const e = document.createElement('div'); e.className = 'empty'; e.textContent = '記事がありません'; root.appendChild(e); return;
+      const e = document.createElement('div'); e.className = 'empty';
+      e.textContent = !loaded ? '読み込んでいます…' : articles.length ? '見つかりませんでした。言葉を変えるか、「すべて」に戻してください。' : 'まだ記事がありません。「＋ 新しい記事」から書けます。';
+      root.appendChild(e); return;
     }
     items.forEach(a => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'articleItem' + (a.id === selectedId ? ' active' : '');
+      const [icon, name] = splitCategory(a.category);
+      const mark = document.createElement('i'); mark.textContent = icon; mark.setAttribute('aria-hidden', 'true');
+      const text = document.createElement('span');
       const title = document.createElement('b'); title.textContent = a.title || '無題';
-      const small = document.createElement('small'); small.textContent = [a.category, formatDate(a.updatedAt)].filter(Boolean).join(' ・ ');
-      b.append(title, small);
-      b.addEventListener('click', () => renderArticle(a));
+      const small = document.createElement('small'); small.textContent = [name, formatDate(a.updatedAt)].filter(Boolean).join(' ・ ');
+      text.append(title, small);
+      b.append(mark, text);
+      b.addEventListener('click', () => openArticle(a));
       root.appendChild(b);
     });
   }
@@ -181,6 +271,7 @@ if (!configured()) {
     const col = collection(db, 'users', user.uid, 'articles');
     const q = query(col, orderBy('updatedAt', 'desc'));
     unsubscribe = onSnapshot(q, (snap) => {
+      loaded = true;
       articles = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderList();
       if (selectedId) {
@@ -190,7 +281,7 @@ if (!configured()) {
     }, (err) => {
       const root = $('articleList');
       root.replaceChildren();
-      const e = document.createElement('div'); e.className = 'status'; e.style.color = '#ffc1c1';
+      const e = document.createElement('div'); e.className = 'status bad';
       e.textContent = `Firestoreを読めません: ${err.code || err.message}`;
       root.appendChild(e);
     });
@@ -199,8 +290,9 @@ if (!configured()) {
   $('loginBtn').addEventListener('click', login);
   $('logoutBtn').addEventListener('click', logout);
   $('deniedLogoutBtn').addEventListener('click', logout);
-  $('newBtn').addEventListener('click', () => { selectedId = ''; openEditor(); });
-  $('cancelBtn').addEventListener('click', closeEditor);
+  $('newBtn').addEventListener('click', () => { if (!leaveOk()) return; selectedId = ''; renderList(); openEditor(); });
+  $('cancelBtn').addEventListener('click', () => { if (leaveOk()) closeEditor(); });
+  $('backBtn').addEventListener('click', goList);
   $('searchInput').addEventListener('input', renderList);
 
   const templates = {
@@ -241,6 +333,7 @@ if (!configured()) {
         const ref = await addDoc(collection(db, 'users', user.uid, 'articles'), data);
         selectedId = ref.id;
       }
+      before = null;
       status($('saveStatus'), '保存しました');
       setTimeout(closeEditor, 300);
     } catch (err) {
@@ -265,6 +358,10 @@ if (!configured()) {
     user = u;
     if (!u) {
       if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+      // 前の人の記事を画面に残さない
+      articles = []; selectedId = ''; loaded = false; category = ''; before = null; $('searchInput').value = '';
+      $('editor').reset(); $('editor').classList.add('hidden'); $('articleView').classList.remove('hidden');
+      renderWelcome(); renderList(); setView('list');
       show('loginPanel');
       return;
     }
@@ -282,7 +379,9 @@ if (!configured()) {
       const img = document.createElement('img'); img.src = u.photoURL; img.alt = ''; chip.appendChild(img);
     }
     const span = document.createElement('span'); span.textContent = u.displayName || 'OWNER'; chip.appendChild(span);
-    show('appPanel');
+    renderList();
     subscribeArticles();
+    await enterRoom(justLoggedIn);
+    justLoggedIn = false;
   });
 }
