@@ -70,3 +70,22 @@ test('図鑑：22台の札が、絵・略称・名前つきでそろう', () => 
   for (const c of cards) { assert.ok(fs.existsSync(path.join(root, c[1])), c[1]); assert.ok(fs.existsSync(path.join(root, c[2])), c[2]); }
   assert.ok(s.includes('<main class="in" id="models3d">')); assert.ok(!/bottom-nav|chat-bubble|route-section/.test(s));
 });
+test('名前：公開ページは、題名・タブ・検索の名前が1つにそろう', () => {
+  const box = { window: {} }; require('node:vm').runInNewContext(read('content-guide-data.js'), box); let n = 0;
+  for (const it of box.window.UkiwaContents) {
+    if (!it.path.endsWith('.html') || it.path === 'index.html') continue;
+    const s = read(it.path), h = s.match(/<h1[^>]*>([\s\S]*?)<\/h1>/); assert.ok(h, it.path);
+    const h1 = h[1].replace(/<[^>]+>/g, '').trim(), tab = s.match(/<title>([\s\S]*?)<\/title>/)[1].trim(), name = /-3d\.html$/.test(it.path) ? h1 + 'を3Dで見る' : h1;
+    assert.equal(tab, name + '｜うきわメモ', 'タブ ' + it.path); assert.equal(it.title, name, '検索 ' + it.path); n++;
+  }
+  assert.ok(n >= 70, String(n));
+});
+test('充電電流：入力→結果→実測Cの順に並び、押すと結果へ動く', () => {
+  const s = read('ac-withstand-test-simulator.html'), at = x => { const i = s.indexOf(x); assert.ok(i > 0, x); return i; };
+  assert.ok(at('id="cable-input"') < at('id="resultsHeading"') && at('id="resultsHeading"') < at('id="cards"') && at('id="cards"') < at('id="measured-input"') && at('id="measured-input"') < at('class="field-start"'));
+  for (const w of ['10,350Vの適用可否をこの画面では判定しません', '最少台数とは限りません', '損失電流は未評価。5K使用・混在の実機適合は別途確認', '標準A2の測定範囲外です']) assert.ok(s.includes(w), w);
+  assert.equal((s.match(/form="compareForm"/g) || []).length, 3); assert.match(s, /addEventListener\('submit'[\s\S]{0,240}scrollIntoView/);
+});
+test('題名の上に、英語だけの飾りを置かない', () => {
+  for (const f of pages) for (const m of read(f).matchAll(/<(?:span|div|p|small) class="(?:eyebrow|k|kicker|label)"[^>]*>([^<]*)</g)) assert.ok(!/^[A-Z][A-Z0-9 .&;'’×·/→-]{7,}$/.test(m[1].trim()), f + ' ' + m[1]);
+});

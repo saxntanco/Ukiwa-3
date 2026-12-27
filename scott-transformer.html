@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#031326"><title>非常用発電機とスコットトランス｜うきわメモ</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#031326"><title>非常用発電機とスコット｜うきわメモ</title><style>
 :root{--sc-u:#c42e27;--sc-v:#5e636b;--sc-w:#1f51b3;--sc-ok:#1f7a3a;--sc-warn:#9a5b00;--sc-bad:#ae1f55;--sc-acc:#168aa5;--sc-muted:#577180;--sc-panel:var(--island-bg-ffffff-100,#ffffff);--sc-panel2:var(--island-bg-f3f6f8-100,#f3f6f8);--sc-line:var(--island-line-cbdbe4-100,#cbdbe4);--sc-ink:var(--island-fg-294d62-100,#294d62)}
 html[data-theme="dark"]{--sc-u:#ff6b60;--sc-v:#dcdfe4;--sc-w:#7aa8ff;--sc-ok:#6ccb78;--sc-warn:#f0ae4a;--sc-bad:#ff72a4;--sc-acc:#5ecbff;--sc-muted:#a9bccd}
 html[data-theme="sunset"]{--sc-muted:#6f5464}
@@ -84,11 +84,11 @@ html[data-theme="dark"] .sc-tag{color:#0c172b}
 @media(max-width:860px){.sc-grid{grid-template-columns:minmax(0,1fr)}.learning-path ol{grid-template-columns:1fr 1fr}.reasons{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.sc-modes{grid-template-columns:repeat(2,minmax(0,1fr))}.sc-modes button{padding:8px 10px}.sc-modes button b{font-size:14px}.sc-scopes{grid-template-columns:minmax(0,1fr)}.sc-hint{display:block}.card{padding:16px 12px}.hero{padding-top:30px}}
 </style>
-<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227j"></script>
+<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227n"></script>
 <link rel="stylesheet" href="visual-learning.css?v=1">
-<meta name="description" content="非常用発電機の単相負荷に、なぜスコットトランスを使う？ 単相変圧器1台・2台・逆V結線・スコット・3台の5通りで発電機の逆相電流がどう変わるかを動かして比べるシミュレーター付き。発電機容量・JEM 1354の許容逆相電流・設備不平衡率・ダブルスローまで、文献つきで整理。"><style id="eye-fix">html[data-theme="sunset"] span.k{color:#0e5f78}</style><link rel="stylesheet" href="site-bar.css?v=20261227j"></head><body><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="generator-rescue-island.html">非常用発電機</a></nav><main class="in">
+<meta name="description" content="非常用発電機の単相負荷に、なぜスコットトランスを使う？ 単相変圧器1台・2台・逆V結線・スコット・3台の5通りで発電機の逆相電流がどう変わるかを動かして比べるシミュレーター付き。発電機容量・JEM 1354の許容逆相電流・設備不平衡率・ダブルスローまで、文献つきで整理。"><style id="eye-fix">html[data-theme="sunset"] span.k{color:#0e5f78}</style><style id="no-zoom">body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"></head><body><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="generator-rescue-island.html">非常用発電機</a></nav><main class="in">
 
-<section class="hero"><span class="k">EMERGENCY GENERATOR × SCOTT TRANSFORMER</span><h1>非常用発電機とスコット</h1><p>停電してダブルスローが発電機側に倒れると、非常照明やコンセントなどの単相負荷は、すべて発電機1台にのります。<b>その単相負荷を、発電機の3つの相に平衡してのせるための変圧器</b>がスコットトランスです。「普通の変圧器じゃだめなの？」「逆V結線なら？」を、5通りのつなぎ方の<a href="#lab">シミュレーター</a>で確かめられます。</p></section>
+<section class="hero"><h1>非常用発電機とスコット</h1><p>停電してダブルスローが発電機側に倒れると、非常照明やコンセントなどの単相負荷は、すべて発電機1台にのります。<b>その単相負荷を、発電機の3つの相に平衡してのせるための変圧器</b>がスコットトランスです。「普通の変圧器じゃだめなの？」「逆V結線なら？」を、5通りのつなぎ方の<a href="#lab">シミュレーター</a>で確かめられます。</p></section>
 
 <div class="safe"><b>このページの前提：</b>理想変圧器・三相210Vの発電機で計算した学習用のモデルです。発電機の許容逆相電流、変圧器の仕様、負荷の振り分けは、設備の図面、発電機・変圧器の仕様書とメーカー資料、出力計算書を優先してください。</div>
 

@@ -345,10 +345,10 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
 <style id="ukiwa-readable-theme">
 :root{color-scheme:light}html,body{background:var(--island-bg-eaf3f7-100,#eaf3f7)!important;color:var(--island-fg-173749-100,#173749)!important}body{background-image:none!important}input,select,textarea{color:var(--island-fg-173749-100,#173749)!important;background-color:var(--island-bg-ffffff-100,#fff)!important;border-color:var(--island-line-a9c2d0-100,#a9c2d0)!important}input::placeholder,textarea::placeholder{color:var(--island-fg-617888-100,#617888)!important}a{color:var(--island-fg-096e92-100,#096e92)}body:before,body:after{background-image:none!important}pre,code{color:var(--island-fg-23475b-100,#23475b)}::selection{background:var(--island-bg-bce3ed-100,#bce3ed);color:var(--island-fg-12374b-100,#12374b)}
 </style>
-<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227j"></script>
+<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227n"></script>
 <link rel="stylesheet" href="visual-learning.css?v=1">
 <link rel="stylesheet" href="menu-layout.css?v=20260930">
-<meta name="description" content="自動始動・停止、保護、負荷、温度、蓄電池を目的別に探す。"><style id="main-button">body #dbSearchClear{border:1.5px solid #7fb2cf!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227j"></head>
+<meta name="description" content="自動始動・停止、保護、負荷、温度、蓄電池を目的別に探す。"><style id="main-button">body #dbSearchClear{border:1.5px solid #7fb2cf!important}</style><style id="no-zoom">body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"></head>
 <body><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div>
 
 
@@ -377,8 +377,7 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
 </nav>
 <main class="shell">
 <section class="db-home" id="dbHome">
-  <small class="label">GENERATOR DATABASE</small>
-  <h2>今日は何を確認する？</h2>
+    <h2>今日は何を確認する？</h2>
   <p class="sub">最初から全部読まなくて大丈夫。目的に近い入口を選んでください。</p>
 
   <div class="db-search-wrap">
@@ -439,8 +438,7 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
 </div>
 
 <section class="section legacy-mode-picker">
-  <small class="label">CHOOSE TEST</small>
-  <h2>まず試験を選ぶ</h2>
+    <h2>まず試験を選ぶ</h2>
   <p class="sub">選んだ項目に応じて、教材そのものが切り替わります。</p>
   <div class="modeGrid">
     <button class="modeCard active" data-mode="auto">
@@ -455,8 +453,7 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
 </section>
 
 <section class="section db-content-view" data-db-view="auto" id="autoSection">
-  <small class="label">AUTO START / STOP TEST</small>
-  <h2>自動始動・停止シミュレーション</h2>
+    <h2>自動始動・停止シミュレーション</h2>
   <p class="sub">PAS開放を起点に、停電から負荷切替までをアニメーションで追います。</p>
 
   <div class="safe" style="margin-bottom:14px"><b>安全：</b> PAS開放は実設備の停電操作です。このページは教育用。実操作は現場責任者、操作票、系統状態、無電圧確認、誤投入防止、社内手順を優先してください。</div>
@@ -495,8 +492,7 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
 
     <div>
       <div class="sideCard">
-        <small class="label">STOPWATCH</small>
-        <div class="timerBig"><span id="clock">0.0</span> s</div>
+                <div class="timerBig"><span id="clock">0.0</span> s</div>
         <div id="clockLabel">待機中</div>
       </div>
 
@@ -525,8 +521,7 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
   </div>
 
   <div class="panel" style="margin-top:16px">
-    <small class="label">INTERVAL TIMES</small>
-    <h2 style="font-size:26px">区間タイム</h2>
+        <h2 style="font-size:26px">区間タイム</h2>
     <div class="metricGrid">
       <div class="metric"><span>停電 → セル始動</span><b id="mBlackout">--</b><small>s</small></div>
       <div class="metric"><span>セル → 発電成立</span><b id="mStart">--</b><small>s</small></div>
@@ -539,8 +534,7 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
   </div>
 
   <div class="panel" style="margin-top:16px">
-    <small class="label">SEQUENCE</small>
-    <h2 style="font-size:26px">停電側の流れ</h2>
+        <h2 style="font-size:26px">停電側の流れ</h2>
     <div class="timeline" id="outageTimeline">
       <div class="tstep" data-step="0"><b>0</b><small>PAS開放・停電</small></div>
       <div class="tstep" data-step="1"><b>1</b><small>商用ランプ消灯</small></div>
@@ -556,8 +550,7 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
 
 
 <section class="section db-content-view" data-db-view="anatomy" id="generatorAnatomy">
-  <small class="label">TOUCHABLE GENERATOR</small>
-  <h2>発電機まるごと解剖図</h2>
+    <h2>発電機まるごと解剖図</h2>
   <p class="sub">部品名をタップすると、「どこ？ → 役割 → 試験との関係 → 成績書のどこ？」までつながります。図は代表構造です。実機位置が未確認のものは、候補位置として表示します。</p>
 
   <div class="anatomy-toolbar" aria-label="表示モード">
@@ -569,7 +562,7 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
 
 <div id="dryLoadGuide" class="load-guide" hidden>
   <div class="panel">
-    <small class="label">DRY LOAD TEST</small><h2>ドライダミー負荷試験</h2>
+    <h2>ドライダミー負荷試験</h2>
     <p>発電機に抵抗負荷をつなぎ、出力・周波数・温度・運転状態を確認します。負荷は発電機の定格と試験目的に合わせて決めます。</p>
     <nav class="controls" aria-label="負荷試験の案内"><a class="btn" href="#loadWhat">そもそも何の試験？</a><a class="btn" href="#loadPicture">図で見る</a><a class="btn" href="#loadKit">準備品</a><a class="btn" href="#loadPlanner">負荷を計算</a><a class="btn" href="#loadWorkflow">試験の流れ</a><button class="btn" type="button" data-open-view="anatomy-temp">温度はどこで測る？</button><a class="btn" href="#loadRecords">記録する項目</a><a class="btn" href="#loadGovernor">調速機試験</a><a class="btn" href="#loadCases">3台の実例</a><a class="btn" href="scott-transformer.html">単相負荷とスコット</a></nav>
   </div>
@@ -751,7 +744,7 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
   </div>
 </div>
 <div id="temperatureGuide" class="load-guide" hidden>
-  <div class="panel"><small class="label">TEMPERATURE MAP</small><h2>温度は「何の温度か」から探す</h2><p><b>まず既設の計器・センサ表示を確認。</b>追加測定は、取説・配管図・成績書で指定位置を特定してから行います。下の図は部品を探すための代表図です。</p>
+  <div class="panel"><h2>温度は「何の温度か」から探す</h2><p><b>まず既設の計器・センサ表示を確認。</b>追加測定は、取説・配管図・成績書で指定位置を特定してから行います。下の図は部品を探すための代表図です。</p>
     <div class="load-table"><table><thead><tr><th>測るもの</th><th>どこを見る？</th><th>どう測る・記録する？</th><th>混同しないこと</th></tr></thead><tbody>
     <tr><th>冷却水温度<br><button type="button" class="btn" data-temp-part="cooling">冷却水系を図で見る</button></th><td>制御盤の水温表示と、そのセンサが取り付く機関の冷却水系</td><td>既設センサの指示値。入口／出口を別記する場合は、配管図で両測定点を確認</td><td>ホース表面温度は水温ではない。入口は「何への入口」かを書く</td></tr>
     <tr><th>潤滑油温度<br><button type="button" class="btn" data-temp-part="oil">潤滑油系を図で見る</button></th><td>油温表示・取説に示す油温センサ位置</td><td>装備されている油温計を読む。未装備なら指定測定方法を確認し、代替値を捏造しない</td><td>オイルパン表面と油そのものの温度は別。油圧も別の項目</td></tr>
@@ -912,8 +905,7 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
 </section>
 
 <section class="section db-content-view" data-db-view="reference" id="fieldReference">
-  <small class="label">FIELD REFERENCE</small>
-  <h2>成績書と実機資料で照合する項目</h2>
+    <h2>成績書と実機資料で照合する項目</h2>
   <p class="sub">このページの秒数・測定値は教材の例です。実設備の成績書原本、機関・制御盤の型式、展開接続図との対応は未確認です。</p>
   <div class="referenceTips">
     <div class="refTip"><b>⚡ 自動始動・停止</b><p>停電検出、始動指令、電圧・周波数成立、負荷切替、復電確認、商用復帰、機関停止、再始動可能への復帰を、それぞれの起点と終点で記録します。</p></div>
@@ -924,13 +916,11 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
 </section>
 
 <section class="section db-content-view" data-db-view="parts" id="generatorParts">
-  <small class="label">STOP SOLENOID</small>
-  <h2>停止ソレノイドの役割</h2>
+    <h2>停止ソレノイドの役割</h2>
   <p class="sub">自動試験の「エンジン停止 → ソレノイド復帰」が何を意味するのかを、ここで詳しく見ます。</p>
 
 <div class="panel" style="margin-top:16px">
-    <small class="label">HOW IT WORKS</small>
-    <h2 style="font-size:26px">ソレノイドがエンジンを止めるまで</h2>
+        <h2 style="font-size:26px">ソレノイドがエンジンを止めるまで</h2>
     <div class="solenoidFlow">
       <div class="solenoidStep"><b>① 停止条件</b><span>復電後の停止時限<br>または保護動作</span></div>
       <div class="solenoidArrow">→</div>
@@ -945,8 +935,7 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
   </div>
 
   <div class="panel" style="margin-top:16px">
-    <small class="label">CUTAWAY MODEL</small>
-    <h2 style="font-size:26px">中では何が動いている？</h2>
+        <h2 style="font-size:26px">中では何が動いている？</h2>
     <svg class="solenoidSvg" viewBox="0 0 900 330" role="img" aria-label="停止ソレノイドの概念断面図">
       <rect x="30" y="45" width="360" height="240" rx="28" fill="#ffffff" stroke="#b9dff3" stroke-width="4"/>
       <rect x="80" y="85" width="110" height="160" rx="18" fill="#dff4ff" stroke="#4daee0" stroke-width="4"/>
@@ -973,8 +962,7 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
   </div>
 
   <div class="panel" style="margin-top:16px">
-    <small class="label">IMPORTANT DIFFERENCE</small>
-    <h2 style="font-size:26px">「通電で運転」と「通電で停止」がある</h2>
+        <h2 style="font-size:26px">「通電で運転」と「通電で停止」がある</h2>
     <div class="modeCompare">
       <div class="modeBox">
         <b>🟢 通電で運転保持する型の例</b>
@@ -998,8 +986,7 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
 
 
 <section class="section db-content-view" data-db-view="auto" id="autoMaterials">
-  <small class="label">AUTO TEST VISUAL GUIDE</small>
-  <h2>時系列と給電状態を一緒に読む</h2>
+    <h2>時系列と給電状態を一緒に読む</h2>
   <p class="sub">商用と発電機を並列にしない切替方式の教材例です。実機の接点・タイマ値を表す図ではありません。切替器の開放確認・インターロック・切替間の無電圧区間は、この時間モデルでは省略しています。</p>
   <div class="panel">
     <div class="ref-tabs">
@@ -1036,8 +1023,7 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
 </section>
 
 <section class="section db-content-view" data-db-view="records" id="recordsSection">
-  <small class="label">RECORD SHEET INDEX</small>
-  <h2>成績書の項目から逆引き</h2>
+    <h2>成績書の項目から逆引き</h2>
   <p class="sub">項目名を押すと、その説明へ移動します。</p>
   <div class="quick-records">
     <button class="quick-record" data-record-action="auto"><b>停電 / 起動 / 電圧確立 / 電源切替</b><span>→ 自動試験</span></button>
@@ -1052,8 +1038,7 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
 </section>
 
 <section class="section db-content-view" data-db-view="electrical" id="electricalSection">
-  <small class="label">ELECTRICAL HEALTH CHECK</small>
-  <h2>絶縁・接地</h2>
+    <h2>絶縁・接地</h2>
   <p class="sub">測定項目の意味を整理します。下記の数値は読み方の教材例で、実測原本との対応は未確認です。</p>
   <div class="electrical-cards">
     <div class="electrical-card">
@@ -1072,8 +1057,7 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
 </section>
 
 <section class="section db-content-view hidden" data-db-view="protection" id="protectionSection">
-  <small class="label">PROTECTION INTERLOCK TEST</small>
-  <h2>異常を伝える。<br>連動を確かめる。</h2><div class="seq-intro"><div><h3>発電機のシーケンス試験</h3><p>何を試験するか、どこから模擬するか、<br>何が動くか。三つに分けると整理できます。</p></div><div class="seq-route"><span><em>01</em>試験項目</span><span><em>02</em>入力方式</span><span><em>03</em>連動結果</span></div></div>
+    <h2>異常を伝える。<br>連動を確かめる。</h2><div class="seq-intro"><div><h3>発電機のシーケンス試験</h3><p>何を試験するか、どこから模擬するか、<br>何が動くか。三つに分けると整理できます。</p></div><div class="seq-route"><span><em>01</em>試験項目</span><span><em>02</em>入力方式</span><span><em>03</em>連動結果</span></div></div>
   <details><summary>実機で試験する前の確認</summary><div class="safe"><b>試験の前提：</b>現場責任者・操作票・社内手順で系統状態、始動禁止・誤投入防止、制御電源、回転部・高温部、負荷停止への影響を確認します。配線変更の前には対象回路の隔離・無電圧・残留電荷を確認してください。型式別取説・展開接続図で入力の接点常態、COMの電位、模擬方法、停止・遮断・警報の連動先を確定できない場合は実機操作に使えません。</div></details>
   <p class="sub">① 項目を選ぶ → ② 入力方式を見分ける → ③ 表示・警報・遮断・停止を照合する。時限も実機要領で確認します。</p>
 

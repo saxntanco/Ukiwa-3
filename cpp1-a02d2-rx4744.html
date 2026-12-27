@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CPP1-A02D2 × NF RX4744｜系統連系保護継電器試験 現場アンチョコ｜うきわメモ</title>
+<title>CPP1-A02D2 × RX4744 現場アンチョコ｜うきわメモ</title>
 <meta name="description" content="三菱 CPP1-A02D2をNF RX4744で試験するための現場アンチョコ。UV、DSL、DSH、DS-UV、UF、OF、OVG、OV、RP/UPの端子・配線・試験値・時限・位相・復帰を整理。">
 <link rel="canonical" href="https://saxntanco.github.io/Ukiwa-3/cpp1-a02d2-rx4744.html">
 <style>
@@ -104,17 +104,17 @@ function filterSections(){
 <style id="ukiwa-readable-theme">
 :root{color-scheme:light}html,body{background:var(--island-bg-eaf3f7-100,#eaf3f7)!important;color:var(--island-fg-173749-100,#173749)!important}body{background-image:none!important}input,select,textarea{color:var(--island-fg-173749-100,#173749)!important;background-color:var(--island-bg-ffffff-100,#fff)!important;border-color:var(--island-line-a9c2d0-100,#a9c2d0)!important}input::placeholder,textarea::placeholder{color:var(--island-fg-617888-100,#617888)!important}a{color:var(--island-fg-096e92-100,#096e92)}body:before,body:after{background-image:none!important}pre,code{color:var(--island-fg-23475b-100,#23475b)}::selection{background:var(--island-bg-bce3ed-100,#bce3ed);color:var(--island-fg-12374b-100,#12374b)}
 </style>
-<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227j"></script>
+<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227n"></script>
 <link rel="stylesheet" href="visual-learning.css?v=1">
-<link rel="stylesheet" href="site-bar.css?v=20261227j"></head>
+<link rel="stylesheet" href="site-bar.css?v=20261227n"></head>
 <body><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="protective-relay.html">継電器を型式で調べる</a><a href="relay-test-flow.html">試験の流れ</a></nav>
 
 
 <main><section class="card" id="audit-source-status"><strong>出典リンクと確認範囲を更新しました。</strong><p>未取得原本に依存する直接結線・設定変更指示を撤回しました。参考算術と、現場適用前に確認する事項を示します。</p><details><summary>資料名・版・確認範囲を開く</summary><h2>資料へのリンクと版の確認</h2><p>対象：三菱電機 CPP1-A02D2／エヌエフ回路設計ブロック RX4744。</p><ul><li><a href="https://www.mitsubishielectric.co.jp/fa/products/faspec/download.page?category=ex&amp;formNm=CPP_PARENT00000000006378&amp;id=spec&amp;kisyu=%2Fpror&amp;sub=manual" target="_blank" rel="noopener">三菱電機 CPPシリーズ 取扱説明書ダウンロード一覧</a>：JEP0-IL1308-AB、2019年1月。ダウンロードに会員認証が必要な場合があります。</li><li><a href="https://www.nfcorp.co.jp/support/download/rx4744/" target="_blank" rel="noopener">エヌエフ RX4744 公式ダウンロード</a>：使用する実機の版・取扱説明書を照合してください。</li></ul><p>既存教材の資料番号は出典所在の記録として残しています。<b>今回の修正では三菱取扱説明書の本文を取得できておらず、全数値の再認証はしていません。</b>「メーカー値」「過去成績書」「計算値」の区別を維持し、現場適用前に原本と対象機器の一致を確認してください。リンク確認：2026-09-12。</p></details></section>
 <section class="card hero">
 <div class="kicker">既存教材の照合用記録・原本確認が残る項目あり</div>
-<h1>CPP1-A02D2 × NF RX4744<br>系統連系保護継電器試験 現場アンチョコ v2</h1>
-<p class="big">「どこにつなぐ → 何を設定 → 何を変える → 何を見る → 何を戻す」を最短で追える版</p>
+<h1><span style="white-space:nowrap">CPP1-A02D2</span> × RX4744 現場アンチョコ</h1>
+<p class="big">系統連系保護継電器の試験（v2）。「どこにつなぐ → 何を設定 → 何を変える → 何を見る → 何を戻す」を最短で追える版</p>
 <p class="muted">既存教材の参照表示：三菱 JEP0-IL1308-AB／NF RX4744 DA00040890-010／過去成績書。今回の資料取得ではCPP公開仕様と取説一覧まで確認でき、取説本文はログインが必要でした。RX4744取説と過去成績書原本も取得できていません。原本未照合の端子指定・許容幅・操作番号は実施手順としての掲載を止め、各節を確認事項へ更新しました。</p>
 <div class="badgebox">
 <span class="tag t-mfr">旧教材のメーカー出典表示（本文未照合）</span>

@@ -202,3 +202,5 @@ html.big{--navH:112px;scroll-padding-top:128px}
 html[data-motion="paused"] .sign,html[data-motion="paused"] .bob,html[data-motion="paused"] :is(.under,.foam,.rip){animation:none}
 @media(prefers-reduced-motion:reduce){.sign,.bob,.under,.foam,.rip{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.stage,.top,.mobileNav,.places,.search,.uc-home-search{display:none!important}}
+
+.homeSettingsPanel select{font-size:16px!important}

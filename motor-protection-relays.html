@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0878b8">
-<title>1E・2E・3E モータ保護リレー｜ぷかぷかうきわメモ</title>
+<title>モータ保護リレー（1E・2E・3E）｜うきわメモ</title>
 <meta name="description" content="1E・2E・3Eモータ保護リレーを、保護要素、主回路、制御回路、接点動作、復帰条件、試験項目、公式資料から学ぶ現場教材。">
 <link rel="icon" href="./icon-192.png" type="image/png">
 <style>
@@ -31,15 +31,14 @@ footer{text-align:center;padding:5px 12px 28px;color:var(--island-fg-748d98-100,
 <style id="ukiwa-readable-theme">
 :root{color-scheme:light}html,body{background:var(--island-bg-eaf3f7-100,#eaf3f7)!important;color:var(--island-fg-173749-100,#173749)!important}body{background-image:none!important}input,select,textarea{color:var(--island-fg-173749-100,#173749)!important;background-color:var(--island-bg-ffffff-100,#fff)!important;border-color:var(--island-line-a9c2d0-100,#a9c2d0)!important}input::placeholder,textarea::placeholder{color:var(--island-fg-617888-100,#617888)!important}a{color:var(--island-fg-096e92-100,#096e92)}body:before,body:after{background-image:none!important}pre,code{color:var(--island-fg-23475b-100,#23475b)}::selection{background:var(--island-bg-bce3ed-100,#bce3ed);color:var(--island-fg-12374b-100,#12374b)}
 </style>
-<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227j"></script>
+<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227n"></script>
 <link rel="stylesheet" href="visual-learning.css?v=1">
-<style id="eye-fix">html[data-theme="light"] td.no,html[data-theme="light"] .no{color:#566f7d}html[data-theme="light"] footer{color:#526d7b!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227j"></head>
+<style id="eye-fix">html[data-theme="light"] td.no,html[data-theme="light"] .no{color:#566f7d}html[data-theme="light"] footer{color:#526d7b!important}</style><style id="no-zoom">body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"></head>
 <body><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="protective-relay.html">継電器を型式で調べる</a></nav>
 
 <main class="wrap">
   <section class="hero">
-    <div class="eyebrow">MOTOR PROTECTION RELAY FIELD NOTE</div>
-    <h1>1E・2E・3E モータ保護リレー</h1>
+        <h1>モータ保護リレー（1E・2E・3E）</h1>
     <p>「Eの数字＝検出素子数」ではありません。何を保護できるかを表す区分として理解し、完全型式・整定・復帰方式・制御回路を実機と公式資料で照合します。</p>
     <div class="formula"><span class="e-pill e1">1E｜過負荷・拘束</span><span class="e-pill e2">2E｜1E＋欠相</span><span class="e-pill e3">3E｜2E＋反相</span></div>
     <div class="alert"><strong>安全上の前提：</strong>このページは教育・配線確認用です。活線で相を入れ替える、欠相を発生させる、主回路へ試験電流を流すなどの操作を指示するものではありません。現場責任者、社内手順書、無電圧確認、モータ停止、誤始動防止、メーカー指定試験方法を優先してください。</div>
@@ -228,7 +227,7 @@ function renderModel(model){
   const seen=new Set();
   $("#profileActions").innerHTML=links.filter(([u])=>u&&!seen.has(u)&&seen.add(u)).map(([u,n],i)=>`<a class="btn ${i===0?"primary":""}" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("");
   const p=new URLSearchParams(location.search);p.set("model",r.model);history.replaceState(null,"",location.pathname+"?"+p.toString());
-  document.title=r.model+"｜1E・2E・3E モータ保護｜ぷかぷかうきわメモ";
+  document.title=r.model+"｜モータ保護リレー（1E・2E・3E）｜うきわメモ";
 }
 function setState(state){
   const trip=state==="trip";

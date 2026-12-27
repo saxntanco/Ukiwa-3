@@ -1,6 +1,30 @@
 /* Curated page purposes; not equipment operating instructions. */
 window.UkiwaContents = [
   {
+    "path": "pas-vt-withstand-simulator.html",
+    "title": "VT内蔵PAS 耐圧試験シミュレーター",
+    "category": "測定・点検",
+    "description": "U・V・Wのつなぎ方を変えて、内蔵VTと他の相にかかる電圧がどう変わるかを計算する。",
+    "tags": "PAS VT内蔵 耐圧 耐圧試験 1相ずつ 三相一括 短絡 つなぎ方 焼損 シミュレーター",
+    "related": [
+      "withstand-connections.html",
+      "vt-water-analogy.html",
+      "pas-vtla-3d.html"
+    ]
+  },
+  {
+    "path": "pv-self-consumption-simulator.html",
+    "title": "自家消費太陽光 シミュレーター",
+    "category": "機器・動作",
+    "description": "パネルで作った電気が工場で使われるまでを1歩ずつたどり、1日の動きと事故のときの切り離しを見る。",
+    "tags": "太陽光 太陽光発電 自家消費 パワコン PCS 逆電力 RPR 地絡過電圧 OVGR 系統連系 シミュレーター",
+    "related": [
+      "ovgr-rpr-8steps.html",
+      "relay-test-flow.html",
+      "single-line-lab.html"
+    ]
+  },
+  {
     "path": "lightning-town.html",
     "title": "雷と停電の街",
     "category": "保護・配線",
@@ -110,10 +134,10 @@ window.UkiwaContents = [
   },
   {
     "path": "relay-basics.html",
-    "title": "OCR・DGR・OVGR・RPRの違い",
+    "title": "まず覚える4つの継電器",
     "category": "保護・配線",
     "description": "何を検出し、どんな異常から設備を守るかを4種類で整理。",
-    "tags": "過電流 地絡 逆電力 零相 電圧 はじめて 基礎",
+    "tags": "過電流 地絡 逆電力 零相 電圧 はじめて 基礎 OCR・DGR・OVGR・RPRの違い",
     "related": [
       "protective-relay.html",
       "sequence-basics.html",
@@ -146,10 +170,10 @@ window.UkiwaContents = [
   },
   {
     "path": "relay-wiring.html",
-    "title": "K2DG-AV1の配線と動作",
+    "title": "K2DG-AV1の配線と試験",
     "category": "保護・配線",
     "description": "ZCT・ZPD・電源・出力接点から、試験入力と故障影響を追う。",
-    "tags": "DGR 地絡方向 Io Vo 位相 Z1 Z2 T E",
+    "tags": "DGR 地絡方向 Io Vo 位相 Z1 Z2 T E K2DG-AV1の配線と動作",
     "related": [
       "relay-basics.html",
       "sequence-basics.html",
@@ -170,10 +194,10 @@ window.UkiwaContents = [
   },
   {
     "path": "relay-test-flow.html",
-    "title": "OVGR・RPRの試験フロー",
+    "title": "OVGR・RPR試験フロー",
     "category": "保護・配線",
     "description": "試験の準備から動作・復旧までを教材の流れで追う。",
-    "tags": "零相過電圧 逆電力 OVGR RPR",
+    "tags": "零相過電圧 逆電力 OVGR RPR OVGR・RPRの試験フロー",
     "related": [
       "ovgr-rpr-8steps.html",
       "pukapuka-ukiwa-memo-standalone.html",
@@ -182,10 +206,10 @@ window.UkiwaContents = [
   },
   {
     "path": "ovgr-rpr-8steps.html",
-    "title": "OVGR・RPR試験の確認順序",
+    "title": "OVGR・RPR試験の8ステップ",
     "category": "保護・配線",
     "description": "試験前・動作確認・復旧の各段階で照合する事項を読む。",
-    "tags": "OVGR RPR 手順 トリップ 復帰",
+    "tags": "OVGR RPR 手順 トリップ 復帰 OVGR・RPR試験の確認順序",
     "related": [
       "relay-test-flow.html",
       "pukapuka-ukiwa-memo-standalone.html",
@@ -206,10 +230,10 @@ window.UkiwaContents = [
   },
   {
     "path": "KP-PRRV-CPC_実機準拠アンチョコ_サイト.html",
-    "title": "KP-PRRV-CPCの現場アンチョコ",
+    "title": "KP-PRRV-CPC 現場アンチョコ",
     "category": "保護・配線",
     "description": "対象型式の端子・OVGR/RPR・試験条件を照合するための教材。",
-    "tags": "戸上 KP PRRV CPC 零相 逆電力",
+    "tags": "戸上 KP PRRV CPC 零相 逆電力 KP-PRRV-CPCの現場アンチョコ",
     "related": [
       "protective-relay.html",
       "relay-test-reference.html",
@@ -230,10 +254,10 @@ window.UkiwaContents = [
   },
   {
     "path": "3e-relay-test-sheet.html",
-    "title": "3Eリレー 試験シート（SE-KP1N・WPS-22）",
+    "title": "3Eリレー 試験シート",
     "category": "保護・配線",
     "description": "オムロンSE-KP1N＋SET-3Aを、WPS-22で試験する過負荷・欠相・反相の手順・管理値・スイッチの見方。",
-    "tags": "3E 3Eリレー モータリレー オムロン SE SET-3A WPS-22 過負荷 欠相 反相 MULTIPLY",
+    "tags": "3E 3Eリレー モータリレー オムロン SE SET-3A WPS-22 過負荷 欠相 反相 MULTIPLY 3Eリレー 試験シート（SE-KP1N・WPS-22）",
     "related": [
       "dut-relay-test-sheet.html",
       "relay-test-reference.html",
@@ -254,10 +278,10 @@ window.UkiwaContents = [
   },
   {
     "path": "RX4744_系統連系保護継電器_現場アンチョコ.html",
-    "title": "RX4744の試験器アンチョコ",
+    "title": "RX4744 現場アンチョコ",
     "category": "保護・配線",
     "description": "系統連系保護の試験器機能と、試験項目の対応を読む。",
-    "tags": "NF RX4744 位相 周波数",
+    "tags": "NF RX4744 位相 周波数 RX4744の試験器アンチョコ",
     "related": [
       "cpp1-a02d2-rx4744.html",
       "measuring-instruments.html",
@@ -266,7 +290,7 @@ window.UkiwaContents = [
   },
   {
     "path": "cpp1-a02d2-rx4744.html",
-    "title": "CPP1-A02D2 × RX4744",
+    "title": "CPP1-A02D2 × RX4744 現場アンチョコ",
     "category": "保護・配線",
     "description": "継電器と試験器の組合せで、入力・端子・確認項目を整理。",
     "tags": "三菱 MELPRO DASH DSL DSH UV UF OF RP 位相",
@@ -278,10 +302,10 @@ window.UkiwaContents = [
   },
   {
     "path": "motor-protection-relays.html",
-    "title": "1E・2E・3Eのモータ保護",
+    "title": "モータ保護リレー（1E・2E・3E）",
     "category": "保護・配線",
     "description": "Eの数字、保護機能、主回路と制御回路、接点動作を区別。",
-    "tags": "モーター 電動機 欠相 逆相 過負荷 THR EMPR",
+    "tags": "モーター 電動機 欠相 逆相 過負荷 THR EMPR 1E・2E・3Eのモータ保護",
     "related": [
       "protective-relay.html",
       "sequence-basics.html",
@@ -290,10 +314,10 @@ window.UkiwaContents = [
   },
   {
     "path": "insulation-monitoring-test.html",
-    "title": "集合形絶縁監視の試験教材",
+    "title": "集合形絶縁監視の試験",
     "category": "保護・配線",
     "description": "Io・Ior・Igrと、監視装置の検出・警報・試験の関係を学ぶ。",
-    "tags": "漏電 ELR LSIG ベクトル 絶縁監視",
+    "tags": "漏電 ELR LSIG ベクトル 絶縁監視 集合形絶縁監視の試験教材",
     "related": [
       "protective-relay.html",
       "insulation-resistance-principle.html",
@@ -338,10 +362,10 @@ window.UkiwaContents = [
   },
   {
     "path": "insulation-resistance-principle.html",
-    "title": "絶縁抵抗：測る二点と範囲",
+    "title": "絶縁抵抗測定の原理",
     "category": "測定・点検",
     "description": "対地・相間・開極間と、接点の開閉で変わる測定範囲を図で確認。",
-    "tags": "メガー めがー MΩ ゼロ インバーター マグネット 二次側",
+    "tags": "メガー めがー MΩ ゼロ インバーター マグネット 二次側 絶縁抵抗：測る二点と範囲",
     "related": [
       "vcb-inspection-guide.html",
       "motor-starting-insulation.html",
@@ -350,10 +374,10 @@ window.UkiwaContents = [
   },
   {
     "path": "motor-starting-insulation.html",
-    "title": "始動方式別：絶縁抵抗は何本当てる？",
+    "title": "始動方式別 絶縁抵抗は何本当てる？",
     "category": "測定・点検",
     "description": "停止中につながる「島」を数えて当てる点を決める。端子をタップして確かめるシミュレーター付き。",
-    "tags": "メガー モーター 電動機 スターデルタ Y-Δ コンドルファ リアクトル 正逆 巻線形 二次抵抗 マグネット 二次側 何本 1本 3本 始動方式 シミュレーター 合成 58条 短絡",
+    "tags": "メガー モーター 電動機 スターデルタ Y-Δ コンドルファ リアクトル 正逆 巻線形 二次抵抗 マグネット 二次側 何本 1本 3本 始動方式 シミュレーター 合成 58条 短絡 始動方式別：絶縁抵抗は何本当てる？",
     "related": [
       "insulation-resistance-principle.html",
       "motor-protection-relays.html",
@@ -362,10 +386,10 @@ window.UkiwaContents = [
   },
   {
     "path": "earth-resistance-et5.html",
-    "title": "ET-5：接地抵抗と三極法",
+    "title": "接地抵抗測定の原理（ET-5）",
     "category": "測定・点検",
     "description": "E・P・Cの役割、三極法と二極法、ET-5の読み方を学ぶ。",
-    "tags": "接地杭 補助極 アーステスター 2極 3極 ゼロチェック",
+    "tags": "接地杭 補助極 アーステスター 2極 3極 ゼロチェック ET-5：接地抵抗と三極法",
     "related": [
       "measurement-principles.html",
       "measuring-instruments.html",
@@ -446,10 +470,10 @@ window.UkiwaContents = [
   },
   {
     "path": "cable-termination-guide.html",
-    "title": "高圧ケーブルの端末処理",
+    "title": "ケーブルの端末処理",
     "category": "機器・動作",
     "description": "テープ巻形・プレハブ形・常温収縮形・熱収縮形・がい管形と、屋内・屋外・耐塩害の違いを図で比べる。",
-    "tags": "端末処理 ケーブルヘッド ストレスコーン ゴムストレスコーン 常温収縮 熱収縮 がい管 耐塩害 CVT",
+    "tags": "端末処理 ケーブルヘッド ストレスコーン ゴムストレスコーン 常温収縮 熱収縮 がい管 耐塩害 CVT 高圧ケーブルの端末処理",
     "related": [
       "equipment-map.html",
       "insulation-resistance-principle.html",
@@ -470,10 +494,10 @@ window.UkiwaContents = [
   },
   {
     "path": "ukiwamemo_kyounonande_b_ground_transformer.html",
-    "title": "B種接地線と変圧器容量",
+    "title": "B種接地線は、なぜ電灯38sq・動力22sq？",
     "category": "現場の疑問",
     "description": "二次定格電流と1相分容量を区別し、接地線の考え方を確認。",
-    "tags": "38sq 22sq 0.052 単相 三相 接地線",
+    "tags": "38sq 22sq 0.052 単相 三相 接地線 B種接地線と変圧器容量",
     "related": [
       "ct-calculator.html",
       "earth-resistance-et5.html",
@@ -482,10 +506,10 @@ window.UkiwaContents = [
   },
   {
     "path": "ukiwamemo_kyounonande_shg_df3_ic_io.html",
-    "title": "SHG-DF3：DGRなのに電流＋電流？",
+    "title": "SHG-DF3：DGRなのに「電流＋電流」？",
     "category": "現場の疑問",
     "description": "Ic・IoとVo・Io、非接地とPC接地の違いを原理から読む。",
-    "tags": "地絡方向 ZCT Ic Io Vo PC接地",
+    "tags": "地絡方向 ZCT Ic Io Vo PC接地 SHG-DF3：DGRなのに電流＋電流？",
     "related": [
       "pc-grounding-guide.html",
       "relay-wiring.html",
@@ -494,10 +518,10 @@ window.UkiwaContents = [
   },
   {
     "path": "ukiwamemo_kyounonande_taiatsu_reactor_ic.html",
-    "title": "耐圧試験の電流はどこへ戻る？",
+    "title": "耐圧試験の電流は、どこを通って戻る？",
     "category": "現場の疑問",
     "description": "ケーブルとリアクトルの帰路、A1/A2、0端子と接地端子を図で追う。",
-    "tags": "R-1220K DR-1220MH Ic IL A1 A2 リアクトルなし",
+    "tags": "R-1220K DR-1220MH Ic IL A1 A2 リアクトルなし 耐圧試験の電流はどこへ戻る？",
     "related": [
       "ac-withstand-test-simulator.html",
       "ppe-withstand-guide.html",
@@ -506,10 +530,10 @@ window.UkiwaContents = [
   },
   {
     "path": "why-today.html",
-    "title": "今日の「なんで？」記事一覧",
+    "title": "今日の「なんで？」",
     "category": "現場の疑問",
     "description": "現場の疑問から、接地・変圧器・耐圧電流の記事を選ぶ。",
-    "tags": "なぜ 理由 なんで 疑問",
+    "tags": "なぜ 理由 なんで 疑問 今日の「なんで？」記事一覧",
     "related": [
       "equipment-map.html",
       "measurement-principles.html",
@@ -518,10 +542,10 @@ window.UkiwaContents = [
   },
   {
     "path": "near-miss.html",
-    "title": "やらかし・ヒヤリから振り返る",
+    "title": "やらかし・ヒヤリメモ",
     "category": "記録・島",
     "description": "絶縁監視の離線・PASの最終状態・CTD接続などの振り返り。",
-    "tags": "失敗 ヒヤリ 復旧 離線 PAS CTD",
+    "tags": "失敗 ヒヤリ 復旧 離線 PAS CTD やらかし・ヒヤリから振り返る",
     "related": [
       "field-essentials.html",
       "pukapuka-diary.html",
@@ -530,10 +554,10 @@ window.UkiwaContents = [
   },
   {
     "path": "field-essentials.html",
-    "title": "現場の持ち物メモ",
+    "title": "現場に必要なもの",
     "category": "記録・島",
     "description": "普段の持ち物・機器用工具・あると便利な候補を整理。",
-    "tags": "準備 工具 持ち物 チェック",
+    "tags": "準備 工具 持ち物 チェック 現場の持ち物メモ",
     "related": [
       "near-miss.html",
       "measuring-instruments.html",
@@ -554,10 +578,10 @@ window.UkiwaContents = [
   },
   {
     "path": "glossary.html",
-    "title": "用語を引く（用語・機器図鑑）",
+    "title": "用語を引く",
     "category": "記録・島",
     "description": "PAS（Pole Air Switch）など、電気保安の略語・用語450語以上を、英語の正式名・読み・くわしい解説つきで。本文の用語ポップアップと同じ解説の本体。",
-    "tags": "用語 略語 英語 PAS VCB OCR GR DGR OVGR ZCT EVT ZPD LBS PF DS LA CT VT 接地 絶縁 耐圧 シーケンス 用語・機器図鑑",
+    "tags": "用語 略語 英語 PAS VCB OCR GR DGR OVGR ZCT EVT ZPD LBS PF DS LA CT VT 接地 絶縁 耐圧 シーケンス 用語・機器図鑑 用語を引く（用語・機器図鑑）",
     "related": [
       "zukan.html",
       "equipment-map.html",
@@ -614,10 +638,10 @@ window.UkiwaContents = [
   },
   {
     "path": "relay-judge-range.html",
-    "title": "リレーの良否を計算（判定範囲）",
+    "title": "リレーの良否を計算",
     "category": "保護・配線",
     "description": "OCR・GR・DGR・OVGR・OVR・UVR・RPR・UPR・UFR・OFR・DSR・3E・ELRの整定値から、試験の入力と判定範囲を計算し、測定値を判定する。",
-    "tags": "判定範囲 管理値 許容差 合格範囲 OCR GR DGR OVGR OVR UVR RPR UPR UFR OFR DSR 3E ELR 漏電リレー 過電圧 不足電圧 逆電力 不足電力 周波数 短絡方向 JIS オムロン 三菱 富士 K2ZC K2OV K2UV MVG MOV MUV K2CM K6EL 手入力 継電器の判定範囲電卓（13種類＋手入力）",
+    "tags": "判定範囲 管理値 許容差 合格範囲 OCR GR DGR OVGR OVR UVR RPR UPR UFR OFR DSR 3E ELR 漏電リレー 過電圧 不足電圧 逆電力 不足電力 周波数 短絡方向 JIS オムロン 三菱 富士 K2ZC K2OV K2UV MVG MOV MUV K2CM K6EL 手入力 継電器の判定範囲電卓（13種類＋手入力） リレーの良否を計算（判定範囲）",
     "related": [
       "relay-test-reference.html",
       "relay-quickref.html",
@@ -626,10 +650,10 @@ window.UkiwaContents = [
   },
   {
     "path": "trigonometry.html",
-    "title": "三角関数をまるごと（cot・sec・csc・arctanまで）",
+    "title": "三角関数をまるごと",
     "category": "計算",
     "description": "sin・cos・tanから逆三角関数・加法定理・合成まで、単位円を動かしながら力率・インピーダンス角の計算と一緒に。",
-    "tags": "三角関数 sin cos tan cot sec csc arctan atan2 ラジアン 加法定理 合成 単位円 力率 インピーダンス角 力率改善",
+    "tags": "三角関数 sin cos tan cot sec csc arctan atan2 ラジアン 加法定理 合成 単位円 力率 インピーダンス角 力率改善 三角関数をまるごと（cot・sec・csc・arctanまで）",
     "related": [
       "three-phase-sqrt3.html",
       "single-line-lab.html",
@@ -650,10 +674,10 @@ window.UkiwaContents = [
   },
   {
     "path": "three-phase-sqrt3.html",
-    "title": "三相の電力の√3はどこから来る？",
+    "title": "三相の電力の√3は、どこから来る？",
     "category": "計算",
     "description": "P=√3VIcosθ の√3がどこから来るかを、120°ずつずれた3相の矢印と、線間電圧・相電圧の関係を動かして確かめる。",
-    "tags": "√3 ルート3 三相 三相電力 線間電圧 相電圧 Y結線 Δ結線 スター デルタ ベクトル 120°",
+    "tags": "√3 ルート3 三相 三相電力 線間電圧 相電圧 Y結線 Δ結線 スター デルタ ベクトル 120° 三相の電力の√3はどこから来る？",
     "related": [
       "trigonometry.html",
       "single-line-lab.html",
@@ -662,7 +686,7 @@ window.UkiwaContents = [
   },
   {
     "path": "cubicle-3d.html",
-    "title": "キュービクル全体を動かす（360°・停電操作）",
+    "title": "キュービクル全体を3Dで見る",
     "category": "機器・動作",
     "description": "CB形の受電設備を360°回し、停電・復電の順番と、どこまで充電中かを確かめる。引込ケーブル・母線・変圧器の事故や雷で、どの機器が切れるかも。",
     "tags": "キュービクル 高圧受電設備 CB形 停電 復電 年次点検 操作順 充電部 保護協調 短絡接地 検電 波及事故 PAS VCT DS VCB LBS PC 3D",
@@ -674,10 +698,10 @@ window.UkiwaContents = [
   },
   {
     "path": "vmc-3d.html",
-    "title": "VMC単体をさわって動かす（360°・分解）",
+    "title": "VMC（真空電磁接触器）を3Dで見る",
     "category": "機器・動作",
     "description": "真空電磁接触器（固定形）の投入コイル・保持コイル・真空バルブを見て、制御電源の瞬断・低電圧・短絡・真空抜けを試す。",
-    "tags": "VMC 真空電磁接触器 電磁接触器 保持コイル 投入コイル 常時励磁 LS1 真空バルブ 電動機 3D 分解 部品名",
+    "tags": "VMC 真空電磁接触器 電磁接触器 保持コイル 投入コイル 常時励磁 LS1 真空バルブ 電動機 3D 分解 部品名 VMC単体",
     "related": [
       "vcs-3d.html",
       "motor-protection-relays.html",
@@ -686,10 +710,10 @@ window.UkiwaContents = [
   },
   {
     "path": "pc-3d.html",
-    "title": "高圧カットアウト（PC）をさわって動かす（360°・分解）",
+    "title": "PC（高圧カットアウト）を3Dで見る",
     "category": "機器・動作",
     "description": "磁器の箱のふたをフック棒で1相ずつ開閉し、過負荷で1本だけ切れたとき、短絡したときの違いをヒューズの種類ごとに確かめる。",
-    "tags": "PC 高圧カットアウト プライマリカットアウト テンションヒューズ 限流ヒューズ 素通し 欠相 フック棒 300kVA 50kvar 3D 分解 部品名",
+    "tags": "PC 高圧カットアウト プライマリカットアウト テンションヒューズ 限流ヒューズ 素通し 欠相 フック棒 300kVA 50kvar 3D 分解 部品名 高圧カットアウト（PC）",
     "related": [
       "lbs-pf-3d.html",
       "tr-3d.html",
@@ -698,7 +722,7 @@ window.UkiwaContents = [
   },
   {
     "path": "uas-3d.html",
-    "title": "UAS・UGSをさわって動かす（360°・分解）",
+    "title": "UAS・UGS（地中線用）を3Dで見る",
     "category": "機器・動作",
     "description": "高圧キャビネットの中の地中線用SOG開閉器を見て、構内の地絡・短絡、ガス漏れの減圧ロック、湿気のトラッキングを試す。",
     "tags": "UAS UGS 地中線 高圧キャビネット ピラーボックス 減圧ロック SOG GR SO 第3回路 波及事故 トラッキング 3D 分解 部品名",
@@ -710,7 +734,7 @@ window.UkiwaContents = [
   },
   {
     "path": "cable-3d.html",
-    "title": "高圧ケーブルと端末をさわって確かめる（360°・分解）",
+    "title": "高圧ケーブルと端末を3Dで見る",
     "category": "機器・動作",
     "description": "CVTケーブルの7つの層と端末の電界緩和を見て、遮へい層の接地線とZCT、水トリー、残留電荷、絶縁抵抗のガード端子を試す。",
     "tags": "CVT CV 高圧ケーブル ケーブルヘッド CH 端末 ストレスコーン 遮へい層 接地線 ZCT 水トリー 残留電荷 絶縁抵抗 ガード G端子 3D 分解 部品名",
@@ -722,10 +746,10 @@ window.UkiwaContents = [
   },
   {
     "path": "vct-3d.html",
-    "title": "VCT（MOF）と電力量計をさわって確かめる（360°・分解）",
+    "title": "VCTと電力量計を3Dで見る",
     "category": "機器・動作",
     "description": "電気料金を測るVCTの中のVT2台・CT2台を見て、負荷と力率で計器の数字がどう変わるか、断路器を開いても充電中なことを確かめる。",
-    "tags": "VCT MOF 電力需給用計器用変成器 電力量計 二電力計法 力率 合成変成比 封印 CT二次開放 充電部 3D 分解 部品名",
+    "tags": "VCT MOF 電力需給用計器用変成器 電力量計 二電力計法 力率 合成変成比 封印 CT二次開放 充電部 3D 分解 部品名 VCT（MOF）と電力量計",
     "related": [
       "vt-withstand-3d.html",
       "ct-3d.html",
@@ -734,7 +758,7 @@ window.UkiwaContents = [
   },
   {
     "path": "zpd-3d.html",
-    "title": "ZPDをさわって確かめる（360°・分解）",
+    "title": "ZPD（零相電圧検出装置）を3Dで見る",
     "category": "機器・動作",
     "description": "零相電圧検出装置のしくみを見て、地絡の強さと出力、構内と構外、1相の断線、Y1・Y2の逆接続、ランク違いを試す。",
     "tags": "ZPD ZVT 零相電圧 V0 地絡方向継電器 DGR 7.6V 190V 5% 極性 残留電圧 ランク VOC-1MS2 K3P-M 3D 分解 部品名",
@@ -746,7 +770,7 @@ window.UkiwaContents = [
   },
   {
     "path": "mold-tr-3d.html",
-    "title": "モールド変圧器をさわって確かめる（360°・分解）",
+    "title": "モールド変圧器を3Dで見る",
     "category": "機器・動作",
     "description": "樹脂で固めた変圧器の中を見て、風をふさいだとき・過負荷の温度、タップの差替え、混触防止板のある・なしを試す。",
     "tags": "モールド変圧器 乾式 冷却 温度計 115℃ タップ 混触防止板 B種接地 トラッキング シート巻線 3D 分解 部品名",
@@ -758,10 +782,10 @@ window.UkiwaContents = [
   },
   {
     "path": "ds-3d.html",
-    "title": "断路器（DS）をさわって動かす（360°・分解）",
+    "title": "DS（断路器）を3Dで見る",
     "category": "機器・動作",
     "description": "フック棒で開閉し、電流が流れたまま開くと何が起きるか、正しい順番、ラッチの外れを確かめる。",
-    "tags": "DS 断路器 ブレード ラッチ フック棒 アーク インターロック 3D 分解 部品名",
+    "tags": "DS 断路器 ブレード ラッチ フック棒 アーク インターロック 3D 分解 部品名 断路器（DS）",
     "related": [
       "zukan.html",
       "cubicle-3d.html",
@@ -770,10 +794,10 @@ window.UkiwaContents = [
   },
   {
     "path": "lbs-pf-3d.html",
-    "title": "PF付きLBSをさわって動かす（360°・分解）",
+    "title": "LBS・PF（負荷開閉器）を3Dで見る",
     "category": "機器・動作",
     "description": "主ブレードと補助ブレード、限流ヒューズ、ストライカによる3相の引外しを確かめる。",
-    "tags": "LBS PF 負荷開閉器 限流ヒューズ ストライカ 欠相 3D 分解 部品名",
+    "tags": "LBS PF 負荷開閉器 限流ヒューズ ストライカ 欠相 3D 分解 部品名 PF付きLBS",
     "related": [
       "zukan.html",
       "cubicle-3d.html",
@@ -782,7 +806,7 @@ window.UkiwaContents = [
   },
   {
     "path": "vcs-3d.html",
-    "title": "VCSをさわって動かす（360°・分解）",
+    "title": "VCS（真空電磁接触器）を3Dで見る",
     "category": "機器・動作",
     "description": "VMCに電力ヒューズを組み合わせたコンビネーションスイッチ。ラッチ式と常時励磁式、LS1・LS2の故障を試す。",
     "tags": "VCS VMC 真空電磁接触器 コンビネーションスイッチ 電力ヒューズ ラッチ 3D 分解 部品名",
@@ -794,7 +818,7 @@ window.UkiwaContents = [
   },
   {
     "path": "ct-3d.html",
-    "title": "CTをさわって確かめる（360°・分解）",
+    "title": "CT（変流器）を3Dで見る",
     "category": "機器・動作",
     "description": "貫通した一次側と二次巻線を見て、二次側を開いたとき・試験用端子の扱いを確かめる。",
     "tags": "CT 変流器 二次開放 短絡 K L k l 3D 分解 部品名",
@@ -806,7 +830,7 @@ window.UkiwaContents = [
   },
   {
     "path": "zct-3d.html",
-    "title": "ZCTをさわって確かめる（360°・分解）",
+    "title": "ZCT（零相変流器）を3Dで見る",
     "category": "機器・動作",
     "description": "3本の電流の合計を見るしくみと、よその地絡・電線の通し間違いを確かめる。",
     "tags": "ZCT 零相変流器 零相電流 地絡 もらい動作 3D 分解 部品名",
@@ -818,7 +842,7 @@ window.UkiwaContents = [
   },
   {
     "path": "tr-3d.html",
-    "title": "油入変圧器をさわって確かめる（360°・分解）",
+    "title": "油入変圧器を3Dで見る",
     "category": "機器・動作",
     "description": "鉄心・巻線・油・タップを見て、タップの切換え、油漏れ、逆昇圧を試す。",
     "tags": "変圧器 油入変圧器 タップ 絶縁油 逆昇圧 3D 分解 部品名",
@@ -830,10 +854,10 @@ window.UkiwaContents = [
   },
   {
     "path": "sc-3d.html",
-    "title": "進相コンデンサ（SC）をさわって確かめる（360°・分解）",
+    "title": "SC（進相コンデンサ）を3Dで見る",
     "category": "機器・動作",
     "description": "中の素子と放電抵抗を見て、切った直後の電荷、膨らみ、突入電流を試す。",
-    "tags": "SC 進相コンデンサ 放電抵抗 残留電荷 力率 3D 分解 部品名",
+    "tags": "SC 進相コンデンサ 放電抵抗 残留電荷 力率 3D 分解 部品名 進相コンデンサ（SC）",
     "related": [
       "zukan.html",
       "cubicle-3d.html",
@@ -842,10 +866,10 @@ window.UkiwaContents = [
   },
   {
     "path": "sr-3d.html",
-    "title": "直列リアクトル（SR）をさわって確かめる（360°・分解）",
+    "title": "SR（直列リアクトル）を3Dで見る",
     "category": "機器・動作",
     "description": "ギャップ付き鉄心を見て、高調波による過熱と、温度センサの働きを試す。",
-    "tags": "SR 直列リアクトル 高調波 突入電流 過熱 3D 分解 部品名",
+    "tags": "SR 直列リアクトル 高調波 突入電流 過熱 3D 分解 部品名 直列リアクトル（SR）",
     "related": [
       "zukan.html",
       "cubicle-3d.html",
@@ -854,10 +878,10 @@ window.UkiwaContents = [
   },
   {
     "path": "scott-3d.html",
-    "title": "スコット結線変圧器をさわって確かめる（360°・分解）",
+    "title": "スコットトランスを3Dで見る",
     "category": "機器・動作",
     "description": "M座とT座の巻線を見て、三相から単相2回路を取り出すしくみと、負荷の片寄りを確かめる。",
-    "tags": "スコット結線 M座 T座 単相 不平衡 3D 分解 部品名",
+    "tags": "スコット結線 M座 T座 単相 不平衡 3D 分解 部品名 スコット結線変圧器",
     "related": [
       "zukan.html",
       "cubicle-3d.html",
@@ -866,10 +890,10 @@ window.UkiwaContents = [
   },
   {
     "path": "la-3d.html",
-    "title": "避雷器（LA）をさわって確かめる（360°・分解）",
+    "title": "LA（避雷器）を3Dで見る",
     "category": "機器・動作",
     "description": "直列ギャップと特性要素を見て、雷のときの働きと、接地外れ・劣化を試す。",
-    "tags": "LA 避雷器 アレスタ サージ 続流 特性要素 接地 3D 分解 部品名",
+    "tags": "LA 避雷器 アレスタ サージ 続流 特性要素 接地 3D 分解 部品名 避雷器（LA）",
     "related": [
       "zukan.html",
       "cubicle-3d.html",
@@ -878,7 +902,7 @@ window.UkiwaContents = [
   },
   {
     "path": "evt-3d.html",
-    "title": "EVTをさわって確かめる（360°・分解）",
+    "title": "EVT（接地形計器用変圧器）を3Dで見る",
     "category": "機器・動作",
     "description": "EVTを360°回して分解し、U・V・Wを地絡させると三次に約190Vが出るしくみ、一次の接地外れ、試験器の190Vが高圧側へ昇圧する例を確かめる。",
     "tags": "EVT 接地形計器用変圧器 GPT オープンデルタ 制限抵抗 零相電圧 V0 190V 3D 分解 部品名 逆昇圧 鉄共振",
@@ -890,7 +914,7 @@ window.UkiwaContents = [
   },
   {
     "path": "vcb-3d.html",
-    "title": "VCBをさわって動かす（360°・分解）",
+    "title": "VCB（真空遮断器）を3Dで見る",
     "category": "機器・動作",
     "description": "引出形VCBを360°回して、部品の名前を見て、分解して、レバーや67を動かすとどうなるかを確かめる。52aの故障例や真空バルブの断面も。",
     "tags": "VCB 真空遮断器 真空バルブ 引外しコイル トリップコイル 52a 補助スイッチ 操作機構 引出形 3D 分解 部品名 インターロック ポンピング防止 52X 蓄勢",
@@ -902,10 +926,10 @@ window.UkiwaContents = [
   },
   {
     "path": "pas-vtla-3d.html",
-    "title": "VT・LA内蔵PASをさわって動かす（360°・分解）",
+    "title": "PAS（VT・LA内蔵）を3Dで見る",
     "category": "機器・動作",
     "description": "PASを360°回して分解し、構内の地絡・短絡でSOGがいつ開くか、制御電源なし・接地外れ・雷でどうなるかを試す。耐圧試験のつかみ忘れも。",
-    "tags": "PAS VT内蔵 LA内蔵 柱上気中開閉器 ZCT 短絡クリップ 耐圧試験 3相一括 つかみ忘れ 3D SOG GR SO 過電流ロック 蓄勢トリップ 波及事故 もらい動作 分解 部品名",
+    "tags": "PAS VT内蔵 LA内蔵 柱上気中開閉器 ZCT 短絡クリップ 耐圧試験 3相一括 つかみ忘れ 3D SOG GR SO 過電流ロック 蓄勢トリップ 波及事故 もらい動作 分解 部品名 VT・LA内蔵PAS",
     "related": [
       "ac-withstand-test-simulator.html",
       "vt-water-analogy.html",
@@ -914,10 +938,10 @@ window.UkiwaContents = [
   },
   {
     "path": "vt-withstand-3d.html",
-    "title": "VT単体の耐圧試験を3Dで見る",
+    "title": "VT（計器用変圧器）を3Dで見る",
     "category": "測定・点検",
     "description": "VT単体の耐圧試験で一次のU–Vを短絡する理由を、3つの結線を切り替えて3Dで確かめる。",
-    "tags": "VT 計器用変圧器 耐圧試験 絶縁耐力試験 U-V短絡 一次巻線 ヒューズ 3D",
+    "tags": "VT 計器用変圧器 耐圧試験 絶縁耐力試験 U-V短絡 一次巻線 ヒューズ 3D VT単体の耐圧試験を3Dで見る",
     "related": [
       "withstand-connections.html",
       "ac-withstand-test-simulator.html",
@@ -926,10 +950,10 @@ window.UkiwaContents = [
   },
   {
     "path": "vt-water-analogy.html",
-    "title": "ケーブルはよくてVTがだめな理由",
+    "title": "ケーブルはよくて、PASがだめな理由",
     "category": "測定・点検",
     "description": "耐圧試験の3相一括で、ケーブル上端はつかまなくてよいのにPASのU・V・Wはつかむ理由を、水の道にたとえて図で比べる。",
-    "tags": "耐圧試験 3相一括 PAS VT ケーブル 短絡クリップ つかみ忘れ 充電電流 たとえ",
+    "tags": "耐圧試験 3相一括 PAS VT ケーブル 短絡クリップ つかみ忘れ 充電電流 たとえ ケーブルはよくてVTがだめな理由",
     "related": [
       "ac-withstand-test-simulator.html",
       "pas-vtla-3d.html",

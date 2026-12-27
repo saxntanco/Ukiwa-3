@@ -321,30 +321,55 @@ body{background:var(--island-bg-eff6f8-100,#eff6f8)}.intro{padding:24px 0 8px}.s
 <style id="ukiwa-readable-theme">
 :root{color-scheme:light}html,body{background:var(--island-bg-eaf3f7-100,#eaf3f7)!important;color:var(--island-fg-173749-100,#173749)!important}body{background-image:none!important}input,select,textarea{color:var(--island-fg-173749-100,#173749)!important;background-color:var(--island-bg-ffffff-100,#fff)!important;border-color:var(--island-line-a9c2d0-100,#a9c2d0)!important}input::placeholder,textarea::placeholder{color:var(--island-fg-617888-100,#617888)!important}a{color:var(--island-fg-096e92-100,#096e92)}body:before,body:after{background-image:none!important}pre,code{color:var(--island-fg-23475b-100,#23475b)}::selection{background:var(--island-bg-bce3ed-100,#bce3ed);color:var(--island-fg-12374b-100,#12374b)}
 </style>
-<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227j"></script>
+<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227n"></script>
 <link rel="stylesheet" href="field-start.css?v=20260920"><link rel="stylesheet" href="visual-learning.css?v=1">
 <link rel="stylesheet" href="menu-layout.css?v=20260930">
-<style id="eye-fix">html[data-theme="light"] footer{color:#526d7b!important}</style><style id="main-button">body button.primary{background:#0a66a8!important;border-color:#0a66a8!important;color:#fff!important;border-radius:14px;min-height:52px;font-size:17px;font-weight:800}html[data-theme="dark"] body button.primary{background:#9bd4ff!important;border-color:#9bd4ff!important;color:#08203a!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227j"></head>
+<style id="eye-fix">html[data-theme="light"] footer{color:#526d7b!important}</style><style id="main-button">body button.primary{background:#0a66a8!important;border-color:#0a66a8!important;color:#fff!important;border-radius:14px;min-height:52px;font-size:17px;font-weight:800}html[data-theme="dark"] body button.primary{background:#9bd4ff!important;border-color:#9bd4ff!important;color:#08203a!important}</style><style id="near">/* 答えを入力の近くへ。1方式1枚、名前と電流を1行に */
+#resultsHeading{scroll-margin-top:12px}#inputError{scroll-margin-top:40vh}
+.conditions{margin:-6px 0 2px!important;font-size:16px;font-weight:700}
+#calc-result .hint{margin:4px 0 0}
+.result-grid{gap:12px!important;margin:12px 0!important}
+.result-card{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding:13px 15px 4px!important;border-top-width:1px!important;box-shadow:none!important}
+.result-card>*{grid-column:1/-1;min-width:0}
+.rcTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.result-card h3{margin:0!important;font-size:15.5px!important;letter-spacing:-.01em;line-height:1.4!important}
+.result-card .tag{margin:3px 0 0!important;padding:0!important;background:none!important;font-size:13px!important;font-weight:500!important;line-height:1.4}
+.result-card .result-number{flex:none;margin:0!important;font-size:31px!important;line-height:1.1!important;white-space:nowrap}.result-number small,.residual-summary strong small{margin-left:4px;font-size:.55em}
+.method-reactors{display:contents}.method-reactors>*{grid-column:1/-1}
+.rcPick{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 6px;margin-top:9px;padding-top:9px;border-top:1px solid var(--island-line-cbdbe4-100,#cbdbe4)}
+.rcPick p{margin:0!important}.rcPick p:first-child{font-size:14px;letter-spacing:-.02em;white-space:nowrap}.method-reactors .rcPick :is(.model1220,.model1250){font-size:16px}
+.rcPick .residual-summary{text-align:right;font-size:12.5px;line-height:1.3}.rcPick .residual-summary strong{font-size:20px;white-space:nowrap}
+.rcPick .rcMax{grid-column:1/-1;font-size:13px;color:var(--island-fg-526d7a-100,#526d7a)}
+.result-card .error{margin:6px 0 0!important;font-size:14px;line-height:1.55}
+.rcNone,.rcAsk{margin:9px 0 0!important;font-size:14px}.rcAsk .secondary{margin:0 0 0 8px}
+.result-card details{margin:4px 0 0!important;padding:0!important;border:0!important}
+.result-card details>summary{display:flex;align-items:center;min-height:44px;font-size:14px!important}.result-card details>summary:before{content:"▶";margin-right:7px;font-size:10px}.result-card details[open]>summary:before{content:"▼"}.result-card summary::-webkit-details-marker{display:none}
+.method-reactors>.rcMore,.result-card>.basis-details{grid-column:auto}.method-reactors>.rcMore[open],.result-card>.basis-details[open]{grid-column:1/-1;padding-bottom:12px!important}
+.result-card details p{margin:8px 0!important;font-size:14px}
+#measured-input{margin:0 0 4px;padding:0 16px;border:1px solid var(--island-line-cbdbe4-100,#cbdbe4)!important;border-radius:14px}#measured-input>details>summary{min-height:50px;padding:10px 0;display:flex;align-items:center;line-height:1.5}#measured-input>details>summary::-webkit-details-marker{display:none}#measured-input>details>summary:before{content:"▶";margin-right:9px;font-size:11px}#measured-input>details[open]>summary:before{content:"▼"}#measured-input>details[open]{padding-bottom:14px}
+@media(max-width:600px){#cable-input :is(.primary,.secondary){padding-inline:13px;margin-top:8px}#cable-input .primary{margin-right:8px;font-size:16px}#cable-input .secondary{min-height:52px;font-size:14.5px}#cable-input h2{margin-bottom:4px}#cable-input .input-grid{margin:8px 0 12px}}
+</style><link rel="stylesheet" href="site-bar.css?v=20261227n"></head>
 <body><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div>
 
 <main class="comparison"><span id="calc"></span><span id="flow"></span>
-<section class="intro"><p class="eyebrow">6.6kV CVケーブル・三相一括</p><h1>耐圧の充電電流を計算</h1><p>同じ条件でも、静電容量の決め方で結果は変わります。 <a href="#usage-notes">使う前の確認事項</a></p></section><aside class="field-start" aria-label="このページの使い方"><h2>まず、ケーブルの条件を入れる。</h2><p>充電電流と、リアクトル・トランスの負担を比較する計算ページです。</p><ol><li>条件を入力</li><li>計算結果を比較</li><li>採用する根拠を確認</li></ol><nav aria-label="使い方の近道"><a href="#cable-input">条件を入力する</a><a href="#source-notes">計算の根拠を読む</a></nav></aside>
+<section class="intro"><p class="eyebrow">6.6kV CVケーブル・三相一括</p><h1>耐圧の充電電流を計算</h1><p>同じ条件でも、静電容量の決め方で結果は変わります。 <a href="#usage-notes">使う前の確認事項</a></p></section>
 
 <form id="compareForm" novalidate>
-<section class="surface" id="cable-input"><h2><span class="step-number">1</span> ケーブルの条件</h2><p class="hint">各心が遮へいされたCV 3心の導体を一括し、接地された遮へい層との間に正弦波交流を印加する計算です。運転中の三相充電電流とは区別します。</p>
+<section class="surface" id="cable-input"><h2><span class="step-number">1</span> ケーブルの条件</h2>
 <div class="input-grid">
 <label>断面積 [mm²]<select id="size"><option>8</option><option>14</option><option>22</option><option selected>38</option><option>60</option><option>100</option><option>150</option><option>200</option><option>250</option></select></label>
 <div><label>ケーブル長 [m]<input id="length" type="number" min="0" step="any" inputmode="decimal" value="100"></label><div class="length-options" aria-label="ケーブル長を10mずつ増減"><button type="button" id="lengthMinus">−10m</button><button type="button" id="lengthPlus">＋10m</button></div></div>
 <label>周波数 f [Hz]<select id="freq"><option>50</option><option>60</option></select></label>
 <label>試験電圧 V [V・実効値]<select id="voltage"><option value="5175">5,175 V</option><option value="10350" selected>10,350 V</option></select></label>
-</div><p class="hint">電圧は試験条件の入力値です。10,350Vの適用可否をこの画面では判定しません。双興電機の参考表は原資料の10,350Vに限定します。</p>
+</div>
 <button class="primary" type="submit">充電電流を比較する</button><button class="secondary" id="reset" type="button">初期値に戻す</button><p id="inputError" role="alert" class="error" hidden></p></section>
-<section class="surface measured" id="measured-input"><details class="measured-details"><summary>実測静電容量を入力する（4つ目の比較・任意）</summary><p>三相一括・被試験物全体の静電容量を入力します。ケーブル長や3倍を重ねて掛けません。</p>
-<div class="input-grid"><label>実測静電容量 [μF・全体]<input id="measured" type="number" min="0" step="any" inputmode="decimal" placeholder="例：0.062"></label><label>測定器・測定条件メモ<input id="measureNote" type="text" maxlength="300" placeholder="例：CC-50MN、対象ケーブルのみ"></label></div>
-<label class="check"><input id="measureConfirm" type="checkbox">測定対象・一括結線・含まれる機器が今回の試験対象と一致する</label>
-<p class="hint">計算結果とリアクトル台数は下の「実測静電容量から計算」に表示します。</p><p class="hint">測定条件が合えば対象設備に即した判断材料になりますが、測定精度や低電圧測定と耐圧時の違いは残ります。実測Cから求める充電電流は、損失電流を含む試験器の全出力電流ではありません。</p></details></section>
 </form>
-<section class="surface" aria-labelledby="resultsHeading"><h2 id="resultsHeading"><span class="step-number">2</span> 計算結果を比較</h2><p class="hint">充電電流 → リアクトル台数 → トランス負担電流の順に確認できます。</p><p class="hint">台数計算の前提：R-1220K・許容167mA・10分、2Kは最大4台・5Kは最大3台で比較。損失電流は含みません。DR-1220MH標準A2の500mA測定範囲は、補償前の各方式の充電電流と別に照合します。</p><p id="conditions" class="hint"></p><details class="menu-fold"><summary>全方式に共通する電流・台数の読み方</summary><p>許容167mAなどの設定値は、常に流れる電流ではありません。トランス負担はケーブル電流とリアクトル電流の差（絶対値）で計算します。各機種0台を含めて検討しています。損失電流は未評価。5K使用・混在の実機適合は別途確認してください。</p></details><div class="result-grid" id="cards" aria-live="polite"></div>
+<section class="surface" aria-labelledby="resultsHeading"><h2 id="resultsHeading"><span class="step-number">2</span> 計算結果を比較</h2><p id="conditions" class="conditions"></p><p class="hint">台数は、許容167mA以内で公称負担が最小の組合せ（最少台数とは限りません）。損失は含みません。</p><div class="result-grid" id="cards"></div>
+<div class="measured" id="measured-input"><details class="measured-details"><summary>実測静電容量を入れる（任意）</summary><p>三相一括・被試験物全体の静電容量を入力します。ケーブル長や3倍を重ねて掛けません。</p>
+<div class="input-grid"><label>実測静電容量 [μF・全体]<input form="compareForm" id="measured" type="number" min="0" step="any" inputmode="decimal" placeholder="例：0.062"></label><label>測定器・測定条件メモ<input form="compareForm" id="measureNote" type="text" maxlength="300" placeholder="例：CC-50MN、対象ケーブルのみ"></label></div>
+<label class="check"><input form="compareForm" id="measureConfirm" type="checkbox">測定対象・一括結線・含まれる機器が今回の試験対象と一致する</label>
+<p class="hint">計算結果とリアクトル台数は、すぐ上の「実測静電容量から計算」に表示します。</p><p class="hint">測定条件が合えば対象設備に即した判断材料になりますが、測定精度や低電圧測定と耐圧時の違いは残ります。実測Cから求める充電電流は、損失電流を含む試験器の全出力電流ではありません。</p></details></div>
+<details><summary>計算の前提・電流と台数の読み方</summary><p class="hint">各心が遮へいされたCV 3心の導体を一括し、接地された遮へい層との間に正弦波交流を印加する計算です。運転中の三相充電電流とは区別します。</p><p class="hint">電圧は試験条件の入力値です。10,350Vの適用可否をこの画面では判定しません。双興電機の参考表は原資料の10,350Vに限定します。</p><p class="hint">台数計算の前提：R-1220K・許容167mA・10分、2Kは最大4台・5Kは最大3台で比較。損失電流は含みません。DR-1220MH標準A2の500mA測定範囲は、補償前の各方式の充電電流と別に照合します。</p><p>許容167mAなどの設定値は、常に流れる電流ではありません。トランス負担はケーブル電流とリアクトル電流の差（絶対値）で計算します。各機種0台を含めて検討しています。損失電流は未評価。5K使用・混在の実機適合は別途確認してください。</p></details>
 <details><summary>結果の差を確認する</summary><div id="difference" class="difference"></div></details>
 <details><summary>同じ原資料の「JIS規格」欄も確認する</summary><p id="jisReference"></p><p class="hint">双興電機の資料が「JIS規格」として掲載する値です。適用する規格の版は当該ページで確認できないため、現行JISへの適合判定や保証最大値には使いません。</p></details>
 <details><summary>結果の選び方・違いを確認する</summary><h3>なぜ値が違うの？</h3><p>基本となる公式は共通で、Ic = 2πfCV。違いは主に、静電容量Cの決め方です。メーカー掲載参考値、容量表の参考値、特定構造の理論値は、同じ意味の数値ではありません。</p><p>共通入力をそろえても、資料が想定するケーブルの構造・寸法・評価条件まで同一とは限りません。差は「誤差」やケーブルの良否を表しません。</p>
@@ -362,6 +387,7 @@ body{background:var(--island-bg-eff6f8-100,#eff6f8)}.intro{padding:24px 0 8px}.s
 <section class="surface"><details><summary>忘れても作り直せる親公式</summary><p><b>Ic = 2πfCV</b> ― 充電電流は、周波数・静電容量・試験電圧に比例します。</p><div class="table-scroll"><table><thead><tr><th>記号</th><th>意味・英語・単位</th></tr></thead><tbody><tr><td>Ic</td><td>充電電流 Charging current [A]。Iは電流の慣用記号、cはchargingを区別する添字。</td></tr><tr><td>f</td><td>周波数 Frequency [Hz = 1/s]。英語の頭文字。</td></tr><tr><td>C、C₁</td><td>静電容量 Capacitance [F]。Cは被試験物全体、添字1は1心分を区別。</td></tr><tr><td>V</td><td>試験電圧 Voltage [V]。交流の実効値。</td></tr><tr><td>D、d</td><td>径 Diameter [mm]。大文字は外側、小文字は内側。D/dは同じ単位なので無次元。</td></tr><tr><td>εr</td><td>比誘電率 Relative permittivity [無次元]。εは誘電率の慣用記号、rはrelative。資料の2.3は絶対誘電率ではなく比誘電率。</td></tr><tr><td>L、IL</td><td>インダクタンス Inductance [H]とリアクトル電流 [A]。Lは慣用記号。添字Lは誘導性枝を区別し、ケーブル長と混同しない。</td></tr></tbody></table></div>
 <details><summary>単位・復元方法・増減関係</summary><p>単位：Hz × F × V = (1/s) × (A·s/V) × V = A。μFを使うときは10⁻⁶を掛けてFへ、AをmAにするときは1000倍します。</p><p>親公式は I = V/X。コンデンサでは Xc = 1/(2πfC) なので、割り算を整理すると Ic = 2πfCV を復元できます。さらに基本へ戻るなら q = Cv、i = dq/dt。正弦波を微分すると角周波数2πfが現れます。qは電荷 Charge [C：クーロン]、i・vは瞬時値です。容量記号Cと電荷の単位Cは別です。</p><p>同じ構造で、f・C・Vのいずれかが2倍ならIcは2倍。長さ2倍ならCも約2倍です。単位だけでは2πや心数は決まらず、定義と結線が必要です。</p><p>対になる式：Xc = 1/(2πfC)、XL = 2πfL。周波数が上がるとC側の電流は増え、同じLのリアクトル電流は減ります。</p><p>三相一括では各導体が同電位になるため、理想的には心間容量の両端電圧はゼロです。各心遮へいの対遮へい容量は並列に加算します。三相運転時の作用静電容量や線間容量をそのまま3倍してはいけません。</p><p>寸法式は同軸円筒の静電容量に由来します。0.02413は真空の誘電率と、自然対数から常用対数、F/mからμF/kmへの換算をまとめた係数です。εrが増えるとCも増え、D/dが増えるとCは減ります。</p><p>問題文の「三相一括・対地静電容量・耐圧試験」が目印。通常運転の線間電圧から相電圧へ換算する場面とは違い、一括試験電圧を√3で割りません。</p></details>
 <p><b>これだけ覚える：</b>式はIc = 2πfCV。先に「Cは何心分か」を確かめる。参考値と最大値は別。リアクトルは大きいほどよいわけではない。</p></details></section>
+<aside class="field-start" aria-label="このページの使い方"><h2>まず、ケーブルの条件を入れる。</h2><p>充電電流と、リアクトル・トランスの負担を比較する計算ページです。</p><ol><li>条件を入力</li><li>計算結果を比較</li><li>採用する根拠を確認</li></ol><nav aria-label="使い方の近道"><a href="#cable-input">条件を入力する</a><a href="#source-notes">計算の根拠を読む</a></nav></aside>
 <section class="surface" id="source-notes"><details><summary>出典と確認状況</summary><div id="sources"></div><p class="hint">既存数値の確認日：2026年9月12日。2026年9月18日に名称を整理し、CC-50MNの計算式（本文10ページ）を再確認して実測Cを比較欄へ統合。原資料の図や紙面は転載せず、計算に必要な数値・条件とリンクを保持しています。JIS本文の現行版、実際のケーブル仕様・Cの最大値、使用する試験機器一式の適合は未確認です。</p></details></section>
 <footer>ぷかぷかうきわメモ｜充電電流・根拠別比較</footer><section class="surface" id="usage-notes"><details><summary>使う前の確認事項</summary><p>計算・学習補助です。実設備の試験は、現場責任者・社内手順書・操作票・系統図・対象機器の取扱説明書と照合してください。接続変更や実測Cの測定に先立ち、停電・全電源からの切離し・無電圧確認・放電・誤投入防止・両端の試験区画を確保します。保護接地と被試験導体の短絡接地は役割が異なるため、試験範囲の接地処理は指定結線図で確認します。試験後の放電・残留電荷の再確認までが対象です。</p></details></section></main>
 <script>
@@ -386,7 +412,7 @@ const ChargingComparison = (() => {
   function positive(v,label,allowZero=false){
     if(v===null||v===undefined||String(v).trim()==='') throw Error(label+'を入力してください。');
     if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(String(v).trim()))throw Error(label+'は十進数で入力してください。');
-    const n=Number(v); if(!Number.isFinite(n)||(allowZero?n<0:n<=0)) throw Error(label+'は'+(allowZero?'0以上':'0より大きい')+'の有限の数値にしてください。'); return n;
+    const n=Number(v); if(!Number.isFinite(n)||(allowZero?n<0:n<=0)) throw Error(label+'は、'+(allowZero?'0以上の':'0より大きい')+'数値にしてください。'); return n;
   }
   function current(f,capUF,V){f=positive(f,'周波数');capUF=positive(capUF,'計算対象の全体C');V=positive(V,'電圧');const n=2*Math.PI*f*capUF*1e-6*V*1000;if(!Number.isFinite(n)||n===0)throw Error('入力値が大きすぎるか小さすぎるため、計算精度の範囲外です。0mAとして評価できません。');return n;}
   function dimensions(d,D,e,k){d=positive(d,'内側径d');D=positive(D,'外側径D');e=positive(e,'比誘電率');k=positive(k,'撚り込み率',true);if(D<=d)throw Error('外側径Dは内側径dより大きくしてください。');if(e<1)throw Error('このモデルの比誘電率は1以上にしてください。');const logRatio=Number.isFinite(D/d)?Math.log10(D/d):Math.log10(D)-Math.log10(d),one=.02413*e/logRatio,all=one*3*(1+k/100);if(!Number.isFinite(one)||!Number.isFinite(all)||one<=0||all<=0)throw Error('寸法モデルの計算精度の範囲外です。');return {one,all,d,D,e,k};}
@@ -462,9 +488,9 @@ if(typeof module!=='undefined'&&module.exports)module.exports=ChargingComparison
       if(key==='C'){tag=valid?(r.estimated?'参考推定・仮定あり':'メーカーの特定構造例'):'理論値算出不可';meaning='寸法と誘電率から求めた静電容量を使用。';trace=valid?`d=${r.d}mm、D=${r.D}mm、εr=${r.e}、撚り込み${r.k}%。1心 ${format(r.one,6)} μF/km → 全体 ${format(r.cap,6)} μF。Ic = 2π × ${x.f} × ${format(r.cap,6)} × 10⁻⁶ × ${x.V} = ${format(r.value/1000,6)} A。${r.estimated?'入力した根拠・仮定：'+$('dimensionNote').value:''}`:r.reason;}
       if(key==='M'){tag=valid?'対象設備の実測C':'任意入力';meaning='被試験物全体の測定値を使用。上の断面積・長さを重ねて掛けません。';trace=valid?`全体C=${format(r.cap,6)} μF。Ic = 2π × ${x.f} × ${format(r.cap,6)} × 10⁻⁶ × ${x.V} = ${format(r.value/1000,6)} A。測定メモ：${$('measureNote').value||'未記入'}`:r.reason;}
       const diff=valid?`計算できた結果の最大数値との差：${format(x.max-r.value)} mA（${format((x.max-r.value)/x.max*100)}%・最大数値を分母）`:'差の比較対象外';
-      return `<article class="result-card method-${key}"><p class="eyebrow">${key==="M"?"対象設備の測定値":key==="C"?"寸法と誘電率":"メーカー資料"}</p><h3>${names[key]}</h3><p class="current-label">充電電流</p><p class="result-number">${valid?format(r.value)+' <small>mA</small>':'—'}</p><p class="tag">${tag}</p>${key==="M"?`<p>${!valid?esc(r.reason)+"。":""}<button type="button" class="secondary" id="editMeasured">実測Cを入力・変更</button></p>`:""}<details class="basis-details"><summary>根拠・計算式を見る</summary><p>${meaning}</p><p class="hint">${diff}</p><p>${esc(trace)}</p><p class="source">${key==='C'&&r.estimated?sourceLink('B')+'／式：'+sourceLink('C'):sourceLink(key)}</p></details></article>`;
+      return `<article class="result-card method-${key}"><div class="rcTop"><div><h3>${names[key]}</h3><p class="tag">${tag}</p></div><p class="result-number" aria-label="充電電流">${valid?format(r.value)+'<small>mA</small>':'—'}</p></div>${key==="M"?`<p class="rcAsk">${!valid?esc(r.reason)+(/。$/.test(r.reason)?"":"。"):""}<button type="button" class="secondary" id="editMeasured">実測Cを入れる</button></p>`:!valid?`<p class="rcAsk">${esc(r.reason)}</p>`:""}<details class="basis-details"><summary>根拠・計算式</summary><p>${meaning}</p><p class="hint">${diff}</p><p>${esc(trace)}</p><p class="source">${key==='C'&&r.estimated?sourceLink('B')+'／式：'+sourceLink('C'):sourceLink(key)}</p></details></article>`;
     }).join('');
-    $('editMeasured').onclick=()=>{document.querySelector('.measured-details').open=true;$('measured').focus();$('measured-input').scrollIntoView({block:'start',behavior:'smooth'});};
+    $('editMeasured').onclick=()=>{document.querySelector('.measured-details').open=true;$('measured').focus();$('measured-input').scrollIntoView({block:'center',behavior:'smooth'});};
     const count=[x.A,x.B,x.C,x.M].filter(r=>r.value!==null).length;
     $('difference').textContent=`算出できた${count}方式の最大／最小倍率：${format(x.ratio,3)}倍。最大数値は最小数値より${format((x.ratio-1)*100)}%大きい（最小数値を分母）。ここでの「最大」は表示結果の比較で、保証最大値ではありません。実測Cは入力と対象確認が済んだ場合のみ含みます。`;
     $('jisReference').textContent=x.jis===null?'10,350V以外は掲載表の対象外です。':`${x.f}Hz・${x.size}mm²・${format(x.length,3)}m：${format(x.jis)}mA。双興電機の参考表の「実測に基づく参考値」とは別の行です。`;
@@ -478,37 +504,37 @@ if(typeof module!=='undefined'&&module.exports)module.exports=ChargingComparison
       const host=$('cards').children[index];if(!host)return;
       const panel=document.createElement('div');panel.className='method-reactors';host.insertBefore(panel,host.querySelector('.basis-details'));
       const r=result[key];
-      if(!r||r.value===null){panel.textContent='この方式は算出できないため台数も表示しません。';return;}
+      if(!r||r.value===null){panel.textContent='';return;}
       try{
         const limit="167";
         if(preset&&(!limit.trim()||E.positive(limit,'許容出力電流')>167))throw Error('R-1220Kの許容電流は167mA以下で入力してください。');
         const minutes="10".trim()?E.positive("10",'連続印加時間'):null;
         if(minutes!==null&&minutes>(preset?10:30))throw Error('連続印加時間が登録機器の定格を超えています。');
         const meter=E.meterRange(r.value,500);
-        panel.innerHTML='<p class="reactor-caption">リアクトル組合せ（公称負担最小） <span>トランス許容 '+(limit.trim()?format(Number(limit))+' mA':'未入力')+'</span></p>';
-        panel.innerHTML+='<p data-role="a2-range" class="'+(!meter.within||meter.atLimit?'error':'hint')+'">DR-1220MH標準A2使用時：測定範囲500mA。採用充電電流 '+format(meter.current)+'mA。'+(!meter.within?'標準A2の測定範囲外です。負荷電流に対応した別の電流計が必要です。':meter.atLimit?'範囲上限と同値で余裕がありません。損失を含む全電流を測れる計器が必要です。':'容量成分だけでは範囲内ですが、損失を含む実際の全電流も確認します。')+'</p><details><summary>A2の条件とメーカー根拠</summary><p>リアクトルを使用するとき、A2には補償前の被試験物電流が流れます。トランス負担が小さくてもA2の範囲内とは限りません。複数台接続時は負荷電流に対応した計器を使用します。別の計器を用いる場合の型式・範囲は、この画面では判定していません。</p><p class="source"><a href="https://www.musashi-in.co.jp/manual/DR-1220MH_J06.pdf" target="_blank" rel="noopener">ムサシDR-1220MH取説 第6版・本文2、5〜6ページ</a>（500mA f.s.、複数台時のA2条件。2026年10月9日確認、本文発行年月は未確認）</p></details>';
-        const options=[['2Kのみ',"4",0],['2K・5Kから組み合わせ',"4","3"]];
+        const a2='<p data-role="a2-range" class="'+(!meter.within||meter.atLimit?'error':'hint')+'">DR-1220MH標準A2使用時：測定範囲500mA。採用充電電流 '+format(meter.current)+'mA。'+(!meter.within?'標準A2の測定範囲外です。負荷電流に対応した別の電流計が必要です。':meter.atLimit?'範囲上限と同値で余裕がありません。損失を含む全電流を測れる計器が必要です。':'容量成分だけでは範囲内ですが、損失を含む実際の全電流も確認します。')+'</p>';
+        const a2out=!meter.within||meter.atLimit;
+        let html=a2out?a2:'',more='';
+        const options=[['2Kのみ',"4",0],['2K・5Kの組合せ',"4","3"]];
         let previous=null;
+        const i2=1000*result.V/(2*Math.PI*result.f*200),i5=1000*result.V/(2*Math.PI*result.f*80),max=' ／ 許容 '+format(Number(limit))+' mA';
         options.forEach(([title,n2,n5])=>{
           const rr=E.reactors(r.value,result.V,result.f,n2,n5,limit);
-          const chosen=rr.rows.find(row=>rr.allowed===null||row.within);
-          if(chosen&&previous&&chosen.a===previous.a&&chosen.b===previous.b){panel.innerHTML+='<p class="same-option">2K・5Kで検討しても同じ内訳</p>';return;}
+          const chosen=rr.rows.find(row=>row.within);
+          if(chosen&&previous&&chosen.a===previous.a&&chosen.b===previous.b){more+='<p>2K・5Kから選んでも、同じ内訳になります。</p>';return;}
           previous=chosen;
-          panel.innerHTML+='<h4 class="choice-title">'+title+'</h4>';
-          if(!chosen){panel.innerHTML+='<p>検討範囲内に許容電流を満たす候補がありません。</p>';return;}
-          const i2=1000*result.V/(2*Math.PI*result.f*200),i5=1000*result.V/(2*Math.PI*result.f*80);
-          panel.innerHTML+='<p><b class="model1220">2K × '+chosen.a+'台</b> ＋ <b class="model1250">5K × '+chosen.b+'台</b><br>合計 <strong>'+ (chosen.a+chosen.b)+'台</strong>（'+(rr.allowed===null?'公称負担最小・許容未判定':'トランス電流条件内で公称負担が最小')+'）</p>'
-           +(chosen.b>0&&preset?'<p class="error">R-1220Kとの組合せ適合は未確認（5K取説の適応トランスはR-1250H/R-1250）。数値比較のみ。</p>':'')+(chosen.over?'<p class="error">過補償：リアクトル電流がケーブル電流を上回る候補</p>':'')+'<p class="residual-summary">トランス負担（損失除外） <strong>'+format(chosen.residual)+' mA</strong><br><small>L公差込み最大 '+format(chosen.worst)+' mA'+(rr.allowed===null?' ／ 許容値未入力':' ／ 許容 '+format(rr.allowed)+' mA')+'</small></p><details class="current-breakdown"><summary>電流の内訳</summary><p class="calc-trace">リアクトル電流：'+format(i2)+' × '+chosen.a+' ＋ '+format(i5)+' × '+chosen.b+' ＝ '+format(chosen.IL)+' mA<br>残留：|'+format(r.value)+' − '+format(chosen.IL)+'| ＝ <b>'+format(chosen.residual)+' mA</b><br>L公差込み最大：<b>'+format(chosen.worst)+' mA</b>'
-           +(rr.allowed===null?'':' ／ 許容 '+format(rr.allowed)+' mA')+'</p></details>';
+          if(!chosen){html+='<p class="rcNone"><b>'+title+'</b>：検討した台数では、許容電流を満たす候補がありません。</p>';return;}
+          html+='<div class="rcPick"><p><b class="model1220">2K × '+chosen.a+'台</b> ＋ <b class="model1250">5K × '+chosen.b+'台</b></p><p class="residual-summary">トランス負担 <strong>'+format(chosen.residual)+'<small>mA</small></strong></p><p class="rcMax">'+title+'・L公差込み最大 '+format(chosen.worst)+max+'</p></div>'
+           +(chosen.b>0&&preset?'<p class="error">R-1220Kとの組合せ適合は未確認（5K取説の適応トランスはR-1250H/R-1250）。数値比較のみ。</p>':'')+(chosen.over?'<p class="error">過補償（リアクトル電流 ＞ ケーブル電流）</p>':'');
+          more+='<p class="calc-trace"><b>'+title+'（合計'+(chosen.a+chosen.b)+'台）</b><br>リアクトル電流：'+format(i2)+' × '+chosen.a+' ＋ '+format(i5)+' × '+chosen.b+' ＝ '+format(chosen.IL)+' mA<br>残留：|'+format(r.value)+' − '+format(chosen.IL)+'| ＝ <b>'+format(chosen.residual)+' mA</b><br>L公差込み最大：<b>'+format(chosen.worst)+' mA</b>'+max+'</p>';
         });
-        panel.innerHTML+='<small>損失電流は未評価。5K使用・混在の実機適合は別途確認。</small>';
+        panel.innerHTML=html+'<details class="rcMore"><summary>内訳・電流計の範囲</summary>'+more+(a2out?'':a2)+'<p>リアクトルを使用するとき、A2には補償前の被試験物電流が流れます。トランス負担が小さくてもA2の範囲内とは限りません。複数台接続時は負荷電流に対応した計器を使用します。別の計器を用いる場合の型式・範囲は、この画面では判定していません。</p><p class="source"><a href="https://www.musashi-in.co.jp/manual/DR-1220MH_J06.pdf" target="_blank" rel="noopener">ムサシDR-1220MH取説 第6版・本文2、5〜6ページ</a>（500mA f.s.、複数台時のA2条件。2026年10月9日確認、本文発行年月は未確認）</p><p>損失電流は未評価。5K使用・混在の実機適合は別途確認。</p></details>';
       }catch(e){panel.textContent=e.message;}
     });
   }
   function drawLegacy(){try{const r=E.manual($('legacyC').value,$('legacyUnit').value,$('legacyLength').value,$('legacyLengthUnit').value,$('legacyBasis').value,$('legacyF').value,$('legacyV').value);$('legacyResult').textContent=`${format(r.value)} mA／計算対象の全体C ${format(r.cap,6)} μF。${$('legacyBasis').value==='one'?'1心分を3倍。':'3倍はしていません。'}`;}catch(e){$('legacyResult').textContent=e.message;}}
   function fillDimensions(){const idx=E.sizes.indexOf(Number($('size').value));$('d').value=E.inner[idx];$('D').value=E.outer[idx];$('lay').value='';$('dimensionNote').value='';}
   $('size').addEventListener('change',()=>{fillDimensions();draw();});
-  $('compareForm').addEventListener('submit',e=>{e.preventDefault();draw();});
+  $('compareForm').addEventListener('submit',e=>{e.preventDefault();draw();const go=result?$('resultsHeading'):$('inputError');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();go.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
   ['freq','voltage','length','measured','measureConfirm','measureNote','theoryMode','d','D','epsilon','lay','dimensionNote'].forEach(id=>$(id).addEventListener('input',draw));
   ['legacyC','legacyBasis','legacyLength','legacyV','legacyF'].forEach(id=>$(id).addEventListener('input',drawLegacy));
   let oldCapUnit=$('legacyUnit').value,oldLengthUnit=$('legacyLengthUnit').value;

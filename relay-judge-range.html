@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>リレーの良否を計算（判定範囲：OCR・DGR・OVGR・RPRほか）｜うきわメモ</title>
-<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227j"></script>
+<title>リレーの良否を計算｜うきわメモ</title>
+<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227n"></script>
 <link rel="stylesheet" href="relay-test-reference.css?v=20261227d">
 <meta name="description" content="整定値を入れると、OCR・GR・DGR・OVGR・OVR・UVR・RPR・UPR・UFR・OFR・DSR・3E・ELRの試験入力と判定範囲がすぐ分かる。測定値を入れれば範囲内かも判定。型式ごとのメーカーの判定基準つき。">
 <style>
@@ -32,12 +32,23 @@ input[type=number],.panel select{width:100%;font:inherit;padding:11px;border:1px
 .warn{border-left:4px solid #d99d30;padding:8px 14px;font-size:14px;margin:12px 0;background:var(--island-bg-eef9fd-100,#fff8ea)}
 .formula{font-family:ui-monospace,monospace;font-size:14px;background:var(--island-bg-eef9fd-100,#eef7fa);padding:10px;border-radius:8px;overflow-x:auto}
 [hidden]{display:none!important}
-</style><link rel="stylesheet" href="site-bar.css?v=20261227j"></head><body><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="protective-relay.html">継電器を型式で調べる</a><a href="relay-anchoko.html">試験のアンチョコ</a></nav>
+</style><style id="near">/* 入力と答えを、1つの画面に近づける */
+main .intro{padding:10px 0 0;margin:0}main .intro h1{margin:0!important}main .intro p{margin:4px 0 0}
+[id^="tab-"]{scroll-margin-top:70px}
+.rowTop{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 14px}.rowTop h3{margin:0}.rowTop .range{margin:0;margin-left:auto;min-width:0;overflow-wrap:anywhere}.rows{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){
+  .tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}.tabs button{min-height:46px;padding:4px 2px;font-size:15px;line-height:1.25;border-radius:12px}.tabs button small{font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;letter-spacing:-.03em}
+  main .panel{margin-top:12px;padding:14px 14px 16px}main .panel h2{margin:0;font-size:19px}
+  main .panel .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}main .panel .grid .field{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}main .panel .grid .field label{font-size:14px;line-height:1.4}.field label small{margin-left:0;display:block;font-size:12.5px;line-height:1.35}
+  main .panel .grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}main .panel .g3 .wide{grid-column:1/-1}main .panel .g3 label small{font-size:12px;letter-spacing:-.04em;white-space:nowrap}
+  .rowTop{gap:0 8px}.rowTop h3{font-size:15px}.rowTop .range{font-size:19.5px;letter-spacing:-.01em}
+  .panel :is(input[type=number],select){height:48px;padding:8px 10px}.panel .muted{margin:4px 0 0;font-size:13px}
+  .rows{gap:8px}.row{padding:11px 13px}.row .cond{line-height:1.55}.row .meas{margin-top:7px;flex-wrap:nowrap;gap:8px}.row .meas label{flex:none;font-size:14px}.row .meas input{width:104px}
+}
+</style><link rel="stylesheet" href="site-bar.css?v=20261227n"></head><body><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="protective-relay.html">継電器を型式で調べる</a><a href="relay-anchoko.html">試験のアンチョコ</a></nav>
 
 <main>
-<section class="intro"><h1>リレーの良否を計算</h1><p>整定値を入れると、試験電流と判定範囲が出ます。</p>
-<p>単体試験で「何を加えて、何〜何なら良か」をその場で計算します。測定値を入れると、範囲内かも表示します。</p>
-<p class="muted">OCR・GR・DGRはJISの値、それ以外は選んだ型式のメーカー資料の値です。会社・団体独自の管理値は登録していないので、決まった値があれば「手入力」で計算してください。</p></section>
+<section class="intro"><h1>リレーの良否を計算</h1><p>整定値を入れると「何を加えて、何〜何なら良か」が出ます。測定値を入れれば、範囲内かも判定します。</p></section>
 
 <div class="tabs" role="tablist" aria-label="継電器の種類">
 <button role="tab" type="button" aria-selected="true" data-tab="ocr">OCR<small>過電流</small></button>
@@ -48,11 +59,11 @@ input[type=number],.panel select{width:100%;font:inherit;padding:11px;border:1px
 <!-- ================= OCR ================= -->
 <section class="panel" id="tab-ocr">
 <h2>OCR（過電流継電器）</h2>
-<div class="grid">
-<div class="field"><label for="ocrTap">限時 電流整定（タップ）<small>A（CT二次）</small></label><input id="ocrTap" type="number" step="any" inputmode="decimal" value="4"></div>
-<div class="field"><label for="ocrLever">動作時間整定（レバー／ダイヤル）<small>目盛</small></label><input id="ocrLever" type="number" step="any" inputmode="decimal" value="10"></div>
-<div class="field"><label for="ocrInst">瞬時 電流整定<small>A（ロックなら空欄）</small></label><input id="ocrInst" type="number" step="any" inputmode="decimal" value="40"></div>
-<div class="field"><label for="ocrCurve">限時特性</label>
+<div class="grid g3">
+<div class="field"><label for="ocrTap">限時タップ<small>A（CT二次）</small></label><input id="ocrTap" type="number" step="any" inputmode="decimal" value="4"></div>
+<div class="field"><label for="ocrLever">レバー<small>ダイヤルの目盛</small></label><input id="ocrLever" type="number" step="any" inputmode="decimal" value="10"></div>
+<div class="field"><label for="ocrInst">瞬時タップ<small>A（ロックは空欄）</small></label><input id="ocrInst" type="number" step="any" inputmode="decimal" value="40"></div>
+<div class="field wide"><label for="ocrCurve">限時特性</label>
 <select id="ocrCurve">
 <option value="EI">超反限時 EI（10s / 1.67s）</option>
 <option value="VI">強反限時 VI（6.75s / 2.25s）</option>
@@ -67,6 +78,7 @@ input[type=number],.panel select{width:100%;font:inherit;padding:11px;border:1px
 <p class="muted" id="ocrCurveNote"></p>
 <div class="rows" id="ocrRows"></div>
 <details><summary>計算のしかた（公式と許容差）</summary>
+<p>公称値はIEC 60255系の特性式（JIS C 4602の反限時・超反限時、強反限時はメーカー搭載特性）から計算しています。</p>
 <p><b>最小動作電流</b>：限時は整定値の±10%、瞬時は±15%。</p>
 <p><b>限時の動作時間</b>：レバー10での公称動作時間 T に対して、300%で±17%、700%で±12%。レバー N で試験する場合は、JISの考え方 <span class="formula">|t/T − N/10| ≤ 0.17（700%は0.12）</span> から、範囲を T×N/10 ± 0.17T として計算しています。誤差幅は「レバー10の公称値」を基準にするので、レバーを下げても幅は狭くなりません。</p>
 <p>メーカーによっては、そのレバー自身の公称値に対して±17%（700%は±12%）とする型式もあります（例：三菱 MOC-A3）。この場合は範囲がもっと狭くなるので、取説の判定基準があればそちらを優先してください。レバーが小さく下限が0秒以下になる条件では、この電卓は判定しません。</p>
@@ -112,6 +124,7 @@ input[type=number],.panel select{width:100%;font:inherit;padding:11px;border:1px
 <div id="more"></div>
 
 <details class="panel"><summary>使うときの注意・出典</summary>
+<p>OCR・GR・DGRはJISの値、それ以外は選んだ型式のメーカー資料の値です。会社・団体独自の管理値は登録していないので、決まった値があれば「手入力」で計算してください。</p>
 <p class="warn">OCR・GR・DGRの範囲は規格の一般値、それ以外は選んだ型式の資料の値です。型式の末尾がちがうと、判定値も試験のしかたも変わることがあります。手元の取扱説明書に値があれば、そちらに従ってください。公称値・許容差は「試験で良否を見るための値」で、保護協調の成立を保証するものではありません。</p>
 <ul class="sources">
 <li>JIS C 4602:2017 高圧受電用過電流継電器（<a href="https://kikakurui.com/c4/C4602-2017-01.html" target="_blank" rel="noopener">規格本文の参照</a>）</li>
@@ -148,7 +161,7 @@ function rowHTML(r){
   const rangeTxt=r.range?r.range:'—';
   const meas=r.lo!==undefined||r.hi!==undefined
     ?`<div class="meas"><label for="m-${key}">測定値</label><input id="m-${key}" type="number" step="any" inputmode="decimal" data-meas="${key}" data-lo="${r.lo??''}" data-hi="${r.hi??''}" value="${esc(val)}" placeholder="${esc(r.unit)}"><span>${esc(r.unit)}</span><span class="verdict na" aria-live="polite">未入力</span></div>`:'';
-  return `<div class="row"><h3>${esc(r.title)}</h3><p class="cond">${r.cond}</p><p class="range">${rangeTxt}</p>${r.sub?`<p class="sub">${r.sub}</p>`:''}${r.note?`<p class="cond">${r.note}</p>`:''}${meas}</div>`;
+  return `<div class="row"><div class="rowTop"><h3>${esc(r.title)}</h3><p class="range">${rangeTxt}</p></div><p class="cond">${r.cond}</p>${r.sub?`<p class="sub">${r.sub}</p>`:''}${r.note?`<p class="cond">${r.note}</p>`:''}${meas}</div>`;
 }
 function updateVerdict(inp){
   const span=inp.parentElement.querySelector('.verdict');
@@ -183,7 +196,7 @@ function ocr(){
   $('ocrManualBox').hidden=!manual;
   $('ocrCurveNote').textContent=manual
     ?'銘板・取扱説明書・カタログにある「レバー10」での公称値を入れてください。'
-    :'公称値はIEC 60255系の特性式（JIS C 4602の反限時・超反限時、強反限時はメーカー搭載特性）から計算しています。型式の取説の値と一致するか確認してください。';
+    :'値はJISなどの特性式から計算。型式の取説と一致するか確認してください。';
   const rows=[];
   const tapOk=ok(tap);
   rows.push({key:'ocrPick',title:'限時 最小動作電流',unit:'A',
@@ -298,7 +311,7 @@ function show(id,from){
   ids.forEach(t=>{$('tab-'+t).hidden=t!==id;});
   if(from==='tap')history.replaceState(null,'','#'+id);
 }
-nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.tab,'tap');});
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.tab,'tap');const p=$('tab-'+b.dataset.tab);if(p.getBoundingClientRect().top>innerHeight*.3)p.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1));
 all();

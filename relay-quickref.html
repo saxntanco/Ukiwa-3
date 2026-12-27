@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0878b8">
-<title>保護継電器 試験方法アンチョコ｜うきわメモ</title>
+<title>継電器の試験方法アンチョコ｜うきわメモ</title>
 <meta name="description" content="保護継電器の型式と保護要素から、試験前確認、試験項目、使用試験器、接点監視、復旧確認を確認する現場学習用アンチョコ。">
 <style>
 :root{
@@ -92,19 +92,19 @@ button,input,select,a{font:inherit}
 @media(max-width:390px){.calc-grid{grid-template-columns:1fr}.hero h1{font-size:25px}.section h2{font-size:17px}}
 </style>
 
-<style id="ukiwa-readable-theme">
+<style>.modelNow{margin:2px 0 4px;font-size:17px;font-weight:700;line-height:1.6;overflow-wrap:anywhere}</style><style id="ukiwa-readable-theme">
 :root{color-scheme:light}html,body{background:var(--island-bg-eaf3f7-100,#eaf3f7)!important;color:var(--island-fg-173749-100,#173749)!important}body{background-image:none!important}input,select,textarea{color:var(--island-fg-173749-100,#173749)!important;background-color:var(--island-bg-ffffff-100,#fff)!important;border-color:var(--island-line-a9c2d0-100,#a9c2d0)!important}input::placeholder,textarea::placeholder{color:var(--island-fg-617888-100,#617888)!important}a{color:var(--island-fg-096e92-100,#096e92)}body:before,body:after{background-image:none!important}pre,code{color:var(--island-fg-23475b-100,#23475b)}::selection{background:var(--island-bg-bce3ed-100,#bce3ed);color:var(--island-fg-12374b-100,#12374b)}
 </style>
-<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227j"></script>
+<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227n"></script>
 <link rel="stylesheet" href="visual-learning.css?v=1">
-<link rel="stylesheet" href="site-bar.css?v=20261227j"></head>
+<style id="no-zoom">body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227n"></head>
 <body><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a id="backLink" href="./protective-relay.html">継電器を型式で調べる</a><button class="share" id="shareBtn" type="button">URLを共有</button></nav>
 
 
 <main class="wrap">
   <section class="hero">
-    <div class="eyebrow">PROTECTIVE RELAY TEST QUICK REFERENCE</div>
-    <h1 id="modelName">型式未指定</h1>
+    <h1>継電器の試験方法アンチョコ</h1>
+    <p class="modelNow" id="modelName">型式未指定</p>
     <div class="subtitle"><span id="makerName"></span><span id="relayTitle"></span></div>
     <div class="badges"><span class="badge" id="elementBadge">保護要素</span><span class="badge yellow">黄：保護要素共通</span><span class="badge">試験器を選択可能</span></div>
     <div class="safety"><b>安全上の前提</b>これは配線確認と学習を支援するアンチョコです。実設備の停復電、CTT・VTT操作、整定変更、試験配線、トリップ連動をこの画面だけで決めないでください。現場責任者、社内手順書、操作票、系統状態、無電圧確認、CT二次開放防止、逆送防止、完全型式の最新版取扱説明書を優先してください。</div>
@@ -214,11 +214,11 @@ if(!availableTypes.length&&RELAY_TEST_METHODS[canonicalType(requested)])availabl
 if(dedicatedUrl)availableTypes=[];
 let currentType=availableTypes[0]||'';
 
-$('#modelName').textContent=model;
+$('#modelName').textContent=params.get('model')?model:'保護要素を選ぶと、試験の入力・動作・復旧が出ます。';
 $('#makerName').textContent=maker+(maker&&relayTitle?'｜':'');
 $('#relayTitle').textContent=relayTitle;
 $('#backLink').href='./protective-relay.html?model='+encodeURIComponent(model);
-document.title=model+' 試験方法アンチョコ｜うきわメモ';
+document.title=(params.get('model')?model+'｜':'')+'継電器の試験方法アンチョコ｜うきわメモ';
 
 function renderMethodOptions(){
   const select=$('#methodSelect');
