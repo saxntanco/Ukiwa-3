@@ -4,7 +4,7 @@
 .dt h3{font-size:17px;margin:6px 0 0;color:var(--rm-accent)}
 .dt p{margin:0;line-height:1.8}
 .dt .lead{color:var(--rm-sub);font-size:14.5px}
-.dt .sm{font-size:12px;color:var(--rm-sub);font-weight:400}
+.dt .sm{font-size:13px;color:var(--rm-sub);font-weight:400}
 .dt .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
 .dt .card{background:#fff;border:1px solid var(--rm-line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .dt .card .q{font-size:13px;color:var(--rm-sub);letter-spacing:.04em}
@@ -32,7 +32,7 @@
 .dt .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--rm-line);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.5;box-shadow:0 2px 8px #0002;white-space:nowrap}
 .dt .plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .dt .plan>div{background:#fff;border:1px solid var(--rm-line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:6px}
-.dt .plan .k{font-size:12px;letter-spacing:.06em;color:#8a4f0e;font-weight:700}
+.dt .plan .k{font-size:13px;letter-spacing:.06em;color:#8a4f0e;font-weight:700}
 .dt .plan h3{margin:0;font-size:16px}
 .dt .plan p{font-size:14.5px}
 .dt details{background:#fff;border:1px solid var(--rm-line);border-radius:12px;padding:10px 16px}
@@ -52,7 +52,7 @@
 .dt .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
 .dt .grid2 h3{margin:0 0 6px}
 .dt table.wide{min-width:720px}
-.dt p.sm{font-size:12.5px;line-height:1.7}
+.dt p.sm{font-size:13px;line-height:1.7}
 .dt .charts{align-items:start}
 .dt table.compact{min-width:0}
 .dt table.wrap1 td:first-child{white-space:normal;min-width:5.5em}

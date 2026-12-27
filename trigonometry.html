@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="三角関数をまるごと。sin・cos・tanに加えて、cot（コタンジェント）・sec（セカント）・csc（コセカント）、逆三角関数 arcsin・arccos・arctan（tan⁻¹）とatan2、ラジアン、相互関係・加法定理・合成、双曲線関数までを、単位円を動かしながら電気の計算（力率・インピーダンス角・力率改善・勾配）と一緒に。"><title>三角関数をまるごと（cot・sec・csc・arctanまで）｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="三角関数をまるごと。sin・cos・tanに加えて、cot（コタンジェント）・sec（セカント）・csc（コセカント）、逆三角関数 arcsin・arccos・arctan（tan⁻¹）とatan2、ラジアン、相互関係・加法定理・合成、双曲線関数までを、単位円を動かしながら電気の計算（力率・インピーダンス角・力率改善・勾配）と一緒に。"><title>三角関数をまるごと（cot・sec・csc・arctanまで）｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227d"></script>
 <link rel="stylesheet" href="menu-layout.css?v=20260930">
 <style>
 .simbox{background:#f5f9fc;color:#203b50;border:1px solid #cbdce5;border-radius:16px;padding:14px;margin:10px 0 6px}
@@ -11,14 +11,14 @@
 .sbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .sbtns button{border:1px solid #b9cdd9;background:#fff;color:#203b50;border-radius:10px;padding:8px 12px;font-size:14px}
 .sbtns button[aria-pressed=true]{background:#7c4dcc;border-color:#7c4dcc;color:#fff;font-weight:800}
-.fvals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12px;text-align:center;margin-top:8px}
+.fvals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:13px;text-align:center;margin-top:8px}
 .fvals div{background:#fff;border:1px solid #dbe6ed;border-left-width:5px;border-radius:10px;padding:6px 2px;color:#4b6475}
 .fvals b{display:block;font-size:18px;color:#203b50;font-variant-numeric:tabular-nums}
-.fvals small{display:block;font-size:11px}
+.fvals small{display:block;font-size:13px}
 .calc{font-size:15px;background:#fff;border:1px solid #dbe6ed;border-radius:12px;padding:4px 12px;margin-top:10px}
 .calc .row{padding:9px 0;border-bottom:1px dashed #cbdce5}
 .calc .row:last-child{border:none}
-.calc .k{display:block;font-size:12px;color:#577180}
+.calc .k{display:block;font-size:13px;color:#577180}
 .num{font-variant-numeric:tabular-nums;font-weight:800}
 .big{font-size:22px;font-weight:900;color:#7c4dcc;font-variant-numeric:tabular-nums}
 .warn{color:#b3261e;font-weight:700}
@@ -35,7 +35,7 @@
 .fx{font-size:16px;line-height:2}
 @media(max-width:760px){.simgrid,.vs{grid-template-columns:1fr}.sheet{padding:20px 16px}.hero .lead{font-size:17px}}
 </style>
-</head><body><header><nav><a href="index.html">🛟 うきわメモ</a><a href="three-phase-sqrt3.html">三相の√3</a></nav></header><main>
+<style id="eye-fix">html[data-theme="dark"] .vs div,html[data-theme="dark"] .vs div :is(b:not(.t),span,p){color:#173749}html[data-theme="dark"] .vs .ut-term{color:#0c6874!important}html[data-theme="dark"] .calc :is(.row,.num,sub,b,span),html[data-theme="dark"] .calc,html[data-theme="dark"] .fvals,html[data-theme="dark"] .fvals div,html[data-theme="dark"] .fvals b{color:#173749}html[data-theme="dark"] :is(.calc,figure) .ut-term{color:#0c6874!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227d"></head><body><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="three-phase-sqrt3.html">三相の√3</a></nav><main>
 
 <section class="hero"><span class="eyebrow">動かして学ぶ / 数学の道具</span><h1>三角関数を、まるごと。<br>cot・sec・csc・arctanまで</h1><p class="lead">sin・cos・tanは「角度 → 辺の比」。その<b>逆数</b>が csc・sec・cot、<b>逆向き</b>（比 → 角度）が arcsin・arccos・arctan です。全部で12個あるように見えますが、もとは<b>直角三角形1つ</b>です。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#six">6つの比</a><a href="#circle">単位円で動かす</a><a href="#table">角度の表</a><a href="#inverse">逆三角関数</a><a href="#trap">tan⁻¹とcotの違い</a><a href="#radian">ラジアン</a><a href="#ids">公式</a><a href="#elec">電気で使う場面</a><a href="#hyp">双曲線関数</a><a href="#summary">まとめ</a></nav></section>
 
@@ -139,8 +139,8 @@
 
 <section class="sheet" id="trap"><h2>いちばんの落とし穴：tan⁻¹ と cot は別物</h2>
 <div class="vs">
-<div><b class="t" style="color:#e07a1f">tan⁻¹ x ＝ arctan x</b>「tanが x になる<b>角度</b>」<br>tan⁻¹ 0.75 ＝ <b>36.87°</b>（答えは角度）</div>
-<div><b class="t" style="color:#1d9e75">cot θ ＝ 1 / tan θ ＝ (tan θ)⁻¹</b>「tanの<b>逆数</b>」<br>cot 36.87° ＝ 1 ÷ 0.75 ＝ <b>1.333</b>（答えは比）</div>
+<div><b class="t" style="color:#b0560a">tan⁻¹ x ＝ arctan x</b>「tanが x になる<b>角度</b>」<br>tan⁻¹ 0.75 ＝ <b>36.87°</b>（答えは角度）</div>
+<div><b class="t" style="color:#12785a">cot θ ＝ 1 / tan θ ＝ (tan θ)⁻¹</b>「tanの<b>逆数</b>」<br>cot 36.87° ＝ 1 ÷ 0.75 ＝ <b>1.333</b>（答えは比）</div>
 </div>
 <p>どちらも「逆」と呼ばれるので混ざりやすいのですが、<b>tan⁻¹ の「⁻¹」は「逆関数」</b>の意味で、1/tan ではありません。逆数を書きたいときは (tan θ)⁻¹ とかっこをつけるか、cot θ と書きます。</p>
 <p class="keyline">ややこしいことに、<b>sin²θ は (sinθ)²</b>（2乗）の意味です。右肩の数字が「−1」のときだけ逆関数、それ以外は累乗、と覚えます。</p>

@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="引出形VCB（真空遮断器）を360°回して、部品の名前を見て、分解して、レバーや67を動かして確かめる3Dモデル。真空バルブ・主軸・操作機構・引外しコイル・補助スイッチ（52a）のつながりと、引外しの順番を再生。52aを回すリンクが外れると、なぜトリップコイルが焼けるのかも再現する。"><title>VCBの中を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="引出形VCB（真空遮断器）を360°回して、部品の名前を見て、分解して、レバーや67を動かして確かめる3Dモデル。真空バルブ・主軸・操作機構・引外しコイル・補助スイッチ（52a）のつながりと、引外しの順番を再生。52aを回すリンクが外れると、なぜトリップコイルが焼けるのかも再現する。"><title>VCBの中を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227d"></script>
 <link rel="stylesheet" href="menu-layout.css?v=20260930">
 <style>
 .seg{display:flex;flex-wrap:wrap;border:1px solid var(--island-line-cbdbe4-100,#ccdfe7);border-radius:12px;overflow:hidden;margin:0}
@@ -17,7 +17,7 @@
 .v3d canvas{width:100%;height:100%;display:block;cursor:grab}
 .v3d canvas.drag{cursor:grabbing}
 .v3d .lbls{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.v3d .lb{position:absolute;transform:translate(-50%,-50%);font-size:12px;line-height:1.3;padding:1px 7px;border-radius:7px;background:rgba(255,255,255,.92);color:#203b50;border:1px solid #9fb4c2;white-space:nowrap}
+.v3d .lb{position:absolute;transform:translate(-50%,-50%);font-size:13px;line-height:1.3;padding:1px 7px;border-radius:7px;background:rgba(255,255,255,.92);color:#203b50;border:1px solid #9fb4c2;white-space:nowrap}
 .v3d .lb.hot{border-color:#b83a2b;color:#7a2118;font-weight:700}
 .v3d .msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;color:#4b6475;font-size:14px}
 .schem{background:#fff;border:1px solid #cbdce5;border-radius:14px;padding:8px;margin:0 0 10px}
@@ -33,7 +33,7 @@
 .pinfo{border:1px solid #9fc7cf;background:#eef7f8;border-radius:14px;padding:12px 14px;margin:10px 0;position:relative}
 .pinfo h3{margin:0 28px 6px 0;font-size:16px;color:#0f4f5a}
 .pinfo p{overflow-wrap:anywhere;margin:0 0 6px;font-size:14px;line-height:1.7}
-.pinfo .psrc{font-size:12px;color:#4b6475;margin:0}
+.pinfo .psrc{font-size:13px;color:#4b6475;margin:0}
 .pinfo button{position:absolute;top:8px;right:8px;border:0;background:transparent;font-size:18px;line-height:1;color:#4b6475;padding:4px 8px}
 .partbtns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
 .partbtns button,.tools3d button{border:1px solid var(--island-line-cbdbe4-100,#ccdfe7);border-radius:10px;background:var(--island-bg-ffffff-100,#fff);color:inherit;padding:5px 10px;font-size:13px}
@@ -43,8 +43,8 @@
 .rtab th{font-weight:800}
 .steps{padding-left:1.4em}.steps li{margin:5px 0}
 </style>
-<link rel="stylesheet" href="hv-studio.css?v=20261226d">
-</head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="zukan.html#models3d">360°で見る高圧機器</a></nav></header><main>
+<link rel="stylesheet" href="hv-studio.css?v=20261227d">
+<link rel="stylesheet" href="site-bar.css?v=20261227d"></head><body data-guide="pas-vt"><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="zukan.html#models3d">360°で見る高圧機器</a></nav><main>
 <section class="hero"><span class="eyebrow">3Dモデル / VCB（真空遮断器）</span><h1>VCBをさわって動かす。<br>52aはどこにある？</h1><p class="lead">部品の名前を見て、ばらして、レバーや67を動かして、何が起きるかを確かめるページです。引外しコイル（TC）の電流を切る52aは、VCBの中の「補助スイッチ」にある接点。わざと故障させて、TCが焼ける順番も見られます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#order">引外しの順番</a><a href="#where52a">52aを探す</a><a href="#note">資料の範囲</a></nav><p class="caption">参考型式は<b>三菱電機 VF-8D（引出形・電動ばね操作）</b>です。外観の部品名（真空バルブ・上部/下部接触子・開閉表示器・ばね蓄勢表示器・動作回数計・制御回路プラグ・車輪）と補助スイッチの接点数（電動ばね操作 5a5b）はカタログで確かめました。<b>操作機構と真空バルブの中は、公開カタログに構造図がなく模式</b>です。手元のVCBは、銘板の形式で取扱説明書を確認してください。</p></section>
 
 <section class="sheet" id="model"><h2>3Dモデル</h2>
@@ -93,7 +93,7 @@
 <li>（参考・別メーカー）東芝の V4C/V6C・V4D/V6D 形のカタログで、ばね操作 VCB の一般的なしくみとして、前面に操作機構・背面に主回路があること、投入ばねを電動機で蓄勢すること、開路ばねが投入と同時に蓄勢されること、引外しコイル・投入コイルがそれぞれキャッチを外すこと、補助スイッチが標準2a2b（追加3a3b）であること、制御回路断路部があることを確認しました。</li>
 <li><b>確かめられなかったこと</b>：補助スイッチが操作機構のどこにあり、何で回されているか。主軸・カム・キャッチ・ばね・ロッド・リンクの形と寸法。真空バルブの中の形。引出しの距離。色。これらはモデルでは模式です。取扱説明書は会員登録が必要なページにあり、見ていません。</li>
 </ul>
-<p class="caption" style="font-size:12px">出典：<a href="https://dl.mitsubishielectric.co.jp/dl/fa/document/catalog/vcbvmc/k-k06-5-c7085/K-K06-5-C7085-R.pdf" target="_blank" rel="noopener">三菱高圧真空遮断器 VF-8D/13Dシリーズ（K-K06-5-C7085-R）</a>、<a href="https://www.global.toshiba/content/dam/toshiba/jp/products-solutions/industrial/switchgear/download/pdf/CKSL-0103.pdf" target="_blank" rel="noopener">東芝真空遮断器 V4C/V6C・V4D/V6D形シリーズ</a>、<a href="https://www.global.toshiba/content/dam/toshiba/migration/infrasolution/www/infrastructure/industrial/assets/pdf/CKSL-0102.pdf" target="_blank" rel="noopener">同 CKSL-0102（引出形のインタロック）</a>、<a href="https://www.meidensha.co.jp/catalog/gb/GB48-3208.pdf" target="_blank" rel="noopener">明電舎 真空遮断器カタログ GB48-3208（真空バルブの部品名）</a>、<a href="https://denkikannri.com/?p=2127" target="_blank" rel="noopener">VCBの「52a」についての備忘録</a>（2026年10月26〜27日・12月22日閲覧。カタログの発行年月は本文から読み取れず未確認。モデルの部品名・接点数は三菱電機の資料だけを使い、東芝の資料は原理の確認にだけ使った）</p>
+<p class="caption" style="font-size:13px">出典：<a href="https://dl.mitsubishielectric.co.jp/dl/fa/document/catalog/vcbvmc/k-k06-5-c7085/K-K06-5-C7085-R.pdf" target="_blank" rel="noopener">三菱高圧真空遮断器 VF-8D/13Dシリーズ（K-K06-5-C7085-R）</a>、<a href="https://www.global.toshiba/content/dam/toshiba/jp/products-solutions/industrial/switchgear/download/pdf/CKSL-0103.pdf" target="_blank" rel="noopener">東芝真空遮断器 V4C/V6C・V4D/V6D形シリーズ</a>、<a href="https://www.global.toshiba/content/dam/toshiba/migration/infrasolution/www/infrastructure/industrial/assets/pdf/CKSL-0102.pdf" target="_blank" rel="noopener">同 CKSL-0102（引出形のインタロック）</a>、<a href="https://www.meidensha.co.jp/catalog/gb/GB48-3208.pdf" target="_blank" rel="noopener">明電舎 真空遮断器カタログ GB48-3208（真空バルブの部品名）</a>、<a href="https://denkikannri.com/?p=2127" target="_blank" rel="noopener">VCBの「52a」についての備忘録</a>（2026年10月26〜27日・12月22日閲覧。カタログの発行年月は本文から読み取れず未確認。モデルの部品名・接点数は三菱電機の資料だけを使い、東芝の資料は原理の確認にだけ使った）</p>
 </section>
 
 <section class="sheet"><h2>つながる教材</h2><div class="related"><a href="cubicle-3d.html">キュービクル全体を3Dで見る</a><a href="pukapuka-diary.html#tc-burn-67-20261025">67の試験でトリップコイルが焼けた日誌</a><a href="pukapuka-diary.html#voltage-trip-fuse-clip-20261020">ヒューズクリップでT1-T2をつなぐと、なぜ遮断器が動くのか</a><a href="vcb-inspection-guide.html">VCB点検</a><a href="pas-vtla-3d.html">VT・LA内蔵PASを3Dで見る</a></div></section>

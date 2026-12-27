@@ -14,7 +14,7 @@
     if (!Object.hasOwn(index, page)) return;
     const guide = await get(index[page] + '?v=20261004');
     if (guide.page !== page) return;
-    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('learning-workbench.css?v=20261004', base); document.head.append(css);
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('learning-workbench.css?v=20261227d', base); document.head.append(css);
     build(guide);
   }).catch(() => { /* Existing page remains usable when optional material is offline. */ });
   function build(guide) {
@@ -29,7 +29,13 @@
     const openLearn = button('考え方と例を見る', () => open('learn', openLearn), 'lw-primary');
     const openQuiz = button('確認問題 ' + guide.checks.length + '問', () => open('quiz', openQuiz));
     actions.append(openLearn, openQuiz); entry.append(actions);
-    const main = document.querySelector('main'); (main || document.body).prepend(entry);
+    // 題名と説明を先に見せ、復習の入口はその下へ。型式や試験名を探すページでは、一覧のあとに置く
+    const main = document.querySelector('main'), h1 = document.querySelector('main h1, h1');
+    const hero = h1 && (h1.closest('header.hero,section.hero,div.hero') || h1.closest('.intro,.heading,.modelhead,.ocr-entry'));
+    if (document.body.classList.contains('finder') && main) main.append(entry);
+    else if (hero) { let at = hero; while (at.nextElementSibling?.matches('.safety,.safe,.warn,.notice,.danger,.caution')) at = at.nextElementSibling; at.after(entry); }
+    else if (h1) { let at = h1; while (at.nextElementSibling?.matches('p')) at = at.nextElementSibling; at.after(entry); }
+    else (main || document.body).prepend(entry);
     const dialog = el('dialog', null, 'lw-dialog'); dialog.setAttribute('aria-labelledby', 'lw-title');
     const head = el('header', null, 'lw-head'); const title = el('h2', guide.title); title.id = 'lw-title';
     head.append(title, button('閉じる ×', () => dialog.close(), 'lw-close'));

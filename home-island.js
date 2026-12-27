@@ -15,17 +15,20 @@
   // 名前・場所・絵の中の位置（札の先 x%, y%）・ひとこと・行き先
   const PLACES = [
     ['ノート', '日誌の家', 7, 36.5, '現場から帰って、書いておくところ。', [['ぷかぷか日誌', '仕事・勉強・サイトづくり', 'pukapuka-diary.html'], ['やらかし・ヒヤリメモ', '失敗から残したこと', 'near-miss.html'], ['現場に必要なもの', '持ち物と、あると便利な工具', 'field-essentials.html'], ['今日の「なんで？」', '現場で生まれた疑問', 'why-today.html']]],
-    ['試験', '灯台', 13.5, 21, '良か否かを、照らして確かめる。', [['継電器の判定範囲', '整定値から、良の範囲を出す', 'relay-judge-range.html'], ['リレー試験アンチョコ', 'OVGR・RPR・K2・DUT・3E', 'relay-anchoko.html'], ['試験方法・測定器具', '試験の名前から手順を出す', 'test-measurement.html'], ['遮断器（VCB）の点検', '絶縁・真空度・主回路抵抗', 'vcb-inspection-guide.html'], ['非常用発電機', '自動始動・停止と保護装置', 'generator-rescue-island.html']]],
-    ['計算', '桟橋', 17.5, 77, '荷を降ろして、数をかぞえる。', [['充電電流とリアクトル', 'ケーブルの太さと長さから', 'ac-withstand-test-simulator.html'], ['OCRのタップ', '限時・瞬時・ダイヤル', 'ocr-tap-calculator.html'], ['CTの選定', '変圧器の容量からCT比', 'ct-calculator.html'], ['電線の太さ', '許容電流と電圧降下', 'cable-size-simulator.html'], ['三相の√3', 'どこから来るのか', 'three-phase-sqrt3.html']]],
+    ['試験', '灯台', 13.5, 21, '良か否かを、照らして確かめる。', [['リレーの良否を計算', '整定値から、何〜何なら良か', 'relay-judge-range.html'], ['リレー試験のアンチョコ', 'OVGR・RPR・K2・DUT・3E', 'relay-anchoko.html'], ['試験のやり方を調べる', '手順・復旧・使う測定器', 'test-measurement.html'], ['VCBを点検する', '絶縁・真空度・主回路抵抗', 'vcb-inspection-guide.html'], ['非常用発電機の試験', '自動始動・停止と保護装置', 'generator-rescue-island.html']]],
+    ['計算', '桟橋', 17.5, 77, '荷を降ろして、数をかぞえる。', [['耐圧の充電電流を計算', 'ケーブルの太さと長さから', 'ac-withstand-test-simulator.html'], ['OCRのタップを計算', '限時・瞬時・ダイヤル', 'ocr-tap-calculator.html'], ['CT比を選ぶ', '変圧器の容量から', 'ct-calculator.html'], ['電線の太さを選ぶ', '許容電流と電圧降下から', 'cable-size-simulator.html'], ['三相の√3', 'どこから来るのか', 'three-phase-sqrt3.html']]],
     ['耐圧', '滝', 20, 60, '高いところから、力をかける。', [['耐圧試験のつなぎ方', 'どこに印加、どこを接地', 'withstand-connections.html'], ['VT単体の耐圧', '3Dで電圧のかかり方を見る', 'vt-withstand-3d.html'], ['ケーブルはよくて、PASがだめな理由', 'つかんでいない点に残る道', 'vt-water-analogy.html'], ['防具の耐圧', '手袋・長靴・防具', 'ppe-withstand-guide.html']]],
-    ['測定器', '観測の島', 32, 47, 'はかって、見えないものを読む。', [['型式から探す', '絶縁抵抗計・試験器', 'measuring-instruments.html'], ['測定器の原理', '何を測っているか', 'measurement-principles.html'], ['絶縁抵抗', '測る二点と範囲', 'insulation-resistance-principle.html'], ['接地抵抗 ET-5', '三極法と二極法', 'earth-resistance-et5.html'], ['計器の校正', '誤差の計算と記録例', 'instrument-calibration-guide.html']]],
-    ['雷と停電', '山のふもとの街', 70, 57, '雷を落としたら、どこまで消える？', [['雷と停電の街', '変電所と街の立体模型', 'lightning-town.html'], ['動く単線結線図', '負荷を変えて電流を見る', 'single-line-lab.html'], ['OCRのタップ', '上位との協調を考える', 'ocr-tap-calculator.html']]],
+    ['測定器', '観測の島', 32, 47, 'はかって、見えないものを読む。', [['測定器を型式で調べる', '絶縁抵抗計・接地・試験器', 'measuring-instruments.html'], ['測定器の原理', '何を測っているか', 'measurement-principles.html'], ['絶縁抵抗', '測る二点と範囲', 'insulation-resistance-principle.html'], ['接地抵抗 ET-5', '三極法と二極法', 'earth-resistance-et5.html'], ['計器を校正する', '誤差の計算と記録例', 'instrument-calibration-guide.html']]],
+    ['雷と停電', '山のふもとの街', 70, 57, '雷を落としたら、どこまで消える？', [['雷と停電の街', '変電所と街の立体模型', 'lightning-town.html'], ['動く単線結線図', '負荷を変えて電流を見る', 'single-line-lab.html'], ['OCRのタップを計算', '上位との協調を考える', 'ocr-tap-calculator.html']]],
     ['学ぶ', '海の門', 81.5, 47, 'くぐると、しくみが見えてくる。', [['リレーシーケンス', '接点・自己保持・タイマ', 'sequence-basics.html'], ['OCR・DGR・OVGR・RPR', '4つのちがい', 'relay-basics.html'], ['発電機とスコット', '逆相電流を比べる', 'scott-transformer.html'], ['V結線60°', '2相の試験器で三相がそろう理由', 'v-connection-60.html'], ['三角関数', '単位円を動かして確かめる', 'trigonometry.html']]],
-    ['継電器', 'きのこの丘', 91.5, 68, '似た形を、型式で見分ける。', [['型式から探す', '保護継電器・ELR・絶縁監視', 'protective-relay.html'], ['型式別の試験早見表', '10型式をひと目で', 'relay-test-reference.html'], ['K2DG-AV1', '配線と動作', 'relay-wiring.html'], ['K2OV・K2UV', '配線と試験', 'relay-wiring-k2ov-k2uv.html'], ['モータ保護 1E・2E・3E', '何から守るか', 'motor-protection-relays.html']]],
-    ['図鑑', '風車の島', 89.5, 27, '回して、切り開いて、名前を知る。', [['360°で見る高圧機器', '21台とキュービクル全体', 'zukan.html#models3d'], ['用語・機器図鑑', '略語と読みで450語以上', 'glossary.html'], ['機器の図から', 'キュービクルの絵を押す', 'equipment-map.html'], ['ケーブルの端末処理', '種類の見分け方', 'cable-termination-guide.html']]]
+    ['継電器', 'きのこの丘', 91.5, 68, '似た形を、型式で見分ける。', [['継電器を型式で調べる', '保護継電器・ELR・絶縁監視', 'protective-relay.html'], ['10型式の試験早見表', '管理値と、困ったとき', 'relay-test-reference.html'], ['K2DG-AV1', '配線と動作', 'relay-wiring.html'], ['K2OV・K2UV', '配線と試験', 'relay-wiring-k2ov-k2uv.html'], ['モータ保護 1E・2E・3E', '何から守るか', 'motor-protection-relays.html']]],
+    ['図鑑', '風車の島', 89.5, 27, '回して、切り開いて、名前を知る。', [['360°で見る高圧機器', '21台とキュービクル全体', 'zukan.html#models3d'], ['用語を引く', '略語・読み・英語で461語', 'glossary.html'], ['機器の図から', 'キュービクルの絵を押す', 'equipment-map.html'], ['ケーブルの端末処理', '種類の見分け方', 'cable-termination-guide.html']]]
   ];
   const SHOTS = { 5: ['lightning-town.html', 'assets/home/town.webp', '夜の街に雷が落ちた瞬間。雷と停電の街へ', 'shot'], 8: ['zukan.html#models3d', 'assets/home/cubicle.webp', '扉を開けたキュービクルの立体模型。360°で見る高圧機器へ', 'shot cub'] };
-  const DAILY = [['継電器の判定範囲', '整定値から、良の範囲を出す', 'relay-judge-range.html'], ['リレー試験アンチョコ', 'OVGR・RPR・K2・DUT・3E', 'relay-anchoko.html'], ['充電電流とリアクトル', 'ケーブルの太さと長さから', 'ac-withstand-test-simulator.html'], ['耐圧試験のつなぎ方', 'どこに印加、どこを接地', 'withstand-connections.html']];
+  const DAILY = [['リレーの良否を計算', '整定値から、何〜何なら良か', 'relay-judge-range.html'], ['リレー試験のアンチョコ', 'OVGR・RPR・K2・DUT・3E', 'relay-anchoko.html'], ['耐圧の充電電流を計算', 'ケーブルの太さと長さから', 'ac-withstand-test-simulator.html'], ['耐圧試験のつなぎ方', 'どこに印加、どこを接地', 'withstand-connections.html']];
+
+  // スマホの最初の画面に出す、現場でよく使う4つ
+  const TOOLS = [['良否を計算', 'リレーの判定範囲', 'relay-judge-range.html'], ['アンチョコ', 'リレー試験', 'relay-anchoko.html'], ['充電電流', '耐圧の計算', 'ac-withstand-test-simulator.html'], ['つなぎ方', '耐圧試験', 'withstand-connections.html']];
 
   const isle = $('#search'), view = $('#isleView'), land = $('.land'), spot = $('.spot'), sheet = $('.sheet'), body = $('#placeBody'), input = $('#siteSearch'), cross = $('#crossIsle');
   let picked = -1, lastQuery = '';
@@ -35,7 +38,7 @@
     const b = el('button', 'sign'); b.type = 'button'; b.style.setProperty('--x', p[2]); b.style.setProperty('--y', p[3]); b.style.animationDelay = -i * 0.7 + 's';
     b.append(p[0], el('small', '', p[1]), el('i')); b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => pick(i)); land.append(b); return b;
   });
-  const chips = PLACES.map((p, i) => { const b = el('button', '', p[0]); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => pick(i)); $('.places').append(b); return b; });
+  $('.places').append(...TOOLS.map(([t, s, href]) => { const a = el('a', '', t); a.href = href; a.append(el('small', '', s)); return a; }));
 
   function rows(list) { return list.map(([t, s, href]) => { const a = el('a', 'row'); a.href = href; const x = el('span'); x.append(el('b', '', t), el('small', '', s)); a.append(x); return a; }); }
   function show(title, note, list, shot) {
@@ -46,16 +49,16 @@
   function pan(x) { view.scrollTo({ left: x, behavior: calm() ? 'auto' : 'smooth' }); }
   function pick(i, quiet) {
     picked = i === picked && !quiet ? -1 : i; input.value = ''; lastQuery = ''; isle.classList.remove('asking', 'finding'); body.classList.remove('found');
-    [signs, chips].forEach(set => set.forEach((b, k) => b.setAttribute('aria-pressed', String(k === picked))));
+    signs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === picked)));
     const p = PLACES[picked];
     if (p) { spot.style.background = `radial-gradient(circle at ${p[2]}% ${p[3] + 5}%, rgba(4,26,46,0) 9%, rgba(4,26,46,.5) 22%)`; show(p[0], `${p[1]}。${p[4]}`, p[5], SHOTS[picked]); }
-    else show('どこへ行く？', wide.matches ? '島の札を押すと、行き先が出ます。よく使うのはこちら。' : '札を押すと行き先が出ます。よく使うのはこちら。', DAILY);
+    else if (wide.matches) show('どこへ行く？', '島の札を押すと、行き先が出ます。よく使うのはこちら。', DAILY);
+    else body.replaceChildren();
     spot.classList.toggle('on', !!p); sheet.scrollTop = 0;
     try { sessionStorage.setItem('ukiwa-isle', String(picked)); } catch { /* 使えない端末では覚えない */ }
     if (!p || quiet) return;
     if (!wide.matches) {
       pan(land.offsetWidth * p[2] / 100 - view.clientWidth / 2);
-      const c = chips[picked], bar = $('.places'); bar.scrollTo({ left: c.offsetLeft - (bar.clientWidth - c.offsetWidth) / 2, behavior: calm() ? 'auto' : 'smooth' });
       setTimeout(reveal, calm() ? 0 : 650);
     }
   }
@@ -78,19 +81,19 @@
   function direct(raw) {
     const q = (raw || '').trim(); if (!q) return null;
     const n = q.normalize('NFKC').toLowerCase(), has = list => list.some(k => n.includes(k));
-    if (/ocr.*(?:タップ|整定|ダイヤル|レバー|計算)|(?:限時|瞬時).*タップ|ダイヤル計算/.test(n)) return ['ocr-tap-calculator.html', 'OCRタップ計算'];
-    if (/電圧降下|電線.*(?:太さ|サイズ)|ケーブル.*(?:太さ|サイズ|選定)|許容電流/.test(n)) return ['cable-size-simulator.html', '電線の太さ相談'];
-    if (/(?:^|[^a-z])ct(?:$|[^a-z])|変流比|変流器.*(?:比|換算|計算|選定)|変圧器.*電流/.test(n) && !/(?:zct|vct|零相)/.test(n)) return ['ct-calculator.html', '変圧器容量からCT選定'];
+    if (/ocr.*(?:タップ|整定|ダイヤル|レバー|計算)|(?:限時|瞬時).*タップ|ダイヤル計算/.test(n)) return ['ocr-tap-calculator.html', 'OCRのタップを計算'];
+    if (/電圧降下|電線.*(?:太さ|サイズ)|ケーブル.*(?:太さ|サイズ|選定)|許容電流/.test(n)) return ['cable-size-simulator.html', '電線の太さを選ぶ'];
+    if (/(?:^|[^a-z])ct(?:$|[^a-z])|変流比|変流器.*(?:比|換算|計算|選定)|変圧器.*電流/.test(n) && !/(?:zct|vct|零相)/.test(n)) return ['ct-calculator.html', 'CT比を選ぶ'];
     const one = [[['ip-1110', 'ip1110'], 'IP-1110'], [['di-05n', 'di05n', 'di-05', 'di05'], 'DI-05N'], [['di-11n', 'di11n', 'di-11', 'di11'], 'DI-11N'], [['ir4052'], 'IR4052-11'], [['et-5', 'et5'], 'ET-5'], [['kew 4300', 'kew4300'], 'KEW 4300'], [['ip-r2000', 'ipr2000'], 'IP-R2000'], [['wps-22', 'wps22'], 'WPS-22'], [['i2v2', 'rx47022'], 'RX47022'], [['bt3554'], 'BT3554-11']].find(([keys]) => has(keys));
-    if (one) return ['measuring-instruments.html?model=' + encodeURIComponent(one[1]), '測定器具 ' + one[1]];
+    if (one) return ['measuring-instruments.html?model=' + encodeURIComponent(one[1]), '測定器 ' + one[1]];
     if (has(['スコット', 'scott', 't座', 'm座', '逆相電流', '逆v結線', '単相負荷の不平衡', '三相単相変換'])) return ['scott-transformer.html', '非常用発電機とスコット'];
     if (has(['リアクトル始動', 'コンドルファ', '始動方式', '始動法'])) return ['motor-starting-insulation.html', '電動機の始動と絶縁'];
     if (has(['シーケンス', '自己保持', 'インターロック', 'a接点', 'b接点'])) return ['sequence-basics.html', 'リレーシーケンス'];
     if (has(['測定原理', '絶縁抵抗の原理', '大地間', '3極法', '2極法', '補助極', '交流電位差計'])) return ['measurement-principles.html', '測定器の原理'];
-    if (has(['非常用発電機', '発電機', '自動起動', '自動停止', '復電', 'タイムチャート', '同期', '並列運転'])) return ['generator-rescue-island.html', '非常用発電機 試験・シーケンス'];
-    if (has(['充電電流', 'リアクトル', 'r-1220k', 'dr-1220mh', 'dr-1250mh'])) return ['ac-withstand-test-simulator.html', '充電電流計算'];
-    if (has(['di-05', 'di05', 'di-11', 'di11', 'ir4052', 'et-5', 'et5', 'kew', '4300', 'bt3554', 'ip-r2000', 'ipr2000', 'gcr', '測定器', '試験器', '接地抵抗', '絶縁抵抗', 'バッテリ'])) return ['test-measurement.html?q=' + encodeURIComponent(q), '試験方法・測定器具で「' + q + '」'];
-    if (has(['mdg', 'moc', 'mgr', 'k2', 'ocr', 'dgr', 'gr', 'ovgr', 'rpr', '逆電力', 'uvr', 'ovr', 'ufr', 'ofr', '地絡', '過電流', '不足電圧', '過電圧', '周波数'])) return ['protective-relay.html?q=' + encodeURIComponent(q), '保護継電器で「' + q + '」'];
+    if (has(['非常用発電機', '発電機', '自動起動', '自動停止', '復電', 'タイムチャート', '同期', '並列運転'])) return ['generator-rescue-island.html', '非常用発電機の試験'];
+    if (has(['充電電流', 'リアクトル', 'r-1220k', 'dr-1220mh', 'dr-1250mh'])) return ['ac-withstand-test-simulator.html', '耐圧の充電電流を計算'];
+    if (has(['di-05', 'di05', 'di-11', 'di11', 'ir4052', 'et-5', 'et5', 'kew', '4300', 'bt3554', 'ip-r2000', 'ipr2000', 'gcr', '測定器', '試験器', '接地抵抗', '絶縁抵抗', 'バッテリ'])) return ['test-measurement.html?q=' + encodeURIComponent(q), '試験のやり方で「' + q + '」'];
+    if (has(['mdg', 'moc', 'mgr', 'k2', 'ocr', 'dgr', 'gr', 'ovgr', 'rpr', '逆電力', 'uvr', 'ovr', 'ufr', 'ofr', '地絡', '過電流', '不足電圧', '過電圧', '周波数'])) return ['protective-relay.html?q=' + encodeURIComponent(q), '継電器の型式で「' + q + '」'];
     return null;
   }
   const norm = s => String(s || '').normalize('NFKC').toLowerCase();
@@ -102,7 +105,7 @@
     const d = direct(q), list = hits.filter(x => !d || x.path !== d[0]).slice(0, 20).map(x => [x.title, x.category, x.path]);
     if (d) list.unshift([d[1] + 'を開く', '検索ボタンでも、ここへ進みます', d[0]]);
     if (list.length) show(`「${q}」${list.length}件`, d ? '型式や試験名は、いちばん上から。' : '近い順にならべました。', list);
-    else show(`「${q}」はページ名にありません`, '型式なら、データベースのほうにあるかもしれません。', [['保護継電器の型式からさがす', `「${q}」で開く`, 'protective-relay.html?q=' + encodeURIComponent(q)], ['試験方法・測定器具からさがす', `「${q}」で開く`, 'test-measurement.html?q=' + encodeURIComponent(q)]]);
+    else show(`「${q}」はページ名にありません`, '型式なら、データベースのほうにあるかもしれません。', [['継電器を型式で調べる', `「${q}」で開く`, 'protective-relay.html?q=' + encodeURIComponent(q)], ['試験のやり方を調べる', `「${q}」で開く`, 'test-measurement.html?q=' + encodeURIComponent(q)]]);
   }
   function jump(raw) { const d = direct(raw); if (d) { go(d[0]); return; } input.value = (raw || '').trim(); if (!input.value) { input.focus(); return; } ask(); find(); input.blur(); }
   function ask() { if (isle.classList.contains('asking')) return; isle.classList.add('asking'); if (!wide.matches) { if (!input.value.trim()) blank(); scrollTo({ top: 0, behavior: 'instant' }); } }

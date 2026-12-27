@@ -46,7 +46,7 @@ a.room-plate:hover{background:#ffd658}
 body:is(.ready,.studying) .room-view{display:none}
 @media(min-width:1000px){.room-view{height:clamp(320px,29vw,520px)}.room-view.slim{height:clamp(170px,15vw,260px)}.room-view svg{height:44px}.room-plate{bottom:54px;font-size:21px;padding:4px 22px 6px;border-radius:14px}.slim .room-plate{bottom:44px;font-size:16px}
   body:has(#reader-view:not([hidden])) .room-view,body:has(#entrance[hidden]) .room-view{height:clamp(130px,11vw,190px)}}
-@media(max-width:999px){html[data-room="lib"] .room-view:not(.slim){height:clamp(166px,50vw,300px)}html[data-room] body:has(#reader-view:not([hidden])) .room-view:not(.slim),html[data-room] body:has(#entrance[hidden]) .room-view{height:clamp(96px,24vw,150px)}}
+@media(max-width:999px){html[data-room="lib"] .room-view:not(.slim){height:clamp(140px,40vw,300px)}html[data-room] body:has(#reader-view:not([hidden])) .room-view:not(.slim),html[data-room] body:has(#entrance[hidden]) .room-view{height:clamp(96px,24vw,150px)}}
 
 /* 移動の帯 */
 .hideout-navigation .uc-entry{order:3}.hideout-navigation .ut-entry{order:4}

@@ -50,10 +50,10 @@ window.UkiwaContents = [
   },
   {
     "path": "ac-withstand-test-simulator.html",
-    "title": "充電電流とリアクトルを比べる",
+    "title": "耐圧の充電電流を計算",
     "category": "計算",
     "description": "ケーブル条件から、根拠別の充電電流・リアクトル台数・トランス負担を比較。",
-    "tags": "耐圧 CV 静電容量 Ic IL R-1220K DR-1220MH",
+    "tags": "耐圧 CV 静電容量 Ic IL R-1220K DR-1220MH 充電電流とリアクトルを比べる",
     "related": [
       "ukiwamemo_kyounonande_taiatsu_reactor_ic.html",
       "ppe-withstand-guide.html",
@@ -62,10 +62,10 @@ window.UkiwaContents = [
   },
   {
     "path": "ocr-tap-calculator.html",
-    "title": "OCRの限時・瞬時・ダイヤル",
+    "title": "OCRのタップを計算",
     "category": "計算",
     "description": "CT比と負荷条件を入力し、整定候補と時間協調の考え方を確認。",
-    "tags": "過電流 51 50 タップ 整定 K2OC",
+    "tags": "過電流 51 50 タップ 整定 K2OC OCRの限時・瞬時・ダイヤル",
     "related": [
       "ct-calculator.html",
       "relay-basics.html",
@@ -74,10 +74,10 @@ window.UkiwaContents = [
   },
   {
     "path": "ct-calculator.html",
-    "title": "CT比と変圧器の相別電流",
+    "title": "CT比を選ぶ",
     "category": "計算",
     "description": "変圧器容量・接続相からCT候補を比較し、一次・二次電流を換算。",
-    "tags": "変流器 kVA アンペア 単相 三相 RS ST TR",
+    "tags": "変流器 kVA アンペア 単相 三相 RS ST TR CT比と変圧器の相別電流",
     "related": [
       "ocr-tap-calculator.html",
       "ukiwamemo_kyounonande_b_ground_transformer.html",
@@ -86,10 +86,10 @@ window.UkiwaContents = [
   },
   {
     "path": "cable-size-simulator.html",
-    "title": "電線の太さを比べる",
+    "title": "電線の太さを選ぶ",
     "category": "計算",
     "description": "電流・距離・敷設条件から、許容電流と電圧変化をサイズ別に比較。",
-    "tags": "ケーブル CV CVD CVT sq mm2 単相3線 中性線 電圧降下",
+    "tags": "ケーブル CV CVD CVT sq mm2 単相3線 中性線 電圧降下 電線の太さを比べる",
     "related": [
       "ct-calculator.html",
       "ac-withstand-test-simulator.html",
@@ -98,10 +98,10 @@ window.UkiwaContents = [
   },
   {
     "path": "protective-relay.html",
-    "title": "保護継電器・絶縁監視の型式検索",
+    "title": "継電器を型式で調べる",
     "category": "保護・配線",
     "description": "メーカー・型式から、試験教材と公式資料の入口を探す。",
-    "tags": "リレー OCR DGR SOG OVGR RPR OVR UVR ELR Igr Ior",
+    "tags": "リレー OCR DGR SOG OVGR RPR OVR UVR ELR Igr Ior 保護継電器・絶縁監視の型式検索",
     "related": [
       "relay-basics.html",
       "relay-test-reference.html",
@@ -218,10 +218,10 @@ window.UkiwaContents = [
   },
   {
     "path": "relay-anchoko.html",
-    "title": "リレー試験アンチョコ一覧",
+    "title": "リレー試験のアンチョコ",
     "category": "保護・配線",
     "description": "これまで作ったリレーのアンチョコ・試験シートを、種類別に1ページで探す。",
-    "tags": "アンチョコ 一覧 OVGR RPR K2 DUT 3E 系統連系 試験シート",
+    "tags": "アンチョコ 一覧 OVGR RPR K2 DUT 3E 系統連系 試験シート リレー試験アンチョコ一覧",
     "related": [
       "protective-relay.html",
       "relay-quickref.html",
@@ -302,10 +302,10 @@ window.UkiwaContents = [
   },
   {
     "path": "test-measurement.html",
-    "title": "試験名から方法と器具を探す",
+    "title": "試験のやり方を調べる",
     "category": "測定・点検",
     "description": "試験の目的から、器具候補・確認工程・測定値の意味へ進む。",
-    "tags": "試験方法 工程 復旧 OCR 接地 絶縁 油",
+    "tags": "試験方法 工程 復旧 OCR 接地 絶縁 油 試験名から方法と器具を探す",
     "related": [
       "measuring-instruments.html",
       "measurement-principles.html",
@@ -314,10 +314,10 @@ window.UkiwaContents = [
   },
   {
     "path": "measuring-instruments.html",
-    "title": "測定器・試験器の型式検索",
+    "title": "測定器を型式で調べる",
     "category": "測定・点検",
     "description": "器具型式から用途・測定範囲・関連試験・公式取説を探す。",
-    "tags": "IP-1110 DI-05N DI-11N ET-5 GCR-mini メガー テスター",
+    "tags": "IP-1110 DI-05N DI-11N ET-5 GCR-mini メガー テスター 測定器・試験器の型式検索",
     "related": [
       "test-measurement.html",
       "measurement-principles.html",
@@ -554,10 +554,10 @@ window.UkiwaContents = [
   },
   {
     "path": "glossary.html",
-    "title": "用語・機器図鑑",
+    "title": "用語を引く（用語・機器図鑑）",
     "category": "記録・島",
     "description": "PAS（Pole Air Switch）など、電気保安の略語・用語450語以上を、英語の正式名・読み・くわしい解説つきで。本文の用語ポップアップと同じ解説の本体。",
-    "tags": "用語 略語 英語 PAS VCB OCR GR DGR OVGR ZCT EVT ZPD LBS PF DS LA CT VT 接地 絶縁 耐圧 シーケンス",
+    "tags": "用語 略語 英語 PAS VCB OCR GR DGR OVGR ZCT EVT ZPD LBS PF DS LA CT VT 接地 絶縁 耐圧 シーケンス 用語・機器図鑑",
     "related": [
       "zukan.html",
       "equipment-map.html",
@@ -614,10 +614,10 @@ window.UkiwaContents = [
   },
   {
     "path": "relay-judge-range.html",
-    "title": "継電器の判定範囲電卓（13種類＋手入力）",
+    "title": "リレーの良否を計算（判定範囲）",
     "category": "保護・配線",
     "description": "OCR・GR・DGR・OVGR・OVR・UVR・RPR・UPR・UFR・OFR・DSR・3E・ELRの整定値から、試験の入力と判定範囲を計算し、測定値を判定する。",
-    "tags": "判定範囲 管理値 許容差 合格範囲 OCR GR DGR OVGR OVR UVR RPR UPR UFR OFR DSR 3E ELR 漏電リレー 過電圧 不足電圧 逆電力 不足電力 周波数 短絡方向 JIS オムロン 三菱 富士 K2ZC K2OV K2UV MVG MOV MUV K2CM K6EL 手入力",
+    "tags": "判定範囲 管理値 許容差 合格範囲 OCR GR DGR OVGR OVR UVR RPR UPR UFR OFR DSR 3E ELR 漏電リレー 過電圧 不足電圧 逆電力 不足電力 周波数 短絡方向 JIS オムロン 三菱 富士 K2ZC K2OV K2UV MVG MOV MUV K2CM K6EL 手入力 継電器の判定範囲電卓（13種類＋手入力）",
     "related": [
       "relay-test-reference.html",
       "relay-quickref.html",

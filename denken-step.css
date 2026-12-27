@@ -9,7 +9,7 @@ a{color:var(--rm-accent)}
 .step-top{position:sticky;top:52px;z-index:50;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:10px 16px;background:#ffffffee;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
 .step-back{font-size:14px;text-decoration:none}
 .step-title{display:flex;align-items:center;gap:8px;justify-content:flex-end}
-.step-badge{font-size:12px;border:1px solid #d9b56a;background:#fff5dc;border-radius:999px;padding:0 8px}
+.step-badge{font-size:13px;border:1px solid #d9b56a;background:#fff5dc;border-radius:999px;padding:0 8px}
 .step-dots{grid-column:1/-1;display:flex;gap:6px}
 .step-dot{flex:1;min-height:40px;padding:4px;border-radius:10px;font-size:15px}
 .step-dot[aria-current=step]{border:2px solid var(--teal);font-weight:700}

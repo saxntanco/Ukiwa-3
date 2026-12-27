@@ -10,10 +10,10 @@ test('札と行き先：9か所、行き先のページがすべてある', () =
   assert.ok(links.length > 40); for (const l of links) assert.ok(exists(l), l);
   for (const m of js.matchAll(/'(assets\/home\/[^']+)'/g)) assert.ok(exists(m[1]), m[1]);
 });
-test('ぜんぶのメニュー：21個、札からも全部行ける', () => {
+test('ぜんぶのメニュー：22個、札からも全部行ける', () => {
   const menu = html.slice(html.indexOf('id="categories"'), html.indexOf('class="lower"'));
   const links = [...menu.matchAll(/<a href="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(links.length, 21); for (const l of links) { assert.ok(exists(l), l); assert.ok(js.includes(`'${l}'`), '札にない: ' + l); }
+  assert.equal(links.length, 22); for (const l of links) { assert.ok(exists(l), l); assert.ok(js.includes(`'${l}'`), '札にない: ' + l); }
   for (const id of ['quick-menu', 'zukan-menu', 'work-menu', 'learn-menu', 'updates', 'field-notes', 'search', 'sceneSelect']) assert.ok(html.includes(`id="${id}"`), id);
 });
 test('更新情報：静的な一覧と BASE_UPDATES の先頭がそろっている', () => {

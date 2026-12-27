@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="耐圧試験の3相一括で、柱の上でケーブル上端はつかまなくてもいいのに、PASのU・V・Wはつかまないとだめな理由。つかんでいない点に残る道が、芯線（太い道）か、VTの巻線（細い道）かを図で比べる。"><title>ケーブルはよくてVTがだめな理由｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="耐圧試験の3相一括で、柱の上でケーブル上端はつかまなくてもいいのに、PASのU・V・Wはつかまないとだめな理由。つかんでいない点に残る道が、芯線（太い道）か、VTの巻線（細い道）かを図で比べる。"><title>ケーブルはよくてVTがだめな理由｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227d"></script>
 <link rel="stylesheet" href="menu-layout.css?v=20260930">
 <style>
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 14px}
@@ -12,7 +12,7 @@
 @media (prefers-reduced-motion:no-preference){@keyframes run{to{stroke-dashoffset:-24}}.flow{animation:run .9s linear infinite}}
 @media(max-width:700px){.figs{grid-template-columns:1fr}}
 </style>
-</head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="pas-vt-withstand-simulator.html">VT内蔵PAS 耐圧試験シミュレーター</a></nav></header><main>
+<style id="eye-fix">html[data-theme="dark"] .figcard :is(p,b){color:#173749}html[data-theme="dark"] .figcard .ut-term{color:#0c6874!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227d"></head><body data-guide="pas-vt"><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="pas-vt-withstand-simulator.html">VT内蔵PASの耐圧</a></nav><main>
 <section class="hero"><span class="eyebrow">図で見る / PAS・VT内蔵</span><h1>柱の上で、ケーブルはつかまなくていいのに、<br>PASはなぜだめ？</h1><p class="lead">耐圧試験の3相一括。柱の上でクリップをつけていない点があるのは、どちらも同じ。ちがうのは、<b>つかんでいない点に残っている道が「太い道」か「細い道」か</b>です。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#figs">2つの形を比べる</a><a href="#why">なぜ細い道がだめ？</a><a href="#amps">電流と焼損限界</a><a href="#water">水でたとえると</a><a href="#note">確かめたこと</a></nav></section>
 
 <section class="sheet" id="figs"><h2>2つの形を比べる</h2>
@@ -44,7 +44,7 @@
 <tr><td><a href="https://www.nkeco.co.jp/download/manual/PAS-07-B.pdf" target="_blank" rel="noopener">日本高圧電気・取説-PAS-07-H「内蔵VT」</a></td><td>10VA</td><td>約1.5mA</td></tr>
 </table></div>
 <p>この換算は、定格負担を供給するときの負荷分を一次側へ置き換えたものです。<b>励磁電流・損失を含む一次全電流とは別</b>で、線径・許容温度・許容通電時間はここから分かりません。「数mAまでしか流せない巻線」とは読み取れません。</p>
-<p class="caption" style="font-size:12px">一次資料確認：2026-10-24。日本高圧電気はPDF表紙の改訂記号Hを確認（URLのファイル名はB）。両資料の発行・最終更新年月は明記を確認できていません。対象製品の銘板と最新版の取扱説明書を優先してください。</p>
+<p class="caption" style="font-size:13px">一次資料確認：2026-10-24。日本高圧電気はPDF表紙の改訂記号Hを確認（URLのファイル名はB）。両資料の発行・最終更新年月は明記を確認できていません。対象製品の銘板と最新版の取扱説明書を優先してください。</p>
 <h3>② ケーブルの充電電流は概算できる。ただし条件がある</h3>
 <p>VTの反対側にケーブルが接続され、その心を充電する電流がVTを通る等価回路を考えます。<b>VTのインピーダンスがケーブルの容量リアクタンスより十分小さい</b>という仮定なら、流れる電流はケーブルの充電電流で概算できます。上の「PAS端子のつかみ忘れ」の図へ、ケーブルの長さを無条件に当てはめるものではありません。</p>
 <div class="keyline" style="font-variant-numeric:tabular-nums">I ＝ 2πfCV<br>計算例：1心の静電容量を0.32μF/km、印加電圧を10,350Vと仮定</div>
@@ -84,7 +84,7 @@
 <li>VTにどれだけの電圧がかかるかは、Uにぶら下がる静電容量で大きく変わります（共振することもある）。数値は<a href="pas-vt-withstand-simulator.html#sim">VT内蔵PAS 耐圧試験シミュレーター</a>で、相を「開放」にして確かめられます。</li>
 <li>実際の試験は、PASの取扱説明書の指定（主回路端子一括、開閉器の状態、制御線の処置）と、作業責任者の指示に従ってください。</li>
 </ul>
-<p class="caption" style="font-size:12px">出典：<a href="https://www.nkeco.co.jp/download/manual/PAS-07-B.pdf" target="_blank" rel="noopener">日本高圧電気 取説-PAS-07</a>、<a href="https://www.togami-elec.co.jp/product/sog_kaiheiki/product_103.php" target="_blank" rel="noopener">戸上電機 VT内蔵GR付PAS</a>、<a href="https://jinden-tool.com/pas-in-vt-withstand-voltage/" target="_blank" rel="noopener">電気屋の気まぐれ忘備録</a>、<a href="https://blog.memo-labo.com/?p=3271" target="_blank" rel="noopener">でんきメモ（事例）</a>、<a href="https://blog.memo-labo.com/?p=3157" target="_blank" rel="noopener">でんきメモ（P1・P2）</a></p>
+<p class="caption" style="font-size:13px">出典：<a href="https://www.nkeco.co.jp/download/manual/PAS-07-B.pdf" target="_blank" rel="noopener">日本高圧電気 取説-PAS-07</a>、<a href="https://www.togami-elec.co.jp/product/sog_kaiheiki/product_103.php" target="_blank" rel="noopener">戸上電機 VT内蔵GR付PAS</a>、<a href="https://jinden-tool.com/pas-in-vt-withstand-voltage/" target="_blank" rel="noopener">電気屋の気まぐれ忘備録</a>、<a href="https://blog.memo-labo.com/?p=3271" target="_blank" rel="noopener">でんきメモ（事例）</a>、<a href="https://blog.memo-labo.com/?p=3157" target="_blank" rel="noopener">でんきメモ（P1・P2）</a></p>
 </section>
 
 <section class="sheet"><h2>つながる教材</h2><div class="related"><a href="pas-vt-withstand-simulator.html">VT内蔵PAS 耐圧試験シミュレーター</a><a href="vt-withstand-3d.html">VT単体の耐圧試験を3Dで見る</a><a href="pas-vtla-3d.html">VT・LA内蔵PASを3Dで見る</a><a href="pukapuka-diary.html#short-clip-9points-20261021">短絡クリップのつなぎ方を整理した日誌</a><a href="pukapuka-diary.html#pas-vt-simulator-20261007">シミュレーターを作った話（日誌）</a></div></section>

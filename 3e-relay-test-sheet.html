@@ -6,7 +6,7 @@
 <title>3Eリレー 試験シート（SE-KP1N・WPS-22）｜うきわメモ</title>
 <meta name="claude:search" content="3Eリレー（モータ・リレー オムロンSE-KP1N＋カレントコンバータSET-3A）をムサシの3EリレーテスタWPS-22で試験するための現場用シート。過負荷・欠相・反相ごとに配線、試験方法、合格範囲を秒やアンペアの幅で示す早見表と計算、記録欄、整定・操作のアンチョコ。">
 <meta name="description" content="オムロンのモータ・リレー SE-KP1N＋SET-3A（3Eリレー）を、ムサシの3EリレーテスタWPS-22で試験する現場シート。過負荷・欠相・反相のつなぎ方・試験手順・管理値（何A〜何A、何秒〜何秒）、WPS-22のスイッチの見方、SEの整定のアンチョコ。">
-<script src="island-pages.js?v=20260930-content"></script>
+<script src="island-pages.js?v=20261227d"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <style>
@@ -22,8 +22,8 @@ button,input,select{font:inherit;font-size:16px}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
+<style id="eye-fix">body .k button.ut-term{color:inherit!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227d"></head>
+<body><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="pukapuka-diary.html#relay-3e-wps22-20261215">この試験の日誌</a></nav>
 
 <style>
 .top{background:var(--panel);color:#f1f3f5;padding-block:22px 0}
@@ -37,7 +37,7 @@ button,input,select{font:inherit;font-size:16px}
 </style>
 <header class="top">
  <div class="wrap">
-  <nav class="crumbs"><a href="index.html">← うきわメモ</a><a href="pukapuka-diary.html#relay-3e-wps22-20261215">この試験の日誌を読む</a></nav>
+  
   <h1>3Eリレー 試験シート</h1>
   <p id="meta"></p>
   <div class="tabs" role="tablist" id="tabs"></div>
@@ -95,12 +95,12 @@ button,input,select{font:inherit;font-size:16px}
 .nom th{font-size:13px;color:var(--mut);font-weight:500;vertical-align:bottom}
 .nom td:first-child,.nom th:first-child{font-weight:900;font-size:16px;color:var(--ink)}
 .nom td b{display:block;font-size:15px}
-.nom td small{color:var(--mut);font-size:12.5px}
+.nom td small{color:var(--mut);font-size:13px}
 .nom tr.base td{background:color-mix(in srgb,var(--c) 12%,var(--bg))}
 .nom th.ref,.nom td.ref{color:var(--mut)}
 .note{font-size:14px;color:var(--mut);margin:8px 0 0}
 .rec{width:100%;border-collapse:collapse;font-size:14px}
-.rec th{font-size:12.5px;font-weight:500;color:var(--mut);text-align:start;padding:6px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.rec th{font-size:13px;font-weight:500;color:var(--mut);text-align:start;padding:6px;border-bottom:2px solid var(--ink);white-space:nowrap}
 .rec td{height:38px;border-bottom:1px solid var(--line);padding:4px 6px}
 .rec td:first-child{font-weight:700;white-space:nowrap}
 .warn{margin:0;padding:12px 16px 12px 34px;background:var(--soft);border-radius:12px;font-size:15px}
@@ -168,7 +168,7 @@ button,input,select{font:inherit;font-size:16px}
 .part p{margin:4px 0 0;font-size:15px}
 .part .pt{font-size:13.5px;color:var(--mut)}
 @media print{.mx{font-size:11px}.mx th,.mx td{padding:3px}.mx tbody tr:first-child td{font-size:14px}.parts{grid-template-columns:1fr 1fr;gap:6px}.part{padding:5px 8px;break-inside:avoid}.part .pn{font-size:13px}.part p{font-size:11px}.part .pt{font-size:10px}}
-@media(max-width:600px){.res td:nth-child(2){white-space:normal;font-size:12.5px}.res td:last-child{font-size:16px;white-space:normal}.res td:first-child{white-space:nowrap}}
+@media(max-width:600px){.res td:nth-child(2){white-space:normal;font-size:13px}.res td:last-child{font-size:16px;white-space:normal}.res td:first-child{white-space:nowrap}}
 </style>
 <section class="setbox"><div class="wrap"><h3>この台の整定（入れると各タブの合格範囲を計算）</h3><div class="inputs" id="form"></div></div></section>
 <main id="sheets"></main>

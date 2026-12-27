@@ -10,7 +10,7 @@
 .pv-card svg .pv-ea{fill:#1f6b45}
 .pv-card figcaption{padding:14px 16px 16px;display:grid;gap:8px;flex:1}
 .pv-card h3{margin:0;font-size:19px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.pv-card h3 small{font-size:12px;font-weight:600;opacity:.75}
+.pv-card h3 small{font-size:13px;font-weight:600;opacity:.75}
 .pv-card p{margin:0;font-size:14.5px;line-height:1.7}
 .pv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
 .pv-chip{display:inline-flex;align-items:baseline;gap:6px;border-radius:999px;padding:3px 11px;font-size:13px;border:1px solid #9cc7d4;background:#eef8fb;color:#17465a}
@@ -32,7 +32,7 @@
 .pv-bar.is-std{background:#155d78}
 .pv-bar.is-other{background:repeating-linear-gradient(135deg,#b9c3c9 0 5px,#dfe5e8 5px 10px)}
 .pv-val{position:absolute;top:50%;transform:translateY(-50%);left:calc(var(--w) + 8px);font-weight:800;font-size:14px;white-space:nowrap}
-.pv-axis{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:14px;font-size:12px;opacity:.75}
+.pv-axis{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:14px;font-size:13px;opacity:.75}
 .pv-axis div{display:flex;justify-content:space-between}
 .pv-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;counter-reset:pv}
 .pv-flow div{border:1px solid var(--island-line-cbdbe4-100,var(--line));border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.6;position:relative}

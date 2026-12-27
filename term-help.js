@@ -13,7 +13,7 @@
     node.onload = resolve; node.onerror = reject; document.head.append(node);
   });
   const ready = document.readyState === 'loading' ? new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true })) : Promise.resolve();
-  Promise.all([ready, load('term-help.css?v=20261012-3', true), load('term-help-data.js?v=20261018b'), load('glossary-data.js?v=20261226').catch(() => null)])
+  Promise.all([ready, load('term-help.css?v=20261227d', true), load('term-help-data.js?v=20261018b'), load('glossary-data.js?v=20261226').catch(() => null)])
     .then(() => init(core.mergeGlossary(root.UkiwaTermData.entries, root.UkiwaGlossary || [], root.UkiwaGlossaryCats || []))).catch(() => { /* Original page remains fully usable if the optional glossary cannot load. */ });
 
   function init(entries) {
@@ -141,7 +141,7 @@
     }
     function openList(trigger) {
       listMode = true; delete body.dataset.utShown; eyebrow.textContent = 'ことばのヒント'; title.textContent = '用語を探す'; body.replaceChildren();
-      body.append(el('p', '本文の青緑色の用語をタップすると、このページのまま意味を読めます。中身は「用語・機器図鑑」と共通で、「くわしい注釈」を開くと、しくみ・数字の例・まちがえやすい点まで読めます。同じ用語は節の最初に表示します。'));
+      body.append(el('p', '本文の青緑色の用語をタップすると、このページのまま意味を読めます。中身は「用語を引く」のページと共通で、「くわしい注釈」を開くと、しくみ・数字の例・まちがえやすい点まで読めます。同じ用語は節の最初に表示します。'));
       const setting = el('label', '', 'ut-setting'); const checkbox = el('input'); checkbox.type = 'checkbox'; checkbox.checked = enabled;
       setting.append(checkbox, document.createTextNode('本文に用語のヒントを表示'));
       checkbox.addEventListener('change', () => {
@@ -173,7 +173,7 @@
 
     const launcher = el('button', '? 用語のヒント', 'ut-entry'); launcher.type = 'button'; launcher.setAttribute('aria-haspopup', 'dialog'); launcher.setAttribute('aria-controls', dialog.id); launcher.title = '青緑色の用語をタップすると解説。用語一覧と表示設定';
     launcher.addEventListener('click', () => openList(launcher));
-    const nav = document.querySelector('.hideout-navigation,header .topActions,header .topin,header nav,header');
+    const nav = document.querySelector('.hideout-navigation,.siteBar .sbTools') || document.querySelector('header .topActions,header .topin,header nav,header');
     if (nav) nav.append(launcher);
     else { const bar = el('div', '', 'ut-entry-wrap'); bar.append(launcher); document.body.prepend(bar); }
 

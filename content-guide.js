@@ -15,10 +15,10 @@
     node.onload = resolve; node.onerror = reject; document.head.append(node);
   });
   const ready = document.readyState === 'loading' ? new Promise(r => document.addEventListener('DOMContentLoaded', r, {once:true})) : Promise.resolve();
-  Promise.all([ready, asset('content-guide.css?v=20260930b', 'css'), asset('content-guide-data.js?v=20261226b'), ...(isPrivate ? [asset('content-guide-private.js?v=20261004')] : [])]).then(init).catch(() => {});
+  Promise.all([ready, asset('content-guide.css?v=20261227d', 'css'), asset('content-guide-data.js?v=20261227d'), ...(isPrivate ? [asset('content-guide-private.js?v=20261004')] : [])]).then(init).catch(() => {});
   ready.then(() => {
     const excluded = ['ac-withstand-test-simulator.html', 'ac-withstand-test-simulator (1).html', 'ukiwamemo_kyounonande_taiatsu_reactor_ic.html'];
-    if (!excluded.includes(localPath)) asset('learning-workbench.js?v=20261004').catch(() => {});
+    if (!excluded.includes(localPath)) asset('learning-workbench.js?v=20261227d').catch(() => {});
   });
   function init() {
     const items = [...window.UkiwaContents, ...(isPrivate ? window.UkiwaPrivateContents : [])];
@@ -83,7 +83,7 @@
     dialog.addEventListener('close', () => { if (opener?.isConnected) opener.focus({preventScroll:true}); });
     dialog.addEventListener('click', e => { if (e.target === dialog) { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close(); } });
     const button = el('button', '教材を探す', 'uc-entry'); button.type = 'button'; button.setAttribute('aria-haspopup', 'dialog'); button.addEventListener('click', () => open(button));
-    const nav = document.querySelector('.hideout-navigation') || document.querySelector('header .topActions') || document.querySelector('header .topin') || document.querySelector('header .shell') || document.querySelector('header nav') || document.querySelector('header');
+    const nav = document.querySelector('.hideout-navigation') || document.querySelector('.siteBar .sbTools') || document.querySelector('header .topActions') || document.querySelector('header .topin') || document.querySelector('header .shell') || document.querySelector('header nav') || document.querySelector('header');
     const homeSearch = current?.path === 'index.html' && document.querySelector('#search .core');
     if (homeSearch) { const bar = el('nav', '', 'uc-home-search'); bar.setAttribute('aria-label', '教材検索'); bar.append(button); const anchor = homeSearch.querySelector('.quick') || homeSearch.querySelector('.search'); if (anchor) anchor.after(bar); else homeSearch.append(bar); }
     else if (nav) nav.append(button);
@@ -111,7 +111,7 @@
   if (document.querySelector('script[data-ukiwa-term-loader]')) return;
   const script = document.createElement('script');
   script.dataset.ukiwaTermLoader = 'true';
-  script.src = new URL('term-help.js?v=20261226', document.currentScript.src);
+  script.src = new URL('term-help.js?v=20261227d', document.currentScript.src);
   script.defer = true;
   document.head.append(script);
 })();

@@ -1,5 +1,5 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="VT単体の耐圧試験で、一次のU–Vを短絡する理由を、360°回せる3Dモデルで確かめる。U–V短絡・Uだけ（V浮き）・Uだけ（V接地）の3つの結線を切り替えて、一次巻線にかかる電圧と電流の通り道を比べる。CTの結線とヒューズの表裏の見分け方も。"><title>VT単体の耐圧試験を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20260920"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20260930-content"></script>
-<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261226d">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="VT単体の耐圧試験で、一次のU–Vを短絡する理由を、360°回せる3Dモデルで確かめる。U–V短絡・Uだけ（V浮き）・Uだけ（V接地）の3つの結線を切り替えて、一次巻線にかかる電圧と電流の通り道を比べる。CTの結線とヒューズの表裏の見分け方も。"><title>VT単体の耐圧試験を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227d"></script>
+<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261227d">
 <style>
 .seg{display:flex;flex-wrap:wrap;border:1px solid var(--island-line-cbdbe4-100,#ccdfe7);border-radius:12px;overflow:hidden;margin:0 0 10px}
 .seg button{flex:1 1 0;min-width:0;border:0;border-right:1px solid var(--island-line-cbdbe4-100,#ccdfe7);background:var(--island-bg-ffffff-100,#fff);color:inherit;padding:10px 6px;font-size:14px;line-height:1.35}
@@ -11,7 +11,7 @@
 .vt3d canvas{width:100%;height:100%;display:block;cursor:grab}
 .vt3d canvas.drag{cursor:grabbing}
 .vt3d .lbls{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.vt3d .lb{position:absolute;transform:translate(-50%,-50%);font-size:12px;line-height:1.3;padding:1px 7px;border-radius:7px;background:rgba(255,255,255,.92);color:#203b50;border:1px solid #9fb4c2;white-space:nowrap}
+.vt3d .lb{position:absolute;transform:translate(-50%,-50%);font-size:13px;line-height:1.3;padding:1px 7px;border-radius:7px;background:rgba(255,255,255,.92);color:#203b50;border:1px solid #9fb4c2;white-space:nowrap}
 .vt3d .lb.hot{border-color:#b83a2b;color:#7a2118}
 .vt3d .msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;color:#4b6475;font-size:14px}
 .tools3d{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
@@ -29,7 +29,7 @@
 .legend3d i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
 .steps{padding-left:1.4em}.steps li{margin:4px 0}
 </style>
-</head><body data-guide="pas-vt"><header><nav><a href="index.html">🛟 うきわメモ</a><a href="pas-vt-withstand-simulator.html">VT内蔵PAS 耐圧試験シミュレーター</a></nav></header><main>
+<style id="eye-fix">html[data-theme="dark"] td.ok{color:#9be3b4!important}html[data-theme="dark"] td.warn{color:#ffd28a!important}html[data-theme="dark"] td.ng{color:#ffab9e!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227d"></head><body data-guide="pas-vt"><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="pas-vt-withstand-simulator.html">VT内蔵PASの耐圧</a></nav><main>
 <section class="hero"><span class="eyebrow">3Dモデル / VT・CT単体</span><h1>VT単体の耐圧試験、<br>U–Vを短絡しないとどうなる？</h1><p class="lead">VTの中は、鉄心に一次巻線と二次巻線を重ねて巻いた小さな変圧器です。なぜU–Vを短絡するのか。360°回せる3Dモデルで、正しい結線と2つのまちがった結線を切り替えて確かめます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#structure">中のつくり</a><a href="#model">3Dで比べる</a><a href="#compare">3つの結線</a><a href="#wiring">正しい結線</a><a href="#front-back">ヒューズの表と裏</a><a href="#ct">CTの場合</a><a href="#note">確かめたこと</a></nav><p class="caption">参考型式は三菱電機 PD-100HF（6,600/110V、ヒューズ付）。外観は実機写真をもとにし、寸法比はカタログの外形図（幅155・奥行195・高さ173mm、U–V の間隔90mm）に合わせています。鉄心の形、巻線を重ねる順番、ヒューズの手前・奥のどちらが電源側かは資料で確かめられず、内部は原理を示す模式です。試験電圧は6,600V系の10,350V（最大使用電圧6,900V×1.5）。実際の試験は取扱説明書・社内手順・作業責任者の指示に従います。</p></section>
 
 <section class="sheet" id="structure"><h2>VTの中はこうなっている</h2>
@@ -184,7 +184,7 @@
 <li>外観の根拠は、うきわメモの利用者が撮った PD-100HF の実機写真（一方向）です。寸法比は、三菱計器用変成器カタログ p.63 図2（PD-50HF・PD-100HF形）の外形図に合わせました（2026年11月12日）：幅155・奥行195・高さ173mm、一次端子 U–V の間隔90mm、取付寸法90×140mm（4-M8）、質量8.5kg。裏側の細かな形は外形図からも読み取れず、簡略化しています。</li>
 <li>実際の試験は、機器の取扱説明書の指定と、作業責任者の指示に従ってください。</li>
 </ul>
-<p class="caption" style="font-size:12px">出典：<a href="https://www.monotaro.com/p/3873/4665/" target="_blank" rel="noopener">モノタロウ PD-100HF 6600/110V（仕様）</a>、<a href="https://dl.mitsubishielectric.co.jp/dl/fa/document/catalog/pmd/ym-c-y-0550/y0550w2203.pdf" target="_blank" rel="noopener">三菱電機 三菱計器用変成器カタログ</a>、<a href="https://www.mitsubishielectric.co.jp/fa/products/faspec/download.page?kisyu=%2Fpmd&amp;formNm=PD-H-HF_PD-100HF%28%EF%BE%8B%EF%BD%AD%EF%BD%B0%EF%BD%BD%EF%BE%9E%E4%BB%98%29_15&amp;sub=cad&amp;popup=1&amp;category=ex&amp;id=spec" target="_blank" rel="noopener">三菱電機FA PD-100HF 外形図・CAD</a>（いずれも2026年10月26日閲覧）</p>
+<p class="caption" style="font-size:13px">出典：<a href="https://www.monotaro.com/p/3873/4665/" target="_blank" rel="noopener">モノタロウ PD-100HF 6600/110V（仕様）</a>、<a href="https://dl.mitsubishielectric.co.jp/dl/fa/document/catalog/pmd/ym-c-y-0550/y0550w2203.pdf" target="_blank" rel="noopener">三菱電機 三菱計器用変成器カタログ</a>、<a href="https://www.mitsubishielectric.co.jp/fa/products/faspec/download.page?kisyu=%2Fpmd&amp;formNm=PD-H-HF_PD-100HF%28%EF%BE%8B%EF%BD%AD%EF%BD%B0%EF%BD%BD%EF%BE%9E%E4%BB%98%29_15&amp;sub=cad&amp;popup=1&amp;category=ex&amp;id=spec" target="_blank" rel="noopener">三菱電機FA PD-100HF 外形図・CAD</a>（いずれも2026年10月26日閲覧）</p>
 </section>
 
 <section class="sheet"><h2>つながる教材</h2><div class="related"><a href="cubicle-3d.html">キュービクル全体を3Dで見る</a><a href="withstand-connections.html">耐圧試験のつなぎ方・機器別</a><a href="pas-vt-withstand-simulator.html">VT内蔵PAS 耐圧試験シミュレーター</a><a href="pas-vtla-3d.html">VT・LA内蔵PASを3Dで見る</a><a href="vt-water-analogy.html">ケーブルはよくてVTがだめな理由</a><a href="pukapuka-diary.html#short-clip-9points-20261021">短絡クリップのつなぎ方を整理した日誌</a></div></section>
