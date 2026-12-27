@@ -127,8 +127,8 @@ details.more ul{margin:8px 0 0;padding-left:1.2em}
     <div class="body">
       <div class="travel">
         <label class="chk"><input type="checkbox" id="travelOn"> 次の現場までの所要時間を自動で出す</label>
-        <div class="row"><label class="f" for="base">その日の出発地</label><input type="text" id="base" maxlength="200" autocomplete="off" placeholder="群馬県高崎市東町184-14"></div>
-        <p class="hint">1件目は出発地から、2件目からは前の現場から、車で何分かかるかを出します（渋滞なしの目安）。前の作業が終わってから間に合わなそうなときは赤で知らせます。オンのときだけ、住所を国土地理院（住所→場所）とOSRM（道のりの計算）に送ります。一度調べた住所はこの端末に覚えておき、もう一度は送りません。</p>
+        <div class="row"><label class="f" for="base">その日の出発地</label><input type="text" id="base" maxlength="200" autocomplete="off" placeholder="例：○○県○○市○○町1-2"></div>
+        <p class="hint">1件目は出発地から、2件目からは前の現場から、車で何分かかるかを出します（渋滞なしの目安）。前の作業が終わってから間に合わなそうなときは赤で知らせます。オンのときだけ、住所を国土地理院（住所→場所）とOSRM（道のりの計算）に送ります。出発地は一度入れれば、次からも出ます（この端末にだけ保存）。一度調べた住所もこの端末に覚えておき、もう一度は送りません。</p>
         <p class="hint" id="travelMsg" aria-live="polite"></p>
       </div>
       <div class="health" id="health" hidden aria-live="polite"></div>
@@ -188,7 +188,7 @@ details.more ul{margin:8px 0 0;padding-left:1.2em}
 </div>
 <script src="assets/kumi/xlsx.full.min.js"></script>
 <script src="assets/kumi/pdf.min.js"></script>
-<script src="kumi-calendar.js?v=20261210b"></script>
+<script src="kumi-calendar.js?v=20261227a"></script>
 <script src="hideout-nav.js?v=20261227u" defer></script>
 </body>
 </html>

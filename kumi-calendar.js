@@ -7,7 +7,7 @@ var $=function(id){return document.getElementById(id);};
 var files=[], seq=0, book={};
 var CLAUDE_URL='https://claude.ai/artifact/2WRQzoGQTFxQioXBsh3jhn';
 var EXAMPLE=[
-  {date:'2026-12-13',start:'08:30',end:'14:00',customer:'（例）○○工業 △△工場',addr:'（例）群馬県太田市○○町1-2',info:[{label:'受電容量',value:'300kVA'},{label:'事前確認品',value:'鍵・立会者の連絡先'}],names:['山田','佐藤','鈴木','高橋'],leader:'田中',work:'試験業務',on:true,ex:true},
+  {date:'2026-12-13',start:'08:30',end:'14:00',customer:'（例）○○工業 △△工場',addr:'（例）○○県○○市○○町1-2',info:[{label:'受電容量',value:'300kVA'},{label:'事前確認品',value:'鍵・立会者の連絡先'}],names:['山田','佐藤','鈴木','高橋'],leader:'田中',work:'試験業務',on:true,ex:true},
   {date:'2026-12-18',start:'23:00',end:'05:00',customer:'（例）□□放送所',names:['山田','佐藤'],leader:'中村',work:'試験業務',on:true,ex:true}
 ];
 
@@ -460,15 +460,14 @@ function renderHealth(){
 /* ---------- 次の現場までの所要時間（オンにしたときだけ） ----------
    住所 → 位置：国土地理院の住所検索。位置 → 道のりと時間：OSRM（OpenStreetMapの道路で計算、渋滞なしの目安）。
    どちらも登録やキーは要らない。調べた結果はこの端末に覚えておき、同じ住所は二度と送らない */
-var BASE_DEFAULT='群馬県高崎市東町184-14', BASE_NAME_DEFAULT='群馬事業所';
+/* 出発地は初期値を持たない（実在の住所を公開ファイルに書かないため）。入れた住所は、使う人の端末にだけ残る */
 var GEO_KEY='kumi.geo.v1', ROUTE_KEY='kumi.route.v1';
 var geoCache={}, routeCache={}, travelSig='', travelPending='', travelBusy=false, travelRun=0;
 try{ geoCache=JSON.parse(localStorage.getItem(GEO_KEY)||'{}')||{}; }catch(e){ geoCache={}; }
 try{ routeCache=JSON.parse(localStorage.getItem(ROUTE_KEY)||'{}')||{}; }catch(e){ routeCache={}; }
 function keepCache(){ try{ localStorage.setItem(GEO_KEY,JSON.stringify(geoCache)); localStorage.setItem(ROUTE_KEY,JSON.stringify(routeCache)); }catch(e){} }
 function travelOn(){ return $('travelOn').checked; }
-function baseAddr(){ return $('base').value.trim()||BASE_DEFAULT; }
-function baseName(){ var b=baseAddr(); return norm(b)===norm(BASE_DEFAULT)?BASE_NAME_DEFAULT:'出発地'; }
+function baseAddr(){ return $('base').value.trim(); }
 function sleep(ms){ return new Promise(function(res){ setTimeout(res,ms); }); }
 function addrKey(a){ return String(a||'').normalize('NFKC').replace(/\s+/g,'').trim(); }
 async function geocode(a){
@@ -512,9 +511,9 @@ async function updateTravel(){
     $('travelMsg').textContent='所要時間を調べています… '+(i+1)+' / '+plan.length;
     var p=plan[i], r=p.r, fromName, fromAddr, from;
     if(p.prev){ fromName='前の現場（'+p.prev.customer+'）'; fromAddr=p.prev.addr; }
-    else { fromName=baseName(); fromAddr=baseAddr(); }
+    else { fromName='出発地'; fromAddr=baseAddr(); }
     if(!r.addr){ r.travel={err:'住所が空なので、所要時間を出せません'}; continue; }
-    if(!fromAddr){ r.travel={err:'前の現場の住所が空なので、所要時間を出せません',fromName:fromName}; continue; }
+    if(!fromAddr){ r.travel={err:(p.prev?'前の現場の住所':'「その日の出発地」')+'が空なので、所要時間を出せません',fromName:fromName}; continue; }
     from=p.prev?await geocode(fromAddr):(base||(base=await geocode(baseAddr())));
     var to=await geocode(r.addr);
     if(from===undefined||to===undefined){ netErr++; r.travel={err:'通信できず、所要時間を出せませんでした',fromName:fromName,map:mapsUrl(fromAddr,r.addr)}; continue; }
@@ -526,7 +525,7 @@ async function updateTravel(){
     r.travel=t;
   }
   if(run!==travelRun) return;
-  travelSig=sig; travelPending=''; travelBusy=false; $('travelMsg').textContent=netErr?'一部、通信できずに出せませんでした。チェックを外して入れ直すと、もう一度調べます。':'所要時間を出しました（渋滞なしの目安）。';
+  travelSig=sig; travelPending=''; travelBusy=false; $('travelMsg').textContent=netErr?'一部、通信できずに出せませんでした。チェックを外して入れ直すと、もう一度調べます。':!baseAddr()&&plan.length?'「その日の出発地」が空なので、各日の1件目は出していません。上の欄に入れると出ます。':'所要時間を出しました（渋滞なしの目安）。';
   render();
 }
 function travelShort(t){
@@ -667,7 +666,7 @@ $('files').addEventListener('click',function(e){
 $('claudeLink').href=CLAUDE_URL;
 try{ var saved=localStorage.getItem('kumi.name'); if(saved!=null) $('q').value=saved; }catch(e){}
 pdfjsLib.GlobalWorkerOptions.workerSrc='assets/kumi/pdf.worker.min.js';
-try{ $('travelOn').checked=localStorage.getItem('kumi.travel.on')==='1'; var sb=localStorage.getItem('kumi.travel.base'); $('base').value=sb||BASE_DEFAULT; }catch(e){ $('base').value=BASE_DEFAULT; }
+try{ $('travelOn').checked=localStorage.getItem('kumi.travel.on')==='1'; var sb=localStorage.getItem('kumi.travel.base'); $('base').value=sb||''; }catch(e){}
 $('travelOn').addEventListener('change',function(){ try{ localStorage.setItem('kumi.travel.on',travelOn()?'1':'0'); }catch(e){} travelSig=''; travelPending=''; travelRun++; if(!travelOn()){ allRows().forEach(function(r){ r.travel=null; }); $('travelMsg').textContent=''; } render(); });
 $('base').addEventListener('change',function(){ try{ localStorage.setItem('kumi.travel.base',$('base').value.trim().slice(0,200)); }catch(e){} travelSig=''; travelPending=''; render(); });
 ['restH','longH','dayStart'].forEach(function(id){ try{ var v=localStorage.getItem('kumi.'+id); if(v) $(id).value=v; }catch(e){}
