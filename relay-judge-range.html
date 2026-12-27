@@ -45,11 +45,20 @@ main .intro{padding:10px 0 0;margin:0}main .intro h1{margin:0!important}main .in
   .panel :is(input[type=number],select){height:48px;padding:8px 10px}.panel .muted{margin:4px 0 0;font-size:13px}
   .rows{gap:8px}.row{padding:11px 13px}.row .cond{line-height:1.55}.row .meas{margin-top:7px;flex-wrap:nowrap;gap:8px}.row .meas label{flex:none;font-size:14px}.row .meas input{width:104px}
 }
+</style><style id="record">.restored{margin:12px 0 0;padding:11px 15px;border:2px solid #c98400;border-radius:14px;background:var(--island-bg-eef9fd-100,#fff8ea);color:var(--island-fg-123954-100,#123954);font-size:16px;line-height:1.65}.restored b,.restored span{display:block}.restored div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.restored button{flex:1 1 130px;min-height:48px;border:1.5px solid currentColor;border-radius:12px;background:none;color:inherit;font:inherit;font-weight:800;cursor:pointer}.restored [data-r=go]{border-color:#07577e;background:#07577e;color:#fff}
+.rec{margin:16px 0 14px;padding:14px 16px;border:2px solid #07577e;border-radius:14px}.rec h3{margin:0 0 2px;font-size:18px}.rec p{margin:0;font-size:16px;line-height:1.65}.rec .ok,.rec .ng{display:block}.rec .ok{color:#14753c}.rec .ng{color:#b51d14}
+.recIn{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.recIn .wide{grid-column:1/-1}.recIn label{font-size:14.5px;font-weight:700;line-height:1.5}.recIn input{display:block;width:100%;height:48px;margin-top:2px;padding:8px 11px;border:1px solid #7399ad;border-radius:8px;background:#fff;color:#123954;font:inherit;font-size:16px;font-weight:500}
+.recBtn{display:grid;grid-template-columns:1fr 1fr;gap:9px}.rec button{min-height:52px;padding:5px 10px;border:0;border-radius:14px;background:#0a66a8;color:#fff;font:inherit;font-size:16.5px;font-weight:800;line-height:1.3;cursor:pointer}.rec button small{display:block;font-size:13px;font-weight:600}#recAll{width:100%;margin-top:9px}.rec #recClear{min-height:46px;margin-top:8px;padding:4px 8px;background:none;color:inherit;font-size:15.5px;font-weight:600;text-decoration:underline}
+#recStatus:not(:empty){margin-top:8px;font-weight:700}#recBack{width:100%;min-height:170px;margin-top:8px;padding:10px;font:inherit;font-size:16px}.rec details{margin-top:10px}.rec pre{margin:6px 0 0;padding:10px 12px;border-radius:10px;background:var(--island-bg-eef9fd-100,#eef7fa);font:inherit;font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.row .man input{max-width:none;flex:1 1 90px;min-width:0;width:auto;font:inherit;padding:11px;border:1px solid #7399ad;border-radius:8px;background:#fff;color:inherit}.row .man select{flex:0 1 128px;width:auto}
+html[data-theme="dark"] .rec{border-color:#9bd4ff}html[data-theme="dark"] .rec button:not(#recClear):not(.ut-term),html[data-theme="dark"] .restored [data-r=go]{background:#9bd4ff;color:#08203a}html[data-theme="dark"] .rec .ok{color:#7fe0a3}html[data-theme="dark"] .rec .ng{color:#ff9d94}html[data-theme="dark"] :is(.recIn input,.row .man input){background:#14263f;color:#eaf4ff}
+@media(max-width:600px){.row .man input{width:0!important;height:48px}}
 </style><link rel="stylesheet" href="site-bar.css?v=20261227u"><script src="pc-view.js?v=20261227u"></script></head><body><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="protective-relay.html">継電器を型式で調べる</a><a href="relay-anchoko.html">試験のアンチョコ</a></nav>
 
 <main>
-<section class="intro"><h1>リレーの良否を計算</h1><p>整定値を入れると「何を加えて、何〜何なら良か」が出ます。測定値を入れれば、範囲内かも判定します。</p></section>
+<section class="intro"><h1>リレーの良否を計算</h1><p>整定値を入れると「何を加えて、何〜何なら良か」が出ます。測定値を入れれば良否が出て、そのまま記録としてコピーできます。入力はこの端末に残ります。</p></section>
 
+<div id="restored" class="restored" role="status" hidden></div>
 <div class="tabs" role="tablist" aria-label="継電器の種類">
 <button role="tab" type="button" aria-selected="true" data-tab="ocr">OCR<small>過電流</small></button>
 <button role="tab" type="button" aria-selected="false" data-tab="gr">GR<small>地絡</small></button>
@@ -123,6 +132,14 @@ main .intro{padding:10px 0 0;margin:0}main .intro h1{margin:0!important}main .in
 
 <div id="more"></div>
 
+<section class="rec" id="rec"><h3>記録をコピー</h3><p id="recSum"></p>
+<div class="recIn"><label for="recPlace">場所・機器<input id="recPlace" autocomplete="off" data-rec="place"></label><label for="recType">型式・製番<input id="recType" autocomplete="off" data-rec="type"></label><label for="recMemo" class="wide">気づいたこと<input id="recMemo" autocomplete="off" data-rec="memo"></label></div>
+<div class="recBtn"><button type="button" id="recText">文章でコピー</button><button type="button" id="recTable">表でコピー<small>Excelに貼る</small></button></div>
+<button type="button" id="recAll" hidden></button>
+<p id="recStatus" role="status"></p><textarea id="recBack" readonly hidden aria-label="コピーする記録"></textarea>
+<details><summary>コピーされる中身を見る</summary><pre id="recView" data-no-term-help></pre></details>
+<button type="button" id="recClear">この継電器の測定値を消す</button></section>
+
 <details class="panel"><summary>使うときの注意・出典</summary>
 <p>OCR・GR・DGRはJISの値、それ以外は選んだ型式のメーカー資料の値です。会社・団体独自の管理値は登録していないので、決まった値があれば「手入力」で計算してください。</p>
 <p class="warn">OCR・GR・DGRの範囲は規格の一般値、それ以外は選んだ型式の資料の値です。型式の末尾がちがうと、判定値も試験のしかたも変わることがあります。手元の取扱説明書に値があれば、そちらに従ってください。公称値・許容差は「試験で良否を見るための値」で、保護協調の成立を保証するものではありません。</p>
@@ -142,6 +159,7 @@ main .intro{padding:10px 0 0;margin:0}main .intro h1{margin:0!important}main .in
 </main>
 
 <script src="relay-judge-core.js?v=20261227w"></script>
+<script src="relay-judge-record.js?v=20261228c"></script>
 <script>
 (()=>{
 'use strict';
@@ -153,7 +171,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 // 測定値は再描画しても残す
 const measured={};
-document.addEventListener('input',e=>{if(e.target.dataset.meas){measured[e.target.dataset.meas]=e.target.value;updateVerdict(e.target);}});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.meas){measured[d.meas]=e.target.value;updateVerdict(e.target);}if(d.man)measured[d.man]=e.target.value;if(e.target.closest('main'))keep(d.rec);});
+const last={}; // いま表示している項目（記録に使う）
 
 // 中心と幅で決まる項目は「中心 ±幅」も出す（c：中心。幅は上限との差）
 function pm(r){
@@ -166,21 +185,17 @@ function rowHTML(r){
   const val=measured[key]??'';
   const rangeTxt=r.range?r.range:'—';
   const meas=r.lo!==undefined||r.hi!==undefined
-    ?`<div class="meas"><label for="m-${key}">測定値</label><input id="m-${key}" type="number" step="any" inputmode="decimal" data-meas="${key}" data-lo="${r.lo??''}" data-hi="${r.hi??''}" value="${esc(val)}" placeholder="${esc(r.unit)}"><span>${esc(r.unit)}</span><span class="verdict na" aria-live="polite">未入力</span></div>`:'';
+    ?`<div class="meas"><label for="m-${key}">測定値</label><input id="m-${key}" type="number" step="any" inputmode="decimal" data-meas="${key}" data-lo="${r.lo??''}" data-hi="${r.hi??''}" value="${esc(val)}" placeholder="${esc(r.unit)}"><span>${esc(r.unit)}</span><span class="verdict na" aria-live="polite">未入力</span></div>`
+    :window.RelayRecord?.manual(r)?`<div class="meas man"><label for="m-${key}">結果</label><input id="m-${key}" type="text" data-man="${key}#v" value="${esc(measured[key+'#v']??'')}" placeholder="${esc(r.unit||'値など')}" autocomplete="off"><select data-man="${key}#j" aria-label="${esc(r.title)}の良否">${[['','良否を選ぶ'],['良','良'],['否','否']].map(o=>`<option value="${o[0]}"${o[0]===(measured[key+'#j']??'')?' selected':''}>${o[1]}</option>`).join('')}</select></div>`:'';
   return `<div class="row"><div class="rowTop"><h3>${esc(r.title)}</h3><div class="rb"><p class="range">${rangeTxt}</p>${pm(r)}</div></div><p class="cond">${r.cond}</p>${r.warn?`<p class="warn">${r.warn}</p>`:''}${r.sub?`<p class="sub">${r.sub}</p>`:''}${r.note?`<p class="cond">${r.note}</p>`:''}${meas}</div>`;
 }
 function updateVerdict(inp){
-  const span=inp.parentElement.querySelector('.verdict');
-  const v=parseFloat(inp.value);
-  const lo=inp.dataset.lo===''?-Infinity:parseFloat(inp.dataset.lo);
-  const hi=inp.dataset.hi===''?Infinity:parseFloat(inp.dataset.hi);
-  if(!Number.isFinite(v)){span.className='verdict na';span.textContent='未入力';return;}
-  if(!Number.isFinite(lo)&&!Number.isFinite(hi)){span.className='verdict na';span.textContent='範囲未計算';return;}
-  const inside=v>=lo-1e-9&&v<=hi+1e-9;
-  span.className='verdict '+(inside?'ok':'ng');
-  span.textContent=inside?'範囲内（良）':(v<lo?'範囲外：小さい':'範囲外：大きい');
+  const span=inp.parentElement.querySelector('.verdict'),k=window.RelayRecord.verdict(inp.value,inp.dataset.lo,inp.dataset.hi);
+  span.className='verdict '+(k===''?'na':k==='ok'?'ok':'ng');
+  span.textContent={ok:'範囲内（良）',low:'範囲外：小さい',high:'範囲外：大きい'}[k]||'未入力';
 }
 function render(rootId,rows){
+  last[rootId]=rows;
   $(rootId).innerHTML=rows.map(rowHTML).join('');
   $(rootId).querySelectorAll('input[data-meas]').forEach(updateVerdict);
 }
@@ -283,6 +298,11 @@ function dgr(){
   ]);
 }
 
+// ---------- 前回の入力と記録 ----------
+const RR=window.RelayRecord,saved=RR.load(),info={place:'',type:{},memo:{}};let edited=saved?saved.at:0,active='ocr';
+const fill=id=>{const el=$(id),v=saved&&saved.f[id];if(typeof v!=='string'||(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===v)))return;el.value=v;};
+if(saved){Object.entries(saved.m).forEach(([k,v])=>{if(typeof v==='string'&&v)measured[k]=v;});info.place=String(saved.info.place||'');Object.assign(info.type,saved.info.type);Object.assign(info.memo,saved.info.memo);}
+const BASE=['ocrTap','ocrLever','ocrInst','ocrCurve','ocrT300','ocrT700','grIo','grDelay','dgrIo','dgrVo','dgrSys','dgrDelay'];BASE.forEach(fill);
 const all=()=>{ocr();gr();dgr();};
 ['ocrTap','ocrLever','ocrInst','ocrCurve','ocrT300','ocrT700'].forEach(id=>$(id).addEventListener('input',ocr));
 $('ocrCurve').addEventListener('change',ocr);
@@ -290,6 +310,7 @@ $('ocrCurve').addEventListener('change',ocr);
 ['dgrIo','dgrVo','dgrSys','dgrDelay'].forEach(id=>$(id).addEventListener('input',dgr));
 
 // ---------- OCR・GR・DGR 以外（計算は relay-judge-core.js） ----------
+const src={ocr:'JIS C 4602、IEC 60255系の特性式',gr:'JIS C 4601',dgr:'JIS C 4609'};
 const J=window.RelayJudge,nav=document.querySelector('.tabs'),more=$('more'),ids=['ocr','gr','dgr'];
 const tbl=(t,now)=>t?`<div class="quick"><table><thead><tr>${t.head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr class="${now&&r[0].replace(/[^0-9.]/g,'')===now?'now':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
 for(const T of J.TABS){
@@ -297,32 +318,64 @@ for(const T of J.TABS){
   nav.insertAdjacentHTML('beforeend',`<button role="tab" type="button" aria-selected="false" data-tab="${T.id}">${T.code}<small>${T.name}</small></button>`);
   more.insertAdjacentHTML('beforeend',`<section class="panel" id="tab-${T.id}" hidden><h2>${T.h}</h2><div class="grid">${T.fields.map(q=>`<div class="field${q.id==='model'?' wide':''}" data-f="${q.id}"><label for="${T.id}-${q.id}">${q.label}<small></small></label>${q.opts?`<select id="${T.id}-${q.id}">${q.opts.map(o=>`<option value="${o[0]}"${o[0]===q.def?' selected':''}>${o[1]}</option>`).join('')}</select>`:`<input id="${T.id}-${q.id}" type="number" step="any" inputmode="decimal" value="${q.def}"${q.ph?` placeholder="${q.ph}"`:''}>`}</div>`).join('')}</div><div class="rows" id="${T.id}Rows"></div><p class="basis" id="${T.id}Note"></p><details id="${T.id}Quick"><summary>早見表（ほかの整定の範囲）</summary><div></div></details></section>`);
   const box=$('tab-'+T.id),read=()=>{const v={};T.fields.forEach(q=>{v[q.id]=q.opts?$(T.id+'-'+q.id).value:num(T.id+'-'+q.id);});return v;};
-  const KEEP='ukiwa-judge-free';if(T.id==='free')try{const o=JSON.parse(localStorage.getItem(KEEP)||'{}');T.fields.forEach(q=>{if(typeof o[q.id]==='string')$('free-'+q.id).value=o[q.id];});}catch(e){/* 保存できなくても動く */}
-  let touched=false,unit=T.unit?T.unit(read()):'';
+  if(T.id==='free')try{const o=JSON.parse(localStorage.getItem('ukiwa-judge-free')||'{}');T.fields.forEach(q=>{if(typeof o[q.id]==='string')$('free-'+q.id).value=o[q.id];});}catch(e){/* 保存できなくても動く */}
+  T.fields.forEach(q=>fill(T.id+'-'+q.id));
+  let touched=!!(saved&&T.auto&&$(T.id+'-set').value!==String(T.auto(read()))),unit=T.unit?T.unit(read()):'';
   const draw=()=>{
     const v=read();
     T.fields.forEach(q=>{const el=box.querySelector(`[data-f="${q.id}"]`);el.hidden=!!q.show&&!q.show(v);const sm=typeof q.small==='function'?q.small(v):q.small;el.querySelector('small').textContent=sm||'';});
     const r=T.calc(v);render(T.id+'Rows',r.rows.map(x=>Object.assign({dp:4},x,{key:T.id+'-'+x.key})));
-    $(T.id+'Note').innerHTML='根拠：'+r.src+(r.note?'<br>'+r.note:'');
+    src[T.id]=r.src;$(T.id+'Note').innerHTML='根拠：'+r.src+(r.note?'<br>'+r.note:'');
     const Q=$(T.id+'Quick'),now=ok(v.set)?J.fmt(v.set):ok(v.i)?J.fmt(v.i):'',h=(r.table?tbl(r.table,now):'')+(r.times?tbl(J.timeTable(r.times),ok(v.time)?J.fmt(v.time):''):'');
     Q.hidden=!h;Q.lastElementChild.innerHTML=h;
   };
-  box.addEventListener('input',e=>{if(e.target.dataset.meas)return;if(e.target.id===T.id+'-set')touched=true;
+  box.addEventListener('input',e=>{if(e.target.dataset.meas||e.target.dataset.man||e.target.closest('.rec'))return;if(e.target.id===T.id+'-set')touched=true;
     if(T.auto&&e.target.tagName==='SELECT'){const v=read(),u=T.unit(v);if(!touched||u!==unit){$(T.id+'-set').value=T.auto(v);touched=false;Object.keys(measured).forEach(k=>{if(k.startsWith(T.id+'-'))delete measured[k];});}unit=u;}
-    if(T.id==='free')try{const o={};T.fields.forEach(q=>{o[q.id]=$('free-'+q.id).value;});localStorage.setItem(KEEP,JSON.stringify(o));}catch(x){/* 保存できなくても動く */}
     draw();});
   draw();
 }
 function show(id,from){
   if(!ids.includes(id))id='ocr';
   nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===id)));
-  ids.forEach(t=>{$('tab-'+t).hidden=t!==id;});
+  ids.forEach(t=>{$('tab-'+t).hidden=t!==id;});active=id;($(id+'Note')||$(id+'Rows')).after($('rec'));$('recPlace').value=info.place;$('recType').value=info.type[id]||'';$('recMemo').value=info.memo[id]||'';drawRec();
   if(from==='tap')history.replaceState(null,'','#'+id);
 }
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.tab,'tap');const p=$('tab-'+b.dataset.tab);if(p.getBoundingClientRect().top>innerHeight*.3)p.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
-show(location.hash.slice(1));
+// 記録：いまの継電器と、測定値を入れたほかの継電器
+const nameOf=id=>$('tab-'+id).querySelector('h2').textContent.trim(),codeOf=id=>nav.querySelector(`[data-tab="${id}"]`).firstChild.textContent,used=id=>RR.summary(RR.items(last[id+'Rows']||[],measured)).done>0;
+const day=t=>new Date(t).toLocaleDateString('ja-JP',{timeZone:'Asia/Tokyo'});
+function settings(id){
+  const tab=$('tab-'+id);
+  return [...tab.querySelectorAll('.field')].filter(x=>{const h=x.closest('[hidden]');return !h||h===tab;}).map(x=>{
+    const el=x.querySelector('input,select'),lab=x.querySelector('label').cloneNode(true),small=lab.querySelector('small'),unit=((small?.textContent||'').match(/^(mA|kV|Hz|[AV%sW]|秒)/)||[''])[0].replace(/^s$/,'秒');
+    small?.remove();const name=lab.textContent.trim();
+    if(el.tagName==='SELECT')return `${name} ${el.selectedOptions[0].textContent.trim()}`;
+    return el.value===''?({ocrInst:'瞬時 ロック',grDelay:'時限整定なし（標準品）',dgrDelay:'時限整定なし（標準品）'}[el.id]||''):`${name} ${el.value}${unit?' '+unit:''}`;
+  }).filter(Boolean).join('、');
+}
+const data=id=>({name:nameOf(id),date:used(id)?day(edited||Date.now()):'',place:info.place,type:info.type[id]||'',memo:info.memo[id]||'',settings:settings(id),list:RR.items(last[id+'Rows']||[],measured),src:RR.plain(src[id]||'')});
+function drawRec(){
+  const d=data(active),x=RR.summary(d.list),others=ids.filter(used),b=$('recAll');
+  $('recSum').innerHTML=!x.done?'測定値を入れると、良否まで入った記録になります。いまコピーすると、判定範囲だけが入ります。':`${x.all}項目のうち ${x.done}項目を入力。`+(x.ng.length?`<b class="ng">範囲外・否：${x.ng.map(esc).join('、')}</b>`:'<b class="ok">範囲外・否はありません</b>');
+  $('recView').textContent=RR.text(d);b.hidden=others.length<2;b.textContent=`測った継電器を全部コピー（${others.map(codeOf).join('、')}）`;$('recStatus').textContent='';$('recBack').hidden=true;
+}
+function store(){const F={};BASE.concat(...J.TABS.map(T=>T.fields.map(q=>T.id+'-'+q.id))).forEach(id=>{F[id]=$(id).value;});RR.save({at:edited,f:F,m:measured,info});}
+function keep(rec){if(rec==='place')info.place=$('recPlace').value;else if(rec)info[rec][active]=$('rec'+(rec==='type'?'Type':'Memo')).value;edited=Date.now();$('restored').hidden=true;store();drawRec();}
+async function copy(t){const st=$('recStatus'),back=$('recBack');try{await navigator.clipboard.writeText(t);back.hidden=true;st.textContent='コピーしました。';}catch(e){back.value=t;back.hidden=false;back.focus();back.select();st.textContent='自動でコピーできませんでした。下の文字を選んでコピーしてください。';}}
+$('recText').onclick=()=>copy(RR.text(data(active)));$('recTable').onclick=()=>copy(RR.table(data(active)));$('recAll').onclick=()=>copy(ids.filter(used).map(id=>RR.text(data(id))).join('\n\n'));
+const redraw=()=>{ids.forEach(id=>render(id+'Rows',last[id+'Rows']));drawRec();};
+let armed=0;$('recClear').onclick=e=>{
+  const b=e.currentTarget,reset=()=>{armed=0;b.textContent='この継電器の測定値を消す';};if(!armed){armed=1;b.textContent='もう一度押すと消えます';setTimeout(reset,3000);return;}
+  reset();const own=new Set((last[active+'Rows']||[]).map(r=>r.key));Object.keys(measured).forEach(k=>{if(own.has(k.split('#')[0])||k.startsWith(active+'-'))delete measured[k];});delete info.memo[active];$('recMemo').value='';store();redraw();$('recStatus').textContent='測定値を消しました。整定値は残しています。';
+};
 all();
+show(location.hash.slice(1));
+if(saved){
+  const n=ids.filter(used),box=$('restored'),t=new Date(edited).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'});box.hidden=false;
+  box.innerHTML=n.length?`<b>前回（${t}）の測定値が残っています：${n.map(codeOf).join('、')}</b><span>別の継電器を試すなら、消してから始めます。</span><div><button type="button" data-r="go">続ける</button><button type="button" data-r="clear">測定値を全部消す</button></div>`:`<span>前回（${t}）の整定値が入っています。試す継電器に合わせて直してください。</span>`;
+  box.onclick=e=>{const k=e.target.dataset.r;if(k==='go')box.hidden=true;if(k!=='clear')return;Object.keys(measured).forEach(q=>delete measured[q]);info.type={};info.memo={};edited=Date.now();store();redraw();show(active);box.innerHTML='<span>測定値を消しました。整定値は残しています。</span>';};
+}
 })();
 </script>
 </body></html>

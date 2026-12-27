@@ -51,7 +51,7 @@ test('OCR：タップ5・レバー3・瞬時30の判定値と、瞬時ロック�
   const run = (tap, lever, inst) => {
     const el = {}, val = { ocrTap: tap, ocrLever: lever, ocrInst: inst, ocrCurve: 'EI' }; const src = js.slice(js.indexOf('const $='), js.indexOf('// 時限整定を入れたとき')).replace(/document\.addEventListener\('input'[^\n]*\n/, '\n'); let got;
     const doc = { getElementById: id => el[id] || (el[id] = { value: String(val[id] ?? ''), set innerHTML(v) { if (id === 'ocrRows') got = v; }, querySelectorAll: () => [] }) };
-    const all = js.slice(js.indexOf('const curves='), js.indexOf('const all=()=>')); new Function('document', src + (src.includes('const curves=') ? '' : all) + ';ocr();')(doc); return got.split('class="row"').slice(1).map(s => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
+    const all = js.slice(js.indexOf('const curves='), js.indexOf('const all=()=>')); new Function('document', 'window', src + (src.includes('const curves=') ? '' : all) + ';ocr();')(doc, { RelayRecord: require('../relay-judge-record.js') }); return got.split('class="row"').slice(1).map(s => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
   };
   const r = run(5, 3, 30); assert.match(r[0], /4\.5 〜 5\.5 A 5 A ±0\.5 A/); assert.match(r[1], /1\.3 〜 4\.7 s 3 s ±1\.7 s/); assert.match(r[1], /2\.49 〜 3\.51 s/); assert.ok(!/ロック/.test(r[1])); assert.match(r[2], /0\.3 〜 0\.7 s 0\.5 s ±0\.2 s/); assert.match(r[2], /35 A は、瞬時の整定 30 A より大きい.*ロック/); assert.match(r[3], /25\.5 〜 34\.5 A 30 A ±4\.5 A/);
   assert.ok(!/先に動く/.test(run(4, 5, 40).join())); assert.match(run(4, 10, 30)[2], /30 A に近いので/); assert.ok(!/±1\.7 s<\/b>/.test(run(5, 1, 30)[1]));
