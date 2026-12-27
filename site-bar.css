@@ -26,3 +26,9 @@ body .siteUp.solid{background:var(--sb-bg)!important}
 body :is(.siteBar,.siteUp) :focus-visible{outline:3px solid var(--sb-accent);outline-offset:2px}
 @media(min-width:760px){body .siteBar{height:62px;padding-inline:24px}body .siteUp{padding:8px 24px 0}body .siteBar .sbHome{font-size:20px}body .siteBar .uc-entry:after{content:"教材を探す"}body .siteBar .ut-entry:after{content:"用語のヒント"}}
 @media print{body .siteBar,body .siteUp{display:none!important}}
+/* 下の案内：どのページでも同じ5つ・同じ並び（ホーム／試験／測定器／継電器／図鑑） */
+body .siteNav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);height:calc(62px + env(safe-area-inset-bottom,0px));margin:0;padding:0 0 env(safe-area-inset-bottom,0px);background:var(--sb-bg);box-shadow:0 -1px 0 color-mix(in srgb,var(--sb-line) 60%,transparent)}
+body .siteNav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--sb-sub)!important;font:700 12.5px/1.2 "Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;text-decoration:none}
+body .siteNav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}body .siteNav a.active{color:var(--sb-accent)!important}
+body .siteNav a:focus-visible{outline:3px solid var(--sb-accent);outline-offset:-4px;border-radius:12px}
+@media(min-width:1000px){body .siteNav{display:none}}@media print{body .siteNav{display:none!important}}

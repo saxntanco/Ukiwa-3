@@ -10,9 +10,9 @@
 <style id="ukiwa-readable-theme">
 :root{color-scheme:light}html,body{background:var(--island-bg-eaf3f7-100,#eaf3f7)!important;color:var(--island-fg-173749-100,#173749)!important}body{background-image:none!important}input,select,textarea{color:var(--island-fg-173749-100,#173749)!important;background-color:var(--island-bg-ffffff-100,#fff)!important;border-color:var(--island-line-a9c2d0-100,#a9c2d0)!important}input::placeholder,textarea::placeholder{color:var(--island-fg-617888-100,#617888)!important}a{color:var(--island-fg-096e92-100,#096e92)}body:before,body:after{background-image:none!important}pre,code{color:var(--island-fg-23475b-100,#23475b)}::selection{background:var(--island-bg-bce3ed-100,#bce3ed);color:var(--island-fg-12374b-100,#12374b)}
 </style>
-<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227d"></script>
+<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227j"></script>
 <link rel="stylesheet" href="visual-learning.css?v=1">
-<link rel="stylesheet" href="site-bar.css?v=20261227d"><link rel="stylesheet" href="finder.css?v=20261227d"></head>
+<link rel="stylesheet" href="site-bar.css?v=20261227j"><link rel="stylesheet" href="finder.css?v=20261227j"></head>
 <body class="finder"><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div>
 <header class="head in"><h1>試験のやり方を調べる</h1><p>試験を選ぶと、手順・確認すること・復旧と、使う測定器の候補が出ます。器具はあくまで候補です。完全型式・測定機能・定格・付属品が試験条件に合うかは、メーカーの取扱説明書で確かめてください。</p>
 <nav class="switch" aria-label="データベース入口"><a href="./measuring-instruments.html">測定器の型式から探す（<span id="instrumentDbCount">165型式</span>）</a></nav></header>
@@ -35,7 +35,7 @@
   <div><h3>現場確認チェック</h3><div class="checks" id="dChecks"></div></div>
   <div><h3>関連する器具候補・型式</h3><div class="modelLinks" id="dModels"></div></div>
 </div></dialog>
-<nav class="bottom" aria-label="下の案内"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500 12 5l8 6.500V20h-5.500v-5h-5v5H4z"/></svg>ホーム</a><a class=active aria-current=page href="test-measurement.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg>試験</a><a href="measuring-instruments.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-6"/></svg>測定器</a><a href="protective-relay.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2.500"/><path d="M9 9h6M9 15h.01M15 15h.01"/></svg>継電器</a><a href="zukan.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg>図鑑</a></nav>
+<nav class="siteNav" aria-label="下の案内"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500 12 5l8 6.500V20h-5.500v-5h-5v5H4z"/></svg>ホーム</a><a class="active" aria-current="page" href="test-measurement.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg>試験</a><a href="measuring-instruments.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-6"/></svg>測定器</a><a href="protective-relay.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2.500"/><path d="M9 9h6M9 15h.01M15 15h.01"/></svg>継電器</a><a href="zukan.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg>図鑑</a></nav>
 <script src="./measurement-db-v2.js?v=20261009-audit"></script>
 <script src="./measurement-catalog-additions-v3.js?v=20260912-1"></script>
 <script src="./measurement-catalog-global-v4.js?v=20260912-1"></script>
@@ -60,6 +60,6 @@ function openMethod(id){const m=METHODS.find(x=>x.id===id);if(!m)return;$('#dCat
 $('#q').oninput=render;$('#reset').onclick=()=>{state={q:'',category:'すべて'};$('#q').value='';render()};$('#close').onclick=()=>$('#detail').close();$('#detail').addEventListener('click',e=>{if(e.target===$('#detail'))$('#detail').close()});$('#detail').addEventListener('close',urlState);
 (function(){const p=new URLSearchParams(location.search);state.q=p.get('q')||'';state.category=categories.includes(p.get('category'))?p.get('category'):'すべて';$('#q').value=state.q;render();const id=p.get('method');if(METHODS.some(m=>m.id===id))setTimeout(()=>openMethod(id),0)})();
 </script>
-<script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227g"></script>
+<script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227j"></script>
 </body>
 </html>

@@ -7,8 +7,8 @@
 <title>うきわメモ｜電気保安の「わからない」を探す</title>
 <meta name="description" content="保護継電器、試験・測定、充電電流、非常用発電機、リレーシーケンス、測定原理を横断して探せる電気保安フィールドノート。">
 <link rel="preload" href="assets/fonts/zenmaru-home-900.woff2?v=3" as="font" type="font/woff2" crossorigin>
-<script src="island-pages.js?v=20261227d"></script>
-<link rel="stylesheet" href="island-secret.css?v=3"><link rel="stylesheet" href="home-island.css?v=20261227d"><link rel="stylesheet" href="visual-learning.css?v=1">
+<script src="island-pages.js?v=20261227j"></script>
+<link rel="stylesheet" href="island-secret.css?v=3"><link rel="stylesheet" href="home-island.css?v=20261227j"><link rel="stylesheet" href="visual-learning.css?v=1">
 <script src="ukiwa-analytics.js?v=20261227e" defer></script>
 </head>
 <body>
@@ -39,6 +39,7 @@
 </section>
 
 <main class="main">
+<nav class="jump" aria-label="この下にあるもの"><a href="#updates">更新</a><a href="#field-notes">メモ・日誌</a></nav>
 <div class="menus" id="categories"><div class="menusHead"><h2>ぜんぶのメニュー</h2><p>やりたいことから選べる22個の入口。</p></div>
 <div class="col"><section class="menu" id="quick-menu"><h3>すぐ使う</h3><div>
 <a href="ac-withstand-test-simulator.html"><span><b>耐圧の充電電流を計算</b><small>ケーブルの充電電流・リアクトル比較</small></span></a>
@@ -67,7 +68,8 @@
 <a href="lightning-town.html"><span><b>雷と停電の街</b><small>保護協調・再送電・波及事故・もらい動作</small></span></a></div></section></div></div>
 
 <div class="lower"><section id="updates"><h2>更新・おすすめ</h2>
-<div class="updates" id="updatesList"><a href="index.html#categories"><time datetime="2026-12-27">2026/12/27</time><b>全ページの読みやすさを見直し。「継電器」「測定器」「試験のやり方」「用語」は、文字を大きくし、1行ずつの一覧から押したものだけ詳しく開く形に。用語は分野から引ける。どのページも上の帯を同じ形にそろえ、トップには「良否を計算」「アンチョコ」「充電電流」「つなぎ方」の近道を置いた。メニューの名前も「やること」で選べるように変更。夜の表示で字が読みにくかった所も直した。計算のページは入力欄が先に出て、「耐圧試験のつなぎ方」は機器を選ぶとそこだけ開く。</b></a>
+<div class="updates" id="updatesList"><a href="zukan.html#models3d"><time datetime="2026-12-27">2026/12/27</time><b>360°図鑑を、開いてすぐ使える形に作り直し。図鑑は絵つきの一覧になり、最初の画面から機器を選べる。機器のページは、題名のすぐ下に模型が出て、すぐに回せる。説明は模型の下へまとめた。スマホの下の案内ボタンは、どのページでも「ホーム・試験・測定器・継電器・図鑑」の同じ並び。更新とメモへは、トップの検索の下から行ける。</b></a>
+<a href="index.html#categories"><time datetime="2026-12-27">2026/12/27</time><b>全ページの読みやすさを見直し。「継電器」「測定器」「試験のやり方」「用語」は、文字を大きくし、1行ずつの一覧から押したものだけ詳しく開く形に。用語は分野から引ける。どのページも上の帯を同じ形にそろえ、トップには「良否を計算」「アンチョコ」「充電電流」「つなぎ方」の近道を置いた。メニューの名前も「やること」で選べるように変更。夜の表示で字が読みにくかった所も直した。計算のページは入力欄が先に出て、「耐圧試験のつなぎ方」は機器を選ぶとそこだけ開く。</b></a>
 <a href="index.html#search"><time datetime="2026-12-26">2026/12/26</time><b>トップページを「島めぐり」に作り直し。島の絵に立てた9枚の札を押すと、日誌・試験・計算・耐圧・測定器・雷と停電・学ぶ・継電器・図鑑の行き先が出る。検索は打ちながら候補が並び、昼・夕・夜はボタンで切り替え。海にはこれまでの浮き輪がぷかぷか浮かんでいる。</b></a>
 <a href="relay-judge-range.html"><time datetime="2026-12-26">2026/12/26</time><b>継電器の判定範囲電卓に、10種類を追加。OCR・GR・DGRに加えて、OVGR・OVR・UVR・RPR・UPR・UFR・OFR・DSR・3E・ELRも、型式と整定値を入れると「何を加えて、何〜何なら良か」が出る。タップごとの早見表と、ここにない型式や社内の管理値を計算できる「手入力」つき。値はオムロン・三菱・富士の資料で照合。</b></a>
 <a href="cubicle-3d.html"><time datetime="2026-12-26">2026/12/26</time><b>360°図鑑に「キュービクル全体」と新しい機器7台を追加。VMC・高圧カットアウト（PC）・UAS／UGS・高圧ケーブルと端末・VCT・ZPD・モールド変圧器を、部品の名前つきで回す・分解する・いじる。キュービクル全体では、17種類の機器を1つの受電設備につなぎ、停電と復電の順番、VCBを切っても残る充電部、どこで事故が起きるとどの機器が切れるかを、色で確かめられる（並びと寸法は模式）。</b></a>
@@ -107,7 +109,7 @@
 <a class="aboutLink" href="about.html"><span><b>うきわメモについて</b><small>なぜ、このサイトを作ったのか</small></span></a></div></section></div>
 <p class="notice" data-no-term-help>このサイトは電気保安の学習・業務支援用です。実設備の停復電・試験結線・整定変更・トリップ確認では、現場責任者、社内手順書、操作票、系統状態、無電圧確認、誤投入防止措置、最新メーカー資料を優先してください。</p></main>
 <footer class="footer">© 2026 うきわメモ <a href="protective-relay.html">継電器を型式で調べる</a><a href="test-measurement.html">試験のやり方</a><a href="ac-withstand-test-simulator.html">充電電流の計算</a><a href="generator-rescue-island.html">発電機 試験・シーケンス</a><a href="sequence-basics.html">シーケンス</a><a href="measurement-principles.html">測定原理</a><a href="zukan.html">図鑑</a><a href="about.html">うきわメモについて</a></footer>
-<nav class="mobileNav" aria-label="下の案内"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>ホーム</a><a href="#search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>検索</a><a href="zukan.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-8-1.500V18c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500C17 4 14 4.500 12 6zM12 6v13.500"/></svg>図鑑</a><a href="#field-notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.500 4.500a1.800 1.800 0 0 1 3 3L9 18zM4 21h16"/></svg>メモ</a><a href="#updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/></svg>更新</a></nav>
+<nav class="mobileNav" aria-label="下の案内"><a class="active" aria-current="page" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500 12 5l8 6.500V20h-5.500v-5h-5v5H4z"/></svg>ホーム</a><a href="test-measurement.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg>試験</a><a href="measuring-instruments.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-6"/></svg>測定器</a><a href="protective-relay.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2.500"/><path d="M9 9h6M9 15h.01M15 15h.01"/></svg>継電器</a><a href="zukan.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg>図鑑</a></nav>
 
 <script>
 (function(){
@@ -116,6 +118,7 @@
   // 固定でトップに残しておきたい更新。
   // 「今日のなんで？」と「ぷかぷか日誌」は各ページから自動取得します。
   const BASE_UPDATES = [
+{date:'2026-12-27',title:'360°図鑑を、開いてすぐ使える形に作り直し。図鑑は絵つきの一覧になり、最初の画面から機器を選べる。機器のページは、題名のすぐ下に模型が出て、すぐに回せる。説明は模型の下へまとめた。スマホの下の案内ボタンは、どのページでも「ホーム・試験・測定器・継電器・図鑑」の同じ並び。更新とメモへは、トップの検索の下から行ける。',href:'zukan.html#models3d'},
 {date:'2026-12-27',title:'全ページの読みやすさを見直し。「継電器」「測定器」「試験のやり方」「用語」は、文字を大きくし、1行ずつの一覧から押したものだけ詳しく開く形に。用語は分野から引ける。どのページも上の帯を同じ形にそろえ、トップには「良否を計算」「アンチョコ」「充電電流」「つなぎ方」の近道を置いた。メニューの名前も「やること」で選べるように変更。夜の表示で字が読みにくかった所も直した。計算のページは入力欄が先に出て、「耐圧試験のつなぎ方」は機器を選ぶとそこだけ開く。',href:'index.html#categories'},
 {date:'2026-12-26',title:'トップページを「島めぐり」に作り直し。島の絵に立てた9枚の札を押すと、日誌・試験・計算・耐圧・測定器・雷と停電・学ぶ・継電器・図鑑の行き先が出る。検索は打ちながら候補が並び、昼・夕・夜はボタンで切り替え。海にはこれまでの浮き輪がぷかぷか浮かんでいる。',href:'index.html#search'},
 {date:'2026-12-26',title:'継電器の判定範囲電卓に、10種類を追加。OCR・GR・DGRに加えて、OVGR・OVR・UVR・RPR・UPR・UFR・OFR・DSR・3E・ELRも、型式と整定値を入れると「何を加えて、何〜何なら良か」が出る。タップごとの早見表と、ここにない型式や社内の管理値を計算できる「手入力」つき。値はオムロン・三菱・富士の資料で照合。',href:'relay-judge-range.html'},
@@ -313,5 +316,5 @@
 </script>
 <script src="home-island.js?v=20261227d"></script>
 <script src="ukiwa-lab-entry.js?v=2"></script>
-<script src="island-bgm.js?v=persistent-2"></script><script src="island-secret.js?v=tap-5"></script><script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227g"></script>
+<script src="island-bgm.js?v=persistent-2"></script><script src="island-secret.js?v=tap-5"></script><script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227j"></script>
 </body></html>

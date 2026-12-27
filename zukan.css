@@ -1,0 +1,57 @@
+/* 図鑑（360°で見る高圧機器）。色と余白は finder.css の約束ごとを使う */
+.zukan .zkTop{padding:0}
+.zukan .zkArt{position:relative;height:172px;overflow:hidden;background:#0b2a63}
+.zukan .zkArt img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 40%}
+.zukan .zkArt:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,18,58,0) 38%,rgba(6,18,58,.62) 62%,rgba(6,18,58,.72))}
+.zukan .zkTitle{position:absolute;z-index:1;right:0;top:0;bottom:0;width:53%;display:flex;flex-direction:column;justify-content:center;padding:0 14px 0 0;color:#fff}
+.zukan .zkTitle h1{color:#fff!important;font-size:clamp(25px,7vw,30px);line-height:1.25;text-shadow:0 1px 14px rgba(0,8,40,.9)}
+.zukan .zkTitle h1 span{display:inline-block}
+.zukan .zkTitle p{margin-top:7px;color:#eaf3ff;font-size:14px;font-weight:600;line-height:1.55;text-shadow:0 1px 10px rgba(0,8,40,.95)}
+
+.zukan main{margin-top:0!important;padding-bottom:34px}
+/* 役割でさがす：横に流れる1行 */
+.zukan .zkJump{display:flex;gap:8px;margin:0 -16px;padding:12px 16px 4px;overflow-x:auto;scrollbar-width:none}.zukan .zkJump::-webkit-scrollbar{display:none}
+.zukan .zkJump a{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border-radius:22px;background:var(--f-card);box-shadow:inset 0 0 0 1.5px var(--f-line);color:var(--f-ink)!important;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.zukan .zkJump i{font-style:normal;font-size:13px;color:var(--f-sub)}
+
+.zukan .zkGroup{margin-top:22px;scroll-margin-top:4px}.zukan .zkGroup#g-all{margin-top:12px}
+.zukan .zkGroup h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin:0 0 10px;font-size:20px;line-height:1.45;color:var(--f-ink)}
+.zukan .zkGroup h3 .n{color:var(--f-accent)}.zukan .zkGroup h3 small{flex-basis:100%;font-size:14px;font-weight:500;color:var(--f-sub)}
+.zukan .zkGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.zukan .zkCard{display:flex;flex-direction:column;min-width:0;border-radius:18px;overflow:hidden;background:var(--f-card);box-shadow:inset 0 0 0 1.5px var(--f-line);color:var(--f-ink)!important;text-decoration:none}
+.zukan .zkCard img{display:block;width:calc(100% - 3px);height:118px;margin:1.5px 1.5px 0;padding:7px;border-radius:17px 17px 0 0;object-fit:contain;background:#f3f8fc}
+.zukan .zkCard .tx{display:flex;flex-direction:column;gap:1px;min-width:0;padding:9px 13px 13px}
+.zukan .zkCard .tag{font-size:19px;font-weight:800;line-height:1.3;color:var(--f-accent)}
+.zukan .zkCard b{font-size:14px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.zukan .zkCard :is(.role,.see,.ref,.go){display:none}
+.zukan .zkWide{display:grid;grid-template-columns:46% minmax(0,1fr);align-items:stretch}
+.zukan .zkWide img{height:100%;min-height:124px;margin:1.5px 0 1.5px 1.5px;width:100%;border-radius:17px 0 0 17px;padding:4px}
+.zukan .zkWide .tx{justify-content:center}.zukan .zkWide .go{display:block;margin-top:6px;font-size:14px;font-weight:700;color:var(--f-accent)}
+/* 1台だけの組は、横長の札にする */
+@media(max-width:759px){.zukan .zkGrid:has(>:only-child){grid-template-columns:1fr}.zukan .zkGrid>.zkCard:only-child{display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center}}
+.zukan .zkCard:active{transform:translateY(1px)}
+.zukan .zkNote{margin-top:20px;font-size:14px;color:var(--f-sub)}
+
+.zukan .zkMore{margin-top:30px}.zukan .zkMore h2{margin:0 0 6px;font-size:20px}
+.zukan .zkMore a{position:relative;display:block;padding:12px 34px 12px 2px;border-top:1.5px solid var(--f-line);color:var(--f-ink)!important;text-decoration:none;line-height:1.5}
+.zukan .zkMore a:last-child{border-bottom:1.5px solid var(--f-line)}
+.zukan .zkMore a:after{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;margin-top:-6px;border:solid var(--f-accent);border-width:2.4px 2.4px 0 0;transform:rotate(45deg)}
+.zukan .zkMore b{display:block;font-size:17px}.zukan .zkMore small{font-size:14px;color:var(--f-sub)}
+
+@media(hover:hover){.zukan :is(.zkCard,.zkJump a):hover{box-shadow:inset 0 0 0 2px var(--f-accent)}}
+/* 広い画面では、役割と見どころも読める */
+@media(min-width:760px){
+  .zukan .zkTop{width:min(1080px,100%);margin:18px auto 0;padding:0 16px}
+  .zukan .zkArt{height:250px;border-radius:24px}.zukan .zkArt img{object-position:0 30%}.zukan .zkArt:after{background:linear-gradient(90deg,rgba(6,18,58,0) 34%,rgba(6,18,58,.55) 60%,rgba(6,18,58,.6))}
+  .zukan .zkTitle{width:56%;padding-right:30px}.zukan .zkTitle h1{font-size:44px}.zukan .zkTitle p{font-size:18px}
+  .zukan .zkJump{flex-wrap:wrap;margin:0;padding:18px 0 4px}
+  .zukan .zkGroup{margin-top:34px}.zukan .zkGroup h3{font-size:23px}.zukan .zkGroup h3 small{flex-basis:auto;font-size:15px}
+  .zukan .zkGrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .zukan .zkCard img{height:190px;padding:12px}.zukan .zkCard .tx{flex:1;padding:14px 18px 18px;gap:3px}.zukan .zkCard .tag{font-size:23px}.zukan .zkCard b{font-size:16px}
+  .zukan .zkCard .role{display:block;margin-top:6px;font-size:15px;line-height:1.7}
+  .zukan .zkCard .see{display:flex;flex-direction:column;margin-top:8px;font-size:14.5px;line-height:1.65;color:var(--f-sub)}.zukan .zkCard .see-h{font-weight:700}.zukan .zkCard .see span:not(.see-h){padding-left:1em;text-indent:-1em}.zukan .zkCard .see span:not(.see-h):before{content:"・"}
+  .zukan .zkCard .ref{display:block;margin-top:6px;font-size:13.5px;color:var(--f-sub)}.zukan .zkCard .go{display:block;margin-top:auto;padding-top:8px;font-size:15px;font-weight:700;color:var(--f-accent)}
+  .zukan .zkWide{grid-template-columns:52% minmax(0,1fr)}.zukan .zkWide img{height:100%;min-height:300px}
+  .zukan .zkMore div{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.zukan .zkMore a:last-child{border-bottom:0}
+}
+@media(max-height:480px) and (min-width:560px){.zukan .zkArt{height:150px!important}.zukan .zkTitle h1{font-size:28px!important}.zukan .zkTitle p{font-size:14px!important}}

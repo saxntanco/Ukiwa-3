@@ -1,5 +1,5 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="VT単体の耐圧試験で、一次のU–Vを短絡する理由を、360°回せる3Dモデルで確かめる。U–V短絡・Uだけ（V浮き）・Uだけ（V接地）の3つの結線を切り替えて、一次巻線にかかる電圧と電流の通り道を比べる。CTの結線とヒューズの表裏の見分け方も。"><title>VT単体の耐圧試験を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227d"></script>
-<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261227d">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="VT単体の耐圧試験で、一次のU–Vを短絡する理由を、360°回せる3Dモデルで確かめる。U–V短絡・Uだけ（V浮き）・Uだけ（V接地）の3つの結線を切り替えて、一次巻線にかかる電圧と電流の通り道を比べる。CTの結線とヒューズの表裏の見分け方も。"><title>VT単体の耐圧試験を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227j"></script>
+<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261227j">
 <style>
 .seg{display:flex;flex-wrap:wrap;border:1px solid var(--island-line-cbdbe4-100,#ccdfe7);border-radius:12px;overflow:hidden;margin:0 0 10px}
 .seg button{flex:1 1 0;min-width:0;border:0;border-right:1px solid var(--island-line-cbdbe4-100,#ccdfe7);background:var(--island-bg-ffffff-100,#fff);color:inherit;padding:10px 6px;font-size:14px;line-height:1.35}
@@ -29,44 +29,10 @@
 .legend3d i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
 .steps{padding-left:1.4em}.steps li{margin:4px 0}
 </style>
-<style id="eye-fix">html[data-theme="dark"] td.ok{color:#9be3b4!important}html[data-theme="dark"] td.warn{color:#ffd28a!important}html[data-theme="dark"] td.ng{color:#ffab9e!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227d"></head><body data-guide="pas-vt"><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="pas-vt-withstand-simulator.html">VT内蔵PASの耐圧</a></nav><main>
-<section class="hero"><span class="eyebrow">3Dモデル / VT・CT単体</span><h1>VT単体の耐圧試験、<br>U–Vを短絡しないとどうなる？</h1><p class="lead">VTの中は、鉄心に一次巻線と二次巻線を重ねて巻いた小さな変圧器です。なぜU–Vを短絡するのか。360°回せる3Dモデルで、正しい結線と2つのまちがった結線を切り替えて確かめます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#structure">中のつくり</a><a href="#model">3Dで比べる</a><a href="#compare">3つの結線</a><a href="#wiring">正しい結線</a><a href="#front-back">ヒューズの表と裏</a><a href="#ct">CTの場合</a><a href="#note">確かめたこと</a></nav><p class="caption">参考型式は三菱電機 PD-100HF（6,600/110V、ヒューズ付）。外観は実機写真をもとにし、寸法比はカタログの外形図（幅155・奥行195・高さ173mm、U–V の間隔90mm）に合わせています。鉄心の形、巻線を重ねる順番、ヒューズの手前・奥のどちらが電源側かは資料で確かめられず、内部は原理を示す模式です。試験電圧は6,600V系の10,350V（最大使用電圧6,900V×1.5）。実際の試験は取扱説明書・社内手順・作業責任者の指示に従います。</p></section>
+<style id="eye-fix">html[data-theme="dark"] td.ok{color:#9be3b4!important}html[data-theme="dark"] td.warn{color:#ffd28a!important}html[data-theme="dark"] td.ng{color:#ffab9e!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227j"></head><body data-guide="pas-vt"><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="pas-vt-withstand-simulator.html">VT内蔵PASの耐圧</a></nav><main>
+<section class="hero hero3d"><h1>VT（計器用変圧器）</h1><p class="say">耐圧で、U–Vを短絡しないとどうなる？</p></section>
 
-<section class="sheet" id="structure"><h2>VTの中はこうなっている</h2>
-<p class="takeaway">鉄心に<b>一次巻線（細い線を何千回）</b>と<b>二次巻線（太い線を少し）</b>を重ねて巻き、樹脂で固めたもの。一次巻線の両端が、それぞれヒューズを通って U・V に出ている。</p>
-<div class="simfig"><svg viewBox="0 0 380 450" role="img" aria-label="モールド形VTを横から見て真ん中で切った断面図。上にヒューズが前後方向に載り、奥のホルダから樹脂の中へリード線が下りて一次巻線につながる。鉄心の中央の脚に、内側から二次巻線、外側に一次巻線が重ねて巻かれ、二次のリードは下の二次端子へ出る" style="max-width:460px;margin:0 auto">
-<rect x="90" y="318" width="40" height="22" rx="2" fill="#a9abad"/><rect x="250" y="318" width="40" height="22" rx="2" fill="#a9abad"/>
-<rect x="80" y="185" width="220" height="135" rx="4" fill="#6b7075"/><rect x="70" y="128" width="240" height="60" rx="4" fill="#8a4b2e"/>
-<rect x="95" y="198" width="190" height="112" rx="2" fill="#d9cfc6"/><rect x="95" y="138" width="190" height="48" rx="2" fill="#d9cfc6"/>
-<rect x="120" y="208" width="140" height="94" fill="#7d8085"/>
-<path d="M120 214H260M120 220H260M120 226H260M120 232H260M120 238H260M120 244H260M120 250H260M120 256H260M120 262H260M120 268H260M120 274H260M120 280H260M120 286H260M120 292H260M120 298H260" stroke="#5f6266" stroke-width="0.6"/>
-<rect x="140" y="222" width="40" height="66" fill="#d9cfc6"/><rect x="200" y="222" width="40" height="66" fill="#d9cfc6"/>
-<rect x="142" y="224" width="26" height="62" rx="2" fill="#f5c4b3" stroke="#d85a30"/><rect x="212" y="224" width="26" height="62" rx="2" fill="#f5c4b3" stroke="#d85a30"/>
-<path d="M148 228V282M154 228V282M160 228V282M218 228V282M224 228V282M230 228V282" stroke="#d85a30" stroke-width="0.6" stroke-dasharray="2 2"/>
-<rect x="171" y="226" width="9" height="58" rx="1" fill="#b5d4f4" stroke="#378add"/><rect x="200" y="226" width="9" height="58" rx="1" fill="#b5d4f4" stroke="#378add"/>
-<rect x="110" y="96" width="16" height="40" rx="2" fill="#a9abad"/><rect x="120" y="96" width="140" height="30" rx="8" fill="#e2e2de" stroke="#9a9a96"/>
-<ellipse cx="262" cy="111" rx="9" ry="19" fill="#b8b8b4" stroke="#8e8e8a"/><rect x="270" y="106" width="18" height="10" rx="2" fill="#8e8e8a"/>
-<path d="M118 136V250H142" fill="none" stroke="#d85a30" stroke-width="2"/><path d="M176 284V324M204 284V324" fill="none" stroke="#185fa5" stroke-width="2"/>
-<circle cx="176" cy="329" r="6" fill="#c9cacc" stroke="#7e8084"/><circle cx="204" cy="329" r="6" fill="#c9cacc" stroke="#7e8084"/>
-<g fill="#203b50" font-size="13" text-anchor="middle"><text x="285" y="84">表（電源側）</text><text x="118" y="84">裏（VT側）</text><text x="190" y="60">PF（限流ヒューズ）</text><text x="190" y="358">二次端子 u・v</text></g>
-<g fill="#203b50" font-size="13"><rect x="40" y="378" width="14" height="12" rx="2" fill="#f5c4b3" stroke="#d85a30"/><text x="62" y="389">一次巻線：外側、細い線を何千回も</text><rect x="40" y="400" width="14" height="12" rx="2" fill="#b5d4f4" stroke="#378add"/><text x="62" y="411">二次巻線：内側、太い線を少し</text><rect x="40" y="422" width="14" height="12" rx="2" fill="#7d8085"/><text x="62" y="433">鉄心：薄い鋼板を重ねたもの</text></g>
-</svg></div>
-<p class="caption"><b>原理を示す模式図です。実機の断面ではありません。</b>横から見て真ん中で切ったイメージ。ヒューズは2本が奥行き方向に並んでいて、図では手前の1本だけ見えています。一次巻線のもう一端は、奥のもう1本（V側）へつながります。</p>
-<p>電圧は巻数の比で決まります。6,600÷110＝60なので、一次の巻数は二次の60倍です。一次に電圧がかかると鉄心に磁束ができ、その磁束が二次巻線を通り抜けて二次に電圧が出ます。</p>
-<h3>一次と二次の見分け方</h3>
-<div class="table-wrap"><table class="rtab">
-<tr><th>見るところ</th><th>一次（6,600V）</th><th>二次（110V）</th></tr>
-<tr><td>位置・大きさ</td><td>上の茶色い樹脂部。絶縁距離をとるため大きく、中央に仕切り</td><td>本体下の小さいボルト2本</td></tr>
-<tr><td>端子記号</td><td>大文字 U・V</td><td>小文字 u・v</td></tr>
-<tr><td>ヒューズ</td><td>付いている（形名の「F」はヒューズ付き）</td><td>付いていない</td></tr>
-<tr><td>巻線抵抗</td><td>数百Ω〜数kΩ（細い線を多く巻く）</td><td>数Ω以下（太い線を少し巻く）</td></tr>
-</table></div>
-<p class="caption">巻線抵抗の値は目安です。実際の値は機種で変わります。</p>
-</section>
-
-<section class="sheet" id="model"><h2>3Dで見る：外観・内部・動作・結線</h2>
-<p class="caption">参考型式：<b>三菱電機 PD-100HF</b>（6,600/110V・ヒューズ付）。外観は、うきわメモの利用者が撮った実機写真をもとにしています。<b>鉄心・巻線・リードは資料がないので模式</b>で、外観とは分けて「内部」で表示します。</p>
-<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、<b>その部分だけが光って大きく映り</b>、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。「おまかせ案内」は、部品を順番に回って説明します（🔊で読み上げ）。<b>いじれること</b>：二次の短絡、一次ヒューズ抜け、停電中に二次へ110Vを入れる（逆昇圧）、中の絶縁破壊。耐圧試験の3つの結線は「いじる」の「順番に見る」で切り替えます。</p>
+<section class="sheet model3d" id="model"><h2 class="hvh">3Dモデル</h2>
 <div id="hvRoot"></div>
 <template id="vtWire"><svg viewBox="0 0 440 330" role="img" aria-label="VTの結線図。場面に合わせて、ふだんの使い方、U–V短絡、Uだけ・V浮きの等価回路、Uだけ・V接地を表示する" style="font-size:15px">
 <g id="vt-normal">
@@ -105,6 +71,47 @@
 <path d="M60 110 V230 H400 M390 230 v10 M378 240 h24 M383 246 h14 M388 252 h4" stroke="#3b6d11" stroke-width="2.5" fill="none"/>
 </g>
 </svg></template>
+<details class="hv-about"><summary>模型の見方と、模式の範囲</summary>
+<p class="caption">参考型式：<b>三菱電機 PD-100HF</b>（6,600/110V・ヒューズ付）。外観は、うきわメモの利用者が撮った実機写真をもとにしています。<b>鉄心・巻線・リードは資料がないので模式</b>で、外観とは分けて「内部」で表示します。</p>
+<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、<b>その部分だけが光って大きく映り</b>、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。「おまかせ案内」は、部品を順番に回って説明します（🔊で読み上げ）。<b>いじれること</b>：二次の短絡、一次ヒューズ抜け、停電中に二次へ110Vを入れる（逆昇圧）、中の絶縁破壊。耐圧試験の3つの結線は「いじる」の「順番に見る」で切り替えます。</p></details>
+</section>
+
+<section class="sheet about3d" id="about"><h2>このページで分かること</h2>
+<p class="lead">VTの中は、鉄心に一次巻線と二次巻線を重ねて巻いた小さな変圧器です。なぜU–Vを短絡するのか。360°回せる3Dモデルで、正しい結線と2つのまちがった結線を切り替えて確かめます。</p>
+<p class="caption">参考型式は三菱電機 PD-100HF（6,600/110V、ヒューズ付）。外観は実機写真をもとにし、寸法比はカタログの外形図（幅155・奥行195・高さ173mm、U–V の間隔90mm）に合わせています。鉄心の形、巻線を重ねる順番、ヒューズの手前・奥のどちらが電源側かは資料で確かめられず、内部は原理を示す模式です。試験電圧は6,600V系の10,350V（最大使用電圧6,900V×1.5）。実際の試験は取扱説明書・社内手順・作業責任者の指示に従います。</p>
+<nav class="guide-nav" aria-label="ページ内目次"><a href="#structure">中のつくり</a><a href="#model">↑ 3Dモデル</a><a href="#compare">3つの結線</a><a href="#wiring">正しい結線</a><a href="#front-back">ヒューズの表と裏</a><a href="#ct">CTの場合</a><a href="#note">確かめたこと</a></nav>
+</section>
+
+<section class="sheet" id="structure"><h2>VTの中はこうなっている</h2>
+<p class="takeaway">鉄心に<b>一次巻線（細い線を何千回）</b>と<b>二次巻線（太い線を少し）</b>を重ねて巻き、樹脂で固めたもの。一次巻線の両端が、それぞれヒューズを通って U・V に出ている。</p>
+<div class="simfig"><svg viewBox="0 0 380 450" role="img" aria-label="モールド形VTを横から見て真ん中で切った断面図。上にヒューズが前後方向に載り、奥のホルダから樹脂の中へリード線が下りて一次巻線につながる。鉄心の中央の脚に、内側から二次巻線、外側に一次巻線が重ねて巻かれ、二次のリードは下の二次端子へ出る" style="max-width:460px;margin:0 auto">
+<rect x="90" y="318" width="40" height="22" rx="2" fill="#a9abad"/><rect x="250" y="318" width="40" height="22" rx="2" fill="#a9abad"/>
+<rect x="80" y="185" width="220" height="135" rx="4" fill="#6b7075"/><rect x="70" y="128" width="240" height="60" rx="4" fill="#8a4b2e"/>
+<rect x="95" y="198" width="190" height="112" rx="2" fill="#d9cfc6"/><rect x="95" y="138" width="190" height="48" rx="2" fill="#d9cfc6"/>
+<rect x="120" y="208" width="140" height="94" fill="#7d8085"/>
+<path d="M120 214H260M120 220H260M120 226H260M120 232H260M120 238H260M120 244H260M120 250H260M120 256H260M120 262H260M120 268H260M120 274H260M120 280H260M120 286H260M120 292H260M120 298H260" stroke="#5f6266" stroke-width="0.6"/>
+<rect x="140" y="222" width="40" height="66" fill="#d9cfc6"/><rect x="200" y="222" width="40" height="66" fill="#d9cfc6"/>
+<rect x="142" y="224" width="26" height="62" rx="2" fill="#f5c4b3" stroke="#d85a30"/><rect x="212" y="224" width="26" height="62" rx="2" fill="#f5c4b3" stroke="#d85a30"/>
+<path d="M148 228V282M154 228V282M160 228V282M218 228V282M224 228V282M230 228V282" stroke="#d85a30" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="171" y="226" width="9" height="58" rx="1" fill="#b5d4f4" stroke="#378add"/><rect x="200" y="226" width="9" height="58" rx="1" fill="#b5d4f4" stroke="#378add"/>
+<rect x="110" y="96" width="16" height="40" rx="2" fill="#a9abad"/><rect x="120" y="96" width="140" height="30" rx="8" fill="#e2e2de" stroke="#9a9a96"/>
+<ellipse cx="262" cy="111" rx="9" ry="19" fill="#b8b8b4" stroke="#8e8e8a"/><rect x="270" y="106" width="18" height="10" rx="2" fill="#8e8e8a"/>
+<path d="M118 136V250H142" fill="none" stroke="#d85a30" stroke-width="2"/><path d="M176 284V324M204 284V324" fill="none" stroke="#185fa5" stroke-width="2"/>
+<circle cx="176" cy="329" r="6" fill="#c9cacc" stroke="#7e8084"/><circle cx="204" cy="329" r="6" fill="#c9cacc" stroke="#7e8084"/>
+<g fill="#203b50" font-size="13" text-anchor="middle"><text x="285" y="84">表（電源側）</text><text x="118" y="84">裏（VT側）</text><text x="190" y="60">PF（限流ヒューズ）</text><text x="190" y="358">二次端子 u・v</text></g>
+<g fill="#203b50" font-size="13"><rect x="40" y="378" width="14" height="12" rx="2" fill="#f5c4b3" stroke="#d85a30"/><text x="62" y="389">一次巻線：外側、細い線を何千回も</text><rect x="40" y="400" width="14" height="12" rx="2" fill="#b5d4f4" stroke="#378add"/><text x="62" y="411">二次巻線：内側、太い線を少し</text><rect x="40" y="422" width="14" height="12" rx="2" fill="#7d8085"/><text x="62" y="433">鉄心：薄い鋼板を重ねたもの</text></g>
+</svg></div>
+<p class="caption"><b>原理を示す模式図です。実機の断面ではありません。</b>横から見て真ん中で切ったイメージ。ヒューズは2本が奥行き方向に並んでいて、図では手前の1本だけ見えています。一次巻線のもう一端は、奥のもう1本（V側）へつながります。</p>
+<p>電圧は巻数の比で決まります。6,600÷110＝60なので、一次の巻数は二次の60倍です。一次に電圧がかかると鉄心に磁束ができ、その磁束が二次巻線を通り抜けて二次に電圧が出ます。</p>
+<h3>一次と二次の見分け方</h3>
+<div class="table-wrap"><table class="rtab">
+<tr><th>見るところ</th><th>一次（6,600V）</th><th>二次（110V）</th></tr>
+<tr><td>位置・大きさ</td><td>上の茶色い樹脂部。絶縁距離をとるため大きく、中央に仕切り</td><td>本体下の小さいボルト2本</td></tr>
+<tr><td>端子記号</td><td>大文字 U・V</td><td>小文字 u・v</td></tr>
+<tr><td>ヒューズ</td><td>付いている（形名の「F」はヒューズ付き）</td><td>付いていない</td></tr>
+<tr><td>巻線抵抗</td><td>数百Ω〜数kΩ（細い線を多く巻く）</td><td>数Ω以下（太い線を少し巻く）</td></tr>
+</table></div>
+<p class="caption">巻線抵抗の値は目安です。実際の値は機種で変わります。</p>
 </section>
 
 <section class="sheet" id="compare"><h2>3つの結線を比べる</h2>
@@ -189,7 +196,7 @@
 
 <section class="sheet"><h2>つながる教材</h2><div class="related"><a href="cubicle-3d.html">キュービクル全体を3Dで見る</a><a href="withstand-connections.html">耐圧試験のつなぎ方・機器別</a><a href="pas-vt-withstand-simulator.html">VT内蔵PAS 耐圧試験シミュレーター</a><a href="pas-vtla-3d.html">VT・LA内蔵PASを3Dで見る</a><a href="vt-water-analogy.html">ケーブルはよくてVTがだめな理由</a><a href="pukapuka-diary.html#short-clip-9points-20261021">短絡クリップのつなぎ方を整理した日誌</a></div></section>
 </main><footer>うきわメモ / 2026年10月26日作成・12月26日作り直し / 図とモデルは原理説明用で、実設備の試験結線図・実機の構造図ではありません。</footer>
-<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261226d"></script><script src="vt-3d.js?v=20261226"></script>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261227j"></script><script src="vt-3d.js?v=20261226"></script>
 <script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.vt);</script>
 <script src="menu-layout.js?v=20260930"></script>
 </body></html>

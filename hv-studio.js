@@ -714,7 +714,7 @@
     try { if (!T) throw new Error('three'); stage = new Stage(cwrap, model, S, ui); } catch (e) { if (window.console) console.warn(e); ui.lost(); }
     /* スマホで「PC版サイト」表示のときは、全体が小さくなるので、立体の部分だけ大きく組み直す */
     function fitPhone() {
-      var sw = Math.min(window.screen ? screen.width : 9999, window.screen ? screen.height : 9999), vv = window.visualViewport, touch = window.matchMedia && window.matchMedia('(pointer:coarse)').matches, big = window.innerWidth >= 700 && ((touch && sw < 600) || (vv && vv.scale < 0.72));
+      var sw = Math.min(window.screen ? screen.width : 9999, window.screen ? screen.height : 9999), vv = window.visualViewport, touch = window.matchMedia && window.matchMedia('(pointer:coarse)').matches, big = window.innerWidth >= 700 && window.innerHeight > window.innerWidth && ((touch && sw < 600) || (vv && vv.scale < 0.72));
       var k = big ? clamp(window.innerWidth / 440, 1.4, 2.4) : 1; S.dpr = big ? 2.1 : 0; hv.classList.toggle('big', big); hv.style.zoom = big ? k.toFixed(2) : ''; hv.classList.toggle('two', !big && window.innerWidth >= 1000); fitCls(); return k;
     }
     function fitCls() { var w = cwrap.clientWidth || root.clientWidth; hv.classList.toggle('sm', w < 560); hv.classList.toggle('nar', w < 640); }

@@ -1,13 +1,19 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="高圧ケーブル（6600V CVT）の層と端末を360°回して見る。導体、内部半導電層、架橋ポリエチレン絶縁体、外部半導電層、遮へい銅テープ、シース、常温収縮端末、電界緩和層。接地線とZCT、水トリー、残留電荷、絶縁抵抗測定とガード端子。"><title>高圧ケーブル（CVT）と端末を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227d"></script>
-<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261227d">
-<link rel="stylesheet" href="site-bar.css?v=20261227d"></head><body data-guide="pas-vt"><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="zukan.html#models3d">360°で見る高圧機器</a></nav><main>
-<section class="hero"><span class="eyebrow">3Dモデル / 高圧ケーブル・端末</span><h1>高圧ケーブルと端末を、3Dで見る。<br>細いケーブルに、7つの層</h1><p class="lead">6600V のケーブルを1層ずつむいて、端末の中まで見られます。遮へい層の接地線を ZCT に通すか通さないかで、地絡の見つけやすさが変わることも確かめます。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav></section>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="高圧ケーブル（6600V CVT）の層と端末を360°回して見る。導体、内部半導電層、架橋ポリエチレン絶縁体、外部半導電層、遮へい銅テープ、シース、常温収縮端末、電界緩和層。接地線とZCT、水トリー、残留電荷、絶縁抵抗測定とガード端子。"><title>高圧ケーブル（CVT）と端末を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227j"></script>
+<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261227j">
+<link rel="stylesheet" href="site-bar.css?v=20261227j"></head><body data-guide="pas-vt"><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="zukan.html#models3d">360°で見る高圧機器</a></nav><main>
+<section class="hero hero3d"><h1>高圧ケーブルと端末</h1><p class="say">細いケーブルに、7つの層</p></section>
 
-<section class="sheet" id="model"><h2>3Dモデル</h2>
-<p class="caption"><b>6600V CVT 100mm²</b>と、屋内用の常温収縮形端末の例です。層の順番と厚さは資料どおり、薄い層は見やすく厚くしました。</p>
-<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、<b>その部分だけが光って大きく映り</b>、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。「おまかせ案内」は、部品を順番に回って説明します（🔊で読み上げ）。<b>いじれること</b>：接地線の通し方と地絡、接地外れ、電界緩和なし、水トリー、停電後の残留電荷、絶縁抵抗とガード端子。</p>
+<section class="sheet model3d" id="model"><h2 class="hvh">3Dモデル</h2>
 <div id="hvRoot"></div>
 <template id="cableWire"><svg viewBox="0 0 430 260" style="font-size:15px" role="img" aria-label="ケーブルの遮へい層とZCTと接地線の関係"><g data-part="bar"><text x="60" y="22" fill="#203b50" font-size="13">電源側</text><path d="M80 30 V60" stroke="#203b50" stroke-width="3" fill="none"/></g><g data-part="cond"><line x1="80" y1="60" x2="80" y2="214" stroke="#c9874a" stroke-width="5"/></g><g data-part="shield"><rect x="66" y="74" width="28" height="140" rx="6" fill="none" stroke="#8a5226" stroke-width="2.5" stroke-dasharray="6 3"/><text x="6" y="196" fill="#203b50" font-size="13">遮へい層</text></g><g data-part="zct"><ellipse cx="96" cy="140" rx="48" ry="12" fill="none" stroke="#2f6fb5" stroke-width="4"/><text x="12" y="132" fill="#203b50" font-size="13">ZCT</text></g><g data-part="gw"><path id="cb-in" d="M94 84 H118 V166 H250 V206" fill="none" stroke="#3b8a2b" stroke-width="3"/><path id="cb-out" style="display:none" d="M94 84 H250 V206" fill="none" stroke="#3b8a2b" stroke-width="3"/><text x="150" y="76" fill="#2f7a22" font-size="13">遮へい層の接地線</text></g><g data-part="earth"><path d="M234 206 H266 M240 213 H260 M246 220 H254" stroke="#203b50" stroke-width="3" fill="none"/></g><g data-part="load"><rect x="40" y="218" width="80" height="28" rx="5" fill="#fff" stroke="#203b50" stroke-width="2"/><text x="80" y="237" text-anchor="middle" fill="#203b50" font-size="13">負荷側</text></g><g data-part="dgr"><path d="M144 140 H300" stroke="#2f6fb5" stroke-width="2" fill="none"/><rect x="300" y="126" width="100" height="30" rx="5" fill="#fff" stroke="#203b50" stroke-width="2"/><text x="350" y="146" text-anchor="middle" fill="#203b50" font-size="13">地絡継電器</text></g></svg></template>
+<details class="hv-about"><summary>模型の見方と、模式の範囲</summary>
+<p class="caption"><b>6600V CVT 100mm²</b>と、屋内用の常温収縮形端末の例です。層の順番と厚さは資料どおり、薄い層は見やすく厚くしました。</p>
+<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、<b>その部分だけが光って大きく映り</b>、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。「おまかせ案内」は、部品を順番に回って説明します（🔊で読み上げ）。<b>いじれること</b>：接地線の通し方と地絡、接地外れ、電界緩和なし、水トリー、停電後の残留電荷、絶縁抵抗とガード端子。</p></details>
+</section>
+
+<section class="sheet about3d" id="about"><h2>このページで分かること</h2>
+<p class="lead">6600V のケーブルを1層ずつむいて、端末の中まで見られます。遮へい層の接地線を ZCT に通すか通さないかで、地絡の見つけやすさが変わることも確かめます。</p>
+<nav class="guide-nav" aria-label="ページ内目次"><a href="#model">↑ 3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav>
 </section>
 
 <section class="sheet" id="points"><h2>見るポイント</h2>
@@ -45,7 +51,7 @@
 </section>
 <section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="cubicle-3d.html">キュービクル全体を3Dで見る</a><a href="zct-3d.html">ZCTを3Dで見る</a><a href="uas-3d.html">UAS・UGSを3Dで見る</a><a href="cable-termination-guide.html">ケーブル端末の作り方</a><a href="insulation-resistance-principle.html">絶縁抵抗の測り方</a></div></section>
 </main><footer>うきわメモ / 2026年12月26日作成 / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
-<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261226d"></script><script src="hv-kit.js?v=20261226d"></script><script src="cable-3d.js?v=20261226d"></script>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261227j"></script><script src="hv-kit.js?v=20261226d"></script><script src="cable-3d.js?v=20261226d"></script>
 <script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.cable);</script>
 <script src="menu-layout.js?v=20260930"></script>
 </body></html>

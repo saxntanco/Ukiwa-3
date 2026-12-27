@@ -1,11 +1,9 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="零相変流器（ZCT）を360°回して見る。貫通孔、セパレータ、環状鉄心と二次巻線。ふだんは3本の電流の合計が0、地絡すると孔の外を通る帰り道ができて磁束が回るまでを段階表示。参考：オムロン OTG-N68。"><title>ZCT（零相変流器）を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227d"></script>
-<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261227d">
-<link rel="stylesheet" href="site-bar.css?v=20261227d"></head><body data-guide="pas-vt"><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="zukan.html#models3d">360°で見る高圧機器</a></nav><main>
-<section class="hero"><span class="eyebrow">3Dモデル / ZCT・零相変流器</span><h1>ZCTを、3Dで見る。<br>3本の合計を見る</h1><p class="lead">3相の電線をまとめて孔に通すと、ふだんは電流の合計が0。地絡で孔の外を通る帰り道ができると、合計が0でなくなり、鉄心に磁束が回ります。</p><span class="tag">原理を理解するための教材</span><nav class="guide-nav" aria-label="ページ内目次"><a href="#model">3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav></section>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="零相変流器（ZCT）を360°回して見る。貫通孔、セパレータ、環状鉄心と二次巻線。ふだんは3本の電流の合計が0、地絡すると孔の外を通る帰り道ができて磁束が回るまでを段階表示。参考：オムロン OTG-N68。"><title>ZCT（零相変流器）を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227j"></script>
+<link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261227j">
+<link rel="stylesheet" href="site-bar.css?v=20261227j"></head><body data-guide="pas-vt"><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="zukan.html#models3d">360°で見る高圧機器</a></nav><main>
+<section class="hero hero3d"><h1>ZCT（零相変流器）</h1><p class="say">3本の合計を見る</p></section>
 
-<section class="sheet" id="model"><h2>3Dモデル</h2>
-<p class="caption">参考型式：<b>オムロン 形OTG-N68</b>（エポキシモールド高圧用貫通形・屋内用、定格一次電流400A、定格零相一次電流200mA、内径φ68）。</p>
-<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、<b>その部分だけが光って大きく映り</b>、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。「おまかせ案内」は、部品を順番に回って説明します（🔊で読み上げ）。<b>いじれること</b>：負荷側・電源側の地絡、電線を1本だけ孔の外に出す、二次の線外れ、整定の下げすぎ。</p>
+<section class="sheet model3d" id="model"><h2 class="hvh">3Dモデル</h2>
 <div id="hvRoot"></div>
 <template id="zctWire"><svg viewBox="0 0 380 280" style="font-size:15px" role="img" aria-label="ZCTの結線図。3相の電線を孔に通し、二次を地絡継電器へ">
 <g data-part="cable" stroke="#203b50" stroke-width="3"><line x1="20" y1="60" x2="360" y2="60"/><line x1="20" y1="90" x2="360" y2="90"/><line x1="20" y1="120" x2="360" y2="120"/></g>
@@ -16,6 +14,14 @@
 <text id="zc-out" x="230" y="140" fill="#203b50" font-size="14">二次出力：なし</text>
 <text x="20" y="260" fill="#4b6475" font-size="13">ふだん：孔の中の3本の合計は0</text>
 </svg></template>
+<details class="hv-about"><summary>模型の見方と、模式の範囲</summary>
+<p class="caption">参考型式：<b>オムロン 形OTG-N68</b>（エポキシモールド高圧用貫通形・屋内用、定格一次電流400A、定格零相一次電流200mA、内径φ68）。</p>
+<p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、<b>その部分だけが光って大きく映り</b>、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。「おまかせ案内」は、部品を順番に回って説明します（🔊で読み上げ）。<b>いじれること</b>：負荷側・電源側の地絡、電線を1本だけ孔の外に出す、二次の線外れ、整定の下げすぎ。</p></details>
+</section>
+
+<section class="sheet about3d" id="about"><h2>このページで分かること</h2>
+<p class="lead">3相の電線をまとめて孔に通すと、ふだんは電流の合計が0。地絡で孔の外を通る帰り道ができると、合計が0でなくなり、鉄心に磁束が回ります。</p>
+<nav class="guide-nav" aria-label="ページ内目次"><a href="#model">↑ 3Dモデル</a><a href="#points">見るポイント</a><a href="#evidence">根拠と未確認</a><a href="#sources">出典</a></nav>
 </section>
 
 <section class="sheet" id="points"><h2>見るポイント</h2>
@@ -49,7 +55,7 @@
 </section>
 <section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="cubicle-3d.html">キュービクル全体を3Dで見る</a><a href="pas-vtla-3d.html">VT・LA内蔵PASを3Dで見る</a><a href="ct-3d.html">CTを3Dで見る</a></div></section>
 </main><footer>うきわメモ / 2026年10月27日作成・12月26日作り直し / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
-<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261226d"></script><script src="zct-3d.js?v=20261226"></script>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261227j"></script><script src="zct-3d.js?v=20261226"></script>
 <script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.zct);</script>
 <script src="menu-layout.js?v=20260930"></script>
 </body></html>

@@ -566,10 +566,10 @@ window.UkiwaContents = [
   },
   {
     "path": "zukan.html",
-    "title": "うきわメモ図鑑",
+    "title": "360°で見る高圧機器",
     "category": "記録・島",
-    "description": "用語・機器図鑑への入口。夜の海の背景で、略語・用語・機器をしらべる。",
-    "tags": "浮き輪 図鑑 用語 機器 略語",
+    "description": "高圧機器21台とキュービクル全体を、回す・切り開く・分解する・いじる3D図鑑。",
+    "tags": "うきわメモ図鑑 浮き輪 図鑑 用語 機器 略語 3D 360度 立体 高圧機器",
     "related": [
       "equipment-map.html",
       "about.html",

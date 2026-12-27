@@ -241,7 +241,8 @@ button,input{font:inherit}
 .electrical-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .electrical-card{border:1px solid var(--island-line-cbdbe4-100,#cbdbe4);border-radius:20px;background:var(--island-bg-ffffff-100,#fff);padding:16px}
 .electrical-card h3{margin:0 0 6px;color:var(--island-fg-0b67b8-100,#0b67b8)}
-.db-mobile-nav{display:none}
+.db-mobile-nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;position:sticky;top:56px;z-index:70;margin:0;padding:9px 14px;background:var(--island-bg-eaf3f7-100,#eaf3f7);box-shadow:inset 0 -1px 0 var(--island-line-cbdbe4-100,#cbdbe4)}.db-mobile-nav::-webkit-scrollbar{display:none}
+.db-mobile-nav button{flex:none;min-height:44px;padding:0 15px;border:1.5px solid var(--island-line-a9c2d0-100,#a9c2d0);border-radius:22px;background:var(--island-bg-ffffff-100,#fff);color:var(--island-fg-173749-100,#173749);font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer}.db-mobile-nav b{margin-right:5px;font-size:15px}
 @media(max-width:900px){
   .db-grid{grid-template-columns:1fr 1fr}
   .db-paths{grid-template-columns:1fr}
@@ -252,9 +253,6 @@ button,input{font:inherit}
   .db-search-wrap{grid-template-columns:1fr}
   .db-card{padding:14px}
   .db-toolbar{top:65px;border-radius:0;margin-left:-14px;margin-right:-14px}
-  .db-mobile-nav{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:80;grid-template-columns:repeat(5,1fr);background:var(--island-bg-ffffff-97,rgba(255,255,255,.97));border-top:1px solid var(--island-line-cbdbe4-100,#cbdbe4);backdrop-filter:blur(14px)}
-  .db-mobile-nav button{border:0;background:transparent;padding:8px 2px;color:var(--island-fg-356a92-100,#356a92);font-size:12.5px}
-  .db-mobile-nav b{display:block;font-size:20px}
 }
 
 footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(--island-fg-294d62-100,#294d62);padding:36px 0 90px;text-align:center}
@@ -347,10 +345,10 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
 <style id="ukiwa-readable-theme">
 :root{color-scheme:light}html,body{background:var(--island-bg-eaf3f7-100,#eaf3f7)!important;color:var(--island-fg-173749-100,#173749)!important}body{background-image:none!important}input,select,textarea{color:var(--island-fg-173749-100,#173749)!important;background-color:var(--island-bg-ffffff-100,#fff)!important;border-color:var(--island-line-a9c2d0-100,#a9c2d0)!important}input::placeholder,textarea::placeholder{color:var(--island-fg-617888-100,#617888)!important}a{color:var(--island-fg-096e92-100,#096e92)}body:before,body:after{background-image:none!important}pre,code{color:var(--island-fg-23475b-100,#23475b)}::selection{background:var(--island-bg-bce3ed-100,#bce3ed);color:var(--island-fg-12374b-100,#12374b)}
 </style>
-<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227d"></script>
+<link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227j"></script>
 <link rel="stylesheet" href="visual-learning.css?v=1">
 <link rel="stylesheet" href="menu-layout.css?v=20260930">
-<meta name="description" content="自動始動・停止、保護、負荷、温度、蓄電池を目的別に探す。"><style id="main-button">body #dbSearchClear{border:1.5px solid #7fb2cf!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227d"></head>
+<meta name="description" content="自動始動・停止、保護、負荷、温度、蓄電池を目的別に探す。"><style id="main-button">body #dbSearchClear{border:1.5px solid #7fb2cf!important}</style><link rel="stylesheet" href="site-bar.css?v=20261227j"></head>
 <body><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div>
 
 
@@ -370,6 +368,13 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
 </div>
 </div>
 
+<nav class="db-mobile-nav" aria-label="発電機の試験の切り替え">
+  <button data-open-view="home"><b>🏠</b>メニュー</button>
+  <button data-open-view="auto"><b>⚡</b>自動</button>
+  <button data-open-view="protection"><b>🛡️</b>保護</button>
+  <button data-open-view="anatomy-load"><b>🔥</b>負荷</button>
+  <button data-open-view="records"><b>📋</b>成績書</button>
+</nav>
 <main class="shell">
 <section class="db-home" id="dbHome">
   <small class="label">GENERATOR DATABASE</small>
@@ -1109,14 +1114,6 @@ footer{margin-top:50px;background:var(--island-bg-ffffff-100,#ffffff);color:var(
 </section>
 
 
-<nav class="db-mobile-nav" aria-label="発電機メニュー">
-  <button data-open-view="home"><b>🏠</b>メニュー</button>
-  <button data-open-view="auto"><b>⚡</b>自動</button>
-  <button data-open-view="protection"><b>🛡️</b>保護</button>
-  <button data-open-view="anatomy-load"><b>🔥</b>負荷</button>
-  <button data-open-view="records"><b>📋</b>成績書</button>
-</nav>
-
 <footer>
   <div class="shell">ぷかぷかうきわメモ｜発電機レスキュー島 v3<br><small>自動試験は時間と順序。保護試験は異常入力からの連動。</small></div>
 </footer>
@@ -1750,8 +1747,9 @@ drawDryLoad();
   <img id="autoImgLightboxImage" src="" alt="拡大表示">
 </div>
 
-<script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227g"></script>
+<script src="visual-learning-data.js?v=1"></script><script src="visual-learning.js?v=20261227j"></script>
 <script src="menu-layout.js?v=20260930"></script>
+<nav class="siteNav" aria-label="下の案内"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500 12 5l8 6.500V20h-5.500v-5h-5v5H4z"/></svg>ホーム</a><a href="test-measurement.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg>試験</a><a href="measuring-instruments.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-6"/></svg>測定器</a><a href="protective-relay.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2.500"/><path d="M9 9h6M9 15h.01M15 15h.01"/></svg>継電器</a><a href="zukan.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg>図鑑</a></nav>
 </body>
 </html>
 

@@ -48,3 +48,25 @@ test('つなぎ方：上の機器選びから、全部の機器へ行ける。�
   const to = [...nav.matchAll(/href="#(\w+)"/g)].map(m => m[1]); assert.equal(to.length, 12); for (const id of to) assert.ok(s.includes(`id="${id}"`), id);
   assert.equal((s.match(/<details class="eq"/g) || []).length, 10); assert.ok(s.indexOf('停電・検電・放電・接地の措置') < s.indexOf('<nav class="which"')); assert.ok(s.includes('<div class="point warn"><b>作業の前に</b>'));
 });
+test('3Dのページ：題名のすぐ下に模型。説明と資料の範囲は消えていない', () => {
+  const pages = fs.readdirSync(root).filter(f => /-3d\.html$/.test(f)); assert.equal(pages.length, 22);
+  for (const f of pages) {
+    const s = read(f), hero = s.indexOf('<section class="hero hero3d">'), root3 = s.indexOf('<div id="hvRoot">'), lead = s.indexOf('<p class="lead">'); assert.ok(hero > 0 && hero < root3 && root3 < lead, f);
+    assert.ok(s.slice(hero, root3).replace(/<[^>]+>/g, '').trim().length < 70, '模型の前が長い ' + f); assert.equal((s.match(/<h1>/g) || []).length, 1, f);
+    const about = s.slice(s.indexOf('<details class="hv-about">')); assert.match(about.slice(0, about.indexOf('</details>')), /おまかせ案内/, f);
+    for (const id of [...s.slice(s.indexOf('class="guide-nav"'), s.indexOf('</nav>', s.indexOf('class="guide-nav"'))).matchAll(/href="#([\w-]+)"/g)].map(m => m[1])) assert.ok(s.includes(`id="${id}"`), f + ' #' + id);
+  }
+});
+test('下の案内：トップ・探すページ・図鑑・発電機・404で、同じ5つが同じ順にならぶ', () => {
+  for (const f of ['index.html', 'protective-relay.html', 'measuring-instruments.html', 'test-measurement.html', 'glossary.html', 'zukan.html', 'generator-rescue-island.html', '404.html']) {
+    const s = read(f), m = s.match(/<nav class="(?:siteNav|mobileNav)" aria-label="下の案内">(.*?)<\/nav>/s); assert.ok(m, f);
+    assert.equal(m[1].replace(/<[^>]+>/g, '|').replace(/\|+/g, ' ').trim(), 'ホーム 試験 測定器 継電器 図鑑', f);
+    assert.deepEqual([...m[1].matchAll(/href="(?:\/Ukiwa-3\/)?([^"]*)"/g)].map(x => x[1] || 'index.html'), ['index.html', 'test-measurement.html', 'measuring-instruments.html', 'protective-relay.html', 'zukan.html'], f);
+  }
+  const home = read('index.html'); for (const h of ['#updates', '#field-notes']) assert.ok(home.includes(`<a href="${h}"`), h);
+});
+test('図鑑：22台の札が、絵・略称・名前つきでそろう', () => {
+  const s = read('zukan.html'), cards = [...s.matchAll(/<a class="zkCard[^"]*" href="([\w-]+\.html)"><img src="([^"?]+)[^>]*alt="[^"]+"/g)]; assert.equal(cards.length, 22); assert.equal(new Set(cards.map(c => c[1])).size, 22);
+  for (const c of cards) { assert.ok(fs.existsSync(path.join(root, c[1])), c[1]); assert.ok(fs.existsSync(path.join(root, c[2])), c[2]); }
+  assert.ok(s.includes('<main class="in" id="models3d">')); assert.ok(!/bottom-nav|chat-bubble|route-section/.test(s));
+});

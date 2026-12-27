@@ -132,6 +132,7 @@ header>.ut-entry{display:none!important}
 .main h2{font-size:23px;font-weight:900;line-height:1.4}
 .menus{display:grid;gap:26px}
 .menusHead p{font-size:14px;color:var(--sub)}
+.jump{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-32px 0 36px}.jump a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:22px;background:var(--pill);box-shadow:inset 0 0 0 1.5px var(--fieldRule);font-size:14px;font-weight:700}
 .col{display:grid;align-content:start;gap:26px}
 .uc-related{display:none}
 .menu h3{display:inline-block;margin:0 0 6px;padding:4px 14px 5px;border:2.5px solid #7a4f2a;border-radius:12px;background:#fff6df;color:#4a2c12;font-size:16px;font-weight:900;line-height:1.4}
@@ -152,7 +153,7 @@ header>.ut-entry{display:none!important}
 .footer{max-width:1240px;margin:0 auto;padding:26px 16px 0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--sub)}
 .footer a{display:inline-flex;align-items:center;min-height:36px}
 .mobileNav{position:fixed;left:0;right:0;bottom:0;z-index:65;display:grid;grid-template-columns:repeat(5,1fr);height:calc(var(--navH) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bar);box-shadow:0 -1px 0 var(--rule)}
-.mobileNav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:700}
+.mobileNav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12.5px;font-weight:700}.mobileNav a.active{color:var(--accent,#0a66a8)}
 .mobileNav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 
 .leave{background:var(--picked)!important;color:#4a2c12;box-shadow:none!important}
@@ -163,7 +164,7 @@ header>.ut-entry{display:none!important}
 @media(min-width:1000px){
   :root{--barH:64px;--navH:0px}
   body{padding-bottom:0}
-  .mobileNav,.cross,.places,.leave{display:none}
+  .mobileNav,.cross,.places,.leave,.jump{display:none}
   .top{margin-bottom:calc(var(--barH)*-1);background:transparent}
   .top:before{content:"";position:absolute;inset:0 0 -34px;background:var(--veil);pointer-events:none;z-index:-1;transition:opacity .3s}
   .top.on{background:var(--bar)}.top.on:before{opacity:0}
