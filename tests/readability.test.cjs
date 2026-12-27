@@ -108,6 +108,7 @@ test('防具の耐圧試験：品目を選ぶと、電圧・電極・周期が�
   const s = read('ppe-withstand-guide.html');
   for (const id of ['gloves', 'boots', 'helmet', 'wear', 'sheet', 'rod', 'detector']) assert.match(s, new RegExp(`<details class="ppeItem" id="item-${id}">`));
   assert.equal((s.match(/10,000 V以上・1分<\/span><\/summary>/g) || []).length, 5);
+  assert.equal((s.match(/<dt>電圧のかけ方<\/dt>/g) || []).length, 6, '検電器のほかは、電極の当て方がある');
   assert.match(s, /使う電圧の2倍・5分<\/span>/); assert.match(s, /試験中は、水・電極・試験物の全部が高電圧です/);
   assert.doesNotMatch(s, /特別高圧用を含む/); assert.doesNotMatch(s, /保護帽の規格による/);
   for (const v of ['AC 1,500 V以上・1分', 'AC 6,000 V以上・1分', 'AC 10,000 V以上・1分']) assert.ok(s.includes(v), v);
