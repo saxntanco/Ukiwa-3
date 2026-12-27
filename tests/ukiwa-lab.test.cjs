@@ -21,3 +21,7 @@ test('絵と書体がある・検索よけが付いている', () => {
   assert.ok(css.includes('prefers-reduced-motion'));
 });
 test('トップにラボの名前が出ていない', () => { for (const f of ['index.html', 'home-island.js', 'home-island.css', 'content-guide-data.js']) assert.ok(!/うきわラボ|UKIWA LAB|ukiwa-lab\.html/.test(read(f)), f); });
+test('入り方の合図や個人の連絡先を、公開ファイルに出さない', () => {
+  assert.ok(!/createElement|textContent|role/.test(read('ukiwa-lab-entry.js')));
+  assert.ok(!/@gmail\.com|長押し/.test(read('UKIWA-LAB-SETUP.md')));
+});

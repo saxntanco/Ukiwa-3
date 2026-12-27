@@ -33,38 +33,7 @@
       if (navigator.vibrate) navigator.vibrate([45, 35, 70]);
     } catch (_) {}
 
-    const toast = document.createElement('div');
-    toast.setAttribute('role', 'status');
-    toast.textContent = '🛟 ひみつのうきわを見つけました';
-    Object.assign(toast.style, {
-      position: 'fixed',
-      left: '50%',
-      bottom: 'calc(84px + env(safe-area-inset-bottom, 0px))',
-      transform: 'translateX(-50%) translateY(12px)',
-      zIndex: '99999',
-      maxWidth: 'calc(100vw - 32px)',
-      padding: '12px 18px',
-      borderRadius: '999px',
-      background: 'rgba(4, 29, 53, .95)',
-      color: '#fff',
-      fontWeight: '900',
-      fontSize: '14px',
-      boxShadow: '0 16px 42px rgba(0,0,0,.28)',
-      opacity: '0',
-      transition: 'opacity .18s ease, transform .18s ease',
-      pointerEvents: 'none',
-      textAlign: 'center'
-    });
-    document.body.appendChild(toast);
-
-    requestAnimationFrame(() => {
-      toast.style.opacity = '1';
-      toast.style.transform = 'translateX(-50%) translateY(0)';
-    });
-
-    setTimeout(() => {
-      location.href = 'ukiwa-lab.html';
-    }, 600);
+    location.href = 'ukiwa-lab.html';
   }
 
   brand.addEventListener('pointerdown', (event) => {

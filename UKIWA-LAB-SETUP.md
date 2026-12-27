@@ -5,7 +5,7 @@ Firebase 側は以下まで完了済み：
 - Web アプリ登録済み
 - Authentication: Google 有効
 - Cloud Firestore 作成済み
-- Firestore Rules: `reoasctsae@gmail.com` のみ read/write 許可
+- Firestore Rules: 本人の Google アカウントのみ read/write 許可
 
 ## GitHub 側に置くファイル
 
@@ -23,9 +23,6 @@ Firebase 側は以下まで完了済み：
 ```html
 <script src="ukiwa-lab-entry.js"></script>
 ```
-
-これでトップ左上の「うきわメモ」を約1.5秒長押しすると、
-「🛟 ひみつのうきわを見つけました」→ `ukiwa-lab.html` に移動します。
 
 ## Firebase Authentication の承認済みドメイン
 
