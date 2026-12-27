@@ -569,7 +569,7 @@ window.UkiwaContents = [
     "title": "ぷかぷか日誌",
     "category": "記録・島",
     "description": "仕事・勉強・サイトづくりの記録を日付から読む。",
-    "tags": "日記 記録 PAS 耐圧 竣工",
+    "tags": "日記 記録 PAS 耐圧 竣工 電工ナイフ 被覆 皮むき PDC 高圧引下線",
     "related": [
       "near-miss.html",
       "why-today.html",

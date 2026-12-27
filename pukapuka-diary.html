@@ -12,13 +12,14 @@
 </style>
 <link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227o"></script>
 <link rel="stylesheet" href="visual-learning.css?v=1">
-<meta name="description" content="仕事・勉強・サイトづくりの記録を日付から読む。"><link rel="stylesheet" href="field-notebook.css?v=20261227d"><style>.checkgrid.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.diagram-card.scroll-x{overflow-x:auto}.scroll-hint{display:none}@media(max-width:650px){.checkgrid.grid3{grid-template-columns:1fr}.diagram-card.scroll-x svg{min-width:540px}.scroll-hint{display:block}}</style><link rel="stylesheet" href="diary-list.css?v=20261227d"><script>document.documentElement.classList.add("diary-js")</script><link rel="stylesheet" href="site-bar.css?v=20261227n"></head><body><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><main class="wrap"><section class="hero"><h1>ぷかぷか日誌</h1><p>現場で初めてやったこと、分からなかったこと、テンパったこと。その日のうちに残しておく自分用のフィールドノート。</p><p class="updated">最終更新：2026.12.21</p></section><!-- 新しい日誌記事には id と data-update-date="YYYY/MM/DD" を付けると、トップページの「更新・おすすめ」に自動反映されます。 -->
+<meta name="description" content="仕事・勉強・サイトづくりの記録を日付から読む。"><link rel="stylesheet" href="field-notebook.css?v=20261227d"><style>.checkgrid.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.diagram-card.scroll-x{overflow-x:auto}.scroll-hint{display:none}@media(max-width:650px){.checkgrid.grid3{grid-template-columns:1fr}.diagram-card.scroll-x svg{min-width:540px}.scroll-hint{display:block}}</style><link rel="stylesheet" href="diary-list.css?v=20261227d"><script>document.documentElement.classList.add("diary-js")</script><link rel="stylesheet" href="site-bar.css?v=20261227n"></head><body><div class="siteBar stick" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><main class="wrap"><section class="hero"><h1>ぷかぷか日誌</h1><p>現場で初めてやったこと、分からなかったこと、テンパったこと。その日のうちに残しておく自分用のフィールドノート。</p><p class="updated">最終更新：2026.12.24</p></section><!-- 新しい日誌記事には id と data-update-date="YYYY/MM/DD" を付けると、トップページの「更新・おすすめ」に自動反映されます。 -->
 
 
 <!-- 記事カード：新しい記事は article に加えて、下の ol の先頭にも1行足す。
 <li data-cat="分類"><a href="#記事のid"><span class="dl-meta"><time>2026.12.21</time></span><b>20字前後の短い題</b></a></li>
 分類（半角スペースで複数可）：fail=失敗・つまずき / relay=継電器・連動 / withstand=耐圧・竣工 / study=研修・勉強会 / why=なんで？ / site=現場・設備 -->
 <nav class="diary-contents" id="diary-list" aria-label="日誌の目次"><h2>記事を選ぶ</h2><ol>
+<li data-cat="fail withstand site"><a href="#strip-cable-knife-20261224"><span class="dl-meta"><time>2026.12.24</time></span><b>ケーブルの被覆、電工ナイフで1本10分</b></a></li>
 <li data-cat="fail relay study"><a href="#uvr-3phase-cpp1-20261221"><span class="dl-meta"><time>2026.12.21</time></span><b>トリップが来ない原因は、接点の割付だった</b></a></li>
 <li data-cat="relay"><a href="#relay-3e-wps22-20261215"><span class="dl-meta"><time>2026.12.15</time></span><b>3Eリレー SE-KP1NをWPS-22で試験</b></a></li>
 <li data-cat="relay"><a href="#dut-relay-dutt1-20261214"><span class="dl-meta"><time>2026.12.14</time></span><b>富士電機DUTをDUTT1とIP-R2000で試験</b></a></li>
@@ -51,6 +52,56 @@
 <li data-cat="fail site"><a href="#first-system-check"><span class="dl-meta"><time>2026.08.11</time></span><b>初めての系統確認でテンパった</b></a></li>
 <li data-cat="fail relay"><a href="#first-medimul"><span class="dl-meta"><time>日付不明（過去の記録）</time></span><b>初めてMEDIMULを触った日</b></a></li>
 </ol></nav>
+<article class="entry" id="strip-cable-knife-20261224" data-update-date="2026/12/24">
+<div class="date">2026.12.24｜竣工検査・絶縁耐力試験</div>
+<h2 id="strip-cable-knife-entry">柱の上のケーブル3本が、被覆つきのままだった。<br>電工ナイフで1本むくのに、10分くらい。</h2>
+<p class="lead">竣工検査の耐圧試験で、PASとケーブルを柱の上でつなごうとしたら、<b>ケーブル側の上の端が3本とも被覆つき</b>でした。電工ナイフで「くの字」にして、1本だけむきました。38sq、とにかくかたかったです。</p>
+<div class="pillrow"><a class="pill" href="#strip1224-what">1 何が起きた</a><a class="pill" href="#strip1224-why">2 なぜ10分</a><a class="pill" href="#strip1224-one">3 1本でよかった理由</a><a class="pill" href="#strip1224-tool">4 むく道具</a></div>
+
+<h3 id="strip1224-what">🔪 1. つかむ所がむけていない</h3>
+<p>取引用のVCTがまだ付いていない竣工検査では、柱の上でPASの負荷側とケーブルの上の端が離れています。耐圧試験ではここを短絡クリップでつなぎますが、導体が出ていないとつかめません。</p>
+<table><thead><tr><th>項目</th><th>この日の記録</th></tr></thead><tbody>
+<tr><td>線</td><td>ケーブル側の上の端。38sq</td></tr>
+<tr><td>見た目</td><td>黒くて厚い被覆。むくと、いきなり導体だったと思う。たぶん高圧引下線（PDC） <span class="badge infer">🟡</span></td></tr>
+<tr><td>やり方</td><td>電工ナイフで「くの字」にしてむいた</td></tr>
+<tr><td>時間</td><td><b>1本で10分くらい</b></td></tr>
+</tbody></table>
+
+<h3 id="strip1224-why">📏 2. なぜ10分もかかった？</h3>
+<p>PDCの38sqは、仕上がりの太さが約14mm、<b>被覆（絶縁体）の厚さが3.0mm</b>。材料は、黒い耐候性の架橋ポリエチレンです。<span class="badge official">🟢</span> 薄い皮をめくるのとちがって、かたい樹脂を3mm削る作業でした。しかも、中の導体に傷を付けないよう、最後は力を抜かないといけません。<span class="badge infer">🟡</span></p>
+
+<h3 id="strip1224-one">⚡ 3. むくのは、1本でよかった</h3>
+<p>3本とも被覆つきだったので、「3本ともむかないといけない？」と思いますが、キュービクル側の下の端を三線短絡していれば、上は<b>1本で足ります</b>。ケーブルの芯線は上から下まで1本なので、残りの2本も、下の短絡を通って同じ電圧になるからです。</p>
+<div class="diagram-card"><svg viewBox="0 0 360 300" role="img" aria-label="柱の上のつなぎ方。PASのU・V・Wの3つと、被覆をむいたケーブル1本を4口クリップでつなぐ。残りの2本は被覆つきのままで、下の端の三線短絡と芯線を通って同じ電圧になる"><rect width="360" height="300" rx="14" fill="#06213a"/><text x="16" y="28" fill="#7ee0a1" font-size="16" font-weight="800">むくのは、ケーブル側の1本だけ</text><text x="16" y="72" fill="#dff4ff" font-size="14" font-weight="700">PASの負荷側</text><text x="16" y="90" fill="#cfe3ef" font-size="13">3つとも必ず</text><g stroke="#ff8f83" stroke-width="4" fill="none"><path d="M150 46V74M210 46V74M270 46V74"/><path d="M150 176V252M210 176V252M270 176V252"/></g><g stroke="#7ee0a1" stroke-width="3.5" fill="none"><path d="M150 74L180 112M210 74L180 112M270 74L180 112M180 112L150 160"/><path d="M150 252H270"/></g><circle cx="180" cy="112" r="6" fill="#7ee0a1"/><g fill="#dff4ff"><circle cx="150" cy="74" r="6"/><circle cx="210" cy="74" r="6"/><circle cx="270" cy="74" r="6"/><circle cx="150" cy="160" r="6"/><circle cx="150" cy="252" r="6"/><circle cx="210" cy="252" r="6"/><circle cx="270" cy="252" r="6"/></g><path d="M150 160V176" stroke="#e8a24a" stroke-width="7"/><g fill="#1b2b36" stroke="#8fb0c2" stroke-width="2"><rect x="201" y="150" width="18" height="30" rx="4"/><rect x="261" y="150" width="18" height="30" rx="4"/></g><text x="192" y="116" fill="#7ee0a1" font-size="13">4口クリップ</text><text x="16" y="152" fill="#dff4ff" font-size="14" font-weight="700">ケーブルの</text><text x="16" y="170" fill="#dff4ff" font-size="14" font-weight="700">上の端</text><text x="137" y="196" fill="#f4c27a" font-size="13" text-anchor="end">むいた1本</text><text x="288" y="162" fill="#cfe3ef" font-size="13">被覆つき</text><text x="288" y="179" fill="#cfe3ef" font-size="13">のまま</text><text x="288" y="204" fill="#ffb3aa" font-size="13">中の導体は</text><text x="288" y="221" fill="#ffb3aa" font-size="13">10,350V</text><text x="16" y="248" fill="#dff4ff" font-size="14" font-weight="700">下の端</text><text x="210" y="282" fill="#7ee0a1" font-size="13" text-anchor="middle">キュービクル側で三線短絡 ← 試験器</text></svg></div>
+<p>自分で描いた原理図。実際の配置や端子とはちがいます。</p>
+<table><thead><tr><th>つなぐ所</th><th>いる？</th></tr></thead><tbody>
+<tr><td>PASのU・V・W</td><td><b>3つとも必ず。</b>忘れた相が内蔵VTの巻線だけでつながると、VTが焼けるおそれがある</td></tr>
+<tr><td>ケーブルの上の端</td><td><b>1本でよい。</b>下の端を三線短絡しているとき</td></tr>
+<tr><td>ケーブルの残り2本</td><td>むかなくてよい。ただし中の導体には<b>10,350Vがかかる</b>ので、腕金・電柱・外箱から離しておく</td></tr>
+</tbody></table>
+<p><b>じゃあ、3本つないだほうが安全？</b> 「試験し忘れ」は防げます。下の短絡の口が1つ外れても、その心に電圧がかかり続けるからです。でも、VTを守っているのはPAS側の3つ。念のために増やすなら、ケーブル側を3本むくより、<b>クリップを2個にしてPAS側を2重</b>にするほうが効きます。<span class="badge infer">🟡</span></p>
+<div class="pillrow"><a class="pill" href="withstand-connections.html#vct">⚡ VCTがまだ無いときのつなぎ方（図）</a><a class="pill" href="#short-clip-9points-20261021">📍 短絡クリップの9つの点</a></div>
+
+<h3 id="strip1224-tool">🧰 4. むく道具を調べた</h3>
+<p>PDCには、専用の皮むき器がありました。未来工業の<b>トリッパーPDC（TOR-PD1M）</b>は、38sqと60sqに対応していて、むく長さを10〜50mmで決めて回す道具です。<span class="badge official">🟢</span></p>
+<p>ただし使えるのはPDCだけ。ケーブルヘッドの中の、遮へい銅テープや半導電層がある高圧ケーブル（CV・CVT）には使えません。<b>線の種類とサイズを先に確かめる</b>のが前提です。</p>
+
+<section class="memo">
+<h3>🛟 今日のうきわメモ</h3>
+<p><b>① 下で三線短絡していれば、ケーブルの上は1本でいい。</b></p>
+<p><b>② PASのU・V・Wは、必ず3つとも。</b></p>
+<p><b>③ つながない2本にも、10,350Vがかかる。離しておく。</b></p>
+<p><b>④ 昇る前に、上の端がむけているか・何の線かを聞いておく。</b></p>
+</section>
+<div class="sourcebox"><h3>📚 根拠・確認状況</h3><ul>
+<li><span class="badge official">🟢</span>PDC 38sqの構造（絶縁体3.0mm・仕上がり約14.0mm・黒の架橋ポリエチレン）：<a href="https://www.tatsuta.co.jp/assets/pdf/products/electrical-cable/electric/power/6600vpdc.pdf">タツタ電線 6600V PDC 製作仕様書</a>。</li>
+<li><span class="badge official">🟢</span>トリッパーPDC TOR-PD1Mの対応サイズ・むく長さ：<a href="https://pro-pochi.com/view/item/000000011362">販売店の商品ページ</a>（2026年12月27日に確認）。</li>
+<li><span class="badge infer">🟡</span>むいた線がPDCだった、というのは見た目からの推定。線の印字は確認していない。</li>
+<li><span class="badge infer">🟡</span>つなぎ方の理由は、10/21の日誌で整理した「9つの点」の考え方から。</li>
+</ul></div>
+<div class="note">※ 停電・検電・放電・接地を済ませてからの作業です。むいた所のテープ復旧、クリップの数の確認、PASの処置は、取扱説明書・操作票・作業責任者の指示に従います。この記事は日誌で、作業手順書ではありません。</div>
+</article>
+
 <article class="entry" id="uvr-3phase-cpp1-20261221" data-update-date="2026/12/21">
 <div class="date">2026.12.21｜勉強会・保護継電器</div>
 <h2 id="uvr-3phase-cpp1-entry">今日は勉強会をやりました。<br>保護継電器を3台試験して、「トリップが来ない」の正体までたどり着いた一日。</h2>
