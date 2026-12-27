@@ -31,6 +31,8 @@ const server = http.createServer((req, res) => {
   const dialog = page.locator('#ut-dialog');
   const goto = async file => {
     await page.goto(origin + '/' + file, {waitUntil:'domcontentloaded'});
+    // The home page (<html data-late-terms>) fetches the glossary only after a control is touched.
+    if (await page.locator('html[data-late-terms]').count()) { await page.locator('.ut-entry').waitFor(); assert.equal(await page.evaluate(() => !!window.UkiwaGlossary), false, 'home stays light until touched'); await page.locator('#siteSearch').focus(); }
     await page.waitForFunction(() => window.UkiwaTermHelp?.ready);
     const consent = page.getByRole('button', {name:'許可しない',exact:true});
     if (await consent.isVisible()) await consent.click();
@@ -50,12 +52,12 @@ const server = http.createServer((req, res) => {
     await page.keyboard.press('Escape');
     assert.equal(await dialog.isVisible(),false);
     assert.equal(await ratio.evaluate(node => node === document.activeElement),true);
-    await page.getByRole('button',{name:'CT比の候補を計算する →',exact:true}).click();
-    assert.match(await page.locator('#result').innerText(), /75\s*\/\s*5/);
-    await page.locator('#s').fill('200');
-    await page.getByRole('button',{name:'CT比の候補を計算する →',exact:true}).click();
-    assert.match(await page.locator('#result').innerText(), /100\s*\/\s*5/);
-    await page.waitForFunction(() => document.querySelector('#result .ut-term[data-ut-id="rating"]'));
+    // The page answers as soon as an input changes; there is no calculate button. The sample is 1φ 100kVA (R-S) + 3φ 300kVA.
+    const answer = async ratio => { await page.waitForFunction(text => document.querySelector('#result').innerText.replace(/\s+/g,'').includes(text), ratio); await page.waitForFunction(() => document.querySelector('#result .ut-term[data-ut-id="rating"]')); };
+    await answer('75/5A');  // 40.1A x 1.5 = 60.1A
+    await page.locator('#k0').fill('200'); await answer('100/5A');  // 54.6A x 1.5 = 81.9A
+    await page.getByText('例を入れてみる').click();
+    await page.locator('[data-ct-example="spread"]').click(); await answer('40/5A');  // 26.2A x 1.5 = 39.4A
     console.log('PASS CT calculations, dynamic result hints, Escape and focus restoration');
 
     await page.locator('.ut-entry').click();
