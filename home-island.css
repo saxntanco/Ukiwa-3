@@ -208,3 +208,26 @@ html[data-motion="paused"] .sign,html[data-motion="paused"] .bob,html[data-motio
 html.big dialog.uc-dialog{zoom:1.75;width:calc((100vw - 32px)/1.75);max-width:none;max-height:calc((100dvh - 32px)/1.75);padding:16px}
 html.big .uc-dialog .uc-results{grid-template-columns:1fr}
 html.big dialog.ut-dialog,html.big dialog.ut-dialog:has(.ut-detail[open]){zoom:1.75;left:12px!important;right:12px!important;top:auto!important;bottom:12px!important;width:auto;max-width:none;max-height:calc(76dvh/1.75);border-radius:19px}
+
+/* 場所の絵（押すと、その場所に入った感じにする）と、持ち物のようなアイテム絵 */
+.scene{position:relative;margin:0 -4px 8px;aspect-ratio:1200/619;border-radius:22px;overflow:hidden;background:#cfeaf6 center/100% 100% no-repeat;box-shadow:0 6px 18px rgba(4,26,46,.18);isolation:isolate}
+.scene:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.55);pointer-events:none}
+html[data-theme="light"] .scene-taki{background-image:url("assets/home/menu/taki-day.webp?v=1")}
+html[data-theme="sunset"] .scene-taki{background-color:#f0b592;background-image:url("assets/home/menu/taki-sunset.webp?v=1")}
+html[data-theme="dark"] .scene-taki{background-color:#16255a;background-image:url("assets/home/menu/taki-night.webp?v=1")}
+.scene .flow{position:absolute;inset:0;overflow:hidden;opacity:.62;-webkit-mask:url("assets/home/menu/taki-mask.webp?v=1") center/100% 100% no-repeat;mask:url("assets/home/menu/taki-mask.webp?v=1") center/100% 100% no-repeat}
+.scene .flow:before{content:"";position:absolute;left:0;right:0;top:-256px;bottom:0;background:url("assets/home/menu/flow.webp?v=1") 0 0/92px 256px repeat;animation:flowDown 1.9s linear infinite}
+html[data-theme="dark"] .scene .flow{opacity:.34}
+@keyframes flowDown{to{transform:translateY(256px)}}
+.plate{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;align-items:center;padding:5px 20px 8px;border:3px solid #7a4f2a;border-radius:15px;background:#fff6df;color:#4a2c12;box-shadow:0 5px 14px rgba(30,16,4,.38);animation:plateIn .42s cubic-bezier(.2,1.3,.4,1) backwards}
+.placeBody .plate h2{font-size:26px;line-height:1.25}.plate small{font-size:13px;line-height:1.35}
+@keyframes plateIn{from{opacity:0;transform:translateY(14px) scale(.94)}}
+.scene+.note{margin:0 2px 8px}
+.row.has{justify-content:flex-start;padding:9px 0}.row.has span{flex:1;min-width:0}
+.slot{flex:none;display:grid;place-items:center;width:66px;height:66px;border-radius:16px;background:linear-gradient(#fffdf6,#e9f3f8);box-shadow:inset 0 0 0 2px #c4d9e5,inset 0 -5px 0 rgba(13,53,80,.07)}
+.slot img{width:58px;height:58px;display:block;transition:transform .16s}.row.has:active .slot img,.row.has:hover .slot img{transform:scale(1.09) rotate(-3deg)}
+html[data-theme="sunset"] .slot{background:linear-gradient(#fffdf8,#fbe6d6);box-shadow:inset 0 0 0 2px #e5c3ad,inset 0 -5px 0 rgba(74,42,53,.07)}
+html[data-theme="dark"] .slot{background:linear-gradient(#e6eefc,#b9c9e8);box-shadow:inset 0 0 0 2px #7d93c2,inset 0 -5px 0 rgba(8,14,36,.16)}
+@media(min-width:1000px){.scene{margin:0 0 8px}.plate{right:10px;bottom:10px;padding:3px 15px 6px}.placeBody .plate h2{font-size:22px}.slot{width:56px;height:56px}.slot img{width:49px;height:49px}}
+html[data-motion="paused"] :is(.scene .flow:before,.plate){animation:none}
+@media(prefers-reduced-motion:reduce){.scene .flow:before,.plate{animation:none}}

@@ -25,6 +25,8 @@
     ['図鑑', '風車の島', 89.5, 27, '回して、切り開いて、名前を知る。', [['360°で見る高圧機器', '21台とキュービクル全体', 'zukan.html#models3d'], ['用語を引く', '略語・読み・英語で461語', 'glossary.html'], ['機器の図から探す', 'キュービクルの絵を押す', 'equipment-map.html'], ['ケーブルの端末処理', '種類の見分け方', 'cable-termination-guide.html']]]
   ];
   const SHOTS = { 5: ['lightning-town.html', 'assets/home/town.webp', '夜の街に雷が落ちた瞬間。雷と停電の街へ', 'shot'], 8: ['zukan.html#models3d', 'assets/home/cubicle.webp', '扉を開けたキュービクルの立体模型。360°で見る高圧機器へ', 'shot cub'] };
+  // 場所の絵とアイテムの絵（見本：?mihon を付けて開いたときだけ。耐圧から）
+  const ART = new URLSearchParams(location.search).has('mihon') ? { 3: { scene: 'taki', items: ['test', 'vt', 'pas', 'glove'] } } : {};
   const DAILY = [['リレーの良否を計算', '整定値から、何〜何なら良か', 'relay-judge-range.html'], ['リレー試験のアンチョコ', 'OVGR・RPR・K2・DUT・3E', 'relay-anchoko.html'], ['耐圧の充電電流を計算', 'ケーブルの太さと長さから', 'ac-withstand-test-simulator.html'], ['耐圧試験のつなぎ方', 'どこに印加、どこを接地', 'withstand-connections.html']];
 
   // スマホの最初の画面に出す、現場でよく使う4つ
@@ -41,7 +43,12 @@
   $('.places').append(...TOOLS.map(([t, s, href]) => { const a = el('a', '', t); a.href = href; a.append(el('small', '', s)); return a; }));
 
   function rows(list) { return list.map(([t, s, href]) => { const a = el('a', 'row'); a.href = href; const x = el('span'); x.append(el('b', '', t), el('small', '', s)); a.append(x); return a; }); }
-  function show(title, note, list, shot) {
+  function scene(title, note, art) {
+    const box = el('div', 'scene scene-' + art.scene), plate = el('div', 'plate'), [place, line] = note.split('。');
+    plate.append(el('small', '', place), el('h2', '', title)); box.append(el('i', 'flow'), plate); return [box, el('p', 'note', line + '。')];
+  }
+  function show(title, note, list, shot, art) {
+    if (art) { const r = rows(list); r.forEach((a, k) => { if (!art.items[k]) return; const s = el('i', 'slot'), im = el('img'); im.src = `assets/home/menu/${art.items[k]}.webp?v=1`; im.alt = ''; im.width = im.height = 58; im.decoding = 'async'; s.append(im); a.classList.add('has'); a.prepend(s); }); body.replaceChildren(...scene(title, note, art), ...r); return; }
     const out = [el('h2', '', title), el('p', 'note', note)]; 
     if (shot) { const a = el('a', shot[3]); a.href = shot[0]; const im = el('img'); im.src = shot[1]; im.alt = shot[2]; im.decoding = 'async'; a.append(im); out.push(a); }
     body.replaceChildren(...out, ...rows(list));
@@ -51,7 +58,7 @@
     picked = i === picked && !quiet ? -1 : i; input.value = ''; lastQuery = ''; isle.classList.remove('asking', 'finding'); body.classList.remove('found');
     signs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === picked)));
     const p = PLACES[picked];
-    if (p) { spot.style.background = `radial-gradient(circle at ${p[2]}% ${p[3] + 5}%, rgba(4,26,46,0) 9%, rgba(4,26,46,.5) 22%)`; show(p[0], `${p[1]}。${p[4]}`, p[5], SHOTS[picked]); }
+    if (p) { spot.style.background = `radial-gradient(circle at ${p[2]}% ${p[3] + 5}%, rgba(4,26,46,0) 9%, rgba(4,26,46,.5) 22%)`; show(p[0], `${p[1]}。${p[4]}`, p[5], SHOTS[picked], ART[picked]); }
     else if (wide.matches) show('どこへ行く？', '島の札を押すと、行き先が出ます。よく使うのはこちら。', DAILY);
     else body.replaceChildren();
     spot.classList.toggle('on', !!p); sheet.scrollTop = 0;
@@ -64,7 +71,7 @@
   }
   // スマホ：行き先の一覧が画面に入るところまで、必要なぶんだけ送る
   function reveal() {
-    const nav = $('.mobileNav').getBoundingClientRect().top, last = body.getBoundingClientRect().bottom, top = $('.search').getBoundingClientRect().top - $('.top').offsetHeight - 12;
+    const nav = $('.mobileNav').getBoundingClientRect().top, last = body.getBoundingClientRect().bottom, top = ($('.scene', body) || $('.search')).getBoundingClientRect().top - $('.top').getBoundingClientRect().height - 12;
     const need = Math.min(last - nav + 8, top); if (need > 4) window.scrollBy({ top: need, behavior: calm() ? 'auto' : 'smooth' });
   }
 

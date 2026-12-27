@@ -36,3 +36,11 @@ test('ぷかぷか浮き輪：昼・夕・夜の絵と、水ぎわで切る型�
   for (const f of ['mask', 'foam']) { assert.ok(css.includes(`assets/home/float-${f}.webp`)); assert.ok(exists(`assets/home/float-${f}.webp`)); }
   for (const c of ['under', 'wet bob', 'dry', 'ring bob', 'foam', 'rip']) assert.ok(html.includes(`<i class="${c}">`), c);
 });
+
+test('場所の絵とアイテム絵（見本）：?mihon のときだけ。項目の数と絵の数が合い、ファイルがある', () => {
+  const fs = require('node:fs'), path = require('node:path'), root = path.resolve(__dirname, '..'), js = fs.readFileSync(path.join(root, 'home-island.js'), 'utf8'), css = fs.readFileSync(path.join(root, 'home-island.css'), 'utf8');
+  assert.match(js, /has\('mihon'\) \? \{ 3: \{ scene: 'taki', items: \['test', 'vt', 'pas', 'glove'\] \} \} : \{\}/);
+  for (const f of ['test', 'vt', 'pas', 'glove']) assert.ok(fs.existsSync(path.join(root, 'assets/home/menu', f + '.webp')), f);
+  for (const m of css.matchAll(/url\("(assets\/home\/menu\/[^"?]+)/g)) assert.ok(fs.existsSync(path.join(root, m[1])), m[1]);
+  assert.ok(!fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes('mihon'));
+});
