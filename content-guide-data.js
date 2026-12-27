@@ -364,8 +364,8 @@ window.UkiwaContents = [
     "path": "insulation-resistance-principle.html",
     "title": "絶縁抵抗測定の原理",
     "category": "測定・点検",
-    "description": "対地・相間・開極間と、接点の開閉で変わる測定範囲を図で確認。",
-    "tags": "メガー めがー MΩ ゼロ インバーター マグネット 二次側 絶縁抵抗：測る二点と範囲",
+    "description": "合格ライン（0.1・0.2・0.4MΩ）とレンジの選び方、測る二点、接点の開閉で変わる測定範囲。",
+    "tags": "メガー めがー MΩ ゼロ 合格 基準 判定値 レンジ 125V 250V 500V 58条 1mA IR4052 インバーター マグネット 二次側 絶縁抵抗：測る二点と範囲",
     "related": [
       "vcb-inspection-guide.html",
       "motor-starting-insulation.html",
