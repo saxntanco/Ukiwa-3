@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>V結線60°のしくみ｜うきわメモ</title>
-<meta name="description" content="電圧2相のリレー試験器で、V2の位相を60°ずらすと三相の線間電圧がそろう理由を、ベクトル図を動かして確かめる。RX47022の位相の符号（−60°）と結線つき。">
+<meta name="description" content="電圧2相のリレー試験器で、V2の位相を60°ずらすと三相の線間電圧がそろう理由を、ベクトル図を動かして確かめる。VT2台のV結線で120°がどこから来るか、極性を逆にすると190.5Vになる様子、RX47022の位相の符号（−60°）と結線つき。">
 <link rel="icon" href="favicon.svg">
-<meta name="claude:search" content="電圧2相のリレー試験器で、V2の位相を60°にすると三相の線間電圧がそろう理由を、ベクトル図を指で動かして確かめる学習ページ。角度を変えるとR-S・S-T・T-Rの電圧、波形、相順がその場で変わる。V結線シミュレーター、位相の符号、RX47022の設定と結線の説明つき。">
+<meta name="claude:search" content="電圧2相のリレー試験器で、V2の位相を60°にすると三相の線間電圧がそろう理由を、ベクトル図を指で動かして確かめる学習ページ。角度を変えるとR-S・S-T・T-Rの電圧、波形、相順がその場で変わる。VT2台のV結線で120°が出る理由を、発電機・線間電圧・波形で順に追える図、極性を逆にした場合と同じ単相につないだ場合。V結線シミュレーター、位相の符号、RX47022の設定と結線の説明つき。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="island-pages.js?v=20261227u"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
@@ -48,6 +48,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <section class="band hero"><div class="in">
 <h1>V結線60°のしくみ</h1>
 <p>2相しか出せない試験器で、三相がそろう理由。つなぐのは<b class="r">V1→R</b>、<b>COM→S</b>、<b class="t">V2→T</b>の3本だけ。<b class="x">RとTの間</b>には何も出していないのに、V2を60°ずらすとちゃんと同じ電圧が出ます。順番に押してみてください。</p>
+<p style="margin:0"><a href="#vt120" style="color:inherit;font-weight:700;display:inline-block;padding:8px 0">VT2台のV結線で、120°が出る理由はこちら ↓</a></p>
 <div id="steps"></div>
 <p id="say" aria-live="polite"></p>
 <div class="two">
@@ -84,9 +85,40 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <p id="fsay" aria-live="polite" style="margin-top:12px"></p></div>
 </div></section>
 
-<section class="band"><div class="in">
+<style>
+#vsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 12px}
+@media(max-width:760px){#vsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#vsay{min-height:7.2em;margin:0 0 6px;font-size:17px}
+#vfig{max-width:600px;margin:auto}#vfig text{font-size:15px}#vfig .h{font-size:14px;fill:var(--sub)}#vfig .b{font-weight:900}#vfig .dim{opacity:.22}#vfig .hal{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.spin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;margin:4px 0 10px}.spin label{font-size:14px;color:var(--sub);grid-column:1/-1}
+#vsum{font-size:15px;margin:10px 0 0;font-variant-numeric:tabular-nums}#vsum small{display:block;font-size:13px;color:var(--sub)}
+#vver{font-weight:900;font-size:19px;line-height:1.5;border-radius:10px;padding:12px 16px;margin-top:14px;background:var(--sea);min-height:5em}#vver span{display:block;font-weight:500;font-size:15px}#vver.ok{background:var(--ink);color:var(--on)}#vver.ok *{color:inherit!important}
+</style>
+<section class="band" id="vt120"><div class="in">
+<h2>そもそも120°は、どこから来る？</h2>
+<p>VTを2台、V結線にすると三相が出てきます。でも、<b>V結線が120°を作っているわけではありません。</b>発電機から順に追いかけてみてください。</p>
+<div id="vsteps"></div>
+<p id="vsay" aria-live="polite" data-no-term-help></p>
+<div class="two">
+<svg id="vfig" viewBox="0 0 400 400" role="img" aria-label="発電機、VT2台のV結線、電圧の三角形、波形"></svg>
+<div>
+<div class="spin"><label for="vang">発電機の磁石を回す（指で動かしてもよい）</label><button id="vplay" type="button">▶ 回す</button><input type="range" id="vang" min="0" max="720" step="1" value="30"></div>
+<div id="vbars" data-no-term-help></div>
+<p id="vsum" data-no-term-help></p>
+<div id="vver" data-no-term-help></div>
+</div></div>
+<p style="margin-top:22px">④の三角形は、<b>いちばん上の図と同じ三角形</b>です。一周する向きで見ればどの角でも120°ずつ曲がり、S（COM）に立ってRとTを見れば開きは60°。試験器はこの三角形を、発電機の代わりにV1とV2で作っています。</p>
+<p class="src">発電機は2極機、VTは誤差なしとした模式図です。S-T・T-Rの角度は、R-Sを基準にした遅れです。</p>
+<details><summary>現場で使うなら（VTの二次側を測るとき）</summary>
+<ul><li><b>110V・110V・約190V</b>なら、VT1台の極性が逆です。VTの交換や盤の改造のあとは、R-S・S-T・T-Rの3か所を測ります。</li>
+<li><b>3つとも約110V</b>なら、極性はそろっています。ただし、回る順番（相順）は大きさではわからないので、相回転計でも確かめます。</li>
+<li>S相を接地している盤では、大地との間はRとTが約110V、<b>Sは0V</b>です。Sが0Vでも、欠相とは限りません。</li>
+<li>VTの二次側は<b>短絡させない</b>（CTは開放しない）。測るときは、テスタのレンジとリード線の当たりに注意します。</li></ul></details>
+</div></section>
+
+<section class="band sea"><div class="in">
 <h2>波形で見ても、60°で3つの山がそろう</h2>
-<p>上の図の角度と連動しています。今のV2位相は<b id="wd"></b>です。<b class="x">T-R</b>は出力していない波ですが、<b class="t">V2</b>から<b class="r">V1</b>を引いた差として現れます。</p>
+<p>いちばん上の図の角度と連動しています。今のV2位相は<b id="wd"></b>です。<b class="x">T-R</b>は出力していない波ですが、<b class="t">V2</b>から<b class="r">V1</b>を引いた差として現れます。</p>
 <svg id="wave" style="height:250px" role="img" aria-label="R-S、S-T、T-Rの3つの線間電圧の波形"></svg>
 <h2 style="margin-top:36px">60°からずれると、R-T間だけが変わる</h2>
 <p>V1もV2も110Vのままです。R-T間の電圧は <b>2 × 110 × sin(角度 ÷ 2)</b> で決まります。よくある間違いが、三相だからと120°にすることです。</p>
@@ -98,12 +130,12 @@ ol,ul{padding-left:1.4em;margin:0 0 14px}li{margin:6px 0;max-width:44em}
 table{border-collapse:collapse;width:100%;margin:8px 0 14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
 .warn{background:var(--card);border:2px solid var(--r);border-radius:10px;padding:14px 16px;max-width:none}
 .src{font-size:14px;color:var(--sub)}.src a{color:inherit}</style>
-<section class="band sea"><div class="in">
+<section class="band"><div class="in">
 <h2>NF RX47022では、<span style="white-space:nowrap">＋60°ではなく</span> <span style="white-space:nowrap">−60°</span></h2>
 <p>RX47022は<b>「＋」が遅れ</b>です。＋60°でも大きさは3つとも110Vになりますが、V1→R、COM→S、V2→Tの結線では回る順番が<b>逆相順</b>になります。</p>
 <div class="two" style="align-items:start"><div>
 <div class="lcd" data-no-term-help aria-label="試験器の表示例"><div><small>V1振幅</small><span id="l1"></span></div><div><small>V2振幅</small><span id="l2"></span></div><div><small>線間電圧</small><span id="l3"></span></div><div><small>周波数</small>50.00 Hz</div><div><small>V2位相</small><span id="l4"></span></div></div>
-<p class="src" style="margin-top:8px">上の図と連動する表示例です。「線間電圧」はV1-V2間、つまりR-T間の計算値です。</p>
+<p class="src" style="margin-top:8px">いちばん上の図と連動する表示例です。「線間電圧」はV1-V2間、つまりR-T間の計算値です。</p>
 <table><thead><tr><th>V2位相</th><th>大きさ</th><th>相順</th></tr></thead><tbody><tr><td><b>−60°</b></td><td>そろう</td><td><b>正相順 R→S→T</b></td></tr><tr><td>＋60°</td><td>そろう</td><td class="r"><b>逆相順 R→T→S</b></td></tr></tbody></table>
 <p>27（不足電圧）は大きさを見るので、どちらでも測れます。<b>67（方向）や47（逆相・欠相）</b>は向きや順番を見るので、−60°にします。</p>
 </div><div>
@@ -117,7 +149,7 @@ table{border-collapse:collapse;width:100%;margin:8px 0 14px}th,td{text-align:lef
 <p class="src">位相の符号、出力設定、最大電圧：<a href="https://www.nfcorp.co.jp/files/RX47022_InstructionManual_Jp.pdf">エヌエフ回路設計ブロック RX47022 取扱説明書</a> 3.6節。リレー端子：三菱電機 CPP1 取扱説明書（JEP0-IL2109）。</p>
 </div></section>
 
-<section class="band"><div class="in"><p class="src" style="margin:0">うきわメモ / 2026年12月21日作成 / 図は原理説明用です。</p></div></section>
+<section class="band"><div class="in"><p class="src" style="margin:0">うきわメモ / 2026年12月21日作成・12月29日追記 / 図は原理説明用です。</p></div></section>
 
 <script>
 {
@@ -189,4 +221,90 @@ const start=d=>{if(d?.S){Object.assign(S,d.S);step=d.step}talk();draw()};
 hot?.ready?hot.ready(start):start(hot?.data);
 const ro=new ResizeObserver(wave);ro.observe($('wave'));
 }
-</script></body></html>
+</script>
+<script>
+{ // そもそも120°は、どこから来る？（発電機 → 線間電圧 → VT2台 → すき間）
+const $=i=>document.getElementById(i),RAD=Math.PI/180,H=Math.sqrt(3)/2,VT=110;
+// S を原点にした T の位置（1＝110V）。正しい：右上60°／VT2が逆：左下／同じ単相：左
+const TP={n:[.5,-H],r:[-.5,H],o:[-1,0]};
+const steps=[
+ ['① 発電機','n','磁石が回ると、N極が来たコイルから順に電圧が山になります。コイルが120°おきにあるので、山も120°おき（50Hzなら約6.7ミリ秒ずつ）。ずれの出どころは、ここです。'],
+ ['② 線間電圧','n','R・S・Tは、120°おきに並んだ3つの点。点と点を結んだ辺が線間電圧です。3辺の向きも120°ずつ違うので、R-S・S-T・T-Rの山も120°おきに来ます。'],
+ ['③ VTを2台つなぐ','n','VT1はR-S間、VT2はS-T間を、60分の1に写すだけ。太い帯（一次）と細い線（二次）の山が、ぴったり重なっています。VTは時間をずらさないので、120°もそのまま写ります。'],
+ ['④ すき間を測る','n','VTのないT-R間にも110Vが出ます。S→R→T→Sと一周すると元の点に戻るので、3つの電圧を足すといつも0。2つが決まれば、残りの1つは大きさも120°も自動で決まります。'],
+ ['⑤ VT2を逆につなぐ','r','VT2の二次側の2本を入れ替えると、S-Tの波が上下ひっくり返ります。R-SもS-Tも110Vのままなのに、T-R間だけが190.5Vに伸びます。'],
+ ['⑥ 同じ単相につなぐ','o','形はV結線のまま、VT2の一次側もR-S間につなぐと、2つの波はぴったり重なってずれは0°。三相になりません。120°を作っていたのは、V結線の形ではなく電源のほうでした。']];
+$('vsteps').innerHTML=steps.map((s,i)=>`<button type="button" id="vs${i}" aria-pressed="false">${s[0]}</button>`).join('');
+let step=0,T=[...TP.n],th=30,play=0,last=0,raf=0;
+const f1=v=>v.toFixed(1),val=(p,q)=>p[0]*Math.cos(q*RAD)+p[1]*Math.sin(q*RAD); // 図は「下へ回る＝遅れ」
+const RS=[1,0],PST=[-.5,H],PTR=[-.5,-H],coils=[['R',30,'r'],['S',150,'ink'],['T',270,'t']];
+const vec=()=>({rs:RS,st:[-T[0],-T[1]],tr:[T[0]-1,T[1]]}),mag=p=>Math.hypot(p[0],p[1])*VT;
+const X=q=>180+q*212/720,WY=312;
+const loop=(x,y,c,w,up)=>`<path d="M${x} ${y}${`a${w/8} ${w/8} 0 0 ${up?1:0} ${w/4} 0`.repeat(4)}" fill="none" stroke="var(--${c})" stroke-width="4"/>`;
+const ln=(d,c='ink',w=2.5,x='')=>`<path d="${d}" fill="none" stroke="var(--${c})" stroke-width="${w}" ${x}/>`;
+const dot=(x,y,c='ink')=>`<circle cx="${x}" cy="${y}" r="4" fill="var(--${c})"/>`;
+const tx=(x,y,s,c,o='')=>`<text x="${x}" y="${y}" ${o} style="${c?`fill:var(--${c})`:''}">${s}</text>`;
+function gen(){ // 発電機（2極の模式）
+ let s=`<circle cx="82" cy="98" r="58" fill="none" stroke="var(--line)" stroke-width="16"/><g id="vrot"><rect x="70" y="58" width="24" height="80" rx="9" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><path d="M70 98V67a9 9 0 0 1 9-9h6a9 9 0 0 1 9 9v31z" fill="var(--ink)"/><text x="82" y="76" text-anchor="middle" style="fill:var(--on);font-size:14px;font-weight:900">N</text></g>`;
+ coils.forEach(([n,,c],k)=>{const a=(-90+k*120)*RAD,x=82+58*Math.cos(a),y=98+58*Math.sin(a);s+=`<circle id="vg${k}" cx="${x}" cy="${y}" r="17" fill="var(--${c})" opacity=".3"/><circle cx="${x}" cy="${y}" r="15" fill="var(--card)" stroke="var(--${c})" stroke-width="3"/>${tx(x,y+5,n,c,'text-anchor="middle" class="b"')}`});
+ return tx(4,16,'発電機','',' class="h"')+s;}
+function circuit(){ // VT2台のV結線
+ const on=step>=2,o=step===5,r=step===4;let s=`<g class="${on?'':'dim'}">${tx(172,16,'VT2台（V結線）','','class="h"')}`;
+ [['R',34,'r'],['S',52,'ink'],['T',70,'t']].forEach(([n,y,c])=>{s+=ln(`M190 ${y}H396`,c,3)+tx(174,y+5,n,c,'class="b"')});
+ // 一次側（R・S・Tの線から）
+ s+=ln('M208 34V104','r')+dot(208,34,'r')+ln('M264 52V104')+dot(264,52)+(o?ln('M308 34V104','r')+dot(308,34,'r')+ln('M364 52V104')+dot(364,52):ln('M308 52V104')+dot(308,52)+ln('M364 70V104','t')+dot(364,70,'t'));
+ s+=loop(208,104,'r',56,1)+loop(308,104,o?'r':'t',56,1)+ln('M206 111H266M206 115H266M306 111H366M306 115H366','sub',1.5)+loop(208,122,'r',56)+loop(308,122,'t',56);
+ s+=tx(236,92,'VT1','r','text-anchor="middle" class="b hal"')+tx(336,92,'VT2','t','text-anchor="middle" class="b hal"');
+ // 二次側（端子は R・S・T）
+ s+=ln('M208 122V160','r')+ln('M264 122V146H286V160')+(r?ln('M364 122V136L286 146V160','x',3.5)+ln('M308 122V136L364 148V160','x',3.5):ln('M308 122V146H286')+ln('M364 122V160','t'));
+ [[208,'R','r'],[286,'S','ink'],[364,'T','t']].forEach(([x,n,c])=>{s+=`<circle cx="${x}" cy="164" r="5" fill="var(--card)" stroke="var(--${c})" stroke-width="3"/>`+tx(x+9,176,n,c,'class="b"')});
+ if(step>=3)s+=ln('M208 171V188H364V171','x',2.5,'stroke-dasharray="6 5"')+tx(286,203,`すき間 ${f1(mag(vec().tr))}V`,'x','text-anchor="middle" class="b hal"');
+ return s+'</g>';}
+function tri(){ // 電圧の三角形
+ const v=vec(),pts={S:[0,0],R:[1,0],T};let s=tx(4,226,step===0?'コイルの電圧':step===1?'一次 6,600V':'二次 110V','','class="h"');
+ const xs=[0,1,T[0]],ys=[0,0,T[1]],w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys),k=Math.min(96,118/Math.max(w,.1),112/Math.max(h,.1)),cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2;
+ const P=p=>[82+(p[0]-cx)*k,312+(p[1]-cy)*k],A=(a,b,c,x='')=>{const p=P(a),q=P(b),d=Math.hypot(q[0]-p[0],q[1]-p[1])||1,u=[(q[0]-p[0])/d,(q[1]-p[1])/d];return d<20?'':`<line x1="${p[0]+u[0]*9}" y1="${p[1]+u[1]*9}" x2="${q[0]-u[0]*10}" y2="${q[1]-u[1]*10}" stroke="var(--${c})" stroke-width="5" marker-end="url(#v${c})" ${x}/>`};
+ const flat=Math.abs(T[1])<.25&&T[0]<0,G=[(1+T[0])/3,T[1]/3],lab=(a,b,t,c)=>{const p=P(a),q=P(b),g=P(G),m=[(p[0]+q[0])/2,(p[1]+q[1])/2],D=[q[0]-p[0],q[1]-p[1]],l=Math.hypot(...D)||1;let z=[D[1]/l,-D[0]/l];if(z[0]*(m[0]-g[0])+z[1]*(m[1]-g[1])<0||flat)z=[-z[0],-z[1]];if(flat)z=[0,-1];return tx(m[0]+z[0]*29,m[1]+z[1]*(flat?14:17)+5,t,c,'text-anchor="middle" class="b hal"')};
+ if(step===0){const N=[.5,-H/3];s+=A(N,[1,0],'r')+A(N,[0,0],'ink')+A(N,T,'t')+`<circle cx="${P(N)[0]}" cy="${P(N)[1]}" r="5" fill="var(--sub)"/>`+tx(82,P([0,0])[1]+24,'120°おきの3点','','text-anchor="middle" style="font-size:14px"');}
+ else{s+=A([0,0],[1,0],'r')+A(T,[0,0],'t');
+  if(step!==2){if(flat){const p=P([1,0]),q=P(T);s+=`<path d="M${p[0]} ${p[1]+10}C${p[0]-10} ${p[1]+44} ${q[0]+10} ${q[1]+44} ${q[0]} ${q[1]+10}" fill="none" stroke="var(--x)" stroke-width="5" marker-end="url(#vx)"/>`}else s+=A([1,0],T,'x')}
+  if(step===1)s+=lab([0,0],[1,0],'R-S','r')+lab(T,[0,0],'S-T','t')+lab([1,0],T,'T-R','x');
+  else{s+=lab([0,0],[1,0],'110V','r')+lab(T,[0,0],'110V','t');if(step!==2)s+=flat?tx(82,P([0,0])[1]+58,f1(mag(v.tr))+'V','x','text-anchor="middle" class="b hal"'):lab([1,0],T,f1(mag(v.tr))+'V','x');else s+=lab([1,0],T,'？','x')}}
+ const g=P(G);for(const n of'RST'){const p=P(pts[n]),e=[p[0]-g[0],p[1]-g[1]],l=Math.hypot(...e)||1,z=flat?[0,-1]:[e[0]/l,e[1]/l],c={R:'r',S:'ink',T:'t'}[n];s+=`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="var(--${c})"/>`+tx(p[0]+z[0]*17,p[1]+z[1]*(flat?14:15)+5,n,c,'text-anchor="middle" class="b hal"')}
+ return s;}
+function waves(){
+ const v=vec(),mx=step?Math.max(1,Math.hypot(...v.tr)):1,k=54/mx;
+ const w=(p,c,o)=>{let d='';for(let q=0;q<=720;q+=8)d+=(q?'L':'M')+X(q).toFixed(1)+' '+(WY-k*val(p,q)).toFixed(1);return`<path d="${d}" fill="none" stroke="var(--${c})" ${o}/>`};
+ const band='stroke-width="11" opacity=".26"',thin='stroke-width="3.2"',mid='stroke-width="4"';
+ let s=tx(180,226,step===0?'コイルの電圧の波':step===1?'線間電圧の波':'帯＝一次、線＝二次','','class="h"')+ln(`M180 ${WY}H392`,'line',1.5),lag=120,p0=360;
+ if(step===0){p0=390;s+=coils.map(([,d,c])=>w([Math.cos(d*RAD),Math.sin(d*RAD)],c,mid)).join('')}
+ else if(step===1)s+=w(RS,'r',mid)+w(PST,'t',mid)+w(PTR,'x',mid);
+ else{s+=w(RS,'r',band)+(step===5?'':w(PST,'t',band))+(step===3?w(PTR,'x',band):'')+w(v.rs,'r',thin)+w(v.st,'t',thin+(step===5?' stroke-dasharray="9 8"':''))+(step>2?w(v.tr,'x',thin):'');lag=step===4?-60:step===5?0:120}
+ const a=X(p0),b=X(p0+lag),y=248;s+=(lag?ln(`M${a} ${y+5}V${y}H${b}V${y+5}`,'ink',2):ln(`M${a} ${y-1}V${y+6}`,'ink',2))+tx((a+b)/2,y-5,lag?Math.abs(lag)+'°':'ずれ0°','','text-anchor="middle" class="b hal"');
+ return s+tx(392,388,'50Hz：1周 20ミリ秒','','text-anchor="end" class="h" ')+`<line id="vcur" y1="252" y2="372" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 4"/><g id="vdots"></g>`;}
+function dots(){const v=vec(),k=54/(step?Math.max(1,Math.hypot(...v.tr)):1);return(step===0?coils.map(([,d,c])=>[[Math.cos(d*RAD),Math.sin(d*RAD)],c]):step===1?[[RS,'r'],[PST,'t'],[PTR,'x']]:[[v.rs,'r'],[v.st,'t'],...(step>2?[[v.tr,'x']]:[])]).map(([p,c])=>`<circle cx="${X(th)}" cy="${WY-k*val(p,th)}" r="5.5" fill="var(--${c})" stroke="var(--card)" stroke-width="2"/>`).join('')}
+function tick(){ // 磁石・たて線・点だけを動かす
+ $('vrot').setAttribute('transform',`rotate(${th-30} 82 98)`);coils.forEach(([,d],k)=>{const u=Math.max(0,Math.cos((th-d)*RAD));$('vg'+k).setAttribute('r',17+9*u);$('vg'+k).setAttribute('opacity',(.12+.4*u).toFixed(2))});
+ $('vcur').setAttribute('x1',X(th));$('vcur').setAttribute('x2',X(th));$('vdots').innerHTML=dots();$('vang').value=Math.round(th);$('vang').setAttribute('aria-valuetext',Math.round((th+330)%360)+'度');
+ const v=vec(),s=q=>(q<0?'−':q>0?'＋':'')+Math.abs(q),m=Math.SQRT2*VT,a=Math.round(m*val(v.rs,th)),b=Math.round(m*val(v.st,th)),c=-(a+b);
+ $('vsum').innerHTML=step<3?'':`<b>この瞬間の3つを足すと</b><br><b class="r">${s(a)}</b> <b class="t">${s(b)}</b> <b class="x">${s(c)}</b> ＝ <b>0V</b><small>110Vは実効値で、波の山は約156V。どのつなぎ方でも、足すと0になります。</small>`}
+function draw(){
+ $('vfig').innerHTML=`<defs>${['r','t','x','ink'].map(c=>`<marker id="v${c}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--${c})"/></marker>`).join('')}</defs>`+gen()+circuit()+tri()+waves();
+ const v=vec(),g=mag(v.tr),pri=step<2;
+ $('vbars').innerHTML=[['R-S',pri?'一次の電圧':'VT1が写す',mag(v.rs),'r'],['S-T',pri?'一次の電圧':step===5?'VT2がR-Sを写す':'VT2が写す',mag(v.st),'t'],['T-R',pri?'一次の電圧':'すき間（VTなし）',g,'x']].map(([n,m,q,c])=>{const no=step===2&&n==='T-R',t=step===0?'—':no?'？':pri?'6,600V':f1(q)+'V';return`<div class="bar" style="--c:var(--${c})"><span><b class="${c}">${n}</b><small>${step===0?'次の②で見る':m}</small></span><span><i style="width:${step===0||no?0:q/2.2}%"></i></span><span>${t}</span></div>`}).join('');
+ const V=$('vver');V.className=step===1||step===3?'ok':'';
+ V.innerHTML=['山は120°おき<span>磁石が3分の1回転するごとに、次のコイルの番になります。</span>','3つとも6,600V、120°おき<span>VTにつなぐ前から、もう三相です。</span>','2つは写し終わった<span>残りのT-R間には、VTがありません。何Vになるでしょう？</span>','三相がそろった<span>VTは2台なのに、3つとも110V・120°おきです。</span>','三相になっていない<span>110・110・190.5V。VT1台の極性が逆のしるしです。</span>','三相になっていない<span>110・110・220V。同じ波を2つ足しただけです（片方を逆にすると0V）。</span>'][step];
+ tick();}
+function talk(){steps.forEach((s,i)=>$('vs'+i).setAttribute('aria-pressed',i===step));$('vsay').textContent=steps[step][2];$('vfig').setAttribute('aria-label',steps[step][0].slice(2)+'：'+steps[step][2])}
+function go(i){const a=[...T],b=TP[steps[i][1]],D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:700,t0=performance.now();step=i;talk();cancelAnimationFrame(raf);
+ const f=t=>{const u=Math.min(1,Math.max(0,(t-t0)/D)),e=u*u*(3-2*u);T=u<1?[a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e]:[...b];draw();if(u<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+steps.forEach((s,i)=>$('vs'+i).onclick=()=>go(i));
+function run(t){if(!play)return;const d=Math.min(60,t-(last||t));last=t;th=(th+d*.075)%720;tick();requestAnimationFrame(run)}
+function stop(){play=0;$('vplay').textContent='▶ 回す'}
+$('vplay').onclick=()=>{if(play)return stop();play=1;last=0;$('vplay').textContent='■ 止める';requestAnimationFrame(run)};
+$('vang').oninput=e=>{stop();th=+e.target.value;tick()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+talk();draw();
+}
+</script>
+</body></html>
