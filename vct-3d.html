@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="VCT（MOF・電力需給用計器用変成器）と電力量計を360°回して見る。VT2台とCT2台、二次端子箱、封印。負荷と力率を変えて二電力計法で計算。断路器を開いてもVCTは充電中、VTの故障、CT二次側の開放。"><title>VCTと電力量計を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227u"></script>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="VCT（MOF・電力需給用計器用変成器）と電力量計を360°回して見る。灰色の箱、電源側（UK・VK・WK）と負荷側（UL・VL・WL）のリード線、VT2台とCT2台、二次端子箱、封印。負荷と力率を変えて二電力計法で計算。断路器を開いてもVCTは充電中、VTの故障、CT二次側の開放。"><title>VCTと電力量計を3Dで見る｜うきわメモ</title><link rel="stylesheet" href="field-guides.css?v=20261227d"><link rel="stylesheet" href="island-pages.css?v=20260918"><script src="island-pages.js?v=20261227u"></script>
 <link rel="stylesheet" href="menu-layout.css?v=20260930"><link rel="stylesheet" href="hv-studio.css?v=20261227j">
 <link rel="stylesheet" href="site-bar.css?v=20261227u"><script src="pc-view.js?v=20261227u"></script></head><body data-guide="pas-vt"><div class="siteBar" role="banner"><a class="sbHome" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span>うきわメモ</span></a><div class="sbTools"></div></div><nav class="siteUp" aria-label="関連するページ"><a href="zukan.html#models3d">360°で見る高圧機器</a></nav><main>
 <section class="hero hero3d"><h1>VCTと電力量計</h1><p class="say">断路器を開いても、充電中</p></section>
@@ -7,7 +7,7 @@
 <div id="hvRoot"></div>
 <template id="vctWire"><svg viewBox="0 0 430 300" style="font-size:15px" role="img" aria-label="VCTの三線結線図。U相とW相にCT、U-V間とV-W間にVT、二次側は電力量計へ"><g data-part="kt"><text x="44" y="16" fill="#203b50" font-size="13">U</text><text x="114" y="16" fill="#203b50" font-size="13">V</text><text x="184" y="16" fill="#203b50" font-size="13">W</text><path d="M50 22 V166 M120 22 V166 M190 22 V166" stroke="#203b50" stroke-width="3" fill="none"/></g><g data-part="tank"><rect x="22" y="44" width="196" height="104" rx="8" fill="none" stroke="#b45f00" stroke-dasharray="5 4" stroke-width="2"/><text x="66" y="40" fill="#b45f00" font-size="12">VCT</text></g><g data-part="ct"><circle cx="50" cy="122" r="11" fill="#fff" stroke="#2f7a22" stroke-width="3"/><circle cx="190" cy="122" r="11" fill="#fff" stroke="#2f7a22" stroke-width="3"/><path d="M61 122 H92 V136 H240 V200 H290 M201 122 H250 V186 H290" fill="none" stroke="#2f7a22" stroke-width="1.8"/></g><g data-part="vt"><path d="M50 72 H72 M98 72 H120 M120 72 H142 M168 72 H190" fill="none" stroke="#203b50" stroke-width="2.5"/><rect x="72" y="62" width="26" height="20" rx="3" fill="#fff" stroke="#2f6fb5" stroke-width="2.5"/><rect x="142" y="62" width="26" height="20" rx="3" fill="#fff" stroke="#2f6fb5" stroke-width="2.5"/><path d="M85 82 V96 H262 V166 H290 M155 82 V90 H272 V152 H290" fill="none" stroke="#2f6fb5" stroke-width="1.8"/></g><g data-part="wh"><rect x="290" y="138" width="112" height="74" rx="7" fill="#fff" stroke="#203b50" stroke-width="2.5"/><text x="346" y="162" text-anchor="middle" fill="#203b50" font-size="13">電力量計</text><text id="vc-kw" x="346" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#203b50">309kW</text></g><g data-part="ds"><path class="vc-ds" d="M50 196 V166" stroke="#203b50" stroke-width="3" fill="none"/><path class="vc-ds" d="M120 196 V166" stroke="#203b50" stroke-width="3" fill="none"/><path class="vc-ds" d="M190 196 V166" stroke="#203b50" stroke-width="3" fill="none"/><path d="M50 196 V230 M120 196 V230 M190 196 V230" stroke="#203b50" stroke-width="3" fill="none"/><text x="8" y="188" fill="#203b50" font-size="13">DS</text></g><g data-part="vcb"><rect x="30" y="230" width="180" height="30" rx="5" fill="#fff" stroke="#203b50" stroke-width="2"/><text x="120" y="250" text-anchor="middle" fill="#203b50" font-size="13">遮断器・構内の負荷</text></g><text x="240" y="62" fill="#2f6fb5" font-size="12">VT（電圧 110V）</text><text x="256" y="236" fill="#2f7a22" font-size="12">CT（電流 5A以下）</text></svg></template>
 <details class="hv-about"><summary>模型の見方と、模式の範囲</summary>
-<p class="caption">屋内・モールド形の<b>一般的な姿</b>です。変成比 6600/110V・50/5A は計算のための例です。</p>
+<p class="caption">6kV・50A級の<b>屋外用モールド形の例</b>です。箱の形・寸法・碍子の向き・記号は、メーカーの外形図を参考に簡略化しました。リード線の長さと、箱の中の位置・形は模式です。変成比 6600/110V・50/5A は計算のための例です。</p>
 <p class="caption"><b>外観・内部・分解</b>は部品の名前と役割、<b>いじる</b>は操作したとき・こわれたときにどうなるか、<b>結線</b>は回路図です。名前や部品をタップすると、<b>その部分だけが光って大きく映り</b>、役割・さわるとどうなるか・こわれるとどうなるか・資料で確かめた範囲が出ます。「おまかせ案内」は、部品を順番に回って説明します（🔊で読み上げ）。<b>いじれること</b>：負荷・力率の変化、断路器とPASの操作、封印、VTの故障、CT二次側の開放。</p></details>
 </section>
 
@@ -19,6 +19,9 @@
 <section class="sheet" id="points"><h2>見るポイント</h2>
 <ul>
 <li><b>VT と CT を、1つに入れたもの。</b>別名は MOF。電力量計とセットで、電気料金のもとを測ります。</li>
+<li><b>Kが電源側、Lが負荷側。</b>灰色の箱の肩の下から、碍子とリード線が下向きに3本ずつ出ます。片側が「電源」UK・VK・WK、反対側が「負荷」UL・VL・WL です。</li>
+<li><b>茶色い樹脂は、箱の中。</b>エポキシ樹脂で固めた VT と CT が、灰色の外箱に入っています。外からは見えません。</li>
+<li><b>電流が大きいと、形が変わる。</b>600〜1000A の屋内用には、樹脂の本体が金網の枠に入り、上に太い端子が立つ形もあります。</li>
 <li><b>電力会社のもの。</b>封印を切ったり、端子に触ったりしてはいけません。異常を見つけたら連絡します。</li>
 <li><b>断路器より電源側にある。</b>構内の遮断器と断路器を全部開いても、VCT には 6600V が来ています。停電できるのは PAS・UGS だけです。</li>
 <li><b>2台ずつで三相を測れる。</b>W₁ と W₂ を足すと三相の電力になります（二電力計法）。力率 0.5 で片方が 0 になります。</li>
@@ -32,8 +35,10 @@
 <tr><th>表したもの</th><th>扱い</th><th>根拠・理由</th></tr>
 <tr><td>VT と CT の総称で、別名 MOF。計器とセットで使い、電力会社のもの</td><td><span class="hv-ev doc">資料で確認</span></td><td>パナソニック TERASU辞書「VCT」</td></tr>
 <tr><td>W₁・W₂・合計・600倍の値</td><td><span class="hv-ev calc">計算</span></td><td>二電力計法。平衡した三相3線、遅れ力率として計算</td></tr>
-<tr><td>VT2台（V結線）と CT2台（U相・W相）の組み方</td><td><span class="hv-ev simp">簡略化</span></td><td>三相3線の一般的な構成。実物の中は見られない（封印）</td></tr>
-<tr><td>本体の形・寸法、端子の並び、二次端子箱と封印の位置</td><td><span class="hv-ev simp">簡略化</span></td><td>一般的な屋内モールド形の模式</td></tr>
+<tr><td>箱の形、幅570・奥行445・高さ505mm、碍子・二次端子箱・銘板・接地端子の位置、UK〜WL の記号、灰色（マンセルN5.5）、吊り下げと据付けの両用</td><td><span class="hv-ev doc">資料で確認</span></td><td>中国電機製造「6号計器用変圧変流器」カタログの外形図（一般用の例）。角の丸み・金具・ひだの数は簡略化</td></tr>
+<tr><td>エポキシ樹脂で固めた VT2台（V結線）と CT2台（U相・W相）が、外箱に入っていること</td><td><span class="hv-ev doc">資料で確認</span></td><td>中国電機製造カタログの説明と結線図、東光高岳技報 Vol.5</td></tr>
+<tr><td>箱の中の VT・CT の位置と形、リード線の長さと曲げ方、封印の位置</td><td><span class="hv-ev simp">簡略化</span></td><td>外形図に出ていないところ。実物の中は見られない（封印）</td></tr>
+<tr><td>電力量計の形、置き場所</td><td><span class="hv-ev simp">簡略化</span></td><td>場面の説明用。メーカーや年式、電力会社で形は変わる</td></tr>
 <tr><td>VCT が断路器の電源側にある並び</td><td><span class="hv-ev simp">簡略化</span></td><td>CB形の受電設備でよくある例。実際は、その設備の単線図で確かめる</td></tr>
 </table></div>
 <p class="caption">動きは順番を示すためのもので、時間や電流・電圧の大きさは表していません（計算で示した値は、そのつど式や条件を書いています）。実際の操作・試験は、取扱説明書・社内手順・作業責任者の指示に従います。</p>
@@ -43,11 +48,14 @@
 <section class="sheet" id="sources"><h2>出典</h2>
 <ul class="caption">
 <li><a href="https://www2.panasonic.biz/jp/terasu/skill/dictionary/vct.html" target="_blank" rel="noopener">パナソニック TERASU辞書「VCT」</a>：2026年12月26日閲覧。</li>
+<li><a href="https://chuki.jp/wp-content/uploads/2024/03/catalog05_01.pdf" target="_blank" rel="noopener">中国電機製造「6号計器用変圧変流器」カタログ（PDF）</a>：外形図・結線図・仕様。2026年12月29日閲覧。</li>
+<li><a href="https://www.tktk.co.jp/product/vct-ct-vt/vct-03/" target="_blank" rel="noopener">東光高岳「モールド形電力需給用計器用変圧変流器（VCT）」</a>：屋外用・屋内用の写真と定格。2026年12月29日閲覧。</li>
+<li><a href="https://www.tktk.co.jp/report/pdf/2018/giho2018_12.pdf" target="_blank" rel="noopener">東光高岳技報 Vol.5「新型6kVモールド形計器用変圧変流器」（PDF）</a>：外箱と中の構成。2026年12月29日閲覧。</li>
 </ul>
 </section>
 <section class="sheet"><h2>つながる教材</h2><div class="related"><a href="zukan.html#models3d">360°で見る高圧機器（図鑑）</a><a href="cubicle-3d.html">キュービクル全体を3Dで見る</a><a href="vt-withstand-3d.html">VTを3Dで見る</a><a href="ct-3d.html">CTを3Dで見る</a><a href="ds-3d.html">断路器を3Dで見る</a><a href="three-phase-sqrt3.html">三相と√3</a></div></section>
-</main><footer>うきわメモ / 2026年12月26日作成 / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
-<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261227u"></script><script src="hv-kit.js?v=20261226d"></script><script src="vct-3d.js?v=20261226d"></script>
+</main><footer>うきわメモ / 2026年12月26日作成・12月29日に実物の形へ作り直し / 中の構造で資料にないところは模式で、実機の構造図ではありません。</footer>
+<script src="assets/three/three.min.js?v=128"></script><script src="hv-studio.js?v=20261227u"></script><script src="hv-kit.js?v=20261226d"></script><script src="vct-3d.js?v=20261229a"></script>
 <script>HV3D.mount(document.getElementById('hvRoot'), window.HV_MODELS.vct);</script>
 <script src="menu-layout.js?v=20261227z"></script>
 </body></html>
