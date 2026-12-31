@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'v-connection-60.html'), 'utf8');
-const js = html.slice(html.indexOf('{ // そもそも120°は、どこから来る？'));
+const js = html.slice(html.indexOf('{ // VT2台のV結線で120°が出る理由'));
 
 test('V結線の120°：つなぎ方ごとのT-R間の電圧と、3つの和', () => {
   const TP = new Function('H', 'return ' + js.match(/const TP=(\{[^}]+\})/)[1])(Math.sqrt(3) / 2);

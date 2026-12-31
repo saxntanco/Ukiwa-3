@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>V結線60°のしくみ｜うきわメモ</title>
-<meta name="description" content="電圧2相のリレー試験器で、V2の位相を60°ずらすと三相の線間電圧がそろう理由を、ベクトル図を動かして確かめる。VT2台のV結線で120°がどこから来るか、極性を逆にすると190.5Vになる様子、RX47022の位相の符号（−60°）と結線つき。">
+<meta name="description" content="電圧2相のリレー試験器で、V2の位相を60°ずらすと三相の線間電圧がそろう理由を、ベクトル図を動かして確かめる。VT2台のV結線で120°が出る理由、極性を逆にすると190.5Vになる様子、RX47022の位相の符号（−60°）と結線つき。">
 <link rel="icon" href="favicon.svg">
 <meta name="claude:search" content="電圧2相のリレー試験器で、V2の位相を60°にすると三相の線間電圧がそろう理由を、ベクトル図を指で動かして確かめる学習ページ。角度を変えるとR-S・S-T・T-Rの電圧、波形、相順がその場で変わる。VT2台のV結線で120°が出る理由を、発電機・線間電圧・波形で順に追える図、極性を逆にした場合と同じ単相につないだ場合。V結線シミュレーター、位相の符号、RX47022の設定と結線の説明つき。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -95,7 +95,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 #vver{font-weight:900;font-size:19px;line-height:1.5;border-radius:10px;padding:12px 16px;margin-top:14px;background:var(--sea);min-height:5em}#vver span{display:block;font-weight:500;font-size:15px}#vver.ok{background:var(--ink);color:var(--on)}#vver.ok *{color:inherit!important}
 </style>
 <section class="band" id="vt120"><div class="in">
-<h2>そもそも120°は、どこから来る？</h2>
+<h2>VT2台のV結線で120°が出る理由</h2>
 <p>VTを2台、V結線にすると三相が出てきます。でも、<b>V結線が120°を作っているわけではありません。</b>発電機から順に追いかけてみてください。</p>
 <div id="vsteps"></div>
 <p id="vsay" aria-live="polite" data-no-term-help></p>
@@ -223,7 +223,7 @@ const ro=new ResizeObserver(wave);ro.observe($('wave'));
 }
 </script>
 <script>
-{ // そもそも120°は、どこから来る？（発電機 → 線間電圧 → VT2台 → すき間）
+{ // VT2台のV結線で120°が出る理由（発電機 → 線間電圧 → VT2台 → すき間）
 const $=i=>document.getElementById(i),RAD=Math.PI/180,H=Math.sqrt(3)/2,VT=110;
 // S を原点にした T の位置（1＝110V）。正しい：右上60°／VT2が逆：左下／同じ単相：左
 const TP={n:[.5,-H],r:[-.5,H],o:[-1,0]};
